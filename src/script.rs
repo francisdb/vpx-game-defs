@@ -195,6 +195,19 @@ pub fn find_calls(script: &str) -> Vec<Found> {
     found
 }
 
+/// The triggers that are the area of a magnet or an automatic plunger, in lower
+/// case.
+pub fn area_names(script: &str) -> Vec<String> {
+    static AREA: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)\.?\b(?:InitMagnet|InitTurntable|InitImpulseP)\s*\(?\s*(\w+)").unwrap()
+    });
+    script
+        .lines()
+        .filter_map(|line| AREA.captures(split_comment(line).0))
+        .map(|c| c[1].to_lowercase())
+        .collect()
+}
+
 /// The names used in each routine, both in lower case.
 pub fn names_per_routine(script: &str) -> HashMap<String, HashSet<String>> {
     let mut names: HashMap<String, HashSet<String>> = HashMap::new();

@@ -1,7 +1,7 @@
 //! Turns a table file into a draft game definition.
 use crate::model::*;
 use crate::script::{
-    Found, State, find_calls, game_name, listed_events, names_per_routine, uses_pinmame,
+    Found, State, area_names, find_calls, game_name, listed_events, names_per_routine, uses_pinmame,
 };
 use regex::Regex;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -62,12 +62,18 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
     let sent = found.iter().filter_map(|f| f.event.clone().ok()).collect();
     let (mut events, unresolved) = build(&found, &listed_events(&script, &sent), &parts);
     place_by_light(&mut events, &names_per_routine(&script), &parts);
+    let collections: Vec<(String, Vec<String>)> = vpx
+        .read_collections()?
+        .into_iter()
+        .map(|c| (c.name, c.items))
+        .collect();
+    let switches = used_switches(&script, &collections);
     let layout = Layout {
         schema_version: SCHEMA_VERSION,
         game_name: name.clone(),
         file: file.clone(),
         aspect: round(width / height),
-        parts: parts_to_draw(parts, &found),
+        parts: parts_to_draw(parts, &found, &switches),
     };
     let text = |s: Option<String>| s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
     let game = Game {
@@ -96,17 +102,9 @@ fn place_by_light(events: &mut [Event], names: &HashMap<String, HashSet<String>>
             *sent.entry(r).or_default() += 1;
         }
     }
-    // A shaker or knocker is in the cabinet, whatever lights go on with it.
-    let in_cabinet = [
-        EventKind::Knocker,
-        EventKind::Shaker,
-        EventKind::Gear,
-        EventKind::Bell,
-        EventKind::Chime,
-    ];
     for e in events
         .iter_mut()
-        .filter(|e| e.placements.is_empty() && !in_cabinet.contains(&e.kind))
+        .filter(|e| e.placements.is_empty() && !in_cabinet(e.kind))
     {
         let [call] = e.calls.as_slice() else { continue };
         let routine = call.routine.to_lowercase();
@@ -124,6 +122,18 @@ fn place_by_light(events: &mut [Event], names: &HashMap<String, HashSet<String>>
     }
 }
 
+/// A shaker or knocker is in the cabinet, whatever is named along with it.
+fn in_cabinet(kind: EventKind) -> bool {
+    matches!(
+        kind,
+        EventKind::Knocker
+            | EventKind::Shaker
+            | EventKind::Gear
+            | EventKind::Bell
+            | EventKind::Chime
+    )
+}
+
 fn placement(p: &Part) -> Placement {
     Placement {
         object: p.name.clone(),
@@ -132,19 +142,54 @@ fn placement(p: &Part) -> Placement {
     }
 }
 
-/// Tables have hundreds of walls and 3D objects that are only scenery: those
-/// are left out, unless their routine sends an event.
-fn parts_to_draw(parts: Vec<Part>, found: &[Found]) -> Vec<Part> {
+/// The triggers that do something: with a routine of their own or of a
+/// collection they are in, or as the area of a magnet or plunger. Many tables
+/// also use triggers to mark a position, for a sound or a moving part.
+fn used_switches(script: &str, collections: &[(String, Vec<String>)]) -> HashSet<String> {
+    static HIT: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)^(\w+)_(?:hit|unhit)$").unwrap());
+    let names = names_per_routine(script);
+    // Figures that look at the ball have a grid of triggers that turn them.
+    let only_turns = |used: &HashSet<String>| {
+        used.iter()
+            .any(|n| n.starts_with("rot") || n.starts_with("objrot"))
+            && !used
+                .iter()
+                .any(|n| n == "dof" || n.starts_with("addscore") || n.contains("sound"))
+    };
+    let mut used: HashSet<String> = names
+        .iter()
+        .filter(|(_, used)| !only_turns(used))
+        .filter_map(|(routine, _)| HIT.captures(routine))
+        .map(|c| c[1].to_lowercase())
+        .collect();
+    for (name, items) in collections {
+        if used.contains(&name.to_lowercase()) {
+            used.extend(items.iter().map(|i| i.to_lowercase()));
+        }
+    }
+    used.extend(area_names(script));
+    used
+}
+
+/// Leaves out what is no device: walls and 3D objects without an event,
+/// triggers that do nothing, and shadows.
+fn parts_to_draw(parts: Vec<Part>, found: &[Found], switches: &HashSet<String>) -> Vec<Part> {
+    let sends_event = |p: &Part| {
+        found.iter().any(|f| {
+            f.call
+                .routine
+                .rsplit_once('_')
+                .is_some_and(|(name, _)| name.eq_ignore_ascii_case(&p.name))
+        })
+    };
     let mut parts: Vec<Part> = parts
         .into_iter()
-        .filter(|p| {
-            !matches!(p.kind, PartKind::Wall | PartKind::Primitive)
-                || found.iter().any(|f| {
-                    f.call
-                        .routine
-                        .rsplit_once('_')
-                        .is_some_and(|(name, _)| name.eq_ignore_ascii_case(&p.name))
-                })
+        .filter(|p| match p.kind {
+            PartKind::Wall | PartKind::Primitive => sends_event(p),
+            PartKind::Trigger => sends_event(p) || switches.contains(&p.name.to_lowercase()),
+            PartKind::Flasher => !p.name.to_lowercase().contains("shadow"),
+            _ => true,
         })
         .collect();
     parts.sort_by(|a, b| (a.kind, &a.name).cmp(&(b.kind, &b.name)));
@@ -350,6 +395,13 @@ fn event<'a>(number: u32, found: &[&Found], listed: Option<&String>, parts: &'a 
         && let Some(text) = listed
     {
         kind = kind_of_text(text);
+    }
+    if in_cabinet(kind) {
+        placed.retain(|p| {
+            calls
+                .iter()
+                .any(|c| part_of(&c.routine, parts).is_some_and(|q| q.name == p.name))
+        });
     }
     Event {
         label: listed.map_or_else(|| label_of(&calls, kind), |text| tidy(text)),
@@ -688,6 +740,39 @@ mod tests {
             under_insert(light.clone(), &[(150.0, 200.0, "#ff0000")]),
             light
         );
+    }
+
+    #[test]
+    fn helpers_are_left_out() {
+        let part = |name: &str, kind| Part {
+            name: name.into(),
+            kind,
+            x: 0.5,
+            y: 0.5,
+            insert: false,
+            color: None,
+        };
+        let script = "Sub Idols_Hit(i)\nCrow.RotZ = i * 2\nEnd Sub\nSub sw1_Hit\nEnd Sub\nSub Lanes_Hit(i)\nEnd Sub\n\
+            Magnet.InitMagnet GrabMagnet, 30\nPlaySoundAt \"x\", ShakerPosition";
+        let collections = [
+            ("Lanes".to_string(), vec!["sw2".to_string()]),
+            ("Idols".to_string(), vec!["IdolPos1".to_string()]),
+        ];
+        let kept = parts_to_draw(
+            vec![
+                part("sw1", PartKind::Trigger),
+                part("sw2", PartKind::Trigger),
+                part("GrabMagnet", PartKind::Trigger),
+                part("ShakerPosition", PartKind::Trigger),
+                part("IdolPos1", PartKind::Trigger),
+                part("BallShadow1", PartKind::Flasher),
+                part("Dome1", PartKind::Flasher),
+            ],
+            &[],
+            &used_switches(script, &collections),
+        );
+        let names: Vec<_> = kept.iter().map(|p| p.name.as_str()).collect();
+        assert_eq!(names, ["GrabMagnet", "sw1", "sw2", "Dome1"]);
     }
 
     #[test]
