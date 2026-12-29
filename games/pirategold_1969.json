@@ -9,6 +9,204 @@
     "vps_id": "70PfsUOl",
     "ipdb_id": 1804
   },
+  "parts": [
+    {
+      "object": "bumper1",
+      "label": "Top bumper"
+    },
+    {
+      "object": "bumper2",
+      "label": "Left bumper"
+    },
+    {
+      "object": "bumper3",
+      "label": "Right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate002",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate003",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "LInLane",
+      "label": "Left inlane"
+    },
+    {
+      "object": "LoutLane",
+      "label": "Left outlane"
+    },
+    {
+      "object": "RInLane",
+      "label": "Right inlane"
+    },
+    {
+      "object": "ROutLane",
+      "label": "Right outlane"
+    },
+    {
+      "object": "RollOver0",
+      "label": "Left bonus step up button"
+    },
+    {
+      "object": "RollOver1",
+      "label": "Right bonus step up button"
+    },
+    {
+      "object": "RollOver2",
+      "label": "Center 500 button",
+      "note": "500, or 1000 when the extra light is on"
+    },
+    {
+      "object": "RollOver3",
+      "label": "Lower center step up button",
+      "note": "10 points at full bonus"
+    },
+    {
+      "object": "Saucer0",
+      "label": "Left saucer",
+      "kind": "kicker",
+      "note": "Collects the bonus"
+    },
+    {
+      "object": "Saucer1",
+      "label": "Right saucer",
+      "kind": "kicker",
+      "note": "Collects the bonus"
+    },
+    {
+      "object": "TopLTrigger",
+      "label": "Top left lane"
+    },
+    {
+      "object": "TopMidTrigger",
+      "label": "Top center lane"
+    },
+    {
+      "object": "TopRTrigger",
+      "label": "Top right lane"
+    },
+    {
+      "object": "ballhome",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot",
+      "kind": "slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot",
+      "kind": "slingshot"
+    },
+    {
+      "object": "CollectBonus1",
+      "label": "Top left lane: collect bonus"
+    },
+    {
+      "object": "CollectBonus2",
+      "label": "Top right lane: collect bonus"
+    },
+    {
+      "object": "CollectBonus3",
+      "label": "Left inlane: collect bonus"
+    },
+    {
+      "object": "CollectBonus4",
+      "label": "Right inlane: collect bonus"
+    },
+    {
+      "object": "Light1",
+      "label": "Bonus value 50"
+    },
+    {
+      "object": "Light2",
+      "label": "Bonus value 100"
+    },
+    {
+      "object": "Light3",
+      "label": "Bonus value 200"
+    },
+    {
+      "object": "Light4",
+      "label": "Bonus value 300"
+    },
+    {
+      "object": "Light5",
+      "label": "Bonus value 500"
+    },
+    {
+      "object": "Point500Light",
+      "label": "Center button: 500 lit"
+    },
+    {
+      "object": "ShootAgain",
+      "label": "Shoot again"
+    },
+    {
+      "object": "Special1",
+      "label": "Top center lane: extra ball"
+    },
+    {
+      "object": "Special2",
+      "label": "Left outlane: special"
+    },
+    {
+      "object": "Special3",
+      "label": "Right outlane: special"
+    },
+    {
+      "object": "l_ballinplay1",
+      "label": "Ball in play lamp 1"
+    },
+    {
+      "object": "l_ballinplay2",
+      "label": "Ball in play lamp 2"
+    },
+    {
+      "object": "l_gameover1",
+      "label": "Game over lamp 1"
+    },
+    {
+      "object": "l_gameover2",
+      "label": "Game over lamp 2"
+    },
+    {
+      "object": "rolloverlight0",
+      "label": "Left step up button light"
+    },
+    {
+      "object": "rolloverlight1",
+      "label": "Right step up button light"
+    },
+    {
+      "object": "rolloverlight2",
+      "label": "Center 500 button light"
+    },
+    {
+      "object": "rolloverlight3",
+      "label": "Lower step up button light"
+    }
+  ],
   "events": [
     {
       "label": "Left Flipper",
@@ -123,13 +321,20 @@
       ]
     },
     {
-      "label": "Bumper 1",
+      "label": "Top bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 105
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "bumper1",
+          "x": 0.4487,
+          "y": 0.2888
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -137,13 +342,20 @@
       ]
     },
     {
-      "label": "Bumper 2",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 106
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "bumper2",
+          "x": 0.325,
+          "y": 0.3672
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -151,13 +363,20 @@
       ]
     },
     {
-      "label": "Bumper 3",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 107
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "bumper3",
+          "x": 0.5795,
+          "y": 0.3621
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -193,13 +412,25 @@
       ]
     },
     {
-      "label": "Saucer kick timer",
-      "kind": "moment",
+      "label": "Saucer kickout",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 120
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Saucer0",
+          "x": 0.1095,
+          "y": 0.4624
+        },
+        {
+          "object": "Saucer1",
+          "x": 0.7936,
+          "y": 0.4622
+        }
+      ],
       "calls": [
         {
           "routine": "saucerKick_timer"
@@ -247,7 +478,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Top left lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -268,7 +499,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Top center lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -289,7 +520,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Top right lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -310,7 +541,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -331,7 +562,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Left inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -352,7 +583,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Right inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -373,7 +604,7 @@
       ]
     },
     {
-      "label": "Trigger hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -394,7 +625,7 @@
       ]
     },
     {
-      "label": "Chime 1-1s",
+      "label": "Chime: 1 point",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -411,8 +642,8 @@
       ]
     },
     {
-      "label": "Chime 2-10s",
-      "kind": "flipper",
+      "label": "Chime: 10 points",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 142
@@ -421,13 +652,6 @@
         "flipper.lower.right"
       ],
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.5716,
-          "y": 0.8065
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -439,7 +663,7 @@
       ]
     },
     {
-      "label": "Chime 3-100s",
+      "label": "Chime: 100 and 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -565,7 +789,7 @@
     },
     {
       "label": "Credit light",
-      "kind": "flipper",
+      "kind": "lamp",
       "binding": {
         "group": "dof.event",
         "device": 199
@@ -574,13 +798,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.5716,
-          "y": 0.8065
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",

@@ -7,9 +7,230 @@
     "kind": "original_table",
     "vps_id": "6l9kf06A"
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Right bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Lower bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "LeftFlipper1",
+      "label": "Left flipper, closed position"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "RightFlipper1",
+      "label": "Right flipper, closed position"
+    },
+    {
+      "object": "Gate1",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Upper right gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Lower right gate"
+    },
+    {
+      "object": "Gate4",
+      "label": "Middle right gate"
+    },
+    {
+      "object": "Gate5",
+      "label": "Lower shooter lane gate"
+    },
+    {
+      "object": "Gate6",
+      "label": "Top left gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker1",
+      "label": "Left saucer"
+    },
+    {
+      "object": "Kicker2",
+      "label": "Right saucer"
+    },
+    {
+      "object": "Kicker4",
+      "label": "Left outlane kickback"
+    },
+    {
+      "object": "OWDrain",
+      "label": "Multiball drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target1",
+      "label": "Release the balls target"
+    },
+    {
+      "object": "TrigMushC",
+      "label": "Close flippers switch"
+    },
+    {
+      "object": "TrigMushL",
+      "label": "Left open flippers switch",
+      "note": "Release ball, open flippers"
+    },
+    {
+      "object": "TrigMushR",
+      "label": "Right open flippers switch",
+      "note": "Release ball, open flippers"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Left button: kicker off"
+    },
+    {
+      "object": "Trigger10",
+      "label": "Right outlane"
+    },
+    {
+      "object": "Trigger11",
+      "label": "Right side lane: lower rollover"
+    },
+    {
+      "object": "Trigger12",
+      "label": "Right side lane: middle rollover"
+    },
+    {
+      "object": "Trigger13",
+      "label": "Right side lane: upper rollover"
+    },
+    {
+      "object": "Trigger14",
+      "label": "Left lane: 100 points"
+    },
+    {
+      "object": "Trigger15",
+      "label": "Left lane: 1000 points"
+    },
+    {
+      "object": "Trigger16",
+      "label": "Skill shot 1000"
+    },
+    {
+      "object": "Trigger17",
+      "label": "Skill shot 2000",
+      "note": "Lights the bumpers"
+    },
+    {
+      "object": "Trigger18",
+      "label": "Skill shot 3000"
+    },
+    {
+      "object": "Trigger19",
+      "label": "Skill shot entry lane"
+    },
+    {
+      "object": "Trigger2",
+      "label": "Lower left button: spinner off"
+    },
+    {
+      "object": "Trigger3",
+      "label": "Upper left button: spinner on"
+    },
+    {
+      "object": "Trigger4",
+      "label": "Top center button: kicker on"
+    },
+    {
+      "object": "Trigger40",
+      "label": "Lower shooter lane switch"
+    },
+    {
+      "object": "Trigger43",
+      "label": "Upper shooter lane switch"
+    },
+    {
+      "object": "Trigger5",
+      "label": "Upper right button: spinner off"
+    },
+    {
+      "object": "Trigger6",
+      "label": "Lower right button: spinner on"
+    },
+    {
+      "object": "Trigger7",
+      "label": "Right button: kicker off"
+    },
+    {
+      "object": "Trigger8",
+      "label": "Bottom center button: spinner on"
+    },
+    {
+      "object": "Trigger9",
+      "label": "Left outlane"
+    },
+    {
+      "object": "Light23",
+      "label": "Kicker on"
+    },
+    {
+      "object": "Light24",
+      "label": "Left saucer 1000"
+    },
+    {
+      "object": "Light25",
+      "label": "Left saucer 2000"
+    },
+    {
+      "object": "Light26",
+      "label": "Left saucer 3000"
+    },
+    {
+      "object": "Light27",
+      "label": "Left saucer 4000"
+    },
+    {
+      "object": "Light28",
+      "label": "Left saucer 5000"
+    },
+    {
+      "object": "Light29",
+      "label": "Right side lane lower: 1000 when lit"
+    },
+    {
+      "object": "Light30",
+      "label": "Right side lane middle: 1000 when lit"
+    },
+    {
+      "object": "Light31",
+      "label": "Right side lane upper: 1000 when lit"
+    }
+  ],
   "events": [
     {
-      "label": "Target 1 hit",
+      "label": "Release the balls target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -30,7 +251,7 @@
       ]
     },
     {
-      "label": "New ball sound timer",
+      "label": "New ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -44,7 +265,7 @@
       ]
     },
     {
-      "label": "Kicker 4 timer",
+      "label": "Left outlane kickback fires",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -65,7 +286,7 @@
       ]
     },
     {
-      "label": "Odin kick timer",
+      "label": "Left saucer kicks out",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -79,7 +300,7 @@
       ]
     },
     {
-      "label": "Wotan kick timer",
+      "label": "Right saucer kicks out",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -93,7 +314,7 @@
       ]
     },
     {
-      "label": "Trig mush l hit",
+      "label": "Left open flippers switch hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -114,7 +335,7 @@
       ]
     },
     {
-      "label": "Trig mush c hit",
+      "label": "Close flippers switch hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -135,7 +356,7 @@
       ]
     },
     {
-      "label": "Trig mush r hit",
+      "label": "Right open flippers switch hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -156,7 +377,7 @@
       ]
     },
     {
-      "label": "Trigger 9 hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -177,7 +398,7 @@
       ]
     },
     {
-      "label": "Trigger 10 hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -198,7 +419,7 @@
       ]
     },
     {
-      "label": "Trig mush l, c or r hit",
+      "label": "Zipper flippers open or close",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -262,7 +483,7 @@
       ]
     },
     {
-      "label": "Trigger 43 hit",
+      "label": "Upper shooter lane switch hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
