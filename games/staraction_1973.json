@@ -9,6 +9,174 @@
     "vps_id": "WaSg-cv96U",
     "ipdb_id": 2342
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Top bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "DropTarget001",
+      "label": "Drop target A",
+      "kind": "drop_target",
+      "note": "100 points and advances the bonus"
+    },
+    {
+      "object": "DropTarget002",
+      "label": "Drop target B",
+      "kind": "drop_target",
+      "note": "100 points and advances the bonus"
+    },
+    {
+      "object": "DropTarget003",
+      "label": "Drop target C",
+      "kind": "drop_target",
+      "note": "100 points and advances the bonus"
+    },
+    {
+      "object": "DropTarget004",
+      "label": "Drop target D",
+      "kind": "drop_target",
+      "note": "100 points and advances the bonus"
+    },
+    {
+      "object": "CloseGateTrigger",
+      "label": "Shooter lane: ball release gate trigger"
+    },
+    {
+      "object": "TriggerButton1",
+      "label": "Left advance bonus button"
+    },
+    {
+      "object": "TriggerButton2",
+      "label": "Center advance bonus button"
+    },
+    {
+      "object": "TriggerButton3",
+      "label": "Right advance bonus button"
+    },
+    {
+      "object": "TriggerLeftOutlane",
+      "label": "Left outlane",
+      "note": "1000 points"
+    },
+    {
+      "object": "TriggerRightOutlane",
+      "label": "Right outlane",
+      "note": "1000 points"
+    },
+    {
+      "object": "TriggerTopLeft",
+      "label": "Top left lane",
+      "note": "500 points, advances when lit"
+    },
+    {
+      "object": "TriggerTopRight",
+      "label": "Top right lane",
+      "note": "500 points, spinner when lit"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "CreditLight",
+      "label": "Credit light"
+    },
+    {
+      "object": "DoubleBonusLight",
+      "label": "Double bonus"
+    },
+    {
+      "object": "Horseshoe001",
+      "label": "Horseshoe lamp 1"
+    },
+    {
+      "object": "Horseshoe010",
+      "label": "Horseshoe lamp 10"
+    },
+    {
+      "object": "RolloverLight001",
+      "label": "Top left lane: advance when lit"
+    },
+    {
+      "object": "RolloverLight002",
+      "label": "Top right lane: spinner when lit"
+    },
+    {
+      "object": "SingleBonusLight",
+      "label": "Single bonus"
+    },
+    {
+      "object": "SpinnerValue1",
+      "label": "Spinner scores 10s when lit"
+    },
+    {
+      "object": "SpinnerValue2",
+      "label": "Spinner scores 100s when lit"
+    },
+    {
+      "object": "StarLight001",
+      "label": "Left star: special when lit",
+      "note": "Lit by making A-B-C-D"
+    },
+    {
+      "object": "StarLight002",
+      "label": "Right star: special when lit",
+      "note": "Lit by making A-B-C-D"
+    },
+    {
+      "object": "TargetLight001",
+      "label": "Drop target A: advance bonus"
+    },
+    {
+      "object": "TargetLight002",
+      "label": "Drop target B: advance bonus"
+    },
+    {
+      "object": "TargetLight003",
+      "label": "Drop target C: advance bonus"
+    },
+    {
+      "object": "TargetLight004",
+      "label": "Drop target D: advance bonus"
+    },
+    {
+      "object": "TripleBonusLight",
+      "label": "Triple bonus"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -117,7 +285,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -138,7 +306,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Top bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -159,7 +327,7 @@
       ]
     },
     {
-      "label": "Bumper 3 hit",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -180,7 +348,7 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -194,7 +362,7 @@
       ]
     },
     {
-      "label": "Close gate trigger hit",
+      "label": "Shooter lane gate trigger hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -215,7 +383,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Left bonus button hit, or special awarded",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -229,7 +397,7 @@
       ]
     },
     {
-      "label": "Start button light: credits available",
+      "label": "Start button light (also pulsed by the center bonus button)",
       "kind": "button",
       "binding": {
         "group": "dof.event",
@@ -256,7 +424,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Knocker (also pulsed by the right bonus button)",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -276,7 +444,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -297,7 +465,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: high",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -311,7 +479,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: middle",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -325,7 +493,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: low",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
