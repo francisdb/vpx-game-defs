@@ -112,10 +112,10 @@ async function showGame(id) {
     svg.append(item.node);
   }
 
-  const search = el('input', { type: 'search', placeholder: 'Search a device', 'aria-label': 'Search a device', oninput: () => draw() });
+  const search = el('input', { type: 'search', placeholder: 'Search a device', 'aria-label': 'Search a device', oninput: () => filter(selected && !matches(selected)) });
   const present = Object.keys(KINDS).filter(k => items.some(i => i.kind === k));
   const count = k => items.filter(i => i.kind === k).length;
-  const kinds = el('select', { 'aria-label': 'Kind', onchange: () => draw() },
+  const kinds = el('select', { 'aria-label': 'Kind', onchange: () => filter(true) },
     el('option', { value: '' }, 'Everything'),
     el('option', { value: 'lights' }, 'All lights'),
     ...present.map(k => el('option', { value: k }, `${KINDS[k][0]} (${count(k)})`)));
@@ -153,6 +153,12 @@ async function showGame(id) {
     history.replaceState(null, '', location.pathname + location.search + (item ? `#${encodeURIComponent(item.name)}` : ''));
     draw();
     if (scroll) list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+  }
+  /** Another filter starts without a selected device. */
+  function filter(deselect) {
+    tip.hidden = true;
+    if (deselect) select(null);
+    else draw();
   }
   function row(item) {
     const on = item === selected;
