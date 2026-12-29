@@ -1,0 +1,45 @@
+# Format of a game file
+
+One JSON file per game, in `games/`. The file name is the name DOF uses, in
+lower case: `bloodmach.json`. The exact rules are in
+[`schema/game.schema.json`](../schema/game.schema.json).
+
+| Field | Meaning |
+|---|---|
+| `schema_version` | version of this format |
+| `game_name` | `cGameName` in the script: the name DOF looks for |
+| `machine` | name, maker, year, and `kind`: `original_table` or `physical_pinball` |
+| `events` | everything the table sends, ordered by number |
+| `unresolved` | calls with a number that is calculated while playing |
+| `sources` | the table files it was read from |
+
+All versions of a table share one file. An event that a version does not send
+does no harm.
+
+## Events
+
+| Field | Meaning |
+|---|---|
+| `label` | what happens, in words a player understands |
+| `kind` | what sort of part or moment it is, see below |
+| `binding` | `group` is always `dof.event`, `device` is the number: 108 is `E108` in DOF |
+| `signal` | `pulse` for a short signal, `hold` when it stays on until the script turns it off |
+| `status` | `draft`, or `checked` once a person has verified it |
+| `author_text` | the description from the list many authors keep in their script |
+| `placements` | the parts it belongs to, and their place |
+| `calls` | the routines that send it, with the key, the device the author chose and the comment |
+
+`label`, `kind` and `status` are for people to edit. The tool fills in the rest.
+
+## Kinds
+
+- **Parts**: `flipper`, `slingshot`, `bumper`, `target`, `drop_target`,
+  `spinner`, `kicker`, `trigger`, `gate`, `ball_release`, `launch`, `mechanism`
+- **Sound makers in the cabinet**: `knocker`, `chime`, `bell`, `gear`, `shaker`
+- **Lights**: `lamp`, `flasher`, `button`
+- **Something in the game**: `moment`, such as a jackpot
+
+## Places
+
+`x` goes from 0 (left) to 1 (right), `y` from 0 (back) to 1 (front), as in
+pinmame-game-defs.

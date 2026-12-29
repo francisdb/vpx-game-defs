@@ -1,0 +1,164 @@
+//! The file format of `games/*.json`. `schema/game.schema.json` is generated
+//! from these types.
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+pub const SCHEMA_VERSION: u32 = 1;
+
+/// Everything a table reports to DOF, by the name DOF looks it up with.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Game {
+    pub schema_version: u32,
+    /// The name DOF matches on: `cGameName` in the script.
+    pub game_name: String,
+    pub machine: Machine,
+    /// What the script sends, ordered by number.
+    pub events: Vec<Event>,
+    /// Calls whose number is calculated while playing.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unresolved: Vec<Unresolved>,
+    /// The table files this was read from.
+    pub sources: Vec<Source>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Machine {
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manufacturer: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub year: Option<u16>,
+    pub kind: MachineKind,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum MachineKind {
+    /// Exists as a real machine, but PinMAME does not run it.
+    PhysicalPinball,
+    /// Only exists as a virtual table.
+    OriginalTable,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Event {
+    /// What happens on the table, in words a player understands.
+    pub label: String,
+    pub kind: EventKind,
+    pub binding: Binding,
+    pub signal: Signal,
+    /// `draft` until a person has checked the label and the kind.
+    pub status: Status,
+    /// How the table author describes it in the script.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub author_text: Option<String>,
+    /// Where on the playfield it happens.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub placements: Vec<Placement>,
+    /// Where the script sends it. Empty when only the author's list has it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub calls: Vec<Call>,
+}
+
+/// Same shape as in vpinball/pinmame-game-defs.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Binding {
+    /// Always `dof.event`.
+    pub group: String,
+    /// The number: 108 is `E108` in DOF.
+    pub device: u32,
+}
+
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum EventKind {
+    Flipper,
+    Slingshot,
+    Bumper,
+    Target,
+    DropTarget,
+    Spinner,
+    Kicker,
+    Trigger,
+    Gate,
+    BallRelease,
+    Launch,
+    Knocker,
+    Chime,
+    Bell,
+    Gear,
+    Shaker,
+    Button,
+    Lamp,
+    Flasher,
+    /// A coil or motor that fits none of the others.
+    Mechanism,
+    /// Something in the game, such as a jackpot.
+    Moment,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Signal {
+    /// A single short signal.
+    Pulse,
+    /// Stays on until the script turns it off.
+    Hold,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Status {
+    Draft,
+    Checked,
+}
+
+/// 0,0 is the back left corner of the playfield, 1,1 the front right one.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Placement {
+    /// Name of the part in the table.
+    pub object: String,
+    pub x: f64,
+    pub y: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Call {
+    pub routine: String,
+    /// The key it belongs to, inside a key routine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    /// The device the table author chose, such as `DOFChimes`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effect: Option<String>,
+    /// The author's comment on that line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Unresolved {
+    pub routine: String,
+    pub expression: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Source {
+    pub file: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub author: Option<String>,
+    /// How many different events this file sends.
+    pub events: usize,
+}

@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "game_name": "captfantastic",
+  "machine": {
+    "name": "Capt. Fantastic and The Brown Dirt Cowboy",
+    "manufacturer": "Bally",
+    "year": 1976,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "captfant_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "captfant_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "TiltOn",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "captfant_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "captfant_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "TiltOn",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3347,
+          "y": 0.3101
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5758,
+          "y": 0.3111
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bottom bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.4545,
+          "y": 0.4082
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.1497,
+          "y": 0.6874
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6876,
+          "y": 0.7009
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Replay won",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ReplayAction"
+        }
+      ]
+    },
+    {
+      "label": "New ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SeqTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.0558,
+          "y": 0.6881
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger2",
+          "x": 0.7863,
+          "y": 0.6877
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 3 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger3",
+          "x": 0.8558,
+          "y": 0.6877
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 4 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger4",
+          "x": 0.3426,
+          "y": 0.1969
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 5 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger5",
+          "x": 0.4529,
+          "y": 0.1956
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 6 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger6",
+          "x": 0.5655,
+          "y": 0.1951
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger6_Hit"
+        }
+      ]
+    },
+    {
+      "label": "T 11 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "T11",
+          "x": 0.2565,
+          "y": 0.2344
+        }
+      ],
+      "calls": [
+        {
+          "routine": "T11_Hit"
+        }
+      ]
+    },
+    {
+      "label": "T 21 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "T21",
+          "x": 0.6463,
+          "y": 0.2344
+        }
+      ],
+      "calls": [
+        {
+          "routine": "T21_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop target hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw1",
+          "x": 0.1737,
+          "y": 0.4309
+        },
+        {
+          "object": "sw2",
+          "x": 0.1624,
+          "y": 0.4597
+        },
+        {
+          "object": "sw3",
+          "x": 0.1504,
+          "y": 0.4892
+        },
+        {
+          "object": "sw4",
+          "x": 0.1385,
+          "y": 0.5189
+        },
+        {
+          "object": "sw5",
+          "x": 0.1266,
+          "y": 0.5498
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SW1_Hit"
+        },
+        {
+          "routine": "SW2_Hit"
+        },
+        {
+          "routine": "SW3_Hit"
+        },
+        {
+          "routine": "SW4_Hit"
+        },
+        {
+          "routine": "SW5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Replay won, second signal",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ReplayAction"
+        }
+      ]
+    },
+    {
+      "label": "Ball drained",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5279,
+          "y": 0.9424
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball in shooter lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ShooterLane",
+          "x": 0.9396,
+          "y": 0.6609
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ShooterLane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets reset",
+      "kind": "mechanism",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetDrops"
+        }
+      ]
+    },
+    {
+      "label": "10 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScoresToPlayer",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "100 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScoresToPlayer",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "1000 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScoresToPlayer",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Gate opens or closes",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "OpenGate"
+        },
+        {
+          "routine": "CloseGate"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 165
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "captfant_Init"
+        },
+        {
+          "routine": "captfant_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "captfant_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "GI_Bright_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 166
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "captfant_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "captfant_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "GI_Bright_Timer"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Capt. Fantastic and The Brown Dirt Cowboy (Bally 1976) 2.0.2.vpx",
+      "version": "2.0.0",
+      "events": 28
+    }
+  ]
+}

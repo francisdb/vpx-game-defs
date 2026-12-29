@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Game",
+  "description": "Everything a table reports to DOF, by the name DOF looks it up with.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "game_name": {
+      "description": "The name DOF matches on: `cGameName` in the script.",
+      "type": "string"
+    },
+    "machine": {
+      "$ref": "#/$defs/Machine"
+    },
+    "events": {
+      "description": "What the script sends, ordered by number.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      }
+    },
+    "unresolved": {
+      "description": "Calls whose number is calculated while playing.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Unresolved"
+      }
+    },
+    "sources": {
+      "description": "The table files this was read from.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "game_name",
+    "machine",
+    "events",
+    "sources"
+  ],
+  "$defs": {
+    "Machine": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "kind": {
+          "$ref": "#/$defs/MachineKind"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind"
+      ]
+    },
+    "MachineKind": {
+      "oneOf": [
+        {
+          "description": "Exists as a real machine, but PinMAME does not run it.",
+          "type": "string",
+          "const": "physical_pinball"
+        },
+        {
+          "description": "Only exists as a virtual table.",
+          "type": "string",
+          "const": "original_table"
+        }
+      ]
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "What happens on the table, in words a player understands.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EventKind"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "signal": {
+          "$ref": "#/$defs/Signal"
+        },
+        "status": {
+          "description": "`draft` until a person has checked the label and the kind.",
+          "$ref": "#/$defs/Status"
+        },
+        "author_text": {
+          "description": "How the table author describes it in the script.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placements": {
+          "description": "Where on the playfield it happens.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Placement"
+          }
+        },
+        "calls": {
+          "description": "Where the script sends it. Empty when only the author's list has it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Call"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "kind",
+        "binding",
+        "signal",
+        "status"
+      ]
+    },
+    "EventKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "flipper",
+            "slingshot",
+            "bumper",
+            "target",
+            "drop_target",
+            "spinner",
+            "kicker",
+            "trigger",
+            "gate",
+            "ball_release",
+            "launch",
+            "knocker",
+            "chime",
+            "bell",
+            "gear",
+            "shaker",
+            "button",
+            "lamp",
+            "flasher"
+          ]
+        },
+        {
+          "description": "A coil or motor that fits none of the others.",
+          "type": "string",
+          "const": "mechanism"
+        },
+        {
+          "description": "Something in the game, such as a jackpot.",
+          "type": "string",
+          "const": "moment"
+        }
+      ]
+    },
+    "Binding": {
+      "description": "Same shape as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "group": {
+          "description": "Always `dof.event`.",
+          "type": "string"
+        },
+        "device": {
+          "description": "The number: 108 is `E108` in DOF.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "group",
+        "device"
+      ]
+    },
+    "Signal": {
+      "oneOf": [
+        {
+          "description": "A single short signal.",
+          "type": "string",
+          "const": "pulse"
+        },
+        {
+          "description": "Stays on until the script turns it off.",
+          "type": "string",
+          "const": "hold"
+        }
+      ]
+    },
+    "Status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "checked"
+      ]
+    },
+    "Placement": {
+      "description": "0,0 is the back left corner of the playfield, 1,1 the front right one.",
+      "type": "object",
+      "properties": {
+        "object": {
+          "description": "Name of the part in the table.",
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "x",
+        "y"
+      ]
+    },
+    "Call": {
+      "type": "object",
+      "properties": {
+        "routine": {
+          "type": "string"
+        },
+        "key": {
+          "description": "The key it belongs to, inside a key routine.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effect": {
+          "description": "The device the table author chose, such as `DOFChimes`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comment": {
+          "description": "The author's comment on that line.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "routine"
+      ]
+    },
+    "Unresolved": {
+      "type": "object",
+      "properties": {
+        "routine": {
+          "type": "string"
+        },
+        "expression": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "routine",
+        "expression"
+      ]
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "events": {
+          "description": "How many different events this file sends.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "events"
+      ]
+    }
+  }
+}

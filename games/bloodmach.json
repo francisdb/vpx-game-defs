@@ -1,0 +1,2745 @@
+{
+  "schema_version": 1,
+  "game_name": "bloodmach",
+  "machine": {
+    "name": "Blood Machines",
+    "year": 2022,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "LeftFlipper",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "RightFlipper",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Leftslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Leftslingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2302,
+          "y": 0.7314
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Rightslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rightslingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6891,
+          "y": 0.7317
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper left",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6092,
+          "y": 0.1856
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper center / EB Slot",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper center / EB Slot",
+      "placements": [
+        {
+          "object": "ShipCannonKicker",
+          "x": 0.5077,
+          "y": 0.1626
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.7361,
+          "y": 0.2511
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ShipCannonKicker_timer"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper right",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.8636,
+          "y": 0.1878
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Cockpit target",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "cockpit target",
+      "placements": [
+        {
+          "object": "CaptiveTrigger",
+          "x": 0.2909,
+          "y": 0.1261
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CaptiveTrigger_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mima target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "mima target",
+      "placements": [
+        {
+          "object": "MimaTargetBig",
+          "x": 0.5527,
+          "y": 0.3038
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MimaTargetBig_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Scavenge targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "scavenge targets",
+      "calls": [
+        {
+          "routine": "CheckBallSearch"
+        },
+        {
+          "routine": "DTAction"
+        }
+      ]
+    },
+    {
+      "label": "Kickback",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kickback",
+      "placements": [
+        {
+          "object": "swLeftOutLane",
+          "x": 0.0613,
+          "y": 0.7904
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLeftOutlane_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Vascan targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "vascan targets",
+      "placements": [
+        {
+          "object": "TargetVascan1",
+          "x": 0.2304,
+          "y": 0.5824
+        },
+        {
+          "object": "TargetVascan2",
+          "x": 0.2439,
+          "y": 0.602
+        },
+        {
+          "object": "TargetVascan3",
+          "x": 0.259,
+          "y": 0.622
+        },
+        {
+          "object": "TargetVascan4",
+          "x": 0.6773,
+          "y": 0.5826
+        },
+        {
+          "object": "TargetVascan5",
+          "x": 0.6638,
+          "y": 0.6022
+        },
+        {
+          "object": "TargetVascan6",
+          "x": 0.6487,
+          "y": 0.6221
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DTAction"
+        },
+        {
+          "routine": "TargetVascan1_Hit"
+        },
+        {
+          "routine": "TargetVascan2_Hit"
+        },
+        {
+          "routine": "TargetVascan3_Hit"
+        },
+        {
+          "routine": "TargetVascan4_Hit"
+        },
+        {
+          "routine": "TargetVascan5_Hit"
+        },
+        {
+          "routine": "TargetVascan6_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Vuk1",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUK1",
+      "calls": [
+        {
+          "routine": "KickVUK1"
+        }
+      ]
+    },
+    {
+      "label": "VUK2, scavenge kicker -> right bumber or middle right",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUK2, scavenge kicker -> right bumber or middle right",
+      "placements": [
+        {
+          "object": "ScavengeKicker",
+          "x": 0.8252,
+          "y": 0.5678
+        },
+        {
+          "object": "VUK2",
+          "x": 0.8133,
+          "y": 0.356
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ScavengeKicker_timer"
+        },
+        {
+          "routine": "VUK2_Timer"
+        },
+        {
+          "routine": "CheckBallSearch"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 1",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 1",
+      "calls": [
+        {
+          "routine": "Flash1"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 2",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 2",
+      "calls": [
+        {
+          "routine": "Flash2"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 3",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 3",
+      "calls": [
+        {
+          "routine": "Flash3"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 4",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 4",
+      "calls": [
+        {
+          "routine": "Flash4"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 5",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 5",
+      "calls": [
+        {
+          "routine": "Flash5"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 6",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 6",
+      "calls": [
+        {
+          "routine": "Flash6"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 7",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 7",
+      "calls": [
+        {
+          "routine": "Flash7"
+        }
+      ]
+    },
+    {
+      "label": "Start game button ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start game button ready",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "comment": "start button light"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "start button light"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey",
+          "comment": "Turn off start button light"
+        }
+      ]
+    },
+    {
+      "label": "Start game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "start game",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey",
+          "comment": "start game"
+        }
+      ]
+    },
+    {
+      "label": "Ball in plunger lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball in plunger lane",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9599,
+          "y": 0.903
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit",
+          "comment": "ball in plunger lane"
+        },
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "ball not in plunger lane"
+        }
+      ]
+    },
+    {
+      "label": "Ball exits plunger lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball exits plunger lane",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9599,
+          "y": 0.903
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "ball exits plunger lane"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball not saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball not saved)",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.6015,
+          "y": 0.9729
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "drain hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball saved)",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.6015,
+          "y": 0.9729
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "ball saved"
+        }
+      ]
+    },
+    {
+      "label": "Spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "spinner",
+      "placements": [
+        {
+          "object": "Spinner1",
+          "x": 0.8027,
+          "y": 0.4742
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner1_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Skill shot 1",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "skill shot 1",
+      "calls": [
+        {
+          "routine": "AwardSkillshot",
+          "comment": "skill shot 1"
+        }
+      ]
+    },
+    {
+      "label": "Skill shot 2",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "skill shot 2",
+      "calls": [
+        {
+          "routine": "AwardSkillshot2",
+          "comment": "skill shot 2"
+        }
+      ]
+    },
+    {
+      "label": "Skill shot 3",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "skill shot 3",
+      "calls": [
+        {
+          "routine": "AwardSkillshot3",
+          "comment": "skill shot 3"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "award extra ball",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "comment": "award extra ball"
+        }
+      ]
+    },
+    {
+      "label": "Add credits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "add credits",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "add credits"
+        }
+      ]
+    },
+    {
+      "label": "Lite kickback",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "lite kickback",
+      "calls": [
+        {
+          "routine": "CheckLiteKB",
+          "comment": "lite kickback"
+        }
+      ]
+    },
+    {
+      "label": "Flasher Undership",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher Undership",
+      "calls": [
+        {
+          "routine": "FlashUndership"
+        }
+      ]
+    },
+    {
+      "label": "Left orbit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left orbit",
+      "placements": [
+        {
+          "object": "swLeftOrbTrigger2",
+          "x": 0.3317,
+          "y": 0.0591
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLeftOrbTrigger2_hit",
+          "comment": "left orbit"
+        }
+      ]
+    },
+    {
+      "label": "Right orbit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right orbit",
+      "placements": [
+        {
+          "object": "swRightOrbTrigger2",
+          "x": 0.9046,
+          "y": 0.0923
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swRightOrbTrigger2_hit",
+          "comment": "right orbit"
+        }
+      ]
+    },
+    {
+      "label": "Main ramp",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "main ramp",
+      "placements": [
+        {
+          "object": "swMainRamp",
+          "x": 0.2451,
+          "y": 0.0194
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swMainRamp_hit",
+          "comment": "main ramp"
+        }
+      ]
+    },
+    {
+      "label": "Sky ramp",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swSkyRamp",
+          "x": 0.6437,
+          "y": 0.015
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swSkyRamp_hit",
+          "comment": "sky ramp"
+        }
+      ]
+    },
+    {
+      "label": "Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "jackpot",
+      "calls": [
+        {
+          "routine": "CheckMimaMBJackpot",
+          "comment": "jackpot"
+        },
+        {
+          "routine": "CheckCoreyMBJackpot",
+          "comment": "jackpot"
+        },
+        {
+          "routine": "CheckTracyMBJackpot",
+          "comment": "jackpot"
+        }
+      ]
+    },
+    {
+      "label": "Super jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "super jackpot",
+      "calls": [
+        {
+          "routine": "CheckMimaMBSuperJackpot",
+          "comment": "super jackpot"
+        },
+        {
+          "routine": "CheckCoreyMBSuperJackpot",
+          "comment": "super jackpot"
+        },
+        {
+          "routine": "CheckTracyMBSuperJackpot",
+          "comment": "super jackpot"
+        }
+      ]
+    },
+    {
+      "label": "MB wizard mode jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "MB wizard mode jackpot",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot",
+          "comment": "MB wizard orb shot"
+        },
+        {
+          "routine": "CheckWizardGaldorShot",
+          "comment": "MB wizard jackpot"
+        }
+      ]
+    },
+    {
+      "label": "Mission wizard mode completed",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "mission wizard mode completed",
+      "calls": [
+        {
+          "routine": "StartPhase5",
+          "comment": "wizard completed"
+        }
+      ]
+    },
+    {
+      "label": "Fire lazer cannon",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "fire lazer cannon",
+      "calls": [
+        {
+          "routine": "ShootGun"
+        }
+      ]
+    },
+    {
+      "label": "Ball released / autoplunger",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball released / autoplunger",
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "comment": "ball released"
+        },
+        {
+          "routine": "autoplungerdelay_timer",
+          "comment": "ball autoplunged"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "red undercab",
+      "calls": [
+        {
+          "routine": "UndercabGIOff"
+        },
+        {
+          "routine": "UndercabGIOn"
+        }
+      ]
+    },
+    {
+      "label": "Orange undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "orange undercab",
+      "calls": [
+        {
+          "routine": "UndercabGIOff"
+        },
+        {
+          "routine": "UndercabGIOn"
+        }
+      ]
+    },
+    {
+      "label": "Green undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 148
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "green undercab",
+      "calls": [
+        {
+          "routine": "UndercabGIOff"
+        },
+        {
+          "routine": "UndercabGIOn"
+        }
+      ]
+    },
+    {
+      "label": "Blue undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 149
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "blue undercab",
+      "calls": [
+        {
+          "routine": "UndercabGIOff"
+        },
+        {
+          "routine": "UndercabGIOn"
+        }
+      ]
+    },
+    {
+      "label": "Purple undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "purple undercab",
+      "calls": [
+        {
+          "routine": "UndercabGIOff"
+        },
+        {
+          "routine": "UndercabGIOn"
+        }
+      ]
+    },
+    {
+      "label": "Magnet pulling ball",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "magnet pulling ball",
+      "placements": [
+        {
+          "object": "MimaMagnetFlicker",
+          "x": 0.363,
+          "y": 0.4128
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MimaMagnetFlicker_hit",
+          "comment": "magnet pulling ball"
+        }
+      ]
+    },
+    {
+      "label": "Shaker motor (5 sec max time limit)",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "shaker motor (5 sec max time limit)",
+      "calls": [
+        {
+          "routine": "SoundShakerDOF",
+          "effect": "DOFShaker"
+        },
+        {
+          "routine": "TracyTimer_timer"
+        }
+      ]
+    },
+    {
+      "label": "Fire button",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "fire button",
+      "placements": [
+        {
+          "object": "Sw45",
+          "x": 0.3174,
+          "y": 0.8928
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ShootGun"
+        },
+        {
+          "routine": "Sw45_hit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "comment": "ssftodo: check number"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Hi Score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 403
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckHighscore",
+          "comment": "DOF MX - Hi Score"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 450
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Start phase 3",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 451
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartPhase3"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard upfshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 452
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardUPFShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard upfshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 453
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardUPFShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard galdor shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 454
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardGaldorShot"
+        }
+      ]
+    },
+    {
+      "label": "Start phase 5",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 455
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartPhase5"
+        }
+      ]
+    },
+    {
+      "label": "Start phase 2",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 460
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartPhase2"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 461
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 462
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 463
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 464
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 465
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard orb shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 466
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardOrbShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard galdor shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 467
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardGaldorShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard galdor shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 468
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardGaldorShot"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard galdor shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 469
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardGaldorShot"
+        }
+      ]
+    },
+    {
+      "label": "Start super spinners",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 470
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartSuperSpinners"
+        }
+      ]
+    },
+    {
+      "label": "Superjetspop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 471
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Superjetspop"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot 2",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 472
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot2"
+        },
+        {
+          "routine": "AwardSkillshot3"
+        }
+      ]
+    },
+    {
+      "label": "Drain pupvideo timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 501
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Pup ball save mbcontrol",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 502
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PupBallSaveMBControl"
+        }
+      ]
+    },
+    {
+      "label": "End of ball complete",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 503
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "EndOfBallComplete"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 504
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 505
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 7",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 507
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission7"
+        },
+        {
+          "routine": "EndMission7"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 4",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 508
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission4"
+        },
+        {
+          "routine": "EndMission4"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 3",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 509
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission3"
+        },
+        {
+          "routine": "EndMission3"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 6",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 510
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission6"
+        },
+        {
+          "routine": "EndMission6"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 5",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 511
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission5"
+        },
+        {
+          "routine": "EndMission5"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 2",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 512
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission2"
+        },
+        {
+          "routine": "EndMission2"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start mission 1",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 513
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMission1"
+        },
+        {
+          "routine": "EndMission1"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Check tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 514
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt"
+        }
+      ]
+    },
+    {
+      "label": "Check tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 515
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt"
+        }
+      ]
+    },
+    {
+      "label": "P dmdstart game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 518
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "pDMDStartGame"
+        },
+        {
+          "routine": "pDMD_Sequence_Timer"
+        }
+      ]
+    },
+    {
+      "label": "End mission 7",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 525
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "EndMission7"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 532
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 533
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        },
+        {
+          "routine": "MimaTargetWasHit"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 534
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        },
+        {
+          "routine": "MimaTargetWasHit"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 535
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        },
+        {
+          "routine": "MimaTargetWasHit"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 536
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 537
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 538
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 539
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        }
+      ]
+    },
+    {
+      "label": "Check eobmulti",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 540
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckEOBmulti"
+        }
+      ]
+    },
+    {
+      "label": "Dmd eob bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 541
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DMD_EOB_Bonus"
+        }
+      ]
+    },
+    {
+      "label": "Dmd eob bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 542
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DMD_EOB_Bonus"
+        }
+      ]
+    },
+    {
+      "label": "Dmd eob bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 543
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DMD_EOB_Bonus"
+        }
+      ]
+    },
+    {
+      "label": "Dmd eob bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 544
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DMD_EOB_Bonus"
+        }
+      ]
+    },
+    {
+      "label": "Dmd eob bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 545
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DMD_EOB_Bonus"
+        }
+      ]
+    },
+    {
+      "label": "Dmd eob bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 546
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DMD_EOB_Bonus"
+        }
+      ]
+    },
+    {
+      "label": "Mima lock hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 547
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "MimaLock",
+          "x": 0.295,
+          "y": 0.1499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MimaLock_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mima lock hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 548
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "MimaLock",
+          "x": 0.295,
+          "y": 0.1499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MimaLock_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mima lock hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 549
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "MimaLock",
+          "x": 0.295,
+          "y": 0.1499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MimaLock_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Start mima mb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 550
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMimaMB"
+        },
+        {
+          "routine": "EndMimaMB"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Check corey mb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 551
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckCoreyMB"
+        }
+      ]
+    },
+    {
+      "label": "Start corey mb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 552
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartCoreyMB"
+        },
+        {
+          "routine": "EndCoreyMB"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Check tracy mb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 553
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTracyMB"
+        }
+      ]
+    },
+    {
+      "label": "Start tracy mb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 554
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartTracyMB"
+        },
+        {
+          "routine": "EndTracyMB"
+        },
+        {
+          "routine": "DrainPupvideo_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start phase 1",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 555
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartPhase1"
+        }
+      ]
+    },
+    {
+      "label": "Start tracy change",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 556
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartTracyChange"
+        }
+      ]
+    },
+    {
+      "label": "Check mima mbjackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 557
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckMimaMBJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Check corey mbjackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 558
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckCoreyMBJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Check tracy mbjackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 559
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTracyMBJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Check mima mbsuper jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 561
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckMimaMBSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Check corey mbsuper jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 562
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckCoreyMBSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Check tracy mbsuper jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 563
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTracyMBSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Scavenge kicker hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 565
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ScavengeKicker",
+          "x": 0.8252,
+          "y": 0.5678
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ScavengeKicker_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Scavenge kicker hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 566
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ScavengeKicker",
+          "x": 0.8252,
+          "y": 0.5678
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ScavengeKicker_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Scavenge kicker hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 567
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ScavengeKicker",
+          "x": 0.8252,
+          "y": 0.5678
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ScavengeKicker_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 568
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 569
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 570
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 571
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 572
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 573
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Reward mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 574
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RewardMystery"
+        }
+      ]
+    },
+    {
+      "label": "Sw left outlane unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 575
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swLeftOutLane",
+          "x": 0.0613,
+          "y": 0.7904
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLeftOutlane_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Sw main ramp hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 576
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swMainRamp",
+          "x": 0.2451,
+          "y": 0.0194
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swMainRamp_hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw sky ramp hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 577
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swSkyRamp",
+          "x": 0.6437,
+          "y": 0.015
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swSkyRamp_hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw loop up trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 579
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swLoopUpTrigger",
+          "x": 0.286,
+          "y": 0.0978
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLoopUpTrigger_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mima target was hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 580
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "MimaTargetWasHit"
+        }
+      ]
+    },
+    {
+      "label": "Vuk 2 hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 583
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "VUK2",
+          "x": 0.8133,
+          "y": 0.356
+        }
+      ],
+      "calls": [
+        {
+          "routine": "VUK2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Vuk 2 hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 585
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "VUK2",
+          "x": 0.8133,
+          "y": 0.356
+        }
+      ],
+      "calls": [
+        {
+          "routine": "VUK2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Check lite kb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 587
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckLiteKB"
+        }
+      ]
+    },
+    {
+      "label": "Check lite kb",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 588
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckLiteKB"
+        }
+      ]
+    },
+    {
+      "label": "Tracy pup count",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 632
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "TracyPupCount"
+        }
+      ]
+    },
+    {
+      "label": "Shoot gun",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 877
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ShootGun"
+        }
+      ]
+    },
+    {
+      "label": "Player up full",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 888
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayerUpFull"
+        }
+      ]
+    },
+    {
+      "label": "Player up full",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 889
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayerUpFull"
+        }
+      ]
+    },
+    {
+      "label": "Player up full",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 890
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayerUpFull"
+        }
+      ]
+    },
+    {
+      "label": "Player up full",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 891
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayerUpFull"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "TracyTimer_timer",
+      "expression": "soundoff"
+    },
+    {
+      "routine": "TracyTimer_timer",
+      "expression": "soundon"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Blood Machines 2.0.vpx",
+      "version": "v1.0",
+      "author": "VPW",
+      "events": 146
+    },
+    {
+      "file": "Blood Machines (VPW 2022) V1.21.vpx",
+      "version": "v1.0",
+      "author": "VPW",
+      "events": 54
+    }
+  ]
+}

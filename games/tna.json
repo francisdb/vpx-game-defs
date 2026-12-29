@@ -1,0 +1,1678 @@
+{
+  "schema_version": 1,
+  "game_name": "tna",
+  "machine": {
+    "name": "Total Nuclear Annihilation",
+    "manufacturer": "Spooky",
+    "year": 2017,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Left SlingShot Solenoid",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left SlingShot Solenoid",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2283,
+          "y": 0.71
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Left SlingShot Flasher",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left SlingShot Flasher",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2283,
+          "y": 0.71
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right SlingShot Solenoid",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right SlingShot Solenoid",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6732,
+          "y": 0.7108
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right SlingShot Flasher",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right SlingShot Flasher",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6732,
+          "y": 0.7108
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Solenoid",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Solenoid",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.8386,
+          "y": 0.5422
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "RAD Left Standup Target bank",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RAD Left Standup Target bank",
+      "placements": [
+        {
+          "object": "targetRAD1",
+          "x": 0.129,
+          "y": 0.5812
+        },
+        {
+          "object": "targetRAD2",
+          "x": 0.1337,
+          "y": 0.5534
+        },
+        {
+          "object": "targetRAD3",
+          "x": 0.1384,
+          "y": 0.5231
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetRAD1_HIt",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "TargetRAD2_HIt",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "TargetRAD3_HIt",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Grid Targetx,y,z standup target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid Targetx,y,z standup target",
+      "placements": [
+        {
+          "object": "GridTargetx",
+          "x": 0.4329,
+          "y": 0.3654
+        },
+        {
+          "object": "GridTargety",
+          "x": 0.4895,
+          "y": 0.3602
+        },
+        {
+          "object": "GridTargetz",
+          "x": 0.5468,
+          "y": 0.3551
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargetx_hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "GridTargety_hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "GridTargetz_hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Destroy Left standup",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Destroy Left standup",
+      "placements": [
+        {
+          "object": "targetD1",
+          "x": 0.2331,
+          "y": 0.3436
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetD1_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Destroy Right Standup",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Destroy Right Standup",
+      "placements": [
+        {
+          "object": "targetD2",
+          "x": 0.755,
+          "y": 0.377
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetD2_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Left Spinner Flasher",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Spinner Flasher",
+      "placements": [
+        {
+          "object": "Spinner1",
+          "x": 0.113,
+          "y": 0.3201
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner1_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Right Spinner Flasher",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Spinner Flasher",
+      "placements": [
+        {
+          "object": "Spinner2",
+          "x": 0.8472,
+          "y": 0.3894
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner2_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Stand Up targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Stand Up targets",
+      "placements": [
+        {
+          "object": "target1",
+          "x": 0.6926,
+          "y": 0.1219
+        },
+        {
+          "object": "target2",
+          "x": 0.6926,
+          "y": 0.1513
+        },
+        {
+          "object": "target3",
+          "x": 0.6926,
+          "y": 0.1795
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_Hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "Target2_Hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "Target3_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Multiball - Consider Dof On and Off when MB ends",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Multiball - Consider Dof On and Off when MB ends",
+      "calls": [
+        {
+          "routine": "StartMultiball"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5325,
+          "y": 0.9875
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Left Slings",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Left Slings",
+      "placements": [
+        {
+          "object": "SlingShot1",
+          "x": 0.2221,
+          "y": 0.1235
+        },
+        {
+          "object": "SlingShot3",
+          "x": 0.1557,
+          "y": 0.2175
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Slingshot1_Slingshot"
+        },
+        {
+          "routine": "SlingShot3_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Right Sling",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Right Sling",
+      "placements": [
+        {
+          "object": "SlingShot2",
+          "x": 0.5435,
+          "y": 0.2737
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Slingshot2_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Flasher",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.8386,
+          "y": 0.5422
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball Trough",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Trough",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "CreateNewBallAfterBallLock"
+        }
+      ]
+    },
+    {
+      "label": "Left Scoop Solenoid and Right Scoop Solenoid - Consider separating",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Scoop Solenoid and Right Scoop Solenoid - Consider separating",
+      "calls": [
+        {
+          "routine": "LeftScoopExit"
+        },
+        {
+          "routine": "LeftScoopAltExit"
+        },
+        {
+          "routine": "RightScoopExit"
+        }
+      ]
+    },
+    {
+      "label": "Strobe used for Autoplunge , Extra Game, Left Scoop, Right Scoop, Single Jackpot, Double Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Strobe used for Autoplunge , Extra Game, Left Scoop, Right Scoop, Single Jackpot, Double Jackpot",
+      "placements": [
+        {
+          "object": "Wall348",
+          "x": 0.9373,
+          "y": 0.894
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Wall348_Timer"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "AwardJackpot"
+        },
+        {
+          "routine": "AwardDoubleJackpot"
+        },
+        {
+          "routine": "HighScoreEntryInit"
+        },
+        {
+          "routine": "LeftScoopExit"
+        },
+        {
+          "routine": "LeftScoopAltExit"
+        },
+        {
+          "routine": "RightScoopExit"
+        }
+      ]
+    },
+    {
+      "label": "Autoplunge",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Autoplunge",
+      "placements": [
+        {
+          "object": "Wall348",
+          "x": 0.9373,
+          "y": 0.894
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Wall348_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Shaker Intensity 1",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker Intensity 1",
+      "calls": [
+        {
+          "routine": "ShakerRefresh_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Shaker Intensity 2",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker Intensity 2",
+      "calls": [
+        {
+          "routine": "ShakerRefresh_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Shaker Intensity 3",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker Intensity 3",
+      "calls": [
+        {
+          "routine": "ShakerRefresh_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "MatchTimer_Timer"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "HighScoreEntryInit"
+        },
+        {
+          "routine": "SolKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Beacon Motor",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Beacon Motor",
+      "calls": [
+        {
+          "routine": "SoundBeaconDOF",
+          "effect": "DOFGear"
+        }
+      ]
+    },
+    {
+      "label": "Triple Jackpot Strobe",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Triple Jackpot Strobe",
+      "calls": [
+        {
+          "routine": "AwardTripleJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Super Jackpot Strobe",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Super Jackpot Strobe",
+      "calls": [
+        {
+          "routine": "AwardSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Left Orbit Gate",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Orbit Gate",
+      "calls": [
+        {
+          "routine": "LoopEnter"
+        },
+        {
+          "routine": "ResetGate"
+        }
+      ]
+    },
+    {
+      "label": "Right Orbit Gate",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Orbit Gate",
+      "calls": [
+        {
+          "routine": "LoopEnter"
+        },
+        {
+          "routine": "ResetGate"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target Upper Solenoid",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target Upper Solenoid",
+      "calls": [
+        {
+          "routine": "DropTarget1_Reset_Coil"
+        },
+        {
+          "routine": "DropTarget1_Knockdown_Coil"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target MIddle Solenoid",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target MIddle Solenoid",
+      "calls": [
+        {
+          "routine": "DropTarget2_Reset_Coil"
+        },
+        {
+          "routine": "DropTarget2_Knockdown_Coil"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target Lower Solenoid",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target Lower Solenoid",
+      "calls": [
+        {
+          "routine": "DropTarget3_Reset_Coil"
+        },
+        {
+          "routine": "DropTarget3_Knockdown_Coil"
+        }
+      ]
+    },
+    {
+      "label": "Credits/Free Play",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Credits/Free Play",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Start attract mode",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 149
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartAttractMode"
+        },
+        {
+          "routine": "StopAttractMode"
+        }
+      ]
+    },
+    {
+      "label": "Top Lane 1",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top Lane 1",
+      "placements": [
+        {
+          "object": "Sw1",
+          "x": 0.3638,
+          "y": 0.0793
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top Lane 2",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top Lane 2",
+      "placements": [
+        {
+          "object": "Sw2",
+          "x": 0.4594,
+          "y": 0.0793
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top Lane 3",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top Lane 3",
+      "placements": [
+        {
+          "object": "Sw3",
+          "x": 0.5547,
+          "y": 0.0793
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top Lane 4",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top Lane 4",
+      "placements": [
+        {
+          "object": "Sw4",
+          "x": 0.6504,
+          "y": 0.0793
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Combo Loop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Combo Loop",
+      "calls": [
+        {
+          "routine": "SetLastSwitchHit"
+        }
+      ]
+    },
+    {
+      "label": "Tilt warning",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 161
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Tilt warning",
+      "calls": [
+        {
+          "routine": "ShowTiltWarning"
+        }
+      ]
+    },
+    {
+      "label": "Tilted",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 162
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Tilted",
+      "calls": [
+        {
+          "routine": "TiltMachine",
+          "comment": "\"TNA_Copyrighted_tilt\""
+        }
+      ]
+    },
+    {
+      "label": "Shoot again",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 163
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shoot again",
+      "calls": [
+        {
+          "routine": "EndOfBall"
+        }
+      ]
+    },
+    {
+      "label": "Player Bonus Count (8 seconds)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 164
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Player Bonus Count (8 seconds)",
+      "calls": [
+        {
+          "routine": "EndOfBall"
+        }
+      ]
+    },
+    {
+      "label": "Ball Saved",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 165
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Saved",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5325,
+          "y": 0.9875
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        },
+        {
+          "routine": "UseSAVE"
+        }
+      ]
+    },
+    {
+      "label": "Bonus Multiplier Awarded (1.5 seconds)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 166
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bonus Multiplier Awarded (1.5 seconds)",
+      "calls": [
+        {
+          "routine": "SetBonusMultiplier"
+        }
+      ]
+    },
+    {
+      "label": "Extra Ball Earned",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 167
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Extra Ball Earned",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        }
+      ]
+    },
+    {
+      "label": "Skill Shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 168
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Skill Shot",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Handsfree Skill Shot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 169
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Handsfree Skill Shot",
+      "calls": [
+        {
+          "routine": "AwardHandsFreeSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Lane Save Earned",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 170
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Lane Save Earned",
+      "calls": [
+        {
+          "routine": "AwardSAVE"
+        }
+      ]
+    },
+    {
+      "label": "Super Spinner Awarded",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 171
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Super Spinner Awarded",
+      "calls": [
+        {
+          "routine": "SetSuperSpinner"
+        }
+      ]
+    },
+    {
+      "label": "Locks are Lit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 172
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Locks are Lit",
+      "calls": [
+        {
+          "routine": "DropTargetResetLockIsLit"
+        }
+      ]
+    },
+    {
+      "label": "Ball Lock 1",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 173
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Lock 1",
+      "placements": [
+        {
+          "object": "DropTargetOpto2",
+          "x": 0.7557,
+          "y": 0.2293
+        },
+        {
+          "object": "DropTargetOpto3",
+          "x": 0.6926,
+          "y": 0.2968
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DropTargetOpto2_Hit"
+        },
+        {
+          "routine": "DropTargetOpto3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Grid Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 175
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Grid Jackpot",
+      "calls": [
+        {
+          "routine": "ReactorJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 176
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Ready",
+      "calls": [
+        {
+          "routine": "SetReactorReady"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Started",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 177
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Started",
+      "calls": [
+        {
+          "routine": "CheckReactorStart"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Critical",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 178
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Reactor Critical",
+      "calls": [
+        {
+          "routine": "StartReactorCriticalMusic"
+        },
+        {
+          "routine": "StopReactorCriticalMusic"
+        },
+        {
+          "routine": "StopReactorCriticalMultiBallMusic"
+        },
+        {
+          "routine": "CheckReactorCritical"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Destroyed",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 179
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Destroyed",
+      "calls": [
+        {
+          "routine": "DecreaseReactorDestroyCount"
+        }
+      ]
+    },
+    {
+      "label": "Total Annihilation Achieved",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 180
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Total Annihilation Achieved",
+      "calls": [
+        {
+          "routine": "DecreaseReactorDestroyCount"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Value Maxed",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 181
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Value Maxed",
+      "calls": [
+        {
+          "routine": "Check123MaxTarget"
+        }
+      ]
+    },
+    {
+      "label": "Mystery is Lit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 182
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mystery is Lit",
+      "calls": [
+        {
+          "routine": "CheckRADMysteryAward"
+        }
+      ]
+    },
+    {
+      "label": "Mystery Awarded (4 seconds)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 183
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mystery Awarded (4 seconds)",
+      "calls": [
+        {
+          "routine": "CollectMysteryAward"
+        }
+      ]
+    },
+    {
+      "label": "Grid insert Left Green",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 184
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid insert Left Green",
+      "placements": [
+        {
+          "object": "GridTargetx",
+          "x": 0.4329,
+          "y": 0.3654
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargetx_hit"
+        }
+      ]
+    },
+    {
+      "label": "Grid insert Middle Green",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 185
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid insert Middle Green",
+      "placements": [
+        {
+          "object": "GridTargety",
+          "x": 0.4895,
+          "y": 0.3602
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargety_hit"
+        }
+      ]
+    },
+    {
+      "label": "Grid insert Right Green",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 186
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid insert Right Green",
+      "placements": [
+        {
+          "object": "GridTargetz",
+          "x": 0.5468,
+          "y": 0.3551
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargetz_hit"
+        }
+      ]
+    },
+    {
+      "label": "Grid insert Left Purple",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 187
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid insert Left Purple",
+      "placements": [
+        {
+          "object": "GridTargetx",
+          "x": 0.4329,
+          "y": 0.3654
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargetx_hit"
+        }
+      ]
+    },
+    {
+      "label": "Grid insert Middle Purple",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 188
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid insert Middle Purple",
+      "placements": [
+        {
+          "object": "GridTargety",
+          "x": 0.4895,
+          "y": 0.3602
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargety_hit"
+        }
+      ]
+    },
+    {
+      "label": "Grid insert Right Purple",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 189
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Grid insert Right Purple",
+      "placements": [
+        {
+          "object": "GridTargetz",
+          "x": 0.5468,
+          "y": 0.3551
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GridTargetz_hit"
+        }
+      ]
+    },
+    {
+      "label": "Reactor Max 1 target inserts",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 190
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Max 1 target inserts"
+    },
+    {
+      "label": "Reactor Max 2 target insert",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 191
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Max 2 target insert"
+    },
+    {
+      "label": "Reactor Max 3 target insert",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 192
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Max 3 target insert"
+    },
+    {
+      "label": "Mystery award 1 target inserts",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 193
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mystery award 1 target inserts"
+    },
+    {
+      "label": "Mystery award 2 target insert",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 194
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mystery award 2 target insert"
+    },
+    {
+      "label": "Mystery award 3 target insert",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 195
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mystery award 3 target insert"
+    },
+    {
+      "label": "Reactor Reset/Not Ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 196
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Reset/Not Ready",
+      "calls": [
+        {
+          "routine": "ResetReactor"
+        }
+      ]
+    },
+    {
+      "label": "Match Sequence",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 197
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Match Sequence",
+      "calls": [
+        {
+          "routine": "CheckForMatch"
+        }
+      ]
+    },
+    {
+      "label": "Match Awarded",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 198
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Match Awarded",
+      "calls": [
+        {
+          "routine": "MatchTimer_Timer"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "ChangeGiImmediate",
+      "expression": "UndercabColor"
+    },
+    {
+      "routine": "GiOn",
+      "expression": "UndercabColor"
+    },
+    {
+      "routine": "GiOn",
+      "expression": "soundon"
+    },
+    {
+      "routine": "GiOff",
+      "expression": "UndercabColor"
+    },
+    {
+      "routine": "GiOff",
+      "expression": "soundoff"
+    },
+    {
+      "routine": "GIReactorStopped",
+      "expression": "SoundOff"
+    },
+    {
+      "routine": "GIReactorStoppedImmediate",
+      "expression": "SoundOff"
+    },
+    {
+      "routine": "GiReactorCritical",
+      "expression": "soundon"
+    },
+    {
+      "routine": "FirstBall",
+      "expression": "SoundOff"
+    },
+    {
+      "routine": "Drain_Hit",
+      "expression": "soundoff"
+    },
+    {
+      "routine": "Check123MaxTarget",
+      "expression": "val"
+    },
+    {
+      "routine": "CheckRADMysteryAward",
+      "expression": "val"
+    },
+    {
+      "routine": "",
+      "expression": "SoundOn"
+    },
+    {
+      "routine": "BeaconAttractTimer_Timer",
+      "expression": "SoundOff"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Total Nuclear Annihilation (Spooky 2017) VPW v2.3.vpx",
+      "version": "2.3",
+      "author": "VPW",
+      "events": 79
+    }
+  ]
+}

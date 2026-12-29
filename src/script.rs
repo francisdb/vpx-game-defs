@@ -1,0 +1,381 @@
+//! Finds the DOF calls in a table script.
+use crate::model::Call;
+use regex::Regex;
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::LazyLock;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum State {
+    Off,
+    On,
+    Pulse,
+    Unknown,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Found {
+    /// `Err` holds the expression when the number is not a plain number.
+    pub event: Result<u32, String>,
+    pub state: State,
+    pub call: Call,
+}
+
+static ROUTINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)^\s*(?:(?:public|private|default)\s+)*(?:sub|function)\s+(\w+)\s*(?:\([^)]*\))?(.*)$",
+    )
+    .unwrap()
+});
+static END: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\bend\s+(?:sub|function)\b").unwrap());
+static CALL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\b(DOF|DOFALT|SoundFXDOF\w*|\w+DOF)\b\s*").unwrap());
+static CONST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\bconst\s+(\w+)\s*=\s*(\d+)\b").unwrap());
+static LISTED: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^\s*'[\s'*]*(?:DOF\s*)?E?(\d{3})\s*(?:[-=:.)>]+\s*|\s+)(?:(?:0/1|\d)\s+)?([a-z].{2,})$")
+        .unwrap()
+});
+static KEY: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\b(?:if|case)\b.*?\b(\w*key)\b").unwrap());
+static KEY_ROUTINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)key(?:down|up)$").unwrap());
+static GAME_NAME: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"(?i)\bcGameName\s*=\s*"([^"]+)""#).unwrap());
+
+/// The name the table gives to DOF.
+pub fn game_name(script: &str) -> Option<String> {
+    script
+        .lines()
+        .find_map(|line| GAME_NAME.captures(split_comment(line).0))
+        .map(|c| c[1].trim().to_string())
+}
+
+/// The list of DOF events many authors keep as comments in their script, such
+/// as `'101 - Left Flipper`. Change logs look the same, so a list only counts
+/// when it has eight lines or more and the script sends most of its numbers.
+pub fn listed_events(script: &str, sent: &HashSet<u32>) -> BTreeMap<u32, String> {
+    const MAX_GAP: usize = 3;
+    let mut blocks: Vec<BTreeMap<u32, String>> = Vec::new();
+    let mut gap = MAX_GAP + 1;
+    for line in script.lines() {
+        let Some(c) = LISTED.captures(line) else {
+            gap += 1;
+            continue;
+        };
+        if gap > MAX_GAP {
+            blocks.push(BTreeMap::new());
+        }
+        gap = 0;
+        let text = c[2].split('\'').next().unwrap_or("").trim();
+        if let Ok(number) = c[1].parse()
+            && !text.is_empty()
+            && !text.to_lowercase().contains("unused")
+            && let Some(block) = blocks.last_mut()
+        {
+            block.entry(number).or_insert_with(|| text.to_string());
+        }
+    }
+    let mut listed = BTreeMap::new();
+    for block in blocks {
+        let known = block.keys().filter(|n| sent.contains(n)).count();
+        if block.len() >= 8 && known * 2 > block.len() {
+            for (number, text) in block {
+                listed.entry(number).or_insert(text);
+            }
+        }
+    }
+    listed
+}
+
+/// The arguments with the number and the state. The helpers of common sound
+/// libraries end in `DOF` and take them anywhere, as in
+/// `RandomSoundFlipperLeftDOF LeftFlipper, 101, DOFOn`.
+fn positions(name: &str, args: &[String]) -> Option<(usize, usize)> {
+    let name = name.to_lowercase();
+    if name.starts_with("soundfxdof") {
+        return Some((1, 2));
+    }
+    if name == "dof" || name == "dofalt" {
+        return Some((0, 1));
+    }
+    let state = args.iter().position(|a| {
+        matches!(
+            word(a).to_lowercase().as_str(),
+            "dofon" | "dofoff" | "dofpulse"
+        )
+    })?;
+    Some((state.checked_sub(1)?, state))
+}
+
+pub fn find_calls(script: &str) -> Vec<Found> {
+    let constants: HashMap<String, u32> = script
+        .lines()
+        .filter_map(|line| CONST.captures(split_comment(line).0))
+        .filter_map(|c| Some((c[1].to_lowercase(), c[2].parse().ok()?)))
+        .collect();
+    let mut found = Vec::new();
+    let mut routine = String::new();
+    let mut key: Option<String> = None;
+    for line in joined_lines(script) {
+        let (code, comment) = split_comment(&line);
+        let mut code = code.to_string();
+        if let Some(c) = ROUTINE.captures(&code) {
+            routine = c[1].to_string();
+            key = None;
+            code = c[2].to_string();
+        }
+        if KEY_ROUTINE.is_match(&routine)
+            && let Some(c) = KEY.captures(&code)
+            && !c[1].eq_ignore_ascii_case("key")
+        {
+            key = Some(c[1].to_string());
+        }
+        for m in CALL.captures_iter(&code) {
+            let args = arguments(&code[m.get(0).unwrap().end()..]);
+            let Some((number_at, state)) = positions(&m[1], &args) else {
+                continue;
+            };
+            let (Some(event), Some(state)) = (args.get(number_at), args.get(state)) else {
+                continue;
+            };
+            let event = event.trim().trim_matches(['(', ')']).trim();
+            // Words next to each other are text in a message, no expression.
+            let is_text = event
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .windows(2)
+                .any(|w| w.iter().all(|w| w.chars().all(char::is_alphanumeric)));
+            if event.is_empty() || is_text || event.eq_ignore_ascii_case("DOFevent") {
+                continue;
+            }
+            let number = event
+                .parse()
+                .ok()
+                .or_else(|| constants.get(&event.to_lowercase()).copied());
+            found.push(Found {
+                event: number.ok_or_else(|| event.to_string()),
+                state: parse_state(state),
+                call: Call {
+                    routine: routine.clone(),
+                    key: key.clone(),
+                    effect: args
+                        .get(number_at + 2)
+                        .map(|a| word(a))
+                        .filter(|e| e.to_lowercase().starts_with("dof")),
+                    comment: comment
+                        .map(|c| c.trim().to_string())
+                        .filter(|c| c.chars().any(char::is_alphabetic)),
+                },
+            });
+        }
+        if END.is_match(&code) {
+            routine.clear();
+            key = None;
+        }
+    }
+    found
+}
+
+fn joined_lines(script: &str) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut open = false;
+    for line in script.lines() {
+        let line = line.trim_end();
+        let continues = split_comment(line).0.trim_end().ends_with(" _");
+        let part = if continues {
+            line.trim_end_matches('_')
+        } else {
+            line
+        };
+        match lines.last_mut() {
+            Some(last) if open => last.push_str(part),
+            _ => lines.push(part.to_string()),
+        }
+        open = continues;
+    }
+    lines
+}
+
+fn split_comment(line: &str) -> (&str, Option<&str>) {
+    let mut in_string = false;
+    for (i, c) in line.char_indices() {
+        match c {
+            '"' => in_string = !in_string,
+            '\'' if !in_string => return (&line[..i], Some(&line[i + 1..])),
+            _ => {}
+        }
+    }
+    (line, None)
+}
+
+/// Splits the arguments of a call, with or without parentheses around them.
+fn arguments(text: &str) -> Vec<String> {
+    let inner = text.strip_prefix('(').filter(|rest| {
+        // "(101), 1" has parentheses around the first argument only
+        let mut depth = 0;
+        for c in rest.chars() {
+            match c {
+                '(' => depth += 1,
+                ')' if depth == 0 => return false,
+                ')' => depth -= 1,
+                ',' if depth == 0 => return true,
+                _ => {}
+            }
+        }
+        false
+    });
+    let mut args = vec![String::new()];
+    let (mut depth, mut in_string) = (0, false);
+    for c in inner.unwrap_or(text).chars() {
+        match c {
+            '"' => in_string = !in_string,
+            _ if in_string => {}
+            '(' => depth += 1,
+            ')' if depth == 0 => break,
+            ')' => depth -= 1,
+            ':' if depth == 0 => break,
+            ',' if depth == 0 => {
+                args.push(String::new());
+                continue;
+            }
+            _ => {}
+        }
+        args.last_mut().unwrap().push(c);
+    }
+    args
+}
+
+fn word(text: &str) -> String {
+    text.trim()
+        .chars()
+        .take_while(|c| c.is_alphanumeric() || *c == '_')
+        .collect()
+}
+
+fn parse_state(text: &str) -> State {
+    match word(text).to_lowercase().as_str() {
+        "dofoff" | "0" | "false" => State::Off,
+        "dofon" | "1" | "true" => State::On,
+        "dofpulse" | "2" => State::Pulse,
+        _ => State::Unknown,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn numbers(script: &str) -> Vec<Result<u32, String>> {
+        find_calls(script).into_iter().map(|f| f.event).collect()
+    }
+
+    #[test]
+    fn plain_call_with_comment() {
+        let found = find_calls("Sub Bumper1_Hit\n  DOF 107, DOFPulse 'left bumper\nEnd Sub");
+        assert_eq!(found[0].event, Ok(107));
+        assert_eq!(found[0].state, State::Pulse);
+        assert_eq!(found[0].call.routine, "Bumper1_Hit");
+        assert_eq!(found[0].call.comment.as_deref(), Some("left bumper"));
+    }
+
+    #[test]
+    fn commented_out_call_is_skipped() {
+        assert!(numbers("Sub A\n ' DOF 101, 1\nEnd Sub").is_empty());
+    }
+
+    #[test]
+    fn sound_call_gives_the_device() {
+        let found = find_calls(
+            "Sub Hit\n PlaySoundAt SoundFXDOF(Pick(\"a,b\", 2), 141, DOFPulse, DOFChimes), Drain\nEnd Sub",
+        );
+        assert_eq!(found[0].event, Ok(141));
+        assert_eq!(found[0].call.effect.as_deref(), Some("DOFChimes"));
+    }
+
+    #[test]
+    fn one_line_routine() {
+        let found = find_calls("Sub Target1_Hit : DOF 112, 2 : End Sub\nDOF 5, 1");
+        assert_eq!(found[0].call.routine, "Target1_Hit");
+        assert_eq!(found[1].call.routine, "");
+    }
+
+    #[test]
+    fn keys_are_told_apart() {
+        let script = "Sub Table1_KeyDown(ByVal keycode)\nIf keycode = LeftFlipperKey Then\nDOF 101, 1\nEnd If\nIf keycode = RightFlipperKey Then DOF 102, 1\nEnd Sub";
+        let keys: Vec<_> = find_calls(script)
+            .into_iter()
+            .map(|f| f.call.key.unwrap())
+            .collect();
+        assert_eq!(keys, ["LeftFlipperKey", "RightFlipperKey"]);
+    }
+
+    #[test]
+    fn calculated_number_is_kept_as_expression() {
+        assert_eq!(
+            numbers("Sub A(n)\nDOF 200 + n, DOFPulse\nEnd Sub"),
+            [Err("200 + n".to_string())]
+        );
+    }
+
+    #[test]
+    fn call_in_a_timer_string() {
+        assert_eq!(
+            numbers("Sub A\nvpmTimer.AddTimer 500, \"DOF 126, 0 '\"\nEnd Sub"),
+            [Ok(126)]
+        );
+    }
+
+    #[test]
+    fn definition_of_dof_is_no_call() {
+        assert!(numbers("Sub DOF(DOFevent, State)\nEnd Sub").is_empty());
+    }
+
+    #[test]
+    fn parentheses_around_all_or_one_argument() {
+        assert_eq!(numbers("DOF (101, 1)\nDOF (102), 1"), [Ok(101), Ok(102)]);
+    }
+
+    #[test]
+    fn helper_of_a_sound_library() {
+        let found = find_calls(
+            "Sub SolLFlipper(Enabled)\nRandomSoundFlipperLeftDOF LeftFlipper, 101, DOFOn\nEnd Sub",
+        );
+        assert_eq!(found[0].event, Ok(101));
+        assert_eq!(found[0].state, State::On);
+    }
+
+    #[test]
+    fn named_number() {
+        assert_eq!(
+            numbers("Const DOFgreen = 148\nSub A\nDOF DOFgreen, DOFOn\nEnd Sub"),
+            [Ok(148)]
+        );
+    }
+
+    #[test]
+    fn text_in_a_message_is_no_call() {
+        assert!(numbers("MsgBox \"see the DOF section of the manual, page 2\"").is_empty());
+    }
+
+    #[test]
+    fn list_of_the_author() {
+        let mut script =
+            String::from("'115 -- Multiball\n'140 - Credits 'Start Button\n'141 - unused\n");
+        for n in 101..108 {
+            script += &format!("'{n} - Event {n}\n");
+        }
+        let sent: HashSet<u32> = (101..108).collect();
+        let listed = listed_events(&script, &sent);
+        assert_eq!(listed[&115], "Multiball");
+        assert_eq!(listed[&140], "Credits");
+        assert!(!listed.contains_key(&141));
+        assert!(listed_events("'101 - Left Flipper", &sent).is_empty());
+        assert!(listed_events(&script, &HashSet::from([101, 102])).is_empty());
+    }
+
+    #[test]
+    fn name_of_the_game() {
+        let script = "'cGameName = \"old\"\nConst cGameName = \"bloodmach\"";
+        assert_eq!(game_name(script).as_deref(), Some("bloodmach"));
+    }
+}
