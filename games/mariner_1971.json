@@ -9,6 +9,170 @@
     "vps_id": "GroBXldo",
     "ipdb_id": 1546
   },
+  "parts": [
+    {
+      "object": "bumper1",
+      "label": "Left blue bumper"
+    },
+    {
+      "object": "bumper2",
+      "label": "Right blue bumper"
+    },
+    {
+      "object": "bumper3",
+      "label": "Top red bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "bottomgate",
+      "label": "Free ball gate",
+      "note": "Open gate returns the ball to the shooter lane"
+    },
+    {
+      "object": "Gate",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Left lane gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "RightBonusPlunger",
+      "label": "Right lane kicker"
+    },
+    {
+      "object": "BlueTrigger",
+      "label": "Blue bumper lane"
+    },
+    {
+      "object": "Kicker",
+      "label": "Top saucer",
+      "note": "Collects the bonus"
+    },
+    {
+      "object": "LeftCollectBonusTrigger",
+      "label": "Left side lane"
+    },
+    {
+      "object": "LeftOutLaneTrigger",
+      "label": "Left outlane"
+    },
+    {
+      "object": "RedTrigger",
+      "label": "Red bumper lane"
+    },
+    {
+      "object": "RightCollectBonusTrigger",
+      "label": "Right collect bonus lane"
+    },
+    {
+      "object": "RightOutLaneTrigger",
+      "label": "Right outlane"
+    },
+    {
+      "object": "RollOver1",
+      "label": "Top left rollover button"
+    },
+    {
+      "object": "RollOver2",
+      "label": "Top right rollover button"
+    },
+    {
+      "object": "RollOver3",
+      "label": "Left down post button"
+    },
+    {
+      "object": "RollOver4",
+      "label": "Right down post button"
+    },
+    {
+      "object": "ballhome",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "launchExit",
+      "label": "Shooter lane exit"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "Bonus1",
+      "label": "Bonus 1000"
+    },
+    {
+      "object": "CenterPostLight",
+      "label": "Up post is raised"
+    },
+    {
+      "object": "ExtraBallBonusLight",
+      "label": "Side lane will light extra ball"
+    },
+    {
+      "object": "ExtraBallLight",
+      "label": "Right target: extra ball when lit"
+    },
+    {
+      "object": "GateIsOpenLight",
+      "label": "Gate is open"
+    },
+    {
+      "object": "Light1000",
+      "label": "Up post value 1000"
+    },
+    {
+      "object": "Light2000",
+      "label": "Up post value 2000"
+    },
+    {
+      "object": "Light3000",
+      "label": "Up post value 3000"
+    },
+    {
+      "object": "Light4000",
+      "label": "Up post value 4000"
+    },
+    {
+      "object": "Light5000",
+      "label": "Up post value 5000"
+    },
+    {
+      "object": "OpenGateBonusLight",
+      "label": "Side lane will light open gate"
+    },
+    {
+      "object": "OpenGateLight",
+      "label": "Left target: opens gate when lit"
+    },
+    {
+      "object": "ShootAgainLight",
+      "label": "Shoot again"
+    },
+    {
+      "object": "UpPostLight",
+      "label": "Side lane raises up post"
+    }
+  ],
   "events": [
     {
       "label": "Left Flipper",
@@ -123,13 +287,20 @@
       ]
     },
     {
-      "label": "Bumper 1",
+      "label": "Left blue bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 105
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "bumper1",
+          "x": 0.3476,
+          "y": 0.367
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -137,13 +308,20 @@
       ]
     },
     {
-      "label": "Bumper 2",
+      "label": "Right blue bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 106
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "bumper2",
+          "x": 0.6515,
+          "y": 0.3668
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -151,13 +329,20 @@
       ]
     },
     {
-      "label": "Bumper 3",
+      "label": "Top red bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 107
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "bumper3",
+          "x": 0.512,
+          "y": 0.2921
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -165,13 +350,20 @@
       ]
     },
     {
-      "label": "Top Kicker - 112 Right Bonus Kicker",
-      "kind": "moment",
+      "label": "Top saucer kicks out",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 109
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker",
+          "x": 0.4578,
+          "y": 0.121
+        }
+      ],
       "calls": [
         {
           "routine": "kickBall"
@@ -179,13 +371,20 @@
       ]
     },
     {
-      "label": "Red Bumper Light",
-      "kind": "bumper",
+      "label": "Red bumper lane: red bumper lit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 110
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RedTrigger",
+          "x": 0.3101,
+          "y": 0.1806
+        }
+      ],
       "calls": [
         {
           "routine": "wireRollovers_Hit"
@@ -193,13 +392,20 @@
       ]
     },
     {
-      "label": "Bonus kicker timer",
-      "kind": "moment",
+      "label": "Right lane kicker fires",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 112
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RightBonusPlunger",
+          "x": 0.8613,
+          "y": 0.5787
+        }
+      ],
       "calls": [
         {
           "routine": "bonusKicker_timer"
@@ -210,7 +416,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Bonus advance mushroom, first",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -224,7 +430,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Up post mushroom",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -238,7 +444,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Bonus advance mushroom, second",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -261,13 +467,20 @@
       "signal": "pulse"
     },
     {
-      "label": "Blue Bumper Light",
-      "kind": "bumper",
+      "label": "Blue bumper lane: blue bumpers lit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 118
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BlueTrigger",
+          "x": 0.6043,
+          "y": 0.1806
+        }
+      ],
       "calls": [
         {
           "routine": "wireRollovers_Hit"
@@ -275,8 +488,8 @@
       ]
     },
     {
-      "label": "Gate Light",
-      "kind": "gate",
+      "label": "Free ball gate opens",
+      "kind": "mechanism",
       "binding": {
         "group": "dof.event",
         "device": 119
@@ -284,9 +497,9 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "GateIsOpenLight",
-          "x": 0.8307,
-          "y": 0.669
+          "object": "bottomgate",
+          "x": 0.8843,
+          "y": 0.8132
         }
       ],
       "calls": [
@@ -314,7 +527,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Ball Release",
+      "label": "Ball release",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
@@ -323,9 +536,9 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "ShootAgainLight",
-          "x": 0.458,
-          "y": 0.7472
+          "object": "Drain",
+          "x": 0.4884,
+          "y": 0.937
         }
       ],
       "calls": [
@@ -335,8 +548,8 @@
       ]
     },
     {
-      "label": "Credit light",
-      "kind": "flipper",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 127
@@ -345,13 +558,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.6358,
-          "y": 0.8199
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -390,8 +596,8 @@
       ]
     },
     {
-      "label": "Gate Open/Close",
-      "kind": "gate",
+      "label": "Free ball gate closes",
+      "kind": "mechanism",
       "binding": {
         "group": "dof.event",
         "device": 130
@@ -399,9 +605,9 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "GateIsOpenLight",
-          "x": 0.8307,
-          "y": 0.669
+          "object": "bottomgate",
+          "x": 0.8843,
+          "y": 0.8132
         }
       ],
       "calls": [
@@ -411,7 +617,7 @@
       ]
     },
     {
-      "label": "Targets hit",
+      "label": "Standup target 1: bonus advance",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -425,7 +631,7 @@
       ]
     },
     {
-      "label": "Targets hit",
+      "label": "Standup target 2: bonus advance",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -439,7 +645,7 @@
       ]
     },
     {
-      "label": "Targets hit",
+      "label": "Open gate target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -453,7 +659,7 @@
       ]
     },
     {
-      "label": "Targets hit",
+      "label": "Standup target 4: bonus advance",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -467,7 +673,7 @@
       ]
     },
     {
-      "label": "Targets hit",
+      "label": "Extra ball target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -481,13 +687,20 @@
       ]
     },
     {
-      "label": "Roll over hit",
+      "label": "Top left rollover button",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 136
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RollOver1",
+          "x": 0.3354,
+          "y": 0.1017
+        }
+      ],
       "calls": [
         {
           "routine": "RollOver_hit"
@@ -495,13 +708,20 @@
       ]
     },
     {
-      "label": "Roll over hit",
+      "label": "Top right rollover button",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 137
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RollOver2",
+          "x": 0.5726,
+          "y": 0.1021
+        }
+      ],
       "calls": [
         {
           "routine": "RollOver_hit"
@@ -509,13 +729,20 @@
       ]
     },
     {
-      "label": "Roll over hit",
+      "label": "Left down post button",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 138
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RollOver3",
+          "x": 0.2589,
+          "y": 0.6612
+        }
+      ],
       "calls": [
         {
           "routine": "RollOver_hit"
@@ -523,13 +750,20 @@
       ]
     },
     {
-      "label": "Roll over hit",
+      "label": "Right down post button",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 139
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RollOver4",
+          "x": 0.6535,
+          "y": 0.6609
+        }
+      ],
       "calls": [
         {
           "routine": "RollOver_hit"
@@ -537,13 +771,20 @@
       ]
     },
     {
-      "label": "Left Wiggle Lane",
-      "kind": "moment",
+      "label": "Left side lane",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 140
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftCollectBonusTrigger",
+          "x": 0.1247,
+          "y": 0.4675
+        }
+      ],
       "calls": [
         {
           "routine": "wireRollovers_Hit"
@@ -551,7 +792,7 @@
       ]
     },
     {
-      "label": "Wire rollovers hit",
+      "label": "Outlane rollover, first",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -565,7 +806,7 @@
       ]
     },
     {
-      "label": "Wire rollovers hit",
+      "label": "Outlane rollover, second",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -591,8 +832,8 @@
       "signal": "pulse"
     },
     {
-      "label": "Chime 1-10s",
-      "kind": "flipper",
+      "label": "Chime: 10 points",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 153
@@ -601,13 +842,6 @@
         "flipper.lower.right"
       ],
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.6358,
-          "y": 0.8199
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -619,7 +853,7 @@
       ]
     },
     {
-      "label": "Chime 2-100s",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -636,7 +870,7 @@
       ]
     },
     {
-      "label": "Chime 3-1000s",
+      "label": "Chime: 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -653,7 +887,7 @@
       ]
     },
     {
-      "label": "Ball home hit",
+      "label": "Ball in shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -677,13 +911,20 @@
       ]
     },
     {
-      "label": "Saucer kick timer",
-      "kind": "moment",
+      "label": "Top saucer kick arm",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 405
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker",
+          "x": 0.4578,
+          "y": 0.121
+        }
+      ],
       "calls": [
         {
           "routine": "saucerKick_timer"

@@ -9,9 +9,163 @@
     "vps_id": "nnKUOX5W",
     "ipdb_id": 1714
   },
+  "parts": [
+    {
+      "object": "Bumper001",
+      "label": "Far left top bumper"
+    },
+    {
+      "object": "Bumper002",
+      "label": "Left top bumper"
+    },
+    {
+      "object": "Bumper003",
+      "label": "Center top bumper"
+    },
+    {
+      "object": "Bumper004",
+      "label": "Right top bumper"
+    },
+    {
+      "object": "Bumper005",
+      "label": "Far right top bumper"
+    },
+    {
+      "object": "Bumper1",
+      "label": "Lower left pop bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Upper left pop bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Upper right pop bumper"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Lower right pop bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Ball release gate"
+    },
+    {
+      "object": "Gate",
+      "label": "Top gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "TargetCenter",
+      "label": "Center target"
+    },
+    {
+      "object": "TargetLeft",
+      "label": "Left target"
+    },
+    {
+      "object": "TargetRight",
+      "label": "Right target"
+    },
+    {
+      "object": "CloseGateTrigger",
+      "label": "Shooter lane gate close rollover"
+    },
+    {
+      "object": "Trigger0",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Pop bumpers on button"
+    },
+    {
+      "object": "Trigger002",
+      "label": "Pop bumpers off button"
+    },
+    {
+      "object": "TriggerTop1",
+      "label": "Stockholm rollover"
+    },
+    {
+      "object": "TriggerTop10",
+      "label": "Caracas rollover"
+    },
+    {
+      "object": "TriggerTop2",
+      "label": "Chicago rollover"
+    },
+    {
+      "object": "TriggerTop3",
+      "label": "Copenhagen rollover"
+    },
+    {
+      "object": "TriggerTop4",
+      "label": "New York rollover"
+    },
+    {
+      "object": "TriggerTop5",
+      "label": "London rollover"
+    },
+    {
+      "object": "TriggerTop6",
+      "label": "Paris rollover"
+    },
+    {
+      "object": "TriggerTop7",
+      "label": "Geneva rollover"
+    },
+    {
+      "object": "TriggerTop8",
+      "label": "Hamburg rollover"
+    },
+    {
+      "object": "TriggerTop9",
+      "label": "Los Angeles rollover"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "CenterSpecialLight",
+      "label": "Center target: special when lit"
+    },
+    {
+      "object": "LeftSpecialLight",
+      "label": "Left target: special when lit"
+    },
+    {
+      "object": "RightSpecialLight",
+      "label": "Right target: special when lit"
+    }
+  ],
   "events": [
     {
-      "label": "Start game key",
+      "label": "Ball lifter",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -132,7 +286,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Lower left or far left top bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -161,7 +315,7 @@
       ]
     },
     {
-      "label": "Bumper 2 or 3 hit",
+      "label": "Upper left, left top or center top bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -198,7 +352,7 @@
       ]
     },
     {
-      "label": "Bumper 3 or 4 hit",
+      "label": "Upper right or right top bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -227,7 +381,7 @@
       ]
     },
     {
-      "label": "Bumper 4 or 5 hit",
+      "label": "Lower right or far right top bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -277,7 +431,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Stockholm rollover hit or ball release",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -301,7 +455,7 @@
       ]
     },
     {
-      "label": "Trigger 0 unhit",
+      "label": "Chicago rollover hit or ball leaves shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -330,7 +484,7 @@
       ]
     },
     {
-      "label": "Table 1 init",
+      "label": "Start button light or Copenhagen rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -364,7 +518,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Knocker or New York rollover hit",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -374,6 +528,13 @@
         "cabinet.knocker"
       ],
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop4",
+          "x": 0.7328,
+          "y": 0.2518
+        }
+      ],
       "calls": [
         {
           "routine": "AddSpecial"
@@ -384,7 +545,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "London rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -405,7 +566,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Paris rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -426,7 +587,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Geneva rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -447,7 +608,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Hamburg rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -468,7 +629,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Los Angeles rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -489,7 +650,7 @@
       ]
     },
     {
-      "label": "Rollovers hit",
+      "label": "Caracas rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -510,7 +671,7 @@
       ]
     },
     {
-      "label": "Target center hit",
+      "label": "Center target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -531,7 +692,7 @@
       ]
     },
     {
-      "label": "Target left hit",
+      "label": "Left target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -552,7 +713,7 @@
       ]
     },
     {
-      "label": "Target right hit",
+      "label": "Right target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -573,7 +734,7 @@
       ]
     },
     {
-      "label": "Left slingshot (second event)",
+      "label": "Left slingshot: light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -597,7 +758,7 @@
       ]
     },
     {
-      "label": "Right slingshot (second event)",
+      "label": "Right slingshot: light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",

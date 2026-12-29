@@ -9,10 +9,102 @@
     "vps_id": "e658vfBsLq",
     "ipdb_id": 1686
   },
+  "parts": [
+    {
+      "object": "BallReleaseGate",
+      "label": "Ball release gate"
+    },
+    {
+      "object": "Gate001",
+      "label": "Shooter lane exit gate 1"
+    },
+    {
+      "object": "Gate002",
+      "label": "Shooter lane exit gate 2"
+    },
+    {
+      "object": "Gate003",
+      "label": "Shooter lane exit gate 3"
+    },
+    {
+      "object": "Gate004",
+      "label": "Shooter lane exit gate 4"
+    },
+    {
+      "object": "Gate005",
+      "label": "Shooter lane exit gate 5"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "BallsInPlay",
+      "label": "Shooter lane exit"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Left rollover",
+      "note": "25000 points, lights the diamonds when its triangle is lit"
+    },
+    {
+      "object": "Trigger002",
+      "label": "Right rollover",
+      "note": "25000 points, lights the diamonds when its triangle is lit"
+    },
+    {
+      "object": "ballhome",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "saucer1",
+      "label": "Left saucer"
+    },
+    {
+      "object": "saucer2",
+      "label": "Lower center saucer"
+    },
+    {
+      "object": "saucer3",
+      "label": "Right saucer"
+    },
+    {
+      "object": "saucer4",
+      "label": "Upper center saucer"
+    },
+    {
+      "object": "DiamondLight1",
+      "label": "Upper diamond: doubles score when lit"
+    },
+    {
+      "object": "DiamondLight2",
+      "label": "Lower diamond: doubles score when lit"
+    },
+    {
+      "object": "Light001",
+      "label": "All scores double"
+    },
+    {
+      "object": "TriangleLight001",
+      "label": "Left rollover: 25000 special when lit"
+    },
+    {
+      "object": "TriangleLight002",
+      "label": "Right rollover: 25000 special when lit"
+    }
+  ],
   "events": [
     {
-      "label": "Kick ball",
-      "kind": "moment",
+      "label": "Saucer kicks out the ball",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 104
@@ -25,8 +117,8 @@
       ]
     },
     {
-      "label": "Right flipper",
-      "kind": "flipper",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 127
@@ -50,7 +142,7 @@
       ]
     },
     {
-      "label": "Check high scores",
+      "label": "Knocker: high score",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -67,7 +159,7 @@
       ]
     },
     {
-      "label": "Right flipper key",
+      "label": "Chime: score counts up",
       "kind": "chime",
       "binding": {
         "group": "dof.event",

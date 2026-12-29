@@ -7,6 +7,138 @@
     "kind": "original_table",
     "vps_id": "OUkF84KSUG"
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Pots and pans bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Top left gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Spinner1",
+      "label": "Musical Mouse spinner"
+    },
+    {
+      "object": "Target1",
+      "label": "Left crane target"
+    },
+    {
+      "object": "Target2",
+      "label": "Right crane target"
+    },
+    {
+      "object": "Target3",
+      "label": "Willie target"
+    },
+    {
+      "object": "Target4",
+      "label": "Boat target"
+    },
+    {
+      "object": "Target5",
+      "label": "Steam target"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Top right orbit switch"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Left outlane"
+    },
+    {
+      "object": "Trigger2",
+      "label": "Right inlane"
+    },
+    {
+      "object": "Trigger3",
+      "label": "Right outlane"
+    },
+    {
+      "object": "Trigger4",
+      "label": "Left top lane"
+    },
+    {
+      "object": "Trigger5",
+      "label": "Center top lane",
+      "note": "Double bonus once Musical Mouse is flashing"
+    },
+    {
+      "object": "Trigger6",
+      "label": "Right top lane"
+    },
+    {
+      "object": "Trigger7",
+      "label": "Crane lane",
+      "note": "Triple bonus when the crane light is lit"
+    },
+    {
+      "object": "LeftSlingshot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "li1",
+      "label": "Shoot again"
+    },
+    {
+      "object": "li10",
+      "label": "Musical Mouse when flashing"
+    },
+    {
+      "object": "li2",
+      "label": "Left crane light"
+    },
+    {
+      "object": "li3",
+      "label": "Right crane light"
+    },
+    {
+      "object": "li4",
+      "label": "Use crane: save Minnie when flashing"
+    },
+    {
+      "object": "li7",
+      "label": "Willie"
+    },
+    {
+      "object": "li8",
+      "label": "Boat"
+    },
+    {
+      "object": "li9",
+      "label": "Steam"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -87,7 +219,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -108,7 +240,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Pots and pans bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -129,7 +261,7 @@
       ]
     },
     {
-      "label": "Target 1 hit",
+      "label": "Left crane target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -150,7 +282,7 @@
       ]
     },
     {
-      "label": "Target 2 hit",
+      "label": "Right crane target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -171,7 +303,7 @@
       ]
     },
     {
-      "label": "Target 3, 4 or 5 hit",
+      "label": "Steam, Boat or Willie target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -208,20 +340,13 @@
       ]
     },
     {
-      "label": "Add credit key",
-      "kind": "launch",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 200
       },
       "signal": "hold",
-      "placements": [
-        {
-          "object": "Plunger",
-          "x": 0.9428,
-          "y": 0.9544
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -247,7 +372,7 @@
       ]
     },
     {
-      "label": "Gi on",
+      "label": "General lighting",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -267,7 +392,7 @@
       ]
     },
     {
-      "label": "Left slingshot",
+      "label": "Slingshot or bumper: strobe effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -299,7 +424,7 @@
       ]
     },
     {
-      "label": "Left slingshot (second event)",
+      "label": "Left slingshot: light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -323,7 +448,7 @@
       ]
     },
     {
-      "label": "Left slingshot (third event)",
+      "label": "Left slingshot: strobe effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -347,7 +472,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit (second event)",
+      "label": "Pots and pans bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -368,7 +493,7 @@
       ]
     },
     {
-      "label": "Target 1 hit (second event)",
+      "label": "Left crane target hit: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -389,7 +514,7 @@
       ]
     },
     {
-      "label": "Target 2 hit (second event)",
+      "label": "Right crane target hit: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -410,7 +535,7 @@
       ]
     },
     {
-      "label": "Target 3, 4 or 5 hit (second event)",
+      "label": "Steam, Boat or Willie target hit: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -447,7 +572,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -468,7 +593,7 @@
       ]
     },
     {
-      "label": "Trigger 2 hit",
+      "label": "Right inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -489,7 +614,7 @@
       ]
     },
     {
-      "label": "Trigger 3 hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -510,7 +635,7 @@
       ]
     },
     {
-      "label": "Trigger 4 hit",
+      "label": "Left top lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -531,7 +656,7 @@
       ]
     },
     {
-      "label": "Trigger 5 hit",
+      "label": "Center top lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -552,7 +677,7 @@
       ]
     },
     {
-      "label": "Trigger 6 hit",
+      "label": "Right top lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -573,7 +698,7 @@
       ]
     },
     {
-      "label": "Trigger 7 hit",
+      "label": "Crane lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -594,7 +719,7 @@
       ]
     },
     {
-      "label": "Spinner 1 spin",
+      "label": "Musical Mouse spinner spins",
       "kind": "spinner",
       "binding": {
         "group": "dof.event",
@@ -615,7 +740,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -636,7 +761,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release: strobe effect",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
@@ -650,7 +775,7 @@
       ]
     },
     {
-      "label": "Check highscore",
+      "label": "Knocker: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -673,7 +798,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Top right orbit switch hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -694,7 +819,7 @@
       ]
     },
     {
-      "label": "First ball",
+      "label": "First ball or game over effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -711,7 +836,7 @@
       ]
     },
     {
-      "label": "Check highscore",
+      "label": "Knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",

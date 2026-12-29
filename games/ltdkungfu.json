@@ -8,6 +8,150 @@
     "kind": "physical_pinball",
     "vps_id": "gkbqFrgRR0"
   },
+  "parts": [
+    {
+      "object": "Bumper001",
+      "label": "Upper left bumper"
+    },
+    {
+      "object": "Bumper002",
+      "label": "Upper right bumper"
+    },
+    {
+      "object": "Bumper003",
+      "label": "Lower left bumper"
+    },
+    {
+      "object": "Bumper004",
+      "label": "Lower right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate001",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate002",
+      "label": "Top left gate"
+    },
+    {
+      "object": "Gate1",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker1",
+      "label": "Top left saucer",
+      "note": "500 points, lights two bumpers"
+    },
+    {
+      "object": "Kicker2",
+      "label": "Top right saucer",
+      "note": "500 points, lights two bumpers"
+    },
+    {
+      "object": "Kicker3",
+      "label": "Left side saucer",
+      "note": "500 points and bonus"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target001",
+      "label": "Left target, lower",
+      "note": "100 points, free ball when lit"
+    },
+    {
+      "object": "Target002",
+      "label": "Left target, upper"
+    },
+    {
+      "object": "Target003",
+      "label": "Center right target",
+      "note": "100 points and starts the bonus"
+    },
+    {
+      "object": "Target004",
+      "label": "Center left target",
+      "note": "100 points and starts the bonus"
+    },
+    {
+      "object": "Target005",
+      "label": "Center target",
+      "note": "Bonus score and raises the saver post"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Left outlane"
+    },
+    {
+      "object": "Trigger002",
+      "label": "Right outlane"
+    },
+    {
+      "object": "Trigger003",
+      "label": "Right side lane 4 (lowest)"
+    },
+    {
+      "object": "Trigger004",
+      "label": "Right side lane 3"
+    },
+    {
+      "object": "Trigger005",
+      "label": "Right side lane 2"
+    },
+    {
+      "object": "Trigger006",
+      "label": "Right side lane 1 (top)"
+    },
+    {
+      "object": "Trigger007",
+      "label": "Top lane",
+      "note": "Bonus score"
+    },
+    {
+      "object": "Trigger009",
+      "label": "Left star rollover",
+      "note": "Lowers the saver post"
+    },
+    {
+      "object": "Trigger010",
+      "label": "Right star rollover",
+      "note": "Lowers the saver post"
+    },
+    {
+      "object": "Light001",
+      "label": "Ball saver post up"
+    },
+    {
+      "object": "Light002",
+      "label": "Center: free ball when lit"
+    },
+    {
+      "object": "Light003",
+      "label": "Right side lanes: bonus score when lit"
+    },
+    {
+      "object": "Light004",
+      "label": "Left target: free ball when lit"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -58,7 +202,7 @@
       ]
     },
     {
-      "label": "Target 1 or 4 other parts hit",
+      "label": "Targets hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -111,7 +255,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -132,7 +276,7 @@
       ]
     },
     {
-      "label": "Verification match",
+      "label": "Knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",

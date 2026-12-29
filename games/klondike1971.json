@@ -9,6 +9,156 @@
     "vps_id": "yq_hJcqV",
     "ipdb_id": 1388
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Upper left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Upper right bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Center bumper"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Lower left bumper"
+    },
+    {
+      "object": "Bumper5",
+      "label": "Lower right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "KickerCe",
+      "label": "Center saucer",
+      "note": "Scores the reel value"
+    },
+    {
+      "object": "KickerDx",
+      "label": "Top right saucer"
+    },
+    {
+      "object": "KickerSx",
+      "label": "Top left saucer"
+    },
+    {
+      "object": "TargetCT",
+      "label": "Top center target",
+      "note": "Advances the center reel"
+    },
+    {
+      "object": "TargetLM",
+      "label": "Left middle target",
+      "note": "Advances the left reel"
+    },
+    {
+      "object": "TargetLT",
+      "label": "Top left target",
+      "note": "Advances the left reel"
+    },
+    {
+      "object": "TargetRM",
+      "label": "Right middle target",
+      "note": "Advances the right reel"
+    },
+    {
+      "object": "TargetRT",
+      "label": "Top right target",
+      "note": "Advances the right reel"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Top of shooter lane"
+    },
+    {
+      "object": "TriggerDP",
+      "label": "Down post rollover"
+    },
+    {
+      "object": "TriggerLM",
+      "label": "Left side rollover",
+      "note": "Raises the post"
+    },
+    {
+      "object": "TriggerLO",
+      "label": "Left outlane"
+    },
+    {
+      "object": "TriggerLT",
+      "label": "Top left rollover"
+    },
+    {
+      "object": "TriggerRM",
+      "label": "Right side rollover",
+      "note": "Raises the post"
+    },
+    {
+      "object": "TriggerRO",
+      "label": "Right outlane"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "CreditLight",
+      "label": "Credit light"
+    },
+    {
+      "object": "LightPost",
+      "label": "Up post light"
+    },
+    {
+      "object": "rvl1",
+      "label": "Reel value 500"
+    },
+    {
+      "object": "rvl2",
+      "label": "Reel value 3000"
+    },
+    {
+      "object": "rvl3",
+      "label": "Reel value 4000"
+    },
+    {
+      "object": "rvl4",
+      "label": "Reel value 5000"
+    },
+    {
+      "object": "rvl5",
+      "label": "Reel value 5000 and special"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -113,7 +263,7 @@
       ]
     },
     {
-      "label": "Target lt hit",
+      "label": "Top left target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -134,13 +284,20 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Top center target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 117
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TargetCT",
+          "x": 0.4559,
+          "y": 0.2658
+        }
+      ],
       "calls": [
         {
           "routine": ""
@@ -148,13 +305,20 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Top right target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 118
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TargetRT",
+          "x": 0.5357,
+          "y": 0.2658
+        }
+      ],
       "calls": [
         {
           "routine": ""
@@ -162,7 +326,7 @@
       ]
     },
     {
-      "label": "Target lm hit",
+      "label": "Left middle target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -183,7 +347,7 @@
       ]
     },
     {
-      "label": "Target rm hit",
+      "label": "Right middle target or top left saucer",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -212,7 +376,7 @@
       ]
     },
     {
-      "label": "Kicker dx ej",
+      "label": "Top right saucer kickout",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -233,7 +397,7 @@
       ]
     },
     {
-      "label": "Kicker ce ej",
+      "label": "Center saucer kickout",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -254,7 +418,7 @@
       ]
     },
     {
-      "label": "Update credits",
+      "label": "Start button light: credits available",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -275,7 +439,7 @@
       ]
     },
     {
-      "label": "Verification match",
+      "label": "Knocker: replay or add-a-ball",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -301,7 +465,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -322,7 +486,7 @@
       ]
     },
     {
-      "label": "Reset for new game",
+      "label": "Game in progress",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -339,7 +503,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Upper left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -360,7 +524,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Upper right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -381,7 +545,7 @@
       ]
     },
     {
-      "label": "Bumper 3 hit",
+      "label": "Center bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -402,7 +566,7 @@
       ]
     },
     {
-      "label": "Bumper 4 hit",
+      "label": "Lower left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -423,7 +587,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Lower right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -444,7 +608,7 @@
       ]
     },
     {
-      "label": "Trigger lo hit",
+      "label": "Left outlane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -465,7 +629,7 @@
       ]
     },
     {
-      "label": "Trigger ro hit",
+      "label": "Right outlane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -486,7 +650,7 @@
       ]
     },
     {
-      "label": "Trigger lm hit",
+      "label": "Left side rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -507,7 +671,7 @@
       ]
     },
     {
-      "label": "Trigger rm hit",
+      "label": "Right side rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -528,7 +692,7 @@
       ]
     },
     {
-      "label": "Trigger lt hit",
+      "label": "Top left rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -549,7 +713,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Top right rollover",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -563,7 +727,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Rollover: advance left reel",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -577,7 +741,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Rollover: advance center reel",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -591,7 +755,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Rollover: advance right reel",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -605,7 +769,7 @@
       ]
     },
     {
-      "label": "Verification match",
+      "label": "Replay or add-a-ball: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -628,13 +792,30 @@
       ]
     },
     {
-      "label": "Kicker ce ej",
+      "label": "Saucer kickout: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 228
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "KickerCe",
+          "x": 0.4558,
+          "y": 0.5311
+        },
+        {
+          "object": "KickerSx",
+          "x": 0.1272,
+          "y": 0.2106
+        },
+        {
+          "object": "KickerDx",
+          "x": 0.7815,
+          "y": 0.2115
+        }
+      ],
       "calls": [
         {
           "routine": "KickerCeEj"
@@ -648,7 +829,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -669,7 +850,7 @@
       ]
     },
     {
-      "label": "Target lt hit (second event)",
+      "label": "Top left target: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -690,13 +871,20 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Top center target: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 231
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TargetCT",
+          "x": 0.4559,
+          "y": 0.2658
+        }
+      ],
       "calls": [
         {
           "routine": ""
@@ -704,13 +892,20 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Top right target: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 232
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TargetRT",
+          "x": 0.5357,
+          "y": 0.2658
+        }
+      ],
       "calls": [
         {
           "routine": ""
@@ -718,7 +913,7 @@
       ]
     },
     {
-      "label": "Target lm hit (second event)",
+      "label": "Left middle target: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -739,7 +934,7 @@
       ]
     },
     {
-      "label": "Target rm hit",
+      "label": "Right middle target: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -760,7 +955,7 @@
       ]
     },
     {
-      "label": "First ball",
+      "label": "New ball or end of game",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -777,7 +972,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Top of shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -798,7 +993,7 @@
       ]
     },
     {
-      "label": "Add score",
+      "label": "Chime: 10 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -815,7 +1010,7 @@
       ]
     },
     {
-      "label": "Add score",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -832,7 +1027,7 @@
       ]
     },
     {
-      "label": "Add score",
+      "label": "Chime: 1000 points and up",
       "kind": "chime",
       "binding": {
         "group": "dof.event",

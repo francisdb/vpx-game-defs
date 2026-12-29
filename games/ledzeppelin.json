@@ -6,6 +6,181 @@
     "year": 2023,
     "kind": "original_table"
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Top bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Center bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Upper right bumper"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Lower right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Right gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "GateL",
+      "label": "Top left gate"
+    },
+    {
+      "object": "GateR",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "SpinnerLeft",
+      "label": "Left spinner",
+      "note": "100 or 1000 points when lit"
+    },
+    {
+      "object": "SpinnerRight",
+      "label": "Right spinner",
+      "note": "100 or 1000 points when lit"
+    },
+    {
+      "object": "RightTarget",
+      "label": "Right target",
+      "note": "500 points and advance bonus"
+    },
+    {
+      "object": "Kicker1",
+      "label": "Top saucer",
+      "kind": "kicker",
+      "note": "Scores the wheel value"
+    },
+    {
+      "object": "Kicker2",
+      "label": "Right saucer",
+      "kind": "kicker",
+      "note": "Scores the wheel value"
+    },
+    {
+      "object": "LeftInlane",
+      "label": "Left inlane",
+      "note": "500 points and advance bonus"
+    },
+    {
+      "object": "LeftOutlane",
+      "label": "Left outlane",
+      "note": "Scores the wheel value"
+    },
+    {
+      "object": "RightInlane",
+      "label": "Right inlane",
+      "note": "500 points and advance bonus"
+    },
+    {
+      "object": "RightOutlane",
+      "label": "Right outlane",
+      "note": "Scores the wheel value"
+    },
+    {
+      "object": "StarTrigger",
+      "label": "Center rollover"
+    },
+    {
+      "object": "TriggerPlunge",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "Target1",
+      "label": "Left drop target 1",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target2",
+      "label": "Left drop target 2",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target3",
+      "label": "Left drop target 3",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target4",
+      "label": "Left drop target 4",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target5",
+      "label": "Left drop target 5",
+      "kind": "drop_target"
+    },
+    {
+      "object": "CreditLight",
+      "label": "Credit light"
+    },
+    {
+      "object": "DoubleBonus",
+      "label": "Double bonus"
+    },
+    {
+      "object": "Left100",
+      "label": "Left spinner: 100 when lit"
+    },
+    {
+      "object": "Left1000",
+      "label": "Left spinner: 1000 when lit"
+    },
+    {
+      "object": "Right100",
+      "label": "Right spinner: 100 when lit"
+    },
+    {
+      "object": "Right1000",
+      "label": "Right spinner: 1000 when lit"
+    },
+    {
+      "object": "ShootAgainLight",
+      "label": "Shoot again"
+    },
+    {
+      "object": "SpecialLight",
+      "label": "Scores special when lit",
+      "note": "Lit when all drop targets are down"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -114,7 +289,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Top bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -135,7 +310,7 @@
       ]
     },
     {
-      "label": "Bumper 2, 3 or 4 hit",
+      "label": "Center or right bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -193,7 +368,7 @@
       ]
     },
     {
-      "label": "Left inlane hit",
+      "label": "Left inlane hit, or top saucer kicks out",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -222,7 +397,7 @@
       ]
     },
     {
-      "label": "Right inlane hit",
+      "label": "Right inlane hit, or right saucer kicks out",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -356,7 +531,7 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -408,7 +583,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Knocker: credit won",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -422,7 +597,7 @@
       ]
     },
     {
-      "label": "Apophis",
+      "label": "Shooter lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -443,7 +618,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: 10 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -460,7 +635,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -477,7 +652,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",

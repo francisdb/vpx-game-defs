@@ -9,9 +9,175 @@
     "vps_id": "VVR3OT-p",
     "ipdb_id": 1371
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Center bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "LeftFlipper1",
+      "label": "Outer left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "RightFlipper1",
+      "label": "Outer right flipper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Spinner1",
+      "label": "Right spinner"
+    },
+    {
+      "object": "Spinner2",
+      "label": "Left spinner"
+    },
+    {
+      "object": "TargetCenter1",
+      "label": "Center target"
+    },
+    {
+      "object": "TargetLeft1",
+      "label": "Left target I"
+    },
+    {
+      "object": "TargetLeft2",
+      "label": "Left target K"
+    },
+    {
+      "object": "TargetRight1",
+      "label": "Right target N"
+    },
+    {
+      "object": "TargetRight2",
+      "label": "Right target G"
+    },
+    {
+      "object": "CloseGateTrigger",
+      "label": "Shooter lane gate switch"
+    },
+    {
+      "object": "LeftOutlane",
+      "label": "Left outlane"
+    },
+    {
+      "object": "LeftRollover",
+      "label": "Left side rollover"
+    },
+    {
+      "object": "RightOutlane",
+      "label": "Right outlane"
+    },
+    {
+      "object": "RightRollover",
+      "label": "Right side rollover"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "TriggerTop1",
+      "label": "Top lane K"
+    },
+    {
+      "object": "TriggerTop2",
+      "label": "Top lane I"
+    },
+    {
+      "object": "TriggerTop3",
+      "label": "Top lane N"
+    },
+    {
+      "object": "TriggerTop4",
+      "label": "Top lane G"
+    },
+    {
+      "object": "Bonus2X",
+      "label": "Double bonus"
+    },
+    {
+      "object": "Bonus3X",
+      "label": "Triple bonus"
+    },
+    {
+      "object": "LowerG",
+      "label": "Target G light"
+    },
+    {
+      "object": "LowerI",
+      "label": "Target I light"
+    },
+    {
+      "object": "LowerK",
+      "label": "Target K light"
+    },
+    {
+      "object": "LowerN",
+      "label": "Target N light"
+    },
+    {
+      "object": "OpenGateLight",
+      "label": "Opens gate when lit"
+    },
+    {
+      "object": "SpecialLight",
+      "label": "Center target: special when lit"
+    },
+    {
+      "object": "UpperG",
+      "label": "Top lane G light"
+    },
+    {
+      "object": "UpperI",
+      "label": "Top lane I light"
+    },
+    {
+      "object": "UpperK",
+      "label": "Top lane K light"
+    },
+    {
+      "object": "UpperN",
+      "label": "Top lane N light"
+    }
+  ],
   "events": [
     {
-      "label": "Left flipper",
+      "label": "Left flippers",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
@@ -26,6 +192,11 @@
           "object": "LeftFlipper",
           "x": 0.2694,
           "y": 0.7875
+        },
+        {
+          "object": "LeftFlipper1",
+          "x": 0.1422,
+          "y": 0.7376
         }
       ],
       "calls": [
@@ -40,7 +211,7 @@
       ]
     },
     {
-      "label": "Right flipper",
+      "label": "Right flippers",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
@@ -55,6 +226,11 @@
           "object": "RightFlipper",
           "x": 0.6249,
           "y": 0.7904
+        },
+        {
+          "object": "RightFlipper1",
+          "x": 0.7582,
+          "y": 0.739
         }
       ],
       "calls": [
@@ -69,7 +245,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -90,7 +266,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Knocker: special",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -131,7 +307,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -152,7 +328,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Center bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -173,7 +349,7 @@
       ]
     },
     {
-      "label": "Bumper 3 hit",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -194,7 +370,7 @@
       ]
     },
     {
-      "label": "Trigger top 1 hit",
+      "label": "Top lane K",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -215,7 +391,7 @@
       ]
     },
     {
-      "label": "Trigger top 2 hit",
+      "label": "Top lane I",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -236,7 +412,7 @@
       ]
     },
     {
-      "label": "Trigger top 3 hit",
+      "label": "Top lane N",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -257,7 +433,7 @@
       ]
     },
     {
-      "label": "Trigger top 4 hit",
+      "label": "Top lane G",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -278,7 +454,7 @@
       ]
     },
     {
-      "label": "Left rollover hit",
+      "label": "Left side rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -299,7 +475,7 @@
       ]
     },
     {
-      "label": "Right rollover hit",
+      "label": "Right side rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -320,7 +496,7 @@
       ]
     },
     {
-      "label": "Left outlane hit",
+      "label": "Left outlane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -341,7 +517,7 @@
       ]
     },
     {
-      "label": "Right outlane hit",
+      "label": "Right outlane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -362,7 +538,7 @@
       ]
     },
     {
-      "label": "Target center 1 hit",
+      "label": "Center target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -383,7 +559,7 @@
       ]
     },
     {
-      "label": "Spinner 2 spin",
+      "label": "Left spinner",
       "kind": "spinner",
       "binding": {
         "group": "dof.event",
@@ -404,7 +580,7 @@
       ]
     },
     {
-      "label": "Spinner 1 spin",
+      "label": "Right spinner",
       "kind": "spinner",
       "binding": {
         "group": "dof.event",
@@ -425,7 +601,7 @@
       ]
     },
     {
-      "label": "Trigger 1 unhit",
+      "label": "Ball left the shooter lane switch",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -446,7 +622,7 @@
       ]
     },
     {
-      "label": "Target left 1 or 2 hit",
+      "label": "Left targets hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -475,7 +651,7 @@
       ]
     },
     {
-      "label": "Target right 1 or 2 hit",
+      "label": "Right targets hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -504,7 +680,7 @@
       ]
     },
     {
-      "label": "Check king",
+      "label": "KING completed: bonus multiplier",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -518,7 +694,7 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -583,7 +759,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit (second event)",
+      "label": "Left bumper: second effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -604,7 +780,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit (second event)",
+      "label": "Center bumper: second effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -625,7 +801,7 @@
       ]
     },
     {
-      "label": "Bumper 3 hit (second event)",
+      "label": "Right bumper: second effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
