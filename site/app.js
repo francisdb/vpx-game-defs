@@ -30,6 +30,18 @@ function el(tag, attributes = {}, ...children) {
   return node;
 }
 
+/** Like JSON.stringify, but what fits on a line stays on one line. */
+function pretty(value, indent = '') {
+  const line = JSON.stringify(value, null, 1).replace(/\n\s*/g, ' ');
+  if (value === null || typeof value !== 'object' || indent.length + line.length <= 72) return line;
+  const inner = `${indent}  `;
+  const [open, close] = Array.isArray(value) ? '[]' : '{}';
+  const rows = Array.isArray(value)
+    ? value.map(v => inner + pretty(v, inner))
+    : Object.entries(value).map(([k, v]) => `${inner}${JSON.stringify(k)}: ${pretty(v, inner)}`);
+  return `${open}\n${rows.join(',\n')}\n${indent}${close}`;
+}
+
 async function json(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
@@ -121,6 +133,8 @@ async function showGame(id) {
   const W = 1000, H = W * layout.playfield.height / layout.playfield.width;
   const items = itemsOf(game, layout);
   let selected = null;
+  /** Stays open while going through the devices. */
+  let showJson = false;
 
   // The map. Lights come first, so that parts are drawn over them.
   const svg = el('svg', { viewBox: `0 0 ${W} ${H.toFixed(0)}`, role: 'img', 'aria-label': `Playfield of ${game.machine.name}` });
@@ -164,15 +178,17 @@ async function showGame(id) {
   const dof = item => item.events.map(e => `E${e.binding.device}`).join(' ');
 
   function details(item) {
-    const calls = [...new Set(item.events.flatMap(e => e.calls ?? []).map(c => c.key ? `${c.routine} (${c.key})` : c.routine).filter(Boolean))];
+    const part = layout.parts.find(p => p === item.place);
+    const named = (game.parts ?? []).find(p => p.object === item.object);
+    const data = Object.fromEntries(Object.entries({ layout: part, part: named, events: item.events, coils: item.coils })
+      .filter(([, v]) => v && v.length !== 0));
     return el('div', { class: 'more' },
       item.note ? el('p', {}, item.note) : null,
       ...item.coils.map(c => el('p', {}, `Coil: ${c.label}`, c.physical ? ', ' : '', c.physical ? el('code', {}, c.physical.part_number) : '')),
       item.object ? el('p', {}, 'Name in the table: ', el('code', {}, item.object)) : null,
-      item.color && LIGHTS.includes(item.kind) ? el('p', {}, 'Color ', el('code', {}, item.color)) : null,
-      item.place && el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
-      calls.length ? el('p', {}, 'In the script: ', el('code', {}, calls.join(', '))) : null,
       ...item.events.map(e => el('p', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`)),
+      el('details', { open: showJson, ontoggle: e => { showJson = e.target.open; } },
+        el('summary', {}, 'JSON'), el('pre', {}, pretty(data))),
       item.events.length ? el('p', {}, el('a', { href: `${REPO}/edit/main/games/${id}.json` }, 'Improve this on GitHub')) : null);
   }
 
