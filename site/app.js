@@ -123,7 +123,13 @@ async function showGame(id) {
         on ? details(e) : null);
     }));
     if (!found.length) list.replaceChildren(el('li', { class: 'dim' }, 'No event found.'));
+    // Only what matches the filter keeps its color on the playfield.
+    const matching = new Set(found);
+    svg.classList.toggle('filtered', found.length < game.events.length);
     for (const [name, m] of marks) {
+      const match = m.events.find(e => matching.has(e));
+      m.node.classList.toggle('off', !match);
+      m.node.setAttribute('fill', COLORS[(match ?? m.events[0]).kind] ?? OTHER);
       m.node.classList.toggle('on', place ? name === place : m.events.some(e => selected.has(e.binding.device)));
     }
     if (scroll) list.querySelector('.on')?.scrollIntoView({ block: 'center' });
