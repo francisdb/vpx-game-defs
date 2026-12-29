@@ -18,3 +18,11 @@ jobs:
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
       - run: cargo run --locked -- check
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install check-jsonschema
+      - run: check-jsonschema --check-metaschema schema/*.json
+      - run: check-jsonschema --schemafile schema/game.schema.json games/*.json
+      - run: check-jsonschema --schemafile schema/layout.schema.json layouts/*.json

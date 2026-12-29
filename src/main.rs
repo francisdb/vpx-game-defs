@@ -28,10 +28,15 @@ enum Command {
         #[arg(long, default_value = "layouts")]
         layouts: PathBuf,
     },
-    /// Check all game files.
+    /// Check all game files and layouts.
     Check {
-        #[arg(default_value = "games")]
+        #[arg(long, default_value = "games")]
         games: PathBuf,
+        #[arg(long, default_value = "layouts")]
+        layouts: PathBuf,
+        /// Rewrite files that are not in the standard JSON format.
+        #[arg(long)]
+        fix: bool,
     },
     /// Add the Virtual Pinball Spreadsheet and IPDB IDs to games without them.
     Vps {
@@ -61,7 +66,11 @@ fn main() -> ExitCode {
             games,
             layouts,
         } => extract(&tables, &games, &layouts),
-        Command::Check { games } => check(&games),
+        Command::Check {
+            games,
+            layouts,
+            fix,
+        } => check(&games, &layouts, fix),
         Command::Vps { database, games } => link_vps(&database, &games),
         Command::Index { games, layouts } => index(&games, &layouts),
         Command::Schema { layout } => {
@@ -108,14 +117,22 @@ fn file_name(game_name: &str) -> String {
     format!("{safe}.json")
 }
 
+fn read(path: &Path) -> Result<String> {
+    std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
 fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
-    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))
+    serde_json::from_str(&read(path)?).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// The standard JSON format: that of `jq .`, with the keys in the order of
+/// the schema.
+fn to_json<T: serde::Serialize>(value: &T) -> Result<String> {
+    Ok(serde_json::to_string_pretty(value).map_err(|e| e.to_string())? + "\n")
 }
 
 fn save<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
-    let text = serde_json::to_string_pretty(value).map_err(|e| e.to_string())? + "\n";
-    std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
+    std::fs::write(path, to_json(value)?).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 fn extract(tables: &[PathBuf], games: &Path, layouts: &Path) -> Result<()> {
@@ -256,20 +273,63 @@ fn index(games: &Path, layouts: &Path) -> Result<()> {
     Ok(())
 }
 
-fn check(games: &Path) -> Result<()> {
-    let files = game_files(games)?;
-    let mut bad = 0;
-    for path in &files {
-        let problems = load(path).map_or_else(|e| vec![e], |game| problems(path, &game));
-        for p in &problems {
-            eprintln!("{}: {p}", path.display());
+fn layout_problems(path: &Path, layout: &Layout) -> Vec<String> {
+    let mut problems = Vec::new();
+    if layout.schema_version != SCHEMA_VERSION {
+        problems.push(format!("schema_version must be {SCHEMA_VERSION}"));
+    }
+    let expected = file_name(&layout.game_name);
+    if path.file_name().is_none_or(|n| n != expected.as_str()) {
+        problems.push(format!("file name must be {expected}"));
+    }
+    problems
+}
+
+/// Prints what is wrong with a file, and tells whether it is fine.
+fn check_file<T: serde::de::DeserializeOwned + serde::Serialize>(
+    path: &Path,
+    fix: bool,
+    problems: impl Fn(&Path, &T) -> Vec<String>,
+) -> Result<bool> {
+    let text = read(path)?;
+    let found = match serde_json::from_str::<T>(&text) {
+        Err(e) => vec![e.to_string()],
+        Ok(value) => {
+            let mut found = problems(path, &value);
+            if text != to_json(&value)? {
+                if fix {
+                    save(path, &value)?;
+                    println!("{}: rewritten in the standard format", path.display());
+                } else {
+                    found.push("not in the standard format, run: check --fix".into());
+                }
+            }
+            found
         }
-        bad += usize::from(!problems.is_empty());
+    };
+    for p in &found {
+        eprintln!("{}: {p}", path.display());
+    }
+    Ok(found.is_empty())
+}
+
+fn check(games: &Path, layouts: &Path, fix: bool) -> Result<()> {
+    let (games, layouts) = (game_files(games)?, game_files(layouts)?);
+    let mut bad = 0;
+    for path in &games {
+        bad += usize::from(!check_file(path, fix, problems)?);
+    }
+    for path in &layouts {
+        bad += usize::from(!check_file(path, fix, layout_problems)?);
     }
     if bad > 0 {
-        return Err(format!("{bad} of {} game files have problems", files.len()));
+        return Err(format!("{bad} files have problems"));
     }
-    println!("{} game files are fine", files.len());
+    println!(
+        "{} game files and {} layouts are fine",
+        games.len(),
+        layouts.len()
+    );
     Ok(())
 }
 
@@ -285,11 +345,17 @@ mod tests {
             schema::<Game>(),
             "run: vpx-game-defs schema > schema/game.schema.json"
         );
+        let file = std::fs::read_to_string("schema/layout.schema.json").unwrap();
+        assert_eq!(
+            file,
+            schema::<Layout>(),
+            "run: vpx-game-defs schema --layout > schema/layout.schema.json"
+        );
     }
 
     #[test]
     fn game_files_are_fine() {
-        check(Path::new("games")).unwrap();
+        check(Path::new("games"), Path::new("layouts"), false).unwrap();
     }
 
     #[test]
@@ -311,6 +377,20 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn a_file_in_another_format_is_a_problem_until_it_is_fixed() {
+        let source = Path::new("games/spiritof76_1975.json");
+        let game: Game = load(source).unwrap();
+        let folder = std::env::temp_dir().join(format!("vpx-game-defs-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let path = folder.join("spiritof76_1975.json");
+        std::fs::write(&path, serde_json::to_string(&game).unwrap()).unwrap();
+        assert!(!check_file(&path, false, problems).unwrap());
+        assert!(check_file(&path, true, problems).unwrap());
+        assert_eq!(read(&path).unwrap(), read(source).unwrap());
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

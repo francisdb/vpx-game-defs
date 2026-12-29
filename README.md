@@ -103,7 +103,9 @@ cargo run --release -- vps vpsdb.json
 draw the table. Run it on another version of the same table to add what is new:
 labels that are already there stay as they are.
 
-Then improve the labels by hand.
+Then improve the labels by hand. `check` also wants the standard JSON format, that
+of `jq .` with the keys in the order of the schema; `check --fix` rewrites a file
+that differs.
 
 Limits:
 
