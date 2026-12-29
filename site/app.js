@@ -19,7 +19,7 @@ const main = document.getElementById('main');
 
 /** Makes an element. Text is always set as text, never as HTML. */
 function el(tag, attributes = {}, ...children) {
-  const node = ['svg', 'circle', 'rect', 'path'].includes(tag)
+  const node = ['svg', 'circle', 'rect'].includes(tag)
     ? document.createElementNS('http://www.w3.org/2000/svg', tag)
     : document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) {
@@ -44,7 +44,7 @@ const links = (m, id) => [
   m.vps_id && ['Spreadsheet', `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(m.vps_id)}`, 'Virtual Pinball Spreadsheet'],
   m.ipdb_id && ['IPDB', `https://www.ipdb.org/machine.cgi?id=${m.ipdb_id}`, 'Internet Pinball Database'],
   ['Game JSON', `games/${id}.json`, 'Machine, part names and events'],
-  ['Layout JSON', `layouts/${id}.json`, 'Parts, lights and shapes with their place'],
+  ['Layout JSON', `layouts/${id}.json`, 'Parts and lights with their place'],
 ].filter(Boolean).flatMap(([text, href, title]) => [' ', el('a', { href, title }, text)]);
 const singular = kind => ({ moment: 'game event', other: 'part' })[kind] ?? kind.replaceAll('_', ' ');
 
@@ -126,20 +126,13 @@ async function showGame(id) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H.toFixed(0)}`, role: 'img', 'aria-label': `Playfield of ${game.machine.name}` });
   const layer = i => (LIGHTS.includes(i.kind) ? 0 : 1);
   const placed = items.filter(i => i.place);
-  const point = ([x, y]) => `${(x * W).toFixed(1)} ${(y * H).toFixed(1)}`;
-  for (const kind of ['ramp', 'wall', 'rubber']) {
-    const lines = (layout.outlines ?? []).filter(o => o.kind === kind);
-    if (lines.length) svg.append(el('path', { class: `outline ${kind}`, d: lines.map(o => `M${o.points.map(point).join('L')}Z`).join('') }));
-  }
   for (const item of [...placed].sort((a, b) => layer(a) - layer(b))) {
     const x = item.place.x * W, y = item.place.y * H;
-    item.r = item.kind === 'bumper' && item.place.radius ? item.place.radius * W : { bumper: 34, trigger: 8, gate: 8, light: 6, flasher: 7 }[item.kind] ?? 14;
+    item.r = { bumper: 34, trigger: 8, gate: 8, light: 6, flasher: 7 }[item.kind] ?? 14;
     const fill = KINDS[item.kind][1] ?? item.color ?? '#a8a29e';
     item.node = item.kind === 'insert'
       ? el('rect', { x: x - 12, y: y - 12, width: 24, height: 24, rx: 6, fill })
-      : item.place.tip && item.kind === 'flipper'
-        ? el('path', { d: `M${x} ${y}L${point(item.place.tip)}`, style: `stroke-width: ${Math.max(16, (item.place.radius ?? 0) * W * 1.7)}` })
-        : el('circle', { cx: x, cy: y, r: item.r, fill });
+      : el('circle', { cx: x, cy: y, r: item.r, fill });
     item.node.classList.add('item', item.kind);
     svg.append(item.node);
   }

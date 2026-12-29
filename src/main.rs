@@ -1,15 +1,12 @@
 mod model;
-mod outline;
 mod script;
 mod table;
 mod vps;
 
 use clap::{Parser, Subcommand};
 use model::{Game, Layout, SCHEMA_VERSION};
-use regex::Regex;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use std::sync::LazyLock;
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -117,11 +114,7 @@ fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
 }
 
 fn save<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
-    // Points of an outline belong on one line.
-    static NUMBERS: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"\[\s+(-?[\d.e-]+),\s+(-?[\d.e-]+)\s+\]").unwrap());
     let text = serde_json::to_string_pretty(value).map_err(|e| e.to_string())? + "\n";
-    let text = NUMBERS.replace_all(&text, "[$1, $2]").into_owned();
     std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
