@@ -179,6 +179,9 @@ pub struct Call {
     /// The author's comment on that line. Not in the file.
     #[serde(skip)]
     pub comment: Option<String>,
+    /// The line itself, after the `If` it belongs to. Not in the file.
+    #[serde(skip)]
+    pub code: String,
 }
 
 /// The fields that vpinball/pinmame-game-defs has for a source.
@@ -250,6 +253,9 @@ pub struct Part {
     /// also mean that the script sets the color while playing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<String>,
+    /// A target that drops when it is hit. Not in the file.
+    #[serde(skip)]
+    pub drops: bool,
 }
 
 #[derive(

@@ -159,8 +159,16 @@ pub fn find_calls(script: &str) -> Vec<Found> {
     let mut found = Vec::new();
     let mut routine = String::new();
     let mut key: Option<String> = None;
+    let mut condition = String::new();
     for line in joined_lines(script) {
         let (code, comment) = split_comment(&line);
+        let whole = format!("{condition}{code}");
+        if !code.trim().is_empty() {
+            condition.clear();
+        }
+        if code.trim_end().to_lowercase().ends_with("then") {
+            condition = format!("{} ", code.trim());
+        }
         let mut code = code.to_string();
         if let Some(c) = ROUTINE.captures(&code) {
             routine = c[1].to_string();
@@ -214,6 +222,7 @@ pub fn find_calls(script: &str) -> Vec<Found> {
                     comment: comment
                         .map(|c| c.trim().to_string())
                         .filter(|c| c.chars().any(char::is_alphabetic)),
+                    code: whole.clone(),
                 },
             });
         }
@@ -236,6 +245,24 @@ pub fn area_names(script: &str) -> Vec<String> {
         .filter_map(|line| AREA.captures(split_comment(line).0))
         .map(|c| c[1].to_lowercase())
         .collect()
+}
+
+/// The lights the script switches one by one, in lower case.
+pub fn single_lights(script: &str) -> HashSet<String> {
+    static LIGHT: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)\b(\w+)\.(?:state|duration)\b|\b(?:SetLightColor|FlashForMs|SetLight)\s*\(?\s*(\w+)")
+            .unwrap()
+    });
+    let lines = joined_lines(script);
+    let mut lights = HashSet::new();
+    for line in &lines {
+        for c in LIGHT.captures_iter(split_comment(line).0) {
+            if let Some(name) = c.get(1).or(c.get(2)) {
+                lights.insert(name.as_str().to_lowercase());
+            }
+        }
+    }
+    lights
 }
 
 /// The names used in each routine, both in lower case.

@@ -56,10 +56,12 @@ the one or two lights the routine switches.
 `layouts/` has one file per game with the parts of the table and their places:
 bumpers, flippers, targets, kickers, spinners, gates, triggers, lights and
 flashers. Lights and flashers have a `color`. A light with `insert` is under an
-insert in the playfield, and has the color of that insert. White can also mean
+insert in the playfield, and has the color of that insert. The general lighting
+and the lights in bumpers are no inserts. White can also mean
 that the script sets the color while playing. `playfield` is
 the size of the playfield. Walls and 3D objects are only listed when they
-send an event, and triggers only when they do something: many tables use
-invisible triggers to mark a position. Shadows are left out. With several versions of a table, the layout is that of the
+send an event or are a target, and triggers only when they do something: many tables use
+invisible triggers to mark a position. Shadows and flashers that only show an
+image, such as the letters of a high score, are left out. With several versions of a table, the layout is that of the
 version read last. The exact rules are in
 [`schema/layout.schema.json`](../schema/layout.schema.json).

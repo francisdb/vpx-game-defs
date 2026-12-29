@@ -1,0 +1,542 @@
+{
+  "schema_version": 2,
+  "game_name": "HighHand_1973",
+  "machine": {
+    "name": "High Hand",
+    "manufacturer": "Gottlieb",
+    "year": 1973,
+    "kind": "physical_pinball",
+    "vps_id": "H_yLZGHB",
+    "ipdb_id": 1173
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "roles": [
+        "flipper.lower.left"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2812,
+          "y": 0.8278
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "roles": [
+        "flipper.lower.right"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6268,
+          "y": 0.8286
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "roles": [
+        "slingshot.left"
+      ],
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2323,
+          "y": 0.6928
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "roles": [
+        "slingshot.right"
+      ],
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6764,
+          "y": 0.6927
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4538,
+          "y": 0.2953
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Diamond 1, 2, 3 or 4 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Diamond1",
+          "x": 0.1855,
+          "y": 0.2018
+        },
+        {
+          "object": "Diamond2",
+          "x": 0.2431,
+          "y": 0.2019
+        },
+        {
+          "object": "Diamond3",
+          "x": 0.2995,
+          "y": 0.2017
+        },
+        {
+          "object": "Diamond4",
+          "x": 0.3554,
+          "y": 0.2015
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Diamond1_Hit"
+        },
+        {
+          "routine": "Diamond2_Hit"
+        },
+        {
+          "routine": "Diamond3_Hit"
+        },
+        {
+          "routine": "Diamond4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Spade 1, 2 or 3 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Spade1",
+          "x": 0.55,
+          "y": 0.2017
+        },
+        {
+          "object": "Spade2",
+          "x": 0.607,
+          "y": 0.2017
+        },
+        {
+          "object": "Spade3",
+          "x": 0.6635,
+          "y": 0.2014
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spade1_Hit"
+        },
+        {
+          "routine": "Spade2_Hit"
+        },
+        {
+          "routine": "Spade3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Club 1, 2, 3 or 4 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Club1",
+          "x": 0.1299,
+          "y": 0.5118
+        },
+        {
+          "object": "Club2",
+          "x": 0.1586,
+          "y": 0.4859
+        },
+        {
+          "object": "Club3",
+          "x": 0.1867,
+          "y": 0.4614
+        },
+        {
+          "object": "Club4",
+          "x": 0.2133,
+          "y": 0.4367
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Club1_Hit"
+        },
+        {
+          "routine": "Club2_Hit"
+        },
+        {
+          "routine": "Club3_Hit"
+        },
+        {
+          "routine": "Club4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Heart 1, 2, 3 or 4 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Heart1",
+          "x": 0.6919,
+          "y": 0.4361
+        },
+        {
+          "object": "Heart2",
+          "x": 0.7194,
+          "y": 0.4607
+        },
+        {
+          "object": "Heart3",
+          "x": 0.748,
+          "y": 0.4871
+        },
+        {
+          "object": "Heart4",
+          "x": 0.7755,
+          "y": 0.5124
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Heart1_Hit"
+        },
+        {
+          "routine": "Heart2_Hit"
+        },
+        {
+          "routine": "Heart3_Hit"
+        },
+        {
+          "routine": "Heart4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset drops",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "ResetDrops"
+        }
+      ]
+    },
+    {
+      "label": "Reset drops 2",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "ResetDrops2"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.4543,
+          "y": 0.3795
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer (second event)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.4543,
+          "y": 0.3795
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer"
+        },
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Start button light: credits available",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "hold",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4735,
+          "y": 0.9756
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 1 unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9384,
+          "y": 0.873
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 10 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 100 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 1000 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "vpx_table",
+      "original_filename": "VR Room High Hand (Gottlieb 1973) 1.0.0.vpx",
+      "revision": "1.0",
+      "attribution": "Loserman76, GNance"
+    }
+  ]
+}

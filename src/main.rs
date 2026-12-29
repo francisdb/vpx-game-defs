@@ -368,7 +368,13 @@ mod tests {
             let layout: Layout =
                 serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
             assert_eq!(layout.game_name, game.game_name);
-            assert!(!layout.parts.is_empty(), "{} has no parts", game.game_name);
+            // A slot machine only shows images.
+            let sends = !game.events.is_empty();
+            assert!(
+                !sends || !layout.parts.is_empty(),
+                "{} has no parts",
+                game.game_name
+            );
             for object in named {
                 assert!(
                     layout.parts.iter().any(|p| p.name == *object),
