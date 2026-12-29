@@ -6,9 +6,13 @@ const KINDS = {
   drop_target: ['Drop targets', '#eab308'], spinner: ['Spinners', '#e879f9'],
   kicker: ['Kickers', '#60a5fa'], plunger: ['Plungers', '#a3a3a3'],
   trigger: ['Triggers', '#86efac'], gate: ['Gates', '#94a3b8'],
-  other: ['Other parts', '#a8a29e'], insert: ['Inserts', null],
+  other: ['Other parts', '#a8a29e'],
+  cabinet: ['In the cabinet', '#d97706'],
+  insert: ['Inserts', null],
   light: ['Other lights', null], flasher: ['Flashers', null],
 };
+/** Devices of the cabinet, which have no place on the playfield. */
+const CABINET = ['knocker', 'chime', 'bell', 'gear', 'shaker'];
 const LIGHTS = ['insert', 'light', 'flasher'];
 const main = document.getElementById('main');
 
@@ -75,6 +79,12 @@ function itemsOf(game, layout) {
       if (item.kind === 'other' && e.kind in KINDS) item.kind = e.kind;
     }
   }
+  for (const e of game.events.filter(e => !e.placements?.length && CABINET.includes(e.kind))) {
+    const kind = e.kind[0].toUpperCase() + e.kind.slice(1);
+    // Scripts also use the gear for other motors, so that name says little.
+    const name = e.kind === 'gear' || e.label.toLowerCase().includes(e.kind) ? e.label : `${kind}: ${e.label}`;
+    items.set(`E${e.binding.device}`, { name, kind: 'cabinet', events: [e] });
+  }
   const order = Object.keys(KINDS);
   return [...items.values()].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)
     || a.name.localeCompare(b.name, 'en', { numeric: true }));
@@ -91,7 +101,8 @@ async function showGame(id) {
   // The map. Lights come first, so that parts are drawn over them.
   const svg = el('svg', { viewBox: `0 0 ${W} ${H.toFixed(0)}`, role: 'img', 'aria-label': `Playfield of ${game.machine.name}` });
   const layer = i => (LIGHTS.includes(i.kind) ? 0 : 1);
-  for (const item of [...items].sort((a, b) => layer(a) - layer(b))) {
+  const placed = items.filter(i => i.place);
+  for (const item of [...placed].sort((a, b) => layer(a) - layer(b))) {
     const x = item.place.x * W, y = item.place.y * H;
     item.r = { bumper: 34, trigger: 8, gate: 8, light: 6, flasher: 7 }[item.kind] ?? 14;
     const fill = KINDS[item.kind][1] ?? item.color ?? '#a8a29e';
@@ -120,6 +131,7 @@ async function showGame(id) {
   const labels = item => [...new Set(item.events.map(e => e.label))];
   /** What happens at a part says more than its name, unless they are the same. */
   const extra = item => {
+    if (!item.place) return null;
     const plain = t => t.toLowerCase().replace(/[^a-z0-9]|hit|unhit|timer/g, '');
     const text = labels(item).filter(l => plain(l) !== plain(item.name)).join(', ');
     return text ? el('span', { class: 'dim' }, ` ${text}`) : null;
@@ -131,7 +143,7 @@ async function showGame(id) {
     const calls = [...new Set(item.events.flatMap(e => e.calls ?? []).map(c => c.key ? `${c.routine} (${c.key})` : c.routine).filter(Boolean))];
     return el('div', { class: 'more' },
       item.color && LIGHTS.includes(item.kind) ? el('p', {}, 'Color ', el('code', {}, item.color)) : null,
-      el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
+      item.place && el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
       calls.length ? el('p', {}, 'In the script: ', el('code', {}, calls.join(', '))) : null,
       ...item.events.map(e => el('p', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`)),
       item.events.length ? el('p', {}, el('a', { href: `${REPO}/edit/main/games/${id}.json` }, 'Improve this on GitHub')) : null);
@@ -170,7 +182,7 @@ async function showGame(id) {
       return el('section', {}, el('h2', {}, KINDS[k][0], el('span', { class: 'dim' }, ` ${group.length}`)), el('ul', {}, ...rows));
     }));
     if (!found.length) list.replaceChildren(el('p', { class: 'dim' }, 'Nothing found.'));
-    for (const item of items) {
+    for (const item of placed) {
       item.node.classList.toggle('off', !kept.has(item));
       item.node.classList.toggle('on', item === selected);
     }
@@ -184,7 +196,7 @@ async function showGame(id) {
     const x = (event.clientX - box.left - (box.width - W * scale) / 2) / scale;
     const y = (event.clientY - box.top - (box.height - H * scale) / 2) / scale;
     let best = null, least = reach / scale;
-    for (const item of items.filter(matches)) {
+    for (const item of placed.filter(matches)) {
       // A small light on a big bumper must stay reachable.
       const distance = Math.hypot(item.place.x * W - x, item.place.y * H - y) - item.r / 2;
       if (distance < least) { least = distance; best = item; }
@@ -213,7 +225,7 @@ async function showGame(id) {
   const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. ${items.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet.`),
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet.`),
     el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {
