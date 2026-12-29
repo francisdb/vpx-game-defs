@@ -1,6 +1,8 @@
 //! Turns a table file into a draft game definition.
 use crate::model::*;
-use crate::script::{Found, State, find_calls, game_name, listed_events, names_per_routine};
+use crate::script::{
+    Found, State, find_calls, game_name, listed_events, names_per_routine, uses_pinmame,
+};
 use regex::Regex;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
@@ -20,6 +22,12 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
     } else {
         data.code.string.clone()
     };
+    if uses_pinmame(&script) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "uses PinMAME, see https://github.com/vpinball/pinmame-game-defs",
+        ));
+    }
     let width = f64::from(data.right - data.left);
     let height = f64::from(data.bottom - data.top);
     let items = vpx.read_gameitems()?;

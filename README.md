@@ -1,8 +1,16 @@
 # vpx-game-defs
 
+**[Browse the games](https://francisdb.github.io/vpx-game-defs/)**
+
 What pinball tables report to [DOF](https://github.com/vpinball/libdof), for
-tables that PinMAME does not run: original tables, old machines without a ROM,
+tables that do **not** use PinMAME: original tables, old machines without a ROM,
 and newer machines with other software.
+
+> **PinMAME-based tables do not belong here.** If a table needs a ROM, its
+> switches, lamps and coils are in
+> [vpinball/pinmame-game-defs](https://github.com/vpinball/pinmame-game-defs).
+> Look them up at [games.visualpinball.org](https://games.visualpinball.org/),
+> and contribute there. `extract` refuses such tables.
 
 A table script only sends numbers, such as `DOF 108, DOFPulse`. The files in
 [`games/`](games) say what each number means and where on the playfield it
@@ -21,9 +29,6 @@ happens:
 
 The format is described in [docs/format.md](docs/format.md). What a cabinet does
 with an event is not part of this project.
-
-For games that PinMAME runs, see
-[pinmame-game-defs](https://github.com/vpinball/pinmame-game-defs).
 
 ## Adding a game
 
@@ -45,6 +50,11 @@ Limits:
 - The table needs a `cGameName`: that is the name DOF looks for.
 - Numbers that are calculated while playing are listed under `unresolved`.
 - Only the numbers, names and positions are kept, never the script itself.
+
+## Website
+
+`site/build.sh` puts the website in `_site/`; `python3 -m http.server -d _site`
+shows it. GitHub publishes it after every change on `main`.
 
 ## License
 

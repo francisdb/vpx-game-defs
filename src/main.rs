@@ -32,6 +32,11 @@ enum Command {
         #[arg(default_value = "games")]
         games: PathBuf,
     },
+    /// Print the list of games for the website.
+    Index {
+        #[arg(default_value = "games")]
+        games: PathBuf,
+    },
     /// Print the JSON schema of a game file, or of a layout.
     Schema {
         #[arg(long)]
@@ -47,6 +52,7 @@ fn main() -> ExitCode {
             layouts,
         } => extract(&tables, &games, &layouts),
         Command::Check { games } => check(&games),
+        Command::Index { games } => index(&games),
         Command::Schema { layout } => {
             print!(
                 "{}",
@@ -172,13 +178,49 @@ fn problems(path: &Path, game: &Game) -> Vec<String> {
     problems
 }
 
-fn check(games: &Path) -> Result<()> {
+fn game_files(games: &Path) -> Result<Vec<PathBuf>> {
     let mut files: Vec<PathBuf> = std::fs::read_dir(games)
         .map_err(|e| format!("{}: {e}", games.display()))?
         .filter_map(|e| Some(e.ok()?.path()))
         .filter(|p| p.extension().is_some_and(|x| x == "json"))
         .collect();
     files.sort();
+    Ok(files)
+}
+
+/// One line of the list of games on the website.
+#[derive(serde::Serialize)]
+struct Entry {
+    id: String,
+    machine: model::Machine,
+    events: usize,
+    checked: usize,
+    placed: usize,
+}
+
+fn index(games: &Path) -> Result<()> {
+    let mut entries = Vec::new();
+    for path in game_files(games)? {
+        let game = load(&path)?;
+        let count = |f: fn(&model::Event) -> bool| game.events.iter().filter(|e| f(e)).count();
+        entries.push(Entry {
+            id: file_name(&game.game_name).replace(".json", ""),
+            events: game.events.len(),
+            checked: count(|e| e.status == model::Status::Checked),
+            placed: count(|e| !e.placements.is_empty()),
+            machine: game.machine,
+        });
+    }
+    entries.sort_by_key(|e| e.machine.name.to_lowercase());
+    println!(
+        "{}",
+        serde_json::to_string(&entries).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+
+fn check(games: &Path) -> Result<()> {
+    let files = game_files(games)?;
     let mut bad = 0;
     for path in &files {
         let problems = load(path).map_or_else(|e| vec![e], |game| problems(path, &game));

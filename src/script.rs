@@ -42,8 +42,18 @@ static LISTED: LazyLock<Regex> = LazyLock::new(|| {
 static KEY: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\b(?:if|case)\b.*?\b(\w*key)\b").unwrap());
 static KEY_ROUTINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)key(?:down|up)$").unwrap());
+/// A call, not one of the definitions that many scripts copy.
+static PINMAME: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"(?i)\bLoadVPM\w*\s*\(?\s*""#).unwrap());
 static GAME_NAME: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"(?i)\bcGameName\s*=\s*"([^"]+)""#).unwrap());
+
+/// Whether the table runs a ROM in PinMAME.
+pub fn uses_pinmame(script: &str) -> bool {
+    script
+        .lines()
+        .any(|line| PINMAME.is_match(split_comment(line).0))
+}
 
 /// The name the table gives to DOF.
 pub fn game_name(script: &str) -> Option<String> {
@@ -439,6 +449,21 @@ mod tests {
         assert!(!listed.contains_key(&141));
         assert!(listed_events("'101 - Left Flipper", &sent).is_empty());
         assert!(listed_events(&script, &HashSet::from([101, 102])).is_empty());
+    }
+
+    #[test]
+    fn pinmame_table_is_recognized() {
+        assert!(uses_pinmame("LoadVPM \"01560000\", \"WPC.VBS\", 3.26"));
+        assert!(!uses_pinmame(
+            "Sub LoadVPM(VPMver, VBSfile, VBSver)\nEnd Sub"
+        ));
+        // FlexDMD has a game name too.
+        assert!(!uses_pinmame(
+            "With FlexDMD\n .GameName = cGameName\nEnd With"
+        ));
+        assert!(!uses_pinmame(
+            "'LoadVPM \"01560000\"\nConst cGameName = \"tna\""
+        ));
     }
 
     #[test]
