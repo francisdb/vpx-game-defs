@@ -60,6 +60,10 @@ insert in the playfield, and has the color of that insert. White can also mean
 that the script sets the color while playing. `aspect` is the width of the
 playfield divided by its length. Walls and 3D objects are only listed when they
 send an event, and triggers only when they do something: many tables use
-invisible triggers to mark a position. Shadows are left out. With several versions of a table, the layout is that of the
+invisible triggers to mark a position. Shadows are left out.
+
+Bumpers, kickers and flippers have a `radius`, in playfield widths, and flippers
+the `tip` they point to at rest. `outlines` has the walls, rubbers and ramps as
+simplified lines, to draw the playfield. With several versions of a table, the layout is that of the
 version read last. The exact rules are in
 [`schema/layout.schema.json`](../schema/layout.schema.json).

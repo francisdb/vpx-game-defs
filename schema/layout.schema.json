@@ -26,6 +26,13 @@
       "items": {
         "$ref": "#/$defs/Part"
       }
+    },
+    "outlines": {
+      "description": "The shapes on the playfield, to draw it.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Outline"
+      }
     }
   },
   "additionalProperties": false,
@@ -54,6 +61,27 @@
         "y": {
           "type": "number",
           "format": "double"
+        },
+        "radius": {
+          "description": "Of a bumper, kicker or flipper, in playfield widths.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "tip": {
+          "description": "`[x, y]` of the end of a flipper at rest.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 2,
+          "maxItems": 2
         },
         "insert": {
           "description": "Whether a light is under an insert in the playfield.",
@@ -98,6 +126,40 @@
           "type": "string",
           "const": "primitive"
         }
+      ]
+    },
+    "Outline": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/OutlineKind"
+        },
+        "points": {
+          "description": "`[x, y]` of its corners. The last one connects to the first.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "points"
+      ]
+    },
+    "OutlineKind": {
+      "type": "string",
+      "enum": [
+        "wall",
+        "rubber",
+        "ramp"
       ]
     }
   }

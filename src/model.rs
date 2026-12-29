@@ -229,6 +229,27 @@ pub struct Layout {
     /// Playfield width divided by its length.
     pub aspect: f64,
     pub parts: Vec<Part>,
+    /// The shapes on the playfield, to draw it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub outlines: Vec<Outline>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Outline {
+    pub kind: OutlineKind,
+    /// `[x, y]` of its corners. The last one connects to the first.
+    pub points: Vec<[f64; 2]>,
+}
+
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum OutlineKind {
+    Wall,
+    Rubber,
+    Ramp,
 }
 
 /// A named part. Places are as in [`Placement`].
@@ -239,6 +260,12 @@ pub struct Part {
     pub kind: PartKind,
     pub x: f64,
     pub y: f64,
+    /// Of a bumper, kicker or flipper, in playfield widths.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f64>,
+    /// `[x, y]` of the end of a flipper at rest.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tip: Option<[f64; 2]>,
     /// Whether a light is under an insert in the playfield.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub insert: bool,

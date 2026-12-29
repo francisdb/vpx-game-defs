@@ -1,5 +1,6 @@
 //! Turns a table file into a draft game definition.
 use crate::model::*;
+use crate::outline::{Field, outline};
 use crate::script::{
     Found, State, area_names, find_calls, game_name, listed_events, names_per_routine, uses_pinmame,
 };
@@ -39,6 +40,13 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         .map(|mut p| {
             p.x = round((p.x - f64::from(data.left)) / width);
             p.y = round((p.y - f64::from(data.top)) / height);
+            p.radius = p.radius.map(|r| round(r / width));
+            p.tip = p.tip.map(|[x, y]| {
+                [
+                    round((x - f64::from(data.left)) / width),
+                    round((y - f64::from(data.top)) / height),
+                ]
+            });
             p
         })
         .filter(|p| (0.0..=1.0).contains(&p.x) && (0.0..=1.0).contains(&p.y))
@@ -68,12 +76,21 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         .map(|c| (c.name, c.items))
         .collect();
     let switches = used_switches(&script, &collections);
+    let field = Field {
+        left: data.left,
+        top: data.top,
+        width: data.right - data.left,
+        height: data.bottom - data.top,
+    };
+    let mut outlines: Vec<_> = items.iter().filter_map(|i| outline(i, &field)).collect();
+    outlines.sort_by_key(|o| o.kind);
     let layout = Layout {
         schema_version: SCHEMA_VERSION,
         game_name: name.clone(),
         file: file.clone(),
         aspect: round(width / height),
         parts: parts_to_draw(parts, &found, &switches),
+        outlines,
     };
     let text = |s: Option<String>| s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
     let game = Game {
@@ -265,6 +282,8 @@ fn part(item: &GameItemEnum) -> Option<Part> {
             kind,
             x: x.into(),
             y: y.into(),
+            radius: None,
+            tip: None,
             insert: false,
             color: None,
         })
@@ -275,11 +294,33 @@ fn part(item: &GameItemEnum) -> Option<Part> {
             ..p
         })
     };
+    let round_part = |part: Option<Part>, radius: f32| {
+        part.map(|p| Part {
+            radius: Some(radius.into()),
+            ..p
+        })
+    };
     match item {
-        GameItemEnum::Bumper(i) => new(&i.name, PartKind::Bumper, i.center.x, i.center.y),
-        GameItemEnum::Flipper(i) => new(&i.name, PartKind::Flipper, i.center.x, i.center.y),
+        GameItemEnum::Bumper(i) => round_part(
+            new(&i.name, PartKind::Bumper, i.center.x, i.center.y),
+            i.radius,
+        ),
+        GameItemEnum::Flipper(i) => {
+            // The angle is clockwise from the back of the playfield.
+            let (sin, cos) = i.start_angle.to_radians().sin_cos();
+            let x = i.center.x + sin * i.flipper_radius_max;
+            let y = i.center.y - cos * i.flipper_radius_max;
+            let part = new(&i.name, PartKind::Flipper, i.center.x, i.center.y);
+            round_part(part, i.base_radius).map(|p| Part {
+                tip: Some([x.into(), y.into()]),
+                ..p
+            })
+        }
         GameItemEnum::Gate(i) => new(&i.name, PartKind::Gate, i.center.x, i.center.y),
-        GameItemEnum::Kicker(i) => new(&i.name, PartKind::Kicker, i.center.x, i.center.y),
+        GameItemEnum::Kicker(i) => round_part(
+            new(&i.name, PartKind::Kicker, i.center.x, i.center.y),
+            i.radius,
+        ),
         GameItemEnum::Plunger(i) => new(&i.name, PartKind::Plunger, i.center.x, i.center.y),
         GameItemEnum::Spinner(i) => new(&i.name, PartKind::Spinner, i.center.x, i.center.y),
         GameItemEnum::HitTarget(i) => new(&i.name, PartKind::Target, i.position.x, i.position.y),
@@ -648,14 +689,18 @@ pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
     for event in new.events {
         match known.events.iter_mut().find(|e| e.binding == event.binding) {
             Some(e) => {
+                // Without a new call there is no new place: people correct them.
+                let known_calls = e.calls.len();
                 for call in event.calls {
                     if !e.calls.contains(&call) {
                         e.calls.push(call);
                     }
                 }
-                for p in event.placements {
-                    if !e.placements.iter().any(|q| q.object == p.object) {
-                        e.placements.push(p);
+                if e.calls.len() > known_calls {
+                    for p in event.placements {
+                        if !e.placements.iter().any(|q| q.object == p.object) {
+                            e.placements.push(p);
+                        }
                     }
                 }
                 if e.author_text.is_none() {
@@ -670,16 +715,19 @@ pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
     }
     known.events.sort_by_key(|e| e.binding.device);
     for e in &mut known.events {
-        e.placements.retain_mut(|placed| {
-            let part = layout.parts.iter().find(|p| p.name == placed.object);
-            if let Some(p) = part {
+        // A part that is only in another version keeps its place there.
+        for placed in &mut e.placements {
+            if let Some(p) = layout.parts.iter().find(|p| p.name == placed.object) {
                 (placed.x, placed.y) = (p.x, p.y);
             }
-            part.is_some()
-        });
+        }
     }
     for u in new.unresolved {
-        if !known.unresolved.contains(&u) {
+        let filled_in = known
+            .events
+            .iter()
+            .any(|e| e.calls.iter().any(|c| c.routine == u.routine));
+        if !filled_in && !known.unresolved.contains(&u) {
             known.unresolved.push(u);
         }
     }
@@ -747,6 +795,8 @@ mod tests {
             kind: PartKind::Bumper,
             x: 0.25,
             y: 0.5,
+            radius: None,
+            tip: None,
             insert: false,
             color: None,
         };
@@ -762,6 +812,8 @@ mod tests {
             kind,
             x: 0.9,
             y: 0.9,
+            radius: None,
+            tip: None,
             insert: false,
             color: None,
         };
@@ -785,6 +837,8 @@ mod tests {
             kind: PartKind::Light,
             x: 0.3,
             y: 0.2,
+            radius: None,
+            tip: None,
             insert: false,
             color: None,
         };
@@ -802,6 +856,8 @@ mod tests {
             kind: PartKind::Light,
             x: 100.0,
             y: 200.0,
+            radius: None,
+            tip: None,
             insert: false,
             color: Some("#000000".into()),
         };
@@ -822,6 +878,8 @@ mod tests {
             kind,
             x: 0.5,
             y: 0.5,
+            radius: None,
+            tip: None,
             insert: false,
             color: None,
         };
@@ -897,12 +955,18 @@ mod tests {
                 kind: PartKind::Target,
                 x: 0.2,
                 y: 0.5,
+                radius: None,
+                tip: None,
                 insert: false,
                 color: None,
             }],
+            outlines: Vec::new(),
         };
         merge(&mut a, b, &layout);
-        assert_eq!(a.events[1].placements, [place("A", 0.2)]);
+        assert_eq!(
+            a.events[1].placements,
+            [place("A", 0.2), place("Gone", 0.1)]
+        );
         assert_eq!(a.events.len(), 2);
         assert_eq!(a.events[0].binding.device, 105);
         assert_eq!(a.events[1].label, "Castle gate");

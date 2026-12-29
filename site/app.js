@@ -10,6 +10,7 @@ const KINDS = {
   cabinet: ['In the cabinet', '#d97706'],
   insert: ['Inserts', null],
   light: ['Other lights', null], flasher: ['Flashers', null],
+  moment: ['Not on the playfield', null],
 };
 /** Devices of the cabinet, which have no place on the playfield. */
 const CABINET = ['knocker', 'chime', 'bell', 'gear', 'shaker'];
@@ -18,7 +19,7 @@ const main = document.getElementById('main');
 
 /** Makes an element. Text is always set as text, never as HTML. */
 function el(tag, attributes = {}, ...children) {
-  const node = ['svg', 'circle', 'rect'].includes(tag)
+  const node = ['svg', 'circle', 'rect', 'path'].includes(tag)
     ? document.createElementNS('http://www.w3.org/2000/svg', tag)
     : document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) {
@@ -39,11 +40,13 @@ const about = m => [
   m.kind === 'original_table' ? 'Original table' : m.manufacturer, m.year,
 ].filter(Boolean).join(', ');
 /** The same game on other websites. */
-const links = m => [
+const links = (m, id) => [
   m.vps_id && ['Spreadsheet', `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(m.vps_id)}`, 'Virtual Pinball Spreadsheet'],
   m.ipdb_id && ['IPDB', `https://www.ipdb.org/machine.cgi?id=${m.ipdb_id}`, 'Internet Pinball Database'],
+  ['Game JSON', `games/${id}.json`, 'Machine, part names and events'],
+  ['Layout JSON', `layouts/${id}.json`, 'Parts, lights and shapes with their place'],
 ].filter(Boolean).flatMap(([text, href, title]) => [' ', el('a', { href, title }, text)]);
-const singular = kind => ({ light: 'light', other: 'part' })[kind] ?? kind.replaceAll('_', ' ');
+const singular = kind => ({ moment: 'game event', other: 'part' })[kind] ?? kind.replaceAll('_', ' ');
 
 async function showGames() {
   const games = await json('index.json');
@@ -80,14 +83,20 @@ function itemsOf(game, layout) {
     if (item) Object.assign(item, { name: p.label, note: p.note, object: p.object }, p.kind && { kind: p.kind });
   }
   for (const e of game.events) {
-    for (const p of e.placements ?? []) {
+    // Parts that only another version of the table has are left out.
+    const here = (e.placements ?? []).filter(p => items.has(p.object));
+    for (const p of here.length ? here : e.placements ?? []) {
       if (!items.has(p.object)) add({ ...p, name: p.object, kind: 'other' });
       const item = items.get(p.object);
       item.events.push(e);
       if (item.kind === 'other' && e.kind in KINDS) item.kind = e.kind;
     }
   }
-  for (const e of game.events.filter(e => !e.placements?.length && CABINET.includes(e.kind))) {
+  for (const e of game.events.filter(e => !e.placements?.length)) {
+    if (!CABINET.includes(e.kind)) {
+      items.set(`E${e.binding.device}`, { name: e.label, kind: 'moment', events: [e], coils: [] });
+      continue;
+    }
     const kind = e.kind[0].toUpperCase() + e.kind.slice(1);
     // Scripts also use the gear for other motors, so that name says little.
     const name = e.kind === 'gear' || e.label.toLowerCase().includes(e.kind) ? e.label : `${kind}: ${e.label}`;
@@ -117,13 +126,20 @@ async function showGame(id) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H.toFixed(0)}`, role: 'img', 'aria-label': `Playfield of ${game.machine.name}` });
   const layer = i => (LIGHTS.includes(i.kind) ? 0 : 1);
   const placed = items.filter(i => i.place);
+  const point = ([x, y]) => `${(x * W).toFixed(1)} ${(y * H).toFixed(1)}`;
+  for (const kind of ['ramp', 'wall', 'rubber']) {
+    const lines = (layout.outlines ?? []).filter(o => o.kind === kind);
+    if (lines.length) svg.append(el('path', { class: `outline ${kind}`, d: lines.map(o => `M${o.points.map(point).join('L')}Z`).join('') }));
+  }
   for (const item of [...placed].sort((a, b) => layer(a) - layer(b))) {
     const x = item.place.x * W, y = item.place.y * H;
-    item.r = { bumper: 34, trigger: 8, gate: 8, light: 6, flasher: 7 }[item.kind] ?? 14;
+    item.r = item.kind === 'bumper' && item.place.radius ? item.place.radius * W : { bumper: 34, trigger: 8, gate: 8, light: 6, flasher: 7 }[item.kind] ?? 14;
     const fill = KINDS[item.kind][1] ?? item.color ?? '#a8a29e';
     item.node = item.kind === 'insert'
       ? el('rect', { x: x - 12, y: y - 12, width: 24, height: 24, rx: 6, fill })
-      : el('circle', { cx: x, cy: y, r: item.r, fill });
+      : item.place.tip && item.kind === 'flipper'
+        ? el('path', { d: `M${x} ${y}L${point(item.place.tip)}`, style: `stroke-width: ${Math.max(16, (item.place.radius ?? 0) * W * 1.7)}` })
+        : el('circle', { cx: x, cy: y, r: item.r, fill });
     item.node.classList.add('item', item.kind);
     svg.append(item.node);
   }
@@ -247,10 +263,13 @@ async function showGame(id) {
     explain(item, e);
   });
 
+  const from = game.sources.find(s => s.file === layout.file) ?? {};
+  const source = `the table file${from.version ? `, version ${from.version}` : ''}${from.author ? ` by ${from.author}` : ''}`;
   const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file${game.documents ? ` and the ${game.documents.map(d => d.title.toLowerCase()).join(' and ')}` : ''}, not checked by a person yet.`, ...links(game.machine)),
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from ${source}${game.documents ? `, the ${game.documents.map(d => d.title.toLowerCase()).join(' and ')}` : ''}, not checked by a person yet.`),
+    el('div', { class: 'links' }, ...links(game.machine, id)),
     el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {
