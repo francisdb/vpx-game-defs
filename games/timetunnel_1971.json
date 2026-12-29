@@ -9,6 +9,170 @@
     "vps_id": "kcXn5YD9",
     "ipdb_id": 2566
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left pop bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right pop bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate4",
+      "label": "Top right arch gate"
+    },
+    {
+      "object": "Gate5",
+      "label": "Top left arch gate"
+    },
+    {
+      "object": "Gate6",
+      "label": "Left side gate"
+    },
+    {
+      "object": "gatebottomright",
+      "label": "Lower right gate"
+    },
+    {
+      "object": "gatetopright",
+      "label": "Upper right gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "kickerLL",
+      "label": "Lower left kicker"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "T100STLZ",
+      "label": "Left start tunnel target post"
+    },
+    {
+      "object": "T100STRz",
+      "label": "Right start tunnel target post"
+    },
+    {
+      "object": "T100z",
+      "label": "Upper left 100 target post"
+    },
+    {
+      "object": "TCenterZ",
+      "label": "Center collect tunnel target post"
+    },
+    {
+      "object": "TEBz",
+      "label": "Extra ball target post"
+    },
+    {
+      "object": "Out1000L",
+      "label": "Left outlane, 1000"
+    },
+    {
+      "object": "Out1000R",
+      "label": "Right outlane, 1000"
+    },
+    {
+      "object": "RO_1000A",
+      "label": "Right lane 1000 rollover, upper"
+    },
+    {
+      "object": "RO_1000B",
+      "label": "Right lane 1000 rollover, middle"
+    },
+    {
+      "object": "RO_1000C",
+      "label": "Right lane 1000 rollover, lower"
+    },
+    {
+      "object": "RO_Collect",
+      "label": "Top collect tunnel rollover"
+    },
+    {
+      "object": "RO_CollectL",
+      "label": "Left collect tunnel rollover"
+    },
+    {
+      "object": "RO_CollectR",
+      "label": "Right collect tunnel rollover"
+    },
+    {
+      "object": "RO_Stop",
+      "label": "Stop tunnel rollover"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "kickerl",
+      "label": "Top left saucer",
+      "kind": "kicker"
+    },
+    {
+      "object": "kickerr",
+      "label": "Top right saucer",
+      "kind": "kicker"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "LEB",
+      "label": "Extra ball lit lamp"
+    },
+    {
+      "object": "LGOa",
+      "label": "Upper gate open lamp"
+    },
+    {
+      "object": "LGOb",
+      "label": "Lower gate open lamp"
+    },
+    {
+      "object": "lSA",
+      "label": "Shoot again lamp"
+    },
+    {
+      "object": "T100",
+      "label": "Upper left 100 target"
+    },
+    {
+      "object": "T100STL",
+      "label": "Left start tunnel target"
+    },
+    {
+      "object": "T100STR",
+      "label": "Right start tunnel target"
+    },
+    {
+      "object": "TCenter",
+      "label": "Center collect tunnel target"
+    },
+    {
+      "object": "TEB",
+      "label": "Extra ball target"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -135,8 +299,8 @@
       ]
     },
     {
-      "label": "Drain timer",
-      "kind": "kicker",
+      "label": "Ball kicked out of drain",
+      "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 105
@@ -156,7 +320,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left pop bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -177,7 +341,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Right pop bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -198,8 +362,8 @@
       ]
     },
     {
-      "label": "T 100 hit",
-      "kind": "moment",
+      "label": "Upper left 100 target hit",
+      "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 111
@@ -219,8 +383,8 @@
       ]
     },
     {
-      "label": "T 100stl hit",
-      "kind": "moment",
+      "label": "Left start tunnel target hit",
+      "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 112
@@ -240,8 +404,8 @@
       ]
     },
     {
-      "label": "T 100str hit",
-      "kind": "moment",
+      "label": "Right start tunnel target hit",
+      "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 113
@@ -261,8 +425,8 @@
       ]
     },
     {
-      "label": "Tcenter hit",
-      "kind": "moment",
+      "label": "Center collect tunnel target hit",
+      "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 114
@@ -282,8 +446,8 @@
       ]
     },
     {
-      "label": "Teb hit",
-      "kind": "moment",
+      "label": "Extra ball target hit",
+      "kind": "target",
       "binding": {
         "group": "dof.event",
         "device": 115
@@ -303,8 +467,8 @@
       ]
     },
     {
-      "label": "Open top gate",
-      "kind": "moment",
+      "label": "Upper right gate opens",
+      "kind": "gate",
       "binding": {
         "group": "dof.event",
         "device": 117
@@ -312,9 +476,9 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "LGOa",
-          "x": 0.7481,
-          "y": 0.2709
+          "object": "gatetopright",
+          "x": 0.765,
+          "y": 0.2644
         }
       ],
       "calls": [
@@ -324,8 +488,8 @@
       ]
     },
     {
-      "label": "Open bottom gate",
-      "kind": "moment",
+      "label": "Lower right gate opens",
+      "kind": "gate",
       "binding": {
         "group": "dof.event",
         "device": 118
@@ -333,9 +497,9 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "LGOb",
-          "x": 0.7555,
-          "y": 0.4589
+          "object": "gatebottomright",
+          "x": 0.7849,
+          "y": 0.454
         }
       ],
       "calls": [
@@ -345,8 +509,8 @@
       ]
     },
     {
-      "label": "Kicker l timer",
-      "kind": "trigger",
+      "label": "Top left saucer kickout",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 119
@@ -366,8 +530,8 @@
       ]
     },
     {
-      "label": "Kickerr timer",
-      "kind": "trigger",
+      "label": "Top right saucer kickout",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 120
@@ -387,7 +551,7 @@
       ]
     },
     {
-      "label": "Kickerll timer",
+      "label": "Lower left kickout",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -408,8 +572,8 @@
       ]
     },
     {
-      "label": "Table 1 exit",
-      "kind": "moment",
+      "label": "Tunnel motor running",
+      "kind": "gear",
       "binding": {
         "group": "dof.event",
         "device": 123
@@ -448,7 +612,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -469,8 +633,8 @@
       ]
     },
     {
-      "label": "Play 10bell",
-      "kind": "moment",
+      "label": "10 point chime",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 141
@@ -483,8 +647,8 @@
       ]
     },
     {
-      "label": "Play 100bell",
-      "kind": "moment",
+      "label": "100 point chime",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 142
@@ -497,8 +661,8 @@
       ]
     },
     {
-      "label": "Play 1000bell",
-      "kind": "moment",
+      "label": "1000 point chime",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 143
@@ -511,7 +675,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Tunnel value 1000: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -528,7 +692,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Tunnel value 2000: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -545,7 +709,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Tunnel value 3000: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -562,7 +726,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Tunnel value 4000: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -579,7 +743,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Tunnel value 5000: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -596,7 +760,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Backglass alternating lamps A: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -613,7 +777,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Backglass alternating lamps B: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -630,7 +794,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Backglass random lamp 1: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -647,7 +811,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Backglass random lamp 2: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -664,7 +828,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Backglass random lamp 3: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -681,7 +845,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Backglass random lamp 4: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

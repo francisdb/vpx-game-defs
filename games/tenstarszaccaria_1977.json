@@ -9,6 +9,133 @@
     "vps_id": "HoTtOBk1",
     "ipdb_id": 3373
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Center bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Pgate001",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker1",
+      "label": "Top saucer",
+      "note": "Hole value, advances bonus and lights bumpers"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target1",
+      "label": "Hole up special target"
+    },
+    {
+      "object": "Target2",
+      "label": "Special and double bonus target"
+    },
+    {
+      "object": "Target3",
+      "label": "ABCD special target"
+    },
+    {
+      "object": "TargetA",
+      "label": "Drop target A",
+      "kind": "drop_target"
+    },
+    {
+      "object": "TargetB",
+      "label": "Drop target B",
+      "kind": "drop_target"
+    },
+    {
+      "object": "TargetC",
+      "label": "Drop target C",
+      "kind": "drop_target"
+    },
+    {
+      "object": "TargetD",
+      "label": "Drop target D",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Trigger0",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "TriggerLeftOutlane",
+      "label": "Left outlane",
+      "note": "50,000 points"
+    },
+    {
+      "object": "TriggerRightInlane",
+      "label": "Right inlane",
+      "note": "5,000 points"
+    },
+    {
+      "object": "TriggerRightOutLane",
+      "label": "Right outlane",
+      "note": "50,000 points"
+    },
+    {
+      "object": "TriggerleftInlane",
+      "label": "Left inlane",
+      "note": "5,000 points"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "LShootAgain",
+      "label": "Shoot again"
+    },
+    {
+      "object": "LSpecialABCD",
+      "label": "ABCD special"
+    },
+    {
+      "object": "LSpecialDouble",
+      "label": "Special and double bonus"
+    },
+    {
+      "object": "LSpecialHoleUp",
+      "label": "Hole up special"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -117,7 +244,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -138,7 +265,7 @@
       ]
     },
     {
-      "label": "Bumper 2 or 3 hit",
+      "label": "Right or center bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -167,7 +294,7 @@
       ]
     },
     {
-      "label": "Trigger left outlane hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -188,7 +315,7 @@
       ]
     },
     {
-      "label": "Trigger left inlane hit",
+      "label": "Left inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -209,7 +336,7 @@
       ]
     },
     {
-      "label": "Trigger right inlane hit",
+      "label": "Right inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -230,7 +357,7 @@
       ]
     },
     {
-      "label": "Trigger right outlane hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -251,7 +378,7 @@
       ]
     },
     {
-      "label": "Target 3 hit",
+      "label": "ABCD special target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -272,7 +399,7 @@
       ]
     },
     {
-      "label": "Target 1 or 2 hit",
+      "label": "Hole up or double bonus target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -301,7 +428,7 @@
       ]
     },
     {
-      "label": "Kicker 1 timer",
+      "label": "Top saucer eject",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -322,7 +449,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Drain",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -343,7 +470,7 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -357,7 +484,7 @@
       ]
     },
     {
-      "label": "Trigger 0 unhit",
+      "label": "Ball leaves shooter lane or special effect",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -414,7 +541,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Knocker: special or extra ball",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

@@ -8,6 +8,141 @@
     "kind": "physical_pinball",
     "vps_id": "VOuFKEuISv"
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate",
+      "label": "Right top gate"
+    },
+    {
+      "object": "Gate1",
+      "label": "Left top gate"
+    },
+    {
+      "object": "GateRollUnder",
+      "label": "Center roll-under gate",
+      "note": "Advances the bonus"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Klsling",
+      "label": "Left sling kicker",
+      "note": "30 points, 300 when lit"
+    },
+    {
+      "object": "Krsling",
+      "label": "Right sling kicker",
+      "note": "30 points, 300 when lit"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "TGbuttonL",
+      "label": "Left rollover button",
+      "note": "Advances the bonus"
+    },
+    {
+      "object": "TGbuttonR",
+      "label": "Right rollover button",
+      "note": "Advances the bonus"
+    },
+    {
+      "object": "TGcaptiveL3",
+      "label": "Left captive ball lane"
+    },
+    {
+      "object": "TGcaptiveR3",
+      "label": "Right captive ball lane"
+    },
+    {
+      "object": "TGoutL",
+      "label": "Left outlane",
+      "note": "Advances the bonus"
+    },
+    {
+      "object": "TGoutR",
+      "label": "Right outlane",
+      "note": "Advances the bonus"
+    },
+    {
+      "object": "TGtopL",
+      "label": "Top left lane",
+      "note": "Advances the bonus, extra advance when lit"
+    },
+    {
+      "object": "TGtopR",
+      "label": "Top right lane",
+      "note": "Advances the bonus, extra advance when lit"
+    },
+    {
+      "object": "ballhome",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "ballrel",
+      "label": "Shooter lane exit"
+    },
+    {
+      "object": "L300WL",
+      "label": "Left kicker: 300 points when lit"
+    },
+    {
+      "object": "L300WLR",
+      "label": "Right kicker: 300 points when lit"
+    },
+    {
+      "object": "LDbonus",
+      "label": "Double bonus"
+    },
+    {
+      "object": "LShootAgain",
+      "label": "Shoot again"
+    },
+    {
+      "object": "LspecialL",
+      "label": "Left special arrow, lower"
+    },
+    {
+      "object": "LspecialL1",
+      "label": "Left special arrow, upper"
+    },
+    {
+      "object": "LspecialR",
+      "label": "Right special arrow, lower"
+    },
+    {
+      "object": "LspecialR1",
+      "label": "Right special arrow, upper"
+    },
+    {
+      "object": "LtopL",
+      "label": "Top left lane: extra advance when lit"
+    },
+    {
+      "object": "LtopR",
+      "label": "Top right lane: extra advance when lit"
+    }
+  ],
   "events": [
     {
       "label": "Left Flipper",
@@ -74,7 +209,7 @@
       ]
     },
     {
-      "label": "Left sling/kicker",
+      "label": "Left sling kicker",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -95,7 +230,7 @@
       ]
     },
     {
-      "label": "Left sling flasher",
+      "label": "Left sling kicker: light effect",
       "kind": "flasher",
       "binding": {
         "group": "dof.event",
@@ -104,7 +239,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Right sling/kicker",
+      "label": "Right sling kicker",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -125,7 +260,7 @@
       ]
     },
     {
-      "label": "Right sling flasher",
+      "label": "Right sling kicker: light effect",
       "kind": "flasher",
       "binding": {
         "group": "dof.event",
@@ -134,7 +269,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Bumper 1",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -155,7 +290,7 @@
       ]
     },
     {
-      "label": "Bumper1 flasher",
+      "label": "Left bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -176,7 +311,7 @@
       ]
     },
     {
-      "label": "Bumper 2",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -197,7 +332,7 @@
       ]
     },
     {
-      "label": "Bumper2 Flasher",
+      "label": "Right bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -218,7 +353,7 @@
       ]
     },
     {
-      "label": "Tgtop l hit",
+      "label": "Top left lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -239,7 +374,7 @@
       ]
     },
     {
-      "label": "Tgtop r hit",
+      "label": "Top right lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -260,7 +395,7 @@
       ]
     },
     {
-      "label": "Tgout l hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -281,7 +416,7 @@
       ]
     },
     {
-      "label": "Tgout r hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -302,7 +437,7 @@
       ]
     },
     {
-      "label": "Drain",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -323,7 +458,7 @@
       ]
     },
     {
-      "label": "Ball Release",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -344,7 +479,7 @@
       ]
     },
     {
-      "label": "Shooter Lane/launch ball",
+      "label": "Ball leaves the shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -365,7 +500,7 @@
       ]
     },
     {
-      "label": "Credit light",
+      "label": "Start button light: credits available",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -402,7 +537,7 @@
       ]
     },
     {
-      "label": "Knocker/kicker Flasher",
+      "label": "Knocker and sling kickers: light effect",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -440,7 +575,7 @@
       ]
     },
     {
-      "label": "Chime 1-10s",
+      "label": "Chime: 10 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -457,7 +592,7 @@
       ]
     },
     {
-      "label": "Chime 2-100s",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -474,7 +609,7 @@
       ]
     },
     {
-      "label": "Chime 3-1000s",
+      "label": "Chime: 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",

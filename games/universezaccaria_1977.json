@@ -9,6 +9,136 @@
     "vps_id": "fwVhh10x",
     "ipdb_id": 2706
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Center bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Ball release gate"
+    },
+    {
+      "object": "Pgate001",
+      "label": "Shooter lane exit gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker1",
+      "label": "Top saucer",
+      "note": "Hole value, advances bonus and lights the bumpers"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target1",
+      "label": "Left center target",
+      "note": "Special when lit (hole up)"
+    },
+    {
+      "object": "Target2",
+      "label": "Center target",
+      "note": "Special and double bonus when lit"
+    },
+    {
+      "object": "Target3",
+      "label": "Right center target",
+      "note": "Special when lit (targets A-B-C-D)"
+    },
+    {
+      "object": "TargetA",
+      "label": "Drop target A",
+      "kind": "drop_target"
+    },
+    {
+      "object": "TargetB",
+      "label": "Drop target B",
+      "kind": "drop_target"
+    },
+    {
+      "object": "TargetC",
+      "label": "Drop target C",
+      "kind": "drop_target"
+    },
+    {
+      "object": "TargetD",
+      "label": "Drop target D",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Trigger0",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "TriggerLeftOutlane",
+      "label": "Left outlane",
+      "note": "5000 points"
+    },
+    {
+      "object": "TriggerRightInlane",
+      "label": "Right inlane",
+      "note": "500 points"
+    },
+    {
+      "object": "TriggerRightOutLane",
+      "label": "Right outlane",
+      "note": "5000 points"
+    },
+    {
+      "object": "TriggerleftInlane",
+      "label": "Left inlane",
+      "note": "500 points"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "LShootAgain",
+      "label": "Same player shoots again"
+    },
+    {
+      "object": "LSpecialABCD",
+      "label": "Right center target: special when lit"
+    },
+    {
+      "object": "LSpecialDouble",
+      "label": "Center target: special and double bonus when lit"
+    },
+    {
+      "object": "LSpecialHoleUp",
+      "label": "Left center target: special when lit"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -117,7 +247,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -138,7 +268,7 @@
       ]
     },
     {
-      "label": "Bumper 2 or 3 hit",
+      "label": "Center and right bumpers",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -251,7 +381,7 @@
       ]
     },
     {
-      "label": "Target 3 hit",
+      "label": "Right center target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -272,7 +402,7 @@
       ]
     },
     {
-      "label": "Target 1 or 2 hit",
+      "label": "Left center or center target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -301,7 +431,7 @@
       ]
     },
     {
-      "label": "Kicker 1 timer",
+      "label": "Top saucer kicks out",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -322,7 +452,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -343,7 +473,7 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -357,7 +487,7 @@
       ]
     },
     {
-      "label": "Trigger 0 unhit",
+      "label": "Ball leaves shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -402,7 +532,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Special awarded",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
