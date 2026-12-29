@@ -64,7 +64,7 @@ cargo run --release -- check
 
 `vps` adds the ID a game has in the
 [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/),
-when name, maker and year have one match:
+and the IPDB number of a real machine, when name, maker and year have one match:
 
 ```sh
 curl -O https://virtualpinballspreadsheet.github.io/vps-db/db/vpsdb.json

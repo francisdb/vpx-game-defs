@@ -35,6 +35,10 @@ pub struct Machine {
     /// [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vps_id: Option<String>,
+    /// The number of a real machine in the
+    /// [Internet Pinball Database](https://www.ipdb.org/).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ipdb_id: Option<u32>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

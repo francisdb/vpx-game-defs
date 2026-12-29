@@ -38,6 +38,11 @@ async function json(path) {
 const about = m => [
   m.kind === 'original_table' ? 'Original table' : m.manufacturer, m.year,
 ].filter(Boolean).join(', ');
+/** The same game on other websites. */
+const links = m => [
+  m.vps_id && ['Spreadsheet', `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(m.vps_id)}`, 'Virtual Pinball Spreadsheet'],
+  m.ipdb_id && ['IPDB', `https://www.ipdb.org/machine.cgi?id=${m.ipdb_id}`, 'Internet Pinball Database'],
+].filter(Boolean).flatMap(([text, href, title]) => [' ', el('a', { href, title }, text)]);
 const singular = kind => ({ light: 'light', other: 'part' })[kind] ?? kind.replaceAll('_', ' ');
 
 async function showGames() {
@@ -230,8 +235,7 @@ async function showGame(id) {
   const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet. `,
-      game.machine.vps_id ? el('a', { href: `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(game.machine.vps_id)}` }, 'Find it in the Virtual Pinball Spreadsheet') : null),
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet.`, ...links(game.machine)),
     el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {

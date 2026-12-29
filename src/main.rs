@@ -33,7 +33,7 @@ enum Command {
         #[arg(default_value = "games")]
         games: PathBuf,
     },
-    /// Add the IDs of the Virtual Pinball Spreadsheet to games without one.
+    /// Add the Virtual Pinball Spreadsheet and IPDB IDs to games without them.
     Vps {
         /// Its database, vpsdb.json.
         database: PathBuf,
@@ -162,16 +162,13 @@ fn link_vps(database: &Path, games: &Path) -> Result<()> {
     let known: Vec<vps::Entry> = load(database)?;
     for path in game_files(games)? {
         let mut game: Game = load(&path)?;
-        if game.machine.vps_id.is_some() {
+        let Some(entry) = vps::find(&game.machine, &known) else {
+            println!("{}: no single match, add vps_id by hand", game.machine.name);
             continue;
-        }
-        match vps::find(&game.machine, &known) {
-            Some(entry) => {
-                println!("{}: {} ({})", game.machine.name, entry.id, entry.name);
-                game.machine.vps_id = Some(entry.id.clone());
-                save(&path, &game)?;
-            }
-            None => println!("{}: no single match, add vps_id by hand", game.machine.name),
+        };
+        if vps::link(&mut game.machine, entry) {
+            println!("{}: {} ({})", game.machine.name, entry.id, entry.name);
+            save(&path, &game)?;
         }
     }
     Ok(())

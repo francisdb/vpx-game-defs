@@ -321,6 +321,7 @@ fn machine(file: &str, folder: &str) -> Machine {
             year: None,
             kind: MachineKind::OriginalTable,
             vps_id: None,
+            ipdb_id: None,
         };
     };
     let maker = c[2].trim().to_string();
@@ -335,6 +336,7 @@ fn machine(file: &str, folder: &str) -> Machine {
             MachineKind::PhysicalPinball
         },
         vps_id: None,
+        ipdb_id: None,
     }
 }
 
