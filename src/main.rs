@@ -3,7 +3,7 @@ mod script;
 mod table;
 
 use clap::{Parser, Subcommand};
-use model::{Game, SCHEMA_VERSION};
+use model::{Game, Layout, SCHEMA_VERSION};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -23,22 +23,39 @@ enum Command {
         /// Folder with the game files.
         #[arg(long, default_value = "games")]
         games: PathBuf,
+        /// Folder with the layouts: all parts of a table, to draw it.
+        #[arg(long, default_value = "layouts")]
+        layouts: PathBuf,
     },
     /// Check all game files.
     Check {
         #[arg(default_value = "games")]
         games: PathBuf,
     },
-    /// Print the JSON schema of a game file.
-    Schema,
+    /// Print the JSON schema of a game file, or of a layout.
+    Schema {
+        #[arg(long)]
+        layout: bool,
+    },
 }
 
 fn main() -> ExitCode {
     let result = match Cli::parse().command {
-        Command::Extract { tables, games } => extract(&tables, &games),
+        Command::Extract {
+            tables,
+            games,
+            layouts,
+        } => extract(&tables, &games, &layouts),
         Command::Check { games } => check(&games),
-        Command::Schema => {
-            print!("{}", schema());
+        Command::Schema { layout } => {
+            print!(
+                "{}",
+                if layout {
+                    schema::<Layout>()
+                } else {
+                    schema::<Game>()
+                }
+            );
             Ok(())
         }
     };
@@ -53,8 +70,8 @@ fn main() -> ExitCode {
 
 type Result<T> = std::result::Result<T, String>;
 
-fn schema() -> String {
-    let schema = schemars::schema_for!(Game);
+fn schema<T: schemars::JsonSchema>() -> String {
+    let schema = schemars::schema_for!(T);
     serde_json::to_string_pretty(&schema).expect("schema is valid JSON") + "\n"
 }
 
@@ -79,12 +96,19 @@ fn load(path: &Path) -> Result<Game> {
     serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-fn extract(tables: &[PathBuf], games: &Path) -> Result<()> {
-    std::fs::create_dir_all(games).map_err(|e| e.to_string())?;
+fn save<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
+    let text = serde_json::to_string_pretty(value).map_err(|e| e.to_string())? + "\n";
+    std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn extract(tables: &[PathBuf], games: &Path, layouts: &Path) -> Result<()> {
+    for folder in [games, layouts] {
+        std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+    }
     let mut failed = 0;
     for path in tables {
-        let game = match table::read(path) {
-            Ok(game) => game,
+        let (game, layout) = match table::read(path) {
+            Ok(read) => read,
             Err(e) => {
                 eprintln!("{}: {e}", path.display());
                 failed += 1;
@@ -100,14 +124,15 @@ fn extract(tables: &[PathBuf], games: &Path) -> Result<()> {
         } else {
             game
         };
-        let text = serde_json::to_string_pretty(&game).map_err(|e| e.to_string())? + "\n";
-        std::fs::write(&target, text).map_err(|e| format!("{}: {e}", target.display()))?;
+        save(&target, &game)?;
+        save(&layouts.join(file_name(&game.game_name)), &layout)?;
         println!(
-            "{}: {sent} events in the table, {} in {}, {} calculated numbers",
+            "{}: {sent} events in the table, {} in {}, {} calculated numbers, {} parts",
             path.file_name().unwrap_or_default().to_string_lossy(),
             game.events.len(),
             target.display(),
             game.unresolved.len(),
+            layout.parts.len(),
         );
     }
     match failed {
@@ -178,7 +203,7 @@ mod tests {
         let file = std::fs::read_to_string("schema/game.schema.json").unwrap();
         assert_eq!(
             file,
-            schema(),
+            schema::<Game>(),
             "run: vpx-game-defs schema > schema/game.schema.json"
         );
     }
@@ -186,6 +211,18 @@ mod tests {
     #[test]
     fn game_files_are_fine() {
         check(Path::new("games")).unwrap();
+    }
+
+    #[test]
+    fn every_game_has_a_layout() {
+        for entry in std::fs::read_dir("games").unwrap() {
+            let game = load(&entry.unwrap().path()).unwrap();
+            let path = Path::new("layouts").join(file_name(&game.game_name));
+            let layout: Layout =
+                serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+            assert_eq!(layout.game_name, game.game_name);
+            assert!(!layout.parts.is_empty(), "{} has no parts", game.game_name);
+        }
     }
 
     #[test]

@@ -1,38 +1,16 @@
 //! Turns a table file into a draft game definition.
 use crate::model::*;
-use crate::script::{Found, State, find_calls, game_name, listed_events};
+use crate::script::{Found, State, find_calls, game_name, listed_events, names_per_routine};
 use regex::Regex;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 use std::path::Path;
 use std::sync::LazyLock;
 use vpin::vpx::gameitem::GameItemEnum;
 
-/// A named part and its place on the playfield.
-#[derive(Debug, Clone, PartialEq)]
-pub struct Part {
-    pub name: String,
-    pub kind: PartKind,
-    pub x: f64,
-    pub y: f64,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum PartKind {
-    Bumper,
-    Flipper,
-    Gate,
-    Kicker,
-    Plunger,
-    Spinner,
-    Target,
-    Trigger,
-    Wall,
-}
-
 /// Reads a table. A script next to it with the same name wins from the one
 /// inside, as in Visual Pinball.
-pub fn read(path: &Path) -> io::Result<Game> {
+pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
     let mut vpx = vpin::vpx::open(path)?;
     let info = vpx.read_tableinfo()?;
     let data = vpx.read_gamedata()?;
@@ -44,10 +22,12 @@ pub fn read(path: &Path) -> io::Result<Game> {
     };
     let width = f64::from(data.right - data.left);
     let height = f64::from(data.bottom - data.top);
-    let parts: Vec<Part> = vpx
-        .read_gameitems()?
+    let items = vpx.read_gameitems()?;
+    let inserts: Vec<(f32, f32, &str)> = items.iter().filter_map(insert).collect();
+    let parts: Vec<Part> = items
         .iter()
         .filter_map(part)
+        .map(|p| under_insert(p, &inserts))
         .map(|mut p| {
             p.x = round((p.x - f64::from(data.left)) / width);
             p.y = round((p.y - f64::from(data.top)) / height);
@@ -72,9 +52,17 @@ pub fn read(path: &Path) -> io::Result<Game> {
     })?;
     let found = find_calls(&script);
     let sent = found.iter().filter_map(|f| f.event.clone().ok()).collect();
-    let (events, unresolved) = build(&found, &listed_events(&script, &sent), &parts);
+    let (mut events, unresolved) = build(&found, &listed_events(&script, &sent), &parts);
+    place_by_light(&mut events, &names_per_routine(&script), &parts);
+    let layout = Layout {
+        schema_version: SCHEMA_VERSION,
+        game_name: name.clone(),
+        file: file.clone(),
+        aspect: round(width / height),
+        parts: parts_to_draw(parts, &found),
+    };
     let text = |s: Option<String>| s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
-    Ok(Game {
+    let game = Game {
         schema_version: SCHEMA_VERSION,
         game_name: name,
         machine: machine(&file, &folder),
@@ -86,11 +74,132 @@ pub fn read(path: &Path) -> io::Result<Game> {
         }],
         events,
         unresolved,
-    })
+    };
+    Ok((game, layout))
+}
+
+/// A routine that sends one event and switches one or two lights or flashers
+/// happens at those lights.
+fn place_by_light(events: &mut [Event], names: &HashMap<String, HashSet<String>>, parts: &[Part]) {
+    let mut sent: HashMap<String, usize> = HashMap::new();
+    for e in events.iter() {
+        let routines: HashSet<String> = e.calls.iter().map(|c| c.routine.to_lowercase()).collect();
+        for r in routines {
+            *sent.entry(r).or_default() += 1;
+        }
+    }
+    // A shaker or knocker is in the cabinet, whatever lights go on with it.
+    let in_cabinet = [
+        EventKind::Knocker,
+        EventKind::Shaker,
+        EventKind::Gear,
+        EventKind::Bell,
+        EventKind::Chime,
+    ];
+    for e in events
+        .iter_mut()
+        .filter(|e| e.placements.is_empty() && !in_cabinet.contains(&e.kind))
+    {
+        let [call] = e.calls.as_slice() else { continue };
+        let routine = call.routine.to_lowercase();
+        let (Some(1), Some(used)) = (sent.get(&routine), names.get(&routine)) else {
+            continue;
+        };
+        let lights: Vec<&Part> = parts
+            .iter()
+            .filter(|p| matches!(p.kind, PartKind::Light | PartKind::Flasher))
+            .filter(|p| used.contains(&p.name.to_lowercase()))
+            .collect();
+        if (1..=2).contains(&lights.len()) {
+            e.placements = lights.into_iter().map(placement).collect();
+        }
+    }
+}
+
+fn placement(p: &Part) -> Placement {
+    Placement {
+        object: p.name.clone(),
+        x: p.x,
+        y: p.y,
+    }
+}
+
+/// Tables have hundreds of walls and 3D objects that are only scenery: those
+/// are left out, unless their routine sends an event.
+fn parts_to_draw(parts: Vec<Part>, found: &[Found]) -> Vec<Part> {
+    let mut parts: Vec<Part> = parts
+        .into_iter()
+        .filter(|p| {
+            !matches!(p.kind, PartKind::Wall | PartKind::Primitive)
+                || found.iter().any(|f| {
+                    f.call
+                        .routine
+                        .rsplit_once('_')
+                        .is_some_and(|(name, _)| name.eq_ignore_ascii_case(&p.name))
+                })
+        })
+        .collect();
+    parts.sort_by(|a, b| (a.kind, &a.name).cmp(&(b.kind, &b.name)));
+    parts
 }
 
 fn round(v: f64) -> f64 {
     (v * 10_000.0).round() / 10_000.0
+}
+
+/// Other tables have a 3D insert, with its color in the name of the material,
+/// such as `InsertPurpleOn`.
+fn insert(item: &GameItemEnum) -> Option<(f32, f32, &'static str)> {
+    let GameItemEnum::Primitive(p) = item else {
+        return None;
+    };
+    Some((p.position.x, p.position.y, insert_color(&p.material)?))
+}
+
+fn insert_color(material: &str) -> Option<&'static str> {
+    const COLORS: [(&str, &str); 11] = [
+        ("lightblue", "#80c0ff"),
+        ("purple", "#a000ff"),
+        ("orange", "#ff8000"),
+        ("yellow", "#ffff00"),
+        ("green", "#00ff00"),
+        ("white", "#ffffff"),
+        ("amber", "#ffbf00"),
+        ("blue", "#0000ff"),
+        ("cyan", "#00ffff"),
+        ("pink", "#ff60c0"),
+        ("red", "#ff0000"),
+    ];
+    let material = material.to_lowercase();
+    if !material.contains("insert") {
+        return None;
+    }
+    COLORS
+        .into_iter()
+        .find(|(name, _)| material.contains(name))
+        .map(|(_, color)| color)
+}
+
+fn under_insert(part: Part, inserts: &[(f32, f32, &str)]) -> Part {
+    /// About a third of a normal insert, in table units.
+    const NEAR: f64 = 18.0;
+    if part.kind != PartKind::Light {
+        return part;
+    }
+    let distance =
+        |(x, y, _): &(f32, f32, &str)| (f64::from(*x) - part.x).hypot(f64::from(*y) - part.y);
+    let nearest = inserts
+        .iter()
+        .filter(|i| distance(i) < NEAR)
+        .min_by(|a, b| distance(a).total_cmp(&distance(b)));
+    match nearest {
+        Some((_, _, color)) => Part {
+            insert: true,
+            color: Some((*color).to_string()),
+            ..part
+        },
+        None => part,
+    }
 }
 
 fn part(item: &GameItemEnum) -> Option<Part> {
@@ -100,6 +209,14 @@ fn part(item: &GameItemEnum) -> Option<Part> {
             kind,
             x: x.into(),
             y: y.into(),
+            insert: false,
+            color: None,
+        })
+    };
+    let lit = |part: Option<Part>, color: &vpin::vpx::color::Color| {
+        part.map(|p| Part {
+            color: Some(format!("#{:02x}{:02x}{:02x}", color.r, color.g, color.b)),
+            ..p
         })
     };
     match item {
@@ -111,6 +228,23 @@ fn part(item: &GameItemEnum) -> Option<Part> {
         GameItemEnum::Spinner(i) => new(&i.name, PartKind::Spinner, i.center.x, i.center.y),
         GameItemEnum::HitTarget(i) => new(&i.name, PartKind::Target, i.position.x, i.position.y),
         GameItemEnum::Trigger(i) => new(&i.name, PartKind::Trigger, i.center.x, i.center.y),
+        GameItemEnum::Light(i) if !i.is_backglass => {
+            // Black here means that only the second color is used.
+            let black = i.color.r == 0 && i.color.g == 0 && i.color.b == 0;
+            let color = if black { &i.color2 } else { &i.color };
+            lit(new(&i.name, PartKind::Light, i.center.x, i.center.y), color).map(|p| Part {
+                // Simple tables light up a piece of the playfield image.
+                insert: !i.image.is_empty(),
+                ..p
+            })
+        }
+        GameItemEnum::Flasher(i) if i.backglass != Some(true) => lit(
+            new(&i.name, PartKind::Flasher, i.pos_x?, i.pos_y?),
+            &i.color,
+        ),
+        GameItemEnum::Primitive(i) if i.hit_event => {
+            new(&i.name, PartKind::Primitive, i.position.x, i.position.y)
+        }
         GameItemEnum::Wall(i) if !i.drag_points.is_empty() => {
             let n = i.drag_points.len() as f32;
             let x = i.drag_points.iter().map(|p| p.x).sum::<f32>() / n;
@@ -178,17 +312,29 @@ fn build(
     (events, unresolved)
 }
 
-fn event(number: u32, found: &[&Found], listed: Option<&String>, parts: &[Part]) -> Event {
+fn event<'a>(number: u32, found: &[&Found], listed: Option<&String>, parts: &'a [Part]) -> Event {
     let mut calls: Vec<Call> = Vec::new();
-    let mut placed: Vec<&Part> = Vec::new();
+    let mut placed: Vec<&'a Part> = Vec::new();
     for f in found {
         if !calls.contains(&f.call) {
             calls.push(f.call.clone());
         }
-        if let Some(p) = part_of(&f.call.routine, parts)
-            && !placed.iter().any(|q| q.name == p.name)
-        {
-            placed.push(p);
+        let mut add = |p: &'a Part| {
+            if !placed.iter().any(|q| q.name == p.name) {
+                placed.push(p);
+            }
+        };
+        match part_of(&f.call.routine, parts) {
+            Some(p) => add(p),
+            None => {
+                let flipper = f.call.key.as_deref().and_then(|k| k.strip_suffix("Key"));
+                f.mentions
+                    .iter()
+                    .map(String::as_str)
+                    .chain(flipper)
+                    .filter_map(|name| parts.iter().find(|p| p.name.eq_ignore_ascii_case(name)))
+                    .for_each(&mut add);
+            }
         }
     }
     let mut kind = kind_of(&calls, &placed);
@@ -211,14 +357,7 @@ fn event(number: u32, found: &[&Found], listed: Option<&String>, parts: &[Part])
             Signal::Pulse
         },
         status: Status::Draft,
-        placements: placed
-            .iter()
-            .map(|p| Placement {
-                object: p.name.clone(),
-                x: p.x,
-                y: p.y,
-            })
-            .collect(),
+        placements: placed.iter().map(|p| placement(p)).collect(),
         calls,
     }
 }
@@ -475,10 +614,72 @@ mod tests {
             kind: PartKind::Bumper,
             x: 0.25,
             y: 0.5,
+            insert: false,
+            color: None,
         };
         let g = game("Sub bumper1_Hit\nDOF 107, 2\nEnd Sub", &[bumper]);
         assert_eq!(g.events[0].kind, EventKind::Bumper);
         assert_eq!(g.events[0].placements[0].x, 0.25);
+    }
+
+    #[test]
+    fn part_named_in_the_call_gives_the_place() {
+        let part = |name: &str, kind| Part {
+            name: name.into(),
+            kind,
+            x: 0.9,
+            y: 0.9,
+            insert: false,
+            color: None,
+        };
+        let parts = [
+            part("BallRelease", PartKind::Kicker),
+            part("LeftFlipper", PartKind::Flipper),
+        ];
+        let g = game(
+            "Sub T_KeyDown(k)\nIf k = LeftFlipperKey Then\nDOF 101, 1\nEnd If\nEnd Sub\nSub NewBall\nPlaySoundAt SoundFXDOF(\"x\", 123, DOFPulse, DOFContactors), BallRelease\nEnd Sub",
+            &parts,
+        );
+        assert_eq!(g.events[0].placements[0].object, "LeftFlipper");
+        assert_eq!(g.events[1].placements[0].object, "BallRelease");
+    }
+
+    #[test]
+    fn light_in_the_routine_gives_the_place() {
+        let script = "Sub Flash1(Enabled)\ncLight1.state = 0\nDOF 115, 2\nEnd Sub";
+        let light = Part {
+            name: "CLight1".into(),
+            kind: PartKind::Light,
+            x: 0.3,
+            y: 0.2,
+            insert: false,
+            color: None,
+        };
+        let mut g = game(script, &[]);
+        place_by_light(&mut g.events, &names_per_routine(script), &[light]);
+        assert_eq!(g.events[0].placements[0].object, "CLight1");
+    }
+
+    #[test]
+    fn insert_gives_the_light_its_color() {
+        assert_eq!(insert_color("InsertRedOffTridarker"), Some("#ff0000"));
+        assert_eq!(insert_color("Rubber White"), None);
+        let light = Part {
+            name: "L1".into(),
+            kind: PartKind::Light,
+            x: 100.0,
+            y: 200.0,
+            insert: false,
+            color: Some("#000000".into()),
+        };
+        let inserts = [(103.0, 201.0, "#a000ff")];
+        let lit = under_insert(light.clone(), &inserts);
+        assert!(lit.insert);
+        assert_eq!(lit.color.as_deref(), Some("#a000ff"));
+        assert_eq!(
+            under_insert(light.clone(), &[(150.0, 200.0, "#ff0000")]),
+            light
+        );
     }
 
     #[test]

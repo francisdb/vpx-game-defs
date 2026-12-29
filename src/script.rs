@@ -18,6 +18,9 @@ pub struct Found {
     pub event: Result<u32, String>,
     pub state: State,
     pub call: Call,
+    /// Other names in the same statement, such as `BallRelease` in
+    /// `PlaySoundAt SoundFXDOF("x", 123, DOFPulse, DOFContactors), BallRelease`.
+    pub mentions: Vec<String>,
 }
 
 static ROUTINE: LazyLock<Regex> = LazyLock::new(|| {
@@ -130,6 +133,7 @@ pub fn find_calls(script: &str) -> Vec<Found> {
         {
             key = Some(c[1].to_string());
         }
+        let statements = split_statements(&code);
         for m in CALL.captures_iter(&code) {
             let args = arguments(&code[m.get(0).unwrap().end()..]);
             let Some((number_at, state)) = positions(&m[1], &args) else {
@@ -155,6 +159,11 @@ pub fn find_calls(script: &str) -> Vec<Found> {
             found.push(Found {
                 event: number.ok_or_else(|| event.to_string()),
                 state: parse_state(state),
+                mentions: statements
+                    .iter()
+                    .find(|(range, _)| range.contains(&m.get(0).unwrap().start()))
+                    .map(|(_, names)| names.clone())
+                    .unwrap_or_default(),
                 call: Call {
                     routine: routine.clone(),
                     key: key.clone(),
@@ -174,6 +183,54 @@ pub fn find_calls(script: &str) -> Vec<Found> {
         }
     }
     found
+}
+
+/// The names used in each routine, both in lower case.
+pub fn names_per_routine(script: &str) -> HashMap<String, HashSet<String>> {
+    let mut names: HashMap<String, HashSet<String>> = HashMap::new();
+    let mut routine = String::new();
+    for line in script.lines() {
+        let code = split_comment(line).0;
+        if let Some(c) = ROUTINE.captures(code) {
+            routine = c[1].to_lowercase();
+        }
+        for (_, used) in split_statements(code) {
+            names
+                .entry(routine.clone())
+                .or_default()
+                .extend(used.iter().map(|n| n.to_lowercase()));
+        }
+        if END.is_match(code) {
+            routine.clear();
+        }
+    }
+    names
+}
+
+/// The statements of a line, with the names used in each. Names inside text
+/// do not count.
+fn split_statements(code: &str) -> Vec<(std::ops::Range<usize>, Vec<String>)> {
+    let mut statements = Vec::new();
+    let (mut start, mut in_string) = (0, false);
+    let mut names: Vec<String> = Vec::new();
+    let mut name = String::new();
+    for (i, c) in code.char_indices().chain([(code.len(), ':')]) {
+        if c == '"' {
+            in_string = !in_string;
+        }
+        if !in_string && (c.is_alphanumeric() || c == '_') {
+            name.push(c);
+            continue;
+        }
+        if !name.is_empty() {
+            names.push(std::mem::take(&mut name));
+        }
+        if i == code.len() || (c == ':' && !in_string) {
+            statements.push((start..i, std::mem::take(&mut names)));
+            start = i + 1;
+        }
+    }
+    statements
 }
 
 fn joined_lines(script: &str) -> Vec<String> {
@@ -342,6 +399,17 @@ mod tests {
         );
         assert_eq!(found[0].event, Ok(101));
         assert_eq!(found[0].state, State::On);
+    }
+
+    #[test]
+    fn part_in_the_same_statement() {
+        let found = find_calls(
+            "Sub A\nPlaySoundAt SoundFXDOF(\"Drain\", 123, DOFPulse, DOFContactors), BallRelease : Kicker1.Kick 1, 2\nEnd Sub",
+        );
+        let has = |n: &str| found[0].mentions.iter().any(|m| m == n);
+        assert!(has("BallRelease"));
+        assert!(!has("Drain"));
+        assert!(!has("Kicker1"));
     }
 
     #[test]

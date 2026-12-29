@@ -43,3 +43,19 @@ does no harm.
 
 `x` goes from 0 (left) to 1 (right), `y` from 0 (back) to 1 (front), as in
 pinmame-game-defs.
+
+A place comes from the first of these that is known: the part the routine
+belongs to (`Bumper1_Hit`), a part named in the call, the flipper of the key, or
+the one or two lights the routine switches.
+
+## Layouts
+
+`layouts/` has one file per game with the parts of the table and their places:
+bumpers, flippers, targets, kickers, spinners, gates, triggers, lights and
+flashers. Lights and flashers have a `color`. A light with `insert` is under an
+insert in the playfield, and has the color of that insert. White can also mean
+that the script sets the color while playing. `aspect` is the width of the
+playfield divided by its length. Walls and 3D objects are only listed when they
+send an event. With several versions of a table, the layout is that of the
+version read last. The exact rules are in
+[`schema/layout.schema.json`](../schema/layout.schema.json).

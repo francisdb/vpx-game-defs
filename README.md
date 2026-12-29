@@ -33,7 +33,8 @@ cargo run --release -- check
 ```
 
 `extract` reads the script and the positions of the parts, and writes a draft to
-`games/`. Run it on another version of the same table to add what is new:
+`games/`. All parts, lights included, go to `layouts/`, so that a program can
+draw the table. Run it on another version of the same table to add what is new:
 labels that are already there stay as they are.
 
 Then improve the labels by hand, and set `status` to `checked` for the events

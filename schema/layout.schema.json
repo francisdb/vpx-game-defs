@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Layout",
+  "description": "All parts of a table with their place, to draw it: `layouts/*.json`.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "game_name": {
+      "type": "string"
+    },
+    "file": {
+      "description": "The table file it was read from.",
+      "type": "string"
+    },
+    "aspect": {
+      "description": "Playfield width divided by its length.",
+      "type": "number",
+      "format": "double"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Part"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "game_name",
+    "file",
+    "aspect",
+    "parts"
+  ],
+  "$defs": {
+    "Part": {
+      "description": "A named part. Places are as in [`Placement`].",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/PartKind"
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        },
+        "insert": {
+          "description": "Whether a light is under an insert in the playfield.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "Color of a light, or of the insert above it, as `#rrggbb`. White can\nalso mean that the script sets the color while playing.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "x",
+        "y"
+      ]
+    },
+    "PartKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "bumper",
+            "flipper",
+            "gate",
+            "kicker",
+            "plunger",
+            "spinner",
+            "target",
+            "trigger",
+            "wall",
+            "light",
+            "flasher"
+          ]
+        },
+        {
+          "description": "A 3D object the ball can hit.",
+          "type": "string",
+          "const": "primitive"
+        }
+      ]
+    }
+  }
+}

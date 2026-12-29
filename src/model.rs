@@ -162,3 +162,53 @@ pub struct Source {
     /// How many different events this file sends.
     pub events: usize,
 }
+
+/// All parts of a table with their place, to draw it: `layouts/*.json`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Layout {
+    pub schema_version: u32,
+    pub game_name: String,
+    /// The table file it was read from.
+    pub file: String,
+    /// Playfield width divided by its length.
+    pub aspect: f64,
+    pub parts: Vec<Part>,
+}
+
+/// A named part. Places are as in [`Placement`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Part {
+    pub name: String,
+    pub kind: PartKind,
+    pub x: f64,
+    pub y: f64,
+    /// Whether a light is under an insert in the playfield.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub insert: bool,
+    /// Color of a light, or of the insert above it, as `#rrggbb`. White can
+    /// also mean that the script sets the color while playing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+}
+
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum PartKind {
+    Bumper,
+    Flipper,
+    Gate,
+    Kicker,
+    Plunger,
+    Spinner,
+    Target,
+    Trigger,
+    Wall,
+    Light,
+    Flasher,
+    /// A 3D object the ball can hit.
+    Primitive,
+}
