@@ -158,7 +158,7 @@ async function showGame(id) {
     const calls = [...new Set(item.events.flatMap(e => e.calls ?? []).map(c => c.key ? `${c.routine} (${c.key})` : c.routine).filter(Boolean))];
     return el('div', { class: 'more' },
       item.note ? el('p', {}, item.note) : null,
-      ...item.coils.filter(c => c.part_number).map(c => el('p', {}, `Coil: ${c.label}, `, el('code', {}, c.part_number))),
+      ...item.coils.map(c => el('p', {}, `Coil: ${c.label}`, c.part_number ? ', ' : '', c.part_number ? el('code', {}, c.part_number) : '')),
       item.object ? el('p', {}, 'Name in the table: ', el('code', {}, item.object)) : null,
       item.color && LIGHTS.includes(item.kind) ? el('p', {}, 'Color ', el('code', {}, item.color)) : null,
       item.place && el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
