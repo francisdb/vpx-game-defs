@@ -565,9 +565,41 @@ fn label_of(calls: &[Call], kind: EventKind) -> String {
             comment.clone()
         }
         (_, Some(key)) => words(key),
-        _ => words(&call.routine),
+        _ => hit_parts(calls).unwrap_or_else(|| words(&call.routine)),
     };
     capital(&text)
+}
+
+/// Parts that send the same event are all in its label: "target 007 or 008
+/// hit". `None` when it is only one part.
+fn hit_parts(calls: &[Call]) -> Option<String> {
+    let mut names: Vec<String> = Vec::new();
+    for call in calls {
+        if let Some((name, "hit")) = call.routine.to_lowercase().rsplit_once('_') {
+            // The case of the script shows where the words start.
+            let name = words(&call.routine[..name.len()]);
+            if !names.contains(&name) {
+                names.push(name);
+            }
+        }
+    }
+    if names.len() > 4 {
+        return Some(format!(
+            "{} or {} other parts hit",
+            names[0],
+            names.len() - 1
+        ));
+    }
+    // "target 007 or target 008" needs the word only once.
+    let word = |name: &str| name.rsplit_once(' ').map(|(word, _)| word.to_string());
+    let first = word(&names.first()?.clone());
+    if first.is_some() && names.iter().all(|n| word(n) == first) {
+        for name in names.iter_mut().skip(1) {
+            *name = name.rsplit_once(' ').map_or("", |(_, n)| n).to_string();
+        }
+    }
+    let last = names.pop()?;
+    (!names.is_empty()).then(|| format!("{} or {last} hit", names.join(", ")))
 }
 
 /// `CaptiveTrigger_hit` becomes "captive trigger hit".
@@ -782,6 +814,24 @@ mod tests {
             &[],
         );
         assert_eq!(g.events[0].kind, EventKind::Chime);
+    }
+
+    #[test]
+    fn shared_event_names_all_its_parts() {
+        let label = |parts: &[&str]| {
+            let script: String = parts
+                .iter()
+                .map(|p| format!("Sub {p}_Hit\nDOF 111, DOFPulse\nEnd Sub\n"))
+                .collect();
+            game(&script, &[]).events[0].label.clone()
+        };
+        assert_eq!(label(&["Target007"]), "Target 007 hit");
+        assert_eq!(label(&["Target007", "Target008"]), "Target 007 or 008 hit");
+        assert_eq!(label(&["sw1", "sw2", "Lock"]), "Sw 1, sw 2 or lock hit");
+        assert_eq!(
+            label(&["sw1", "sw2", "sw3", "sw4", "sw5"]),
+            "Sw 1 or 4 other parts hit"
+        );
     }
 
     #[test]
