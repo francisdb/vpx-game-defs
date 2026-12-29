@@ -1,6 +1,7 @@
 mod model;
 mod script;
 mod table;
+mod vps;
 
 use clap::{Parser, Subcommand};
 use model::{Game, Layout, SCHEMA_VERSION};
@@ -32,6 +33,13 @@ enum Command {
         #[arg(default_value = "games")]
         games: PathBuf,
     },
+    /// Add the IDs of the Virtual Pinball Spreadsheet to games without one.
+    Vps {
+        /// Its database, vpsdb.json.
+        database: PathBuf,
+        #[arg(long, default_value = "games")]
+        games: PathBuf,
+    },
     /// Print the list of games for the website.
     Index {
         #[arg(long, default_value = "games")]
@@ -54,6 +62,7 @@ fn main() -> ExitCode {
             layouts,
         } => extract(&tables, &games, &layouts),
         Command::Check { games } => check(&games),
+        Command::Vps { database, games } => link_vps(&database, &games),
         Command::Index { games, layouts } => index(&games, &layouts),
         Command::Schema { layout } => {
             print!(
@@ -147,6 +156,25 @@ fn extract(tables: &[PathBuf], games: &Path, layouts: &Path) -> Result<()> {
         0 => Ok(()),
         n => Err(format!("{n} of {} tables could not be read", tables.len())),
     }
+}
+
+fn link_vps(database: &Path, games: &Path) -> Result<()> {
+    let known: Vec<vps::Entry> = load(database)?;
+    for path in game_files(games)? {
+        let mut game: Game = load(&path)?;
+        if game.machine.vps_id.is_some() {
+            continue;
+        }
+        match vps::find(&game.machine, &known) {
+            Some(entry) => {
+                println!("{}: {} ({})", game.machine.name, entry.id, entry.name);
+                game.machine.vps_id = Some(entry.id.clone());
+                save(&path, &game)?;
+            }
+            None => println!("{}: no single match, add vps_id by hand", game.machine.name),
+        }
+    }
+    Ok(())
 }
 
 fn problems(path: &Path, game: &Game) -> Vec<String> {

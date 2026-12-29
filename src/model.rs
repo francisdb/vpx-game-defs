@@ -31,6 +31,10 @@ pub struct Machine {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub year: Option<u16>,
     pub kind: MachineKind,
+    /// The ID of the game in the
+    /// [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vps_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

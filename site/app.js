@@ -230,7 +230,8 @@ async function showGame(id) {
   const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet.`),
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet. `,
+      game.machine.vps_id ? el('a', { href: `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(game.machine.vps_id)}` }, 'Find it in the Virtual Pinball Spreadsheet') : null),
     el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {

@@ -62,6 +62,15 @@ cargo run --release -- extract "Fast Draw (Gottlieb 1975).vpx"
 cargo run --release -- check
 ```
 
+`vps` adds the ID a game has in the
+[Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/),
+when name, maker and year have one match:
+
+```sh
+curl -O https://virtualpinballspreadsheet.github.io/vps-db/db/vpsdb.json
+cargo run --release -- vps vpsdb.json
+```
+
 `extract` reads the script and the positions of the parts, and writes a draft to
 `games/`. All parts, lights included, go to `layouts/`, so that a program can
 draw the table. Run it on another version of the same table to add what is new:

@@ -8,7 +8,7 @@ lower case: `bloodmach.json`. The exact rules are in
 |---|---|
 | `schema_version` | version of this format |
 | `game_name` | `cGameName` in the script: the name DOF looks for |
-| `machine` | name, maker, year, and `kind`: `original_table` or `physical_pinball` |
+| `machine` | name, maker, year, and `kind`: `original_table` or `physical_pinball`. `vps_id` is its ID in the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) |
 | `events` | everything the table sends, ordered by number |
 | `unresolved` | calls with a number that is calculated while playing |
 | `sources` | the table files it was read from |

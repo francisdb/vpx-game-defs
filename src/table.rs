@@ -320,6 +320,7 @@ fn machine(file: &str, folder: &str) -> Machine {
             manufacturer: None,
             year: None,
             kind: MachineKind::OriginalTable,
+            vps_id: None,
         };
     };
     let maker = c[2].trim().to_string();
@@ -333,6 +334,7 @@ fn machine(file: &str, folder: &str) -> Machine {
         } else {
             MachineKind::PhysicalPinball
         },
+        vps_id: None,
     }
 }
 
