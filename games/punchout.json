@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "punchout",
   "machine": {
     "name": "Punchout",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -26,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -38,8 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -49,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -61,8 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -72,9 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -85,8 +87,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -96,9 +100,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -110,8 +112,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper001",
@@ -121,8 +121,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_hit"
         }
       ]
     },
@@ -134,8 +133,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoPlunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -157,8 +154,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RightScoop",
       "calls": [
         {
           "routine": "rightscoopkickout"
@@ -173,8 +168,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "LeftScoop",
       "calls": [
         {
           "routine": "leftscoopkickout"
@@ -189,8 +182,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Resetdrop Left",
       "placements": [
         {
           "object": "Target009",
@@ -200,8 +191,7 @@
       ],
       "calls": [
         {
-          "routine": "resettLeft",
-          "effect": "DOFDropTargets"
+          "routine": "resettLeft"
         }
       ]
     },
@@ -213,8 +203,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Resetdrop Right",
       "placements": [
         {
           "object": "Target014",
@@ -229,12 +217,10 @@
       ],
       "calls": [
         {
-          "routine": "resettRight",
-          "effect": "DOFDropTargets"
+          "routine": "resettRight"
         },
         {
-          "routine": "resettargets",
-          "effect": "DOFDropTargets"
+          "routine": "resettargets"
         }
       ]
     },
@@ -246,8 +232,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TopScoop",
       "calls": [
         {
           "routine": "topscoopkickout"
@@ -262,8 +246,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Youreupagain",
       "calls": [
         {
           "routine": "stopbonusNOW1"
@@ -284,8 +266,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner001",
       "placements": [
         {
           "object": "Spinner001",
@@ -307,8 +287,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner002",
       "placements": [
         {
           "object": "Spinner002",
@@ -330,7 +308,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -347,13 +324,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -365,8 +342,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BallRelease",
@@ -376,8 +351,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -389,7 +363,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -412,7 +385,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -430,7 +402,6 @@
         "device": 130
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftScoop",
@@ -486,21 +457,19 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Punchout.vpx",
-      "version": "1.0",
-      "author": "Remdwaas1986/Joe picasso",
-      "events": 21
+      "kind": "vpx_table",
+      "original_filename": "Punchout.vpx",
+      "revision": "1.0",
+      "attribution": "Remdwaas1986/Joe picasso"
     }
   ]
 }

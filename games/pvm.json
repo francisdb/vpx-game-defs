@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "PVM",
   "machine": {
     "name": "Putin Vodka Mania",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -86,9 +87,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -110,8 +112,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper001",
@@ -133,8 +133,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper002",
@@ -156,12 +154,9 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker001",
       "calls": [
         {
-          "routine": "kickout001",
-          "effect": "DOFContactors"
+          "routine": "kickout001"
         }
       ]
     },
@@ -173,12 +168,9 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker002",
       "calls": [
         {
-          "routine": "kickout002",
-          "effect": "DOFContactors"
+          "routine": "kickout002"
         }
       ]
     },
@@ -190,12 +182,9 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker004",
       "calls": [
         {
-          "routine": "kickout004",
-          "effect": "DOFContactors"
+          "routine": "kickout004"
         }
       ]
     },
@@ -206,9 +195,10 @@
         "group": "dof.event",
         "device": 116
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bear = Shaker,Beacon,Strobe",
       "calls": [
         {
           "routine": "kickout001"
@@ -226,16 +216,12 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker007",
       "calls": [
         {
-          "routine": "kickout007",
-          "effect": "DOFContactors"
+          "routine": "kickout007"
         },
         {
-          "routine": "kickout0072",
-          "effect": "DOFContactors"
+          "routine": "kickout0072"
         }
       ]
     },
@@ -247,8 +233,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop_reset",
       "placements": [
         {
           "object": "Trigger002",
@@ -258,8 +242,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger002_hit",
-          "effect": "DOFContactors"
+          "routine": "Trigger002_hit"
         }
       ]
     },
@@ -271,7 +254,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -298,12 +280,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -315,8 +298,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BallRelease",
@@ -326,8 +307,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -339,7 +319,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -362,7 +341,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -380,20 +358,18 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "PVM.vpx",
-      "version": "1.1",
-      "events": 18
+      "kind": "vpx_table",
+      "original_filename": "PVM.vpx",
+      "revision": "1.1"
     }
   ]
 }

@@ -118,7 +118,7 @@ async function showGame(id) {
   if (!/^[\p{L}\p{N}._-]+$/u.test(id)) throw new Error('Unknown table');
   const [game, layout] = await Promise.all([json(`games/${id}.json`), json(`layouts/${id}.json`)]);
   document.title = `${game.machine.name} - VPX game definitions`;
-  const W = 1000, H = W / layout.aspect;
+  const W = 1000, H = W * layout.playfield.height / layout.playfield.width;
   const items = itemsOf(game, layout);
   let selected = null;
 
@@ -167,7 +167,7 @@ async function showGame(id) {
     const calls = [...new Set(item.events.flatMap(e => e.calls ?? []).map(c => c.key ? `${c.routine} (${c.key})` : c.routine).filter(Boolean))];
     return el('div', { class: 'more' },
       item.note ? el('p', {}, item.note) : null,
-      ...item.coils.map(c => el('p', {}, `Coil: ${c.label}`, c.part_number ? ', ' : '', c.part_number ? el('code', {}, c.part_number) : '')),
+      ...item.coils.map(c => el('p', {}, `Coil: ${c.label}`, c.physical ? ', ' : '', c.physical ? el('code', {}, c.physical.part_number) : '')),
       item.object ? el('p', {}, 'Name in the table: ', el('code', {}, item.object)) : null,
       item.color && LIGHTS.includes(item.kind) ? el('p', {}, 'Color ', el('code', {}, item.color)) : null,
       item.place && el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
@@ -256,12 +256,13 @@ async function showGame(id) {
     explain(item, e);
   });
 
-  const from = game.sources.find(s => s.file === layout.file) ?? {};
-  const source = `the table file${from.version ? `, version ${from.version}` : ''}${from.author ? ` by ${from.author}` : ''}`;
+  const from = game.sources.find(s => s.original_filename === layout.file) ?? {};
+  const source = `the table file${from.revision ? `, version ${from.revision}` : ''}${from.attribution ? ` by ${from.attribution}` : ''}`;
+  const manuals = game.sources.filter(s => s.kind === 'manual').map(s => `${s.attribution ?? ''} ${s.locator}`.trim());
   const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from ${source}${game.documents ? `, the ${game.documents.map(d => d.title.toLowerCase()).join(' and ')}` : ''}, not checked by a person yet.`),
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from ${source}${manuals.length ? ` and ${manuals.join(', ')}` : ''}, not checked by a person yet.`),
     el('div', { class: 'links' }, ...links(game.machine, id)),
     el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));

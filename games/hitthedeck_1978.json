@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "HitTheDeck_1978",
   "machine": {
     "name": "Hit The Deck",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -44,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -71,8 +75,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -93,8 +99,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -116,7 +124,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -154,7 +161,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -176,7 +182,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -191,7 +196,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -213,7 +217,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -235,7 +238,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -260,7 +262,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -274,12 +275,13 @@
         "group": "dof.event",
         "device": 153
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -290,12 +292,13 @@
         "group": "dof.event",
         "device": 154
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -306,26 +309,27 @@
         "group": "dof.event",
         "device": 155
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Hit The Deck (Gottlieb 1978).vpx",
-      "version": "1.0",
-      "events": 14
+      "kind": "vpx_table",
+      "original_filename": "Hit The Deck (Gottlieb 1978).vpx",
+      "revision": "1.0"
     },
     {
-      "file": "Hit The Deck (Gottlieb 1978) (VR Room) 1.0.0.vpx",
-      "version": "1.0",
-      "events": 14
+      "kind": "vpx_table",
+      "original_filename": "Hit The Deck (Gottlieb 1978) (VR Room) 1.0.0.vpx",
+      "revision": "1.0"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "SittinPretty",
   "machine": {
     "name": "Sittin' Pretty",
@@ -17,8 +17,11 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshot",
@@ -33,12 +36,10 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         },
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -49,22 +50,23 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Sittin' Pretty (Gottlieb 1958) (MaX, Robair, Furio) 1.0.vpx",
-      "version": "1.0",
-      "author": "MaX",
-      "events": 2
+      "kind": "vpx_table",
+      "original_filename": "Sittin' Pretty (Gottlieb 1958) (MaX, Robair, Furio) 1.0.vpx",
+      "revision": "1.0",
+      "attribution": "MaX"
     }
   ]
 }

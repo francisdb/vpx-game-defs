@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "voodoo",
   "machine": {
     "name": "VooDoo's Carnival pinball",
@@ -15,9 +15,11 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left",
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -56,9 +58,11 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.left",
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -97,9 +101,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Leftslingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -120,9 +125,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rightslingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -147,8 +153,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper left",
       "placements": [
         {
           "object": "Bumper1",
@@ -170,8 +174,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper center",
       "placements": [
         {
           "object": "Bumper2",
@@ -193,8 +195,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper right",
       "placements": [
         {
           "object": "Bumper1",
@@ -214,19 +214,13 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
           "routine": "Bumper3_Hit"
-        },
-        {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -238,8 +232,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Voodoo1 target hit",
       "placements": [
         {
           "object": "voodoo1",
@@ -261,8 +253,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "FREAKS/HOODOO targets hit",
       "placements": [
         {
           "object": "ts",
@@ -372,8 +362,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Voodoo2 target hit",
       "placements": [
         {
           "object": "voodoo2",
@@ -395,8 +383,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kickback",
       "placements": [
         {
           "object": "kickback",
@@ -421,8 +407,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kicker1",
       "placements": [
         {
           "object": "mysterykick",
@@ -451,9 +435,7 @@
         "group": "dof.event",
         "device": 113
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "kickerlock"
+      "signal": "pulse"
     },
     {
       "label": "Kickerflash",
@@ -463,8 +445,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kickerflash",
       "calls": [
         {
           "routine": "kickerflash"
@@ -482,8 +462,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "leftflasher",
       "placements": [
         {
           "object": "light117",
@@ -510,7 +488,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -535,8 +512,6 @@
         "device": 122
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start game button ready",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -558,8 +533,6 @@
         "device": 124
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in plunger lane",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -584,8 +557,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball not saved)",
       "placements": [
         {
           "object": "Drainswitch",
@@ -607,8 +578,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball saved)",
       "placements": [
         {
           "object": "Drainswitch",
@@ -629,12 +598,13 @@
         "group": "dof.event",
         "device": 136
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -646,8 +616,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "fhousekicker hit",
       "placements": [
         {
           "object": "FhouseKicker",
@@ -669,8 +637,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball is locked",
       "calls": [
         {
           "routine": "ballislocked"
@@ -685,8 +651,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "highstriker short",
       "placements": [
         {
           "object": "funhousedoor",
@@ -716,8 +680,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "highstriker long",
       "placements": [
         {
           "object": "highstriker",
@@ -738,9 +700,7 @@
         "group": "dof.event",
         "device": 146
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "red undercab"
+      "signal": "pulse"
     },
     {
       "label": "Orange undercab",
@@ -750,8 +710,6 @@
         "device": 147
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "orange undercab",
       "calls": [
         {
           "routine": "GiOn"
@@ -768,9 +726,7 @@
         "group": "dof.event",
         "device": 148
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "green undercab"
+      "signal": "pulse"
     },
     {
       "label": "Blue undercab",
@@ -779,9 +735,7 @@
         "group": "dof.event",
         "device": 149
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "blue undercab"
+      "signal": "pulse"
     },
     {
       "label": "Purple undercab",
@@ -790,16 +744,14 @@
         "group": "dof.event",
         "device": 150
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "purple undercab"
+      "signal": "pulse"
     }
   ],
   "sources": [
     {
-      "file": "VoodoosCarnivalPinball.vpx",
-      "version": "1",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "VoodoosCarnivalPinball.vpx",
+      "revision": "1"
     }
   ]
 }

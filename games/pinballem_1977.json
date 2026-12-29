@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "PinballEM_1977",
   "machine": {
     "name": "Pinball EM",
@@ -18,7 +18,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -34,11 +33,9 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddSpecial",
-          "effect": "DOFContactors"
+          "routine": "AddSpecial"
         }
       ]
     },
@@ -50,7 +47,6 @@
         "device": 231
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -65,7 +61,6 @@
         "device": 232
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -86,12 +81,13 @@
         "group": "dof.event",
         "device": 234
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -102,12 +98,13 @@
         "group": "dof.event",
         "device": 235
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -118,22 +115,23 @@
         "group": "dof.event",
         "device": 236
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Pinball EM (Stern 1977).vpx",
-      "version": "1.0",
-      "author": "Tom",
-      "events": 7
+      "kind": "vpx_table",
+      "original_filename": "Pinball EM (Stern 1977).vpx",
+      "revision": "1.0",
+      "attribution": "Tom"
     }
   ]
 }

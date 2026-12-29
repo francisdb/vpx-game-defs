@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Fantastic",
   "machine": {
     "name": "Fan-Tas-Tic",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.upper.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.upper.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -64,7 +66,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -74,8 +75,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -87,7 +87,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -97,8 +96,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -110,7 +108,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper004",
@@ -120,8 +117,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper004_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper004_Hit"
         }
       ]
     },
@@ -133,7 +129,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -143,8 +138,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper002_Hit"
         }
       ]
     },
@@ -156,7 +150,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper003",
@@ -166,8 +159,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper003_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper003_Hit"
         }
       ]
     },
@@ -179,7 +171,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target001",
@@ -209,24 +200,19 @@
       ],
       "calls": [
         {
-          "routine": "Target001_hit",
-          "effect": "DOFTargets"
+          "routine": "Target001_hit"
         },
         {
-          "routine": "Target002_hit",
-          "effect": "DOFTargets"
+          "routine": "Target002_hit"
         },
         {
-          "routine": "Target003_hit",
-          "effect": "DOFTargets"
+          "routine": "Target003_hit"
         },
         {
-          "routine": "Target004_hit",
-          "effect": "DOFTargets"
+          "routine": "Target004_hit"
         },
         {
-          "routine": "Target005_hit",
-          "effect": "DOFTargets"
+          "routine": "Target005_hit"
         }
       ]
     },
@@ -237,12 +223,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         }
       ]
     },
@@ -253,12 +240,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -269,12 +257,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -286,11 +275,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -302,7 +289,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -331,7 +317,6 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -359,7 +344,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -381,7 +365,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -419,7 +402,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -437,7 +419,6 @@
         "device": 260
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfGame"
@@ -451,26 +432,26 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Fan-Tas-Tic (Williams 1972) VPX8.vpx",
-      "version": "1.0.2",
-      "author": "jpsalas, Halen",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Fan-Tas-Tic (Williams 1972) VPX8.vpx",
+      "revision": "1.0.2",
+      "attribution": "jpsalas, Halen"
     }
   ]
 }

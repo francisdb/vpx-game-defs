@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "PiratesLife2.0",
   "machine": {
     "name": "Pirates Life",
@@ -15,8 +15,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Flipper Left",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -31,8 +29,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Flipper Right",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -46,9 +42,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Left",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -69,9 +66,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Right",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -93,8 +91,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Back center (Top)",
       "placements": [
         {
           "object": "Bumper1",
@@ -116,8 +112,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Back Right",
       "placements": [
         {
           "object": "Bumper2",
@@ -139,8 +133,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Back Right (Outer)",
       "placements": [
         {
           "object": "Bumper3",
@@ -162,8 +154,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Back Left",
       "placements": [
         {
           "object": "Bumper4",
@@ -185,8 +175,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Back center (Bottom)",
       "placements": [
         {
           "object": "Bumper5",
@@ -208,8 +196,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Put Ball in Plunger Line ()",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -223,9 +209,7 @@
         "group": "dof.event",
         "device": 111
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop Target Reset"
+      "signal": "pulse"
     },
     {
       "label": "Auto Fire",
@@ -235,8 +219,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Auto Fire",
       "placements": [
         {
           "object": "Plunger",
@@ -246,8 +228,7 @@
       ],
       "calls": [
         {
-          "routine": "AutoPlungerDelay",
-          "effect": "DOFContactors"
+          "routine": "AutoPlungerDelay"
         }
       ]
     },
@@ -259,8 +240,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "UpThePlank (Kicker)",
       "placements": [
         {
           "object": "KickerWTP",
@@ -270,8 +249,7 @@
       ],
       "calls": [
         {
-          "routine": "UpThePlank",
-          "effect": "DOFContactors"
+          "routine": "UpThePlank"
         }
       ]
     },
@@ -283,8 +261,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RightKickBack",
       "placements": [
         {
           "object": "Kicker12",
@@ -294,8 +270,7 @@
       ],
       "calls": [
         {
-          "routine": "RightKickBack",
-          "effect": "DOFContactors"
+          "routine": "RightKickBack"
         }
       ]
     },
@@ -307,8 +282,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub TriggerShipHit_Hit (Kicker)",
       "placements": [
         {
           "object": "TriggerShipHit",
@@ -330,8 +303,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub UpKicker (Right)",
       "placements": [
         {
           "object": "KickerTarget",
@@ -341,8 +312,7 @@
       ],
       "calls": [
         {
-          "routine": "UpKicker",
-          "effect": "DOFContactors"
+          "routine": "UpKicker"
         }
       ]
     },
@@ -354,8 +324,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "LeftKickBack",
       "placements": [
         {
           "object": "Kicker11",
@@ -365,8 +333,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftKickBack",
-          "effect": "DOFContactors"
+          "routine": "LeftKickBack"
         }
       ]
     },
@@ -377,13 +344,13 @@
         "group": "dof.event",
         "device": 119
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker (With Nebula)",
       "calls": [
         {
-          "routine": "spinning_timer",
-          "comment": "Shaker on for wild seas'"
+          "routine": "spinning_timer"
         }
       ]
     },
@@ -394,13 +361,13 @@
         "group": "dof.event",
         "device": 120
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker (TreasureImageSpin_Timer)",
       "calls": [
         {
-          "routine": "spinning2_timer",
-          "comment": "WildSeas Shaker on'"
+          "routine": "spinning2_timer"
         }
       ]
     },
@@ -412,8 +379,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "See script",
       "calls": [
         {
           "routine": "CheckHighscore"
@@ -427,9 +392,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -444,8 +410,7 @@
           "routine": "AwardSuperJackpot2"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         },
         {
           "routine": "ModesCompleteSuperBonus"
@@ -463,16 +428,12 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Beacon (TreasureImageSpin_Timer)",
       "calls": [
         {
-          "routine": "spinning2_timer",
-          "comment": "Beacon WildSeasSpinner on"
+          "routine": "spinning2_timer"
         },
         {
-          "routine": "spinning_timer",
-          "comment": "Beacon on -for WildSeasSpinner"
+          "routine": "spinning_timer"
         }
       ]
     },
@@ -484,8 +445,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "See script",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -516,16 +475,12 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Fan (With Nebula)",
       "calls": [
         {
-          "routine": "spinning2_timer",
-          "comment": "Fan on"
+          "routine": "spinning2_timer"
         },
         {
-          "routine": "spinning_timer",
-          "comment": "Fan on- for main nebula /Mermaid spinner)"
+          "routine": "spinning_timer"
         }
       ]
     },
@@ -537,8 +492,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "See script",
       "calls": [
         {
           "routine": "ParrotAnimTimer_Timer"
@@ -556,8 +509,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "KickerCanonLoadUKRelease",
       "placements": [
         {
           "object": "KickerCanonLoadUK",
@@ -567,8 +518,7 @@
       ],
       "calls": [
         {
-          "routine": "KickerCanonLoadUKRelease",
-          "effect": "DOFContactors"
+          "routine": "KickerCanonLoadUKRelease"
         }
       ]
     },
@@ -580,8 +530,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "See script",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -596,8 +544,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub CanonL1Fire",
       "calls": [
         {
           "routine": "CanonL1Fire"
@@ -612,8 +558,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub TreasureChest2MoveUp()",
       "calls": [
         {
           "routine": "TreasureChest2MoveUp"
@@ -628,8 +572,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub KickerTreasureKick",
       "calls": [
         {
           "routine": "CreateBallKickerTreasureTrapEscape"
@@ -644,8 +586,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub DirtyCreatureRelease",
       "placements": [
         {
           "object": "KickerDirtyCreature",
@@ -655,8 +595,7 @@
       ],
       "calls": [
         {
-          "routine": "DirtyCreatureRelease",
-          "effect": "DOFContactors"
+          "routine": "DirtyCreatureRelease"
         }
       ]
     },
@@ -668,8 +607,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub DaveyJonesRelease",
       "placements": [
         {
           "object": "KickerDaveyJones",
@@ -679,8 +616,7 @@
       ],
       "calls": [
         {
-          "routine": "DaveyJonesRelease",
-          "effect": "DOFContactors"
+          "routine": "DaveyJonesRelease"
         }
       ]
     },
@@ -692,12 +628,9 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub UpKickerGRRelease",
       "calls": [
         {
-          "routine": "UpKickerGRRelease",
-          "effect": "DOFContactors"
+          "routine": "UpKickerGRRelease"
         }
       ]
     },
@@ -709,8 +642,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sub GoldenReefRelease",
       "placements": [
         {
           "object": "KickerGoldenReef",
@@ -720,12 +651,10 @@
       ],
       "calls": [
         {
-          "routine": "GoldenReefKick",
-          "effect": "DOFContactors"
+          "routine": "GoldenReefKick"
         },
         {
-          "routine": "GoldenReefRelease",
-          "effect": "DOFContactors"
+          "routine": "GoldenReefRelease"
         }
       ]
     },
@@ -737,7 +666,6 @@
         "device": 139
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRedBird1",
@@ -813,7 +741,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -829,8 +756,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "See script",
       "placements": [
         {
           "object": "Kicker12",
@@ -840,8 +765,7 @@
       ],
       "calls": [
         {
-          "routine": "Kicker12_hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker12_hit"
         }
       ]
     },
@@ -853,8 +777,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "See script",
       "placements": [
         {
           "object": "Kicker11",
@@ -864,8 +786,7 @@
       ],
       "calls": [
         {
-          "routine": "Kicker11_hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker11_hit"
         }
       ]
     },
@@ -877,7 +798,6 @@
         "device": 304
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -887,30 +807,29 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "comment": "DOF MX - Bumper 3"
+          "routine": "Bumper1_Hit"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "PiratesLife2.0.4-EpicMetal-CabinetMode.vpx",
-      "version": "2.0.1",
-      "author": "Avago, RusstyT",
-      "events": 39
+      "kind": "vpx_table",
+      "original_filename": "PiratesLife2.0.4-EpicMetal-CabinetMode.vpx",
+      "revision": "2.0.1",
+      "attribution": "Avago, RusstyT"
     },
     {
-      "file": "PiratesLife1.0.5-Release.vpx",
-      "version": "1.0.2",
-      "author": "Avago, RusstyT",
-      "events": 39
+      "kind": "vpx_table",
+      "original_filename": "PiratesLife1.0.5-Release.vpx",
+      "revision": "1.0.2",
+      "attribution": "Avago, RusstyT"
     },
     {
-      "file": "PiratesLife2.0-UnderABlackFlag.vpx",
-      "version": "1.0.2",
-      "author": "Avago, RusstyT",
-      "events": 39
+      "kind": "vpx_table",
+      "original_filename": "PiratesLife2.0-UnderABlackFlag.vpx",
+      "revision": "1.0.2",
+      "attribution": "Avago, RusstyT"
     }
   ]
 }

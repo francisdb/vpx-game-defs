@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "tomb_raider",
   "machine": {
     "name": "Tomb Raider",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -26,12 +28,10 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         },
         {
-          "routine": "SolULFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolULFlipper"
         }
       ]
     },
@@ -42,8 +42,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -53,12 +55,10 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         },
         {
-          "routine": "SolURFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolURFlipper"
         }
       ]
     },
@@ -69,8 +69,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -80,8 +82,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -92,8 +93,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -103,8 +106,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -116,7 +118,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -126,8 +127,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -138,8 +138,10 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -157,8 +159,7 @@
           "routine": "LeftSlingShot_Slingshot"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -169,8 +170,10 @@
         "group": "dof.event",
         "device": 111
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -188,8 +191,7 @@
           "routine": "RightSlingShot_Slingshot"
         },
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -201,7 +203,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -218,16 +219,16 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -239,7 +240,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -249,8 +249,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -262,7 +261,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -282,7 +280,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckMissionActive"
@@ -297,7 +294,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -315,7 +311,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger013",
@@ -345,7 +340,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -370,7 +364,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -392,7 +385,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -414,7 +406,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -436,11 +427,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -452,7 +441,6 @@
         "device": 229
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger014",
@@ -474,7 +462,6 @@
         "device": 310
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -504,15 +491,12 @@
         "device": 323
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "StartAttractMode",
-          "comment": "DOF MX - Attract Mode ON"
+          "routine": "StartAttractMode"
         },
         {
-          "routine": "StopAttractMode",
-          "comment": "DOF MX - Attract Mode Off"
+          "routine": "StopAttractMode"
         }
       ]
     },
@@ -524,7 +508,6 @@
         "device": 334
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target000",
@@ -546,7 +529,6 @@
         "device": 335
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target001",
@@ -568,7 +550,6 @@
         "device": 336
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target002",
@@ -590,7 +571,6 @@
         "device": 337
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target003",
@@ -612,7 +592,6 @@
         "device": 338
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target000",
@@ -658,7 +637,6 @@
         "device": 400
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -673,7 +651,6 @@
         "device": 401
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTargetCroft"
@@ -688,7 +665,6 @@
         "device": 440
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger011",
@@ -710,7 +686,6 @@
         "device": 441
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger014",
@@ -732,7 +707,6 @@
         "device": 442
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger004",
@@ -754,7 +728,6 @@
         "device": 450
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger013",
@@ -784,7 +757,6 @@
         "device": 451
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -799,7 +771,6 @@
         "device": 452
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckLightMB"
@@ -814,7 +785,6 @@
         "device": 453
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckLightMB"
@@ -829,7 +799,6 @@
         "device": 480
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger005",
@@ -851,7 +820,6 @@
         "device": 481
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger012",
@@ -873,7 +841,6 @@
         "device": 482
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Mode_Multiball_Start"
@@ -886,10 +853,10 @@
   ],
   "sources": [
     {
-      "file": "TombRaider.vpx",
-      "version": "1.01",
-      "author": "Tombg",
-      "events": 39
+      "kind": "vpx_table",
+      "original_filename": "TombRaider.vpx",
+      "revision": "1.01",
+      "attribution": "Tombg"
     }
   ]
 }

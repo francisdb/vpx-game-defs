@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "masquerade",
   "machine": {
     "name": "Masquerade",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,8 +65,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -74,8 +78,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -86,8 +89,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -102,12 +107,10 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -119,7 +122,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -134,12 +136,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -150,12 +153,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -167,7 +171,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -197,7 +200,6 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -215,7 +217,6 @@
         "device": 229
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -237,7 +238,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Verification_Match"
@@ -258,7 +258,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FirstBall"
@@ -275,30 +274,29 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFKnocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Masquerade (Gottlieb 1966).vpx",
-      "version": "1.0.0",
-      "author": "jpsalas, Halen",
-      "events": 13
+      "kind": "vpx_table",
+      "original_filename": "Masquerade (Gottlieb 1966).vpx",
+      "revision": "1.0.0",
+      "attribution": "jpsalas, Halen"
     }
   ]
 }

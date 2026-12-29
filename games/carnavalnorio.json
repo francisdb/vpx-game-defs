@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "carnavalnorio",
   "machine": {
     "name": "Carnaval no Rio",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -26,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -38,8 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -49,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -61,8 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -72,8 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -84,8 +87,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -95,8 +100,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -108,7 +112,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -118,8 +121,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -131,7 +133,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -141,8 +142,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper002_Hit"
         }
       ]
     },
@@ -154,7 +154,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper003",
@@ -164,8 +163,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper003_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper003_Hit"
         }
       ]
     },
@@ -177,7 +175,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -187,8 +184,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -199,24 +195,22 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFknocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFknocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "AwardAddaBall",
-          "effect": "DOFknocker"
+          "routine": "AwardAddaBall"
         }
       ]
     },
@@ -228,7 +222,6 @@
         "device": 123
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -250,7 +243,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -271,12 +263,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -287,12 +280,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -303,28 +297,29 @@
         "group": "dof.event",
         "device": 133
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Carnaval no Rio (LTD do Brasil 1981) v55_VPX8.vpx",
-      "version": "5.5.1",
-      "author": "jpsalas, Halen",
-      "events": 14
+      "kind": "vpx_table",
+      "original_filename": "Carnaval no Rio (LTD do Brasil 1981) v55_VPX8.vpx",
+      "revision": "5.5.1",
+      "attribution": "jpsalas, Halen"
     },
     {
-      "file": "Carnaval no Rio (LTD do Brasil 1977) v55_VPX8.vpx",
-      "version": "5.5.1",
-      "author": "jpsalas, Halen",
-      "events": 14
+      "kind": "vpx_table",
+      "original_filename": "Carnaval no Rio (LTD do Brasil 1977) v55_VPX8.vpx",
+      "revision": "5.5.1",
+      "attribution": "jpsalas, Halen"
     }
   ]
 }

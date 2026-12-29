@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "MOTLEYCRUESS",
   "machine": {
     "name": "Motley Crue - Carnival Of Sin",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 201
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,13 +29,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -44,8 +44,10 @@
         "group": "dof.event",
         "device": 202
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -56,13 +58,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -73,8 +73,10 @@
         "group": "dof.event",
         "device": 203
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -84,8 +86,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingshot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingshot_Slingshot"
         }
       ]
     },
@@ -96,8 +97,10 @@
         "group": "dof.event",
         "device": 204
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshot",
@@ -107,8 +110,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingshot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingshot_Slingshot"
         }
       ]
     },
@@ -120,7 +122,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -130,8 +131,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -143,7 +143,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -153,8 +152,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -166,7 +164,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -176,8 +173,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -188,12 +184,13 @@
         "group": "dof.event",
         "device": 208
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Timer_AwardKnocker_Timer",
-          "effect": "DOFKnocker"
+          "routine": "Timer_AwardKnocker_Timer"
         }
       ]
     },
@@ -204,8 +201,10 @@
         "group": "dof.event",
         "device": 209
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -231,7 +230,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover1",
@@ -253,7 +251,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover2",
@@ -275,7 +272,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover3",
@@ -297,7 +293,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -319,7 +314,6 @@
         "device": 215
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -341,7 +335,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInlane1",
@@ -363,7 +356,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInlane2",
@@ -385,7 +377,6 @@
         "device": 218
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutlane",
@@ -407,15 +398,12 @@
         "device": 219
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "Timer_AutoBallEject_Timer",
-          "effect": "DOFContactors"
+          "routine": "Timer_AutoBallEject_Timer"
         }
       ]
     },
@@ -427,7 +415,6 @@
         "device": 221
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker5",
@@ -437,12 +424,10 @@
       ],
       "calls": [
         {
-          "routine": "Kicker5_Hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker5_Hit"
         },
         {
-          "routine": "SubwayExit_Timer",
-          "effect": "DOFContactors"
+          "routine": "SubwayExit_Timer"
         }
       ]
     },
@@ -454,7 +439,6 @@
         "device": 222
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner1",
@@ -476,7 +460,6 @@
         "device": 223
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RStand1",
@@ -496,16 +479,13 @@
       ],
       "calls": [
         {
-          "routine": "RStand1_Hit",
-          "effect": "DOFTargets"
+          "routine": "RStand1_Hit"
         },
         {
-          "routine": "RStand2_Hit",
-          "effect": "DOFTargets"
+          "routine": "RStand2_Hit"
         },
         {
-          "routine": "RStand3_Hit",
-          "effect": "DOFTargets"
+          "routine": "RStand3_Hit"
         }
       ]
     },
@@ -517,7 +497,6 @@
         "device": 224
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Mini1",
@@ -527,8 +506,7 @@
       ],
       "calls": [
         {
-          "routine": "Mini1_Hit",
-          "effect": "DOFTargets"
+          "routine": "Mini1_Hit"
         }
       ]
     },
@@ -540,7 +518,6 @@
         "device": 225
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Mini2",
@@ -555,12 +532,10 @@
       ],
       "calls": [
         {
-          "routine": "Mini2_Hit",
-          "effect": "DOFTargets"
+          "routine": "Mini2_Hit"
         },
         {
-          "routine": "Mini3_Hit",
-          "effect": "DOFTargets"
+          "routine": "Mini3_Hit"
         }
       ]
     },
@@ -572,7 +547,6 @@
         "device": 226
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -594,7 +568,6 @@
         "device": 227
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightRamp",
@@ -624,25 +597,19 @@
       ],
       "calls": [
         {
-          "routine": "RightRamp_Hit",
-          "effect": "DOFContactors",
-          "comment": "raise the drop target and make a sound only if it is down"
+          "routine": "RightRamp_Hit"
         },
         {
-          "routine": "Drop1_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop1_Hit"
         },
         {
-          "routine": "Drop2_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop2_Hit"
         },
         {
-          "routine": "Drop3_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop3_Hit"
         },
         {
-          "routine": "Drop4_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop4_Hit"
         }
       ]
     },
@@ -654,7 +621,6 @@
         "device": 228
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "WhiteStandup",
@@ -684,30 +650,19 @@
       ],
       "calls": [
         {
-          "routine": "CheckDrops",
-          "effect": "DOFContactors"
+          "routine": "CheckDrops"
         },
         {
-          "routine": "WhiteStandup_Hit",
-          "effect": "DOFContactors"
+          "routine": "WhiteStandup_Hit"
         },
         {
-          "routine": "HandleSongNumberLampsOff",
-          "effect": "DOFContactors"
+          "routine": "HandleSongNumberLampsOff"
         },
         {
-          "routine": "ResetForNewBall",
-          "effect": "DOFContactors"
+          "routine": "ResetForNewBall"
         },
         {
-          "routine": "ResetForNewBall",
-          "effect": "DOFContactors",
-          "comment": "Play a sound and drop the skill shot drop target"
-        },
-        {
-          "routine": "ResetTable",
-          "effect": "DOFContactors",
-          "comment": "raise the drop target and make a sound only if it is down"
+          "routine": "ResetTable"
         }
       ]
     },
@@ -719,7 +674,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -729,16 +683,13 @@
       ],
       "calls": [
         {
-          "routine": "LeftOutlane_Hit",
-          "effect": "DOFContactors"
+          "routine": "LeftOutlane_Hit"
         },
         {
-          "routine": "Timer_BottomLockEject_Timer",
-          "effect": "DOFContactors"
+          "routine": "Timer_BottomLockEject_Timer"
         },
         {
-          "routine": "WMStartTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "WMStartTimer_Timer"
         }
       ]
     },
@@ -750,11 +701,9 @@
         "device": 231
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "TimerPlungerFire_Timer",
-          "effect": "DOFContactors"
+          "routine": "TimerPlungerFire_Timer"
         }
       ]
     },
@@ -766,20 +715,12 @@
         "device": 232
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ThreeBallTimer_Timer",
-          "effect": "DOFContactors",
-          "comment": "catch balls in the top ball lock and start spinning"
+          "routine": "ThreeBallTimer_Timer"
         },
         {
-          "routine": "ThreeBallTimer_Timer",
-          "effect": "DOFContactors"
-        },
-        {
-          "routine": "WMStartTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "WMStartTimer_Timer"
         }
       ]
     },
@@ -791,7 +732,6 @@
         "device": 233
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOrbit",
@@ -813,7 +753,6 @@
         "device": 234
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOrbit",
@@ -835,7 +774,6 @@
         "device": 235
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOrbit",
@@ -884,7 +822,6 @@
         "device": 236
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -899,12 +836,10 @@
       ],
       "calls": [
         {
-          "routine": "Trigger1_unHit",
-          "comment": "re-enable hurryup as the ball is out of the bumpers"
+          "routine": "Trigger1_unHit"
         },
         {
-          "routine": "Trigger2_unHit",
-          "comment": "re-enable hurryup as the ball is out of the bumpers"
+          "routine": "Trigger2_unHit"
         }
       ]
     },
@@ -916,7 +851,6 @@
         "device": 237
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -931,12 +865,10 @@
       ],
       "calls": [
         {
-          "routine": "Trigger1_unHit",
-          "comment": "re-enable single hurryup as the ball is out of the bumpers"
+          "routine": "Trigger1_unHit"
         },
         {
-          "routine": "Trigger2_unHit",
-          "comment": "re-enable single hurryup as the ball is out of the bumpers"
+          "routine": "Trigger2_unHit"
         }
       ]
     },
@@ -948,7 +880,6 @@
         "device": 239
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EOBT_Timer"
@@ -962,8 +893,11 @@
         "group": "dof.event",
         "device": 240
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner1",
@@ -1252,7 +1186,6 @@
         "device": 241
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "HighScoreProcessKeyDown",
@@ -1267,8 +1200,10 @@
         "group": "dof.event",
         "device": 242
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "SubwayExit_Timer"
@@ -1284,10 +1219,10 @@
   ],
   "sources": [
     {
-      "file": "Motley Crue SS.vpx",
-      "version": "1.666",
-      "author": "X13_Pinner",
-      "events": 38
+      "kind": "vpx_table",
+      "original_filename": "Motley Crue SS.vpx",
+      "revision": "1.666",
+      "attribution": "X13_Pinner"
     }
   ]
 }

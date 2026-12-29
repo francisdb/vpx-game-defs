@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "BenHur1977",
   "machine": {
     "name": "Ben-Hur",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         },
         {
           "routine": "DisableTable"
@@ -43,8 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -54,8 +57,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         },
         {
           "routine": "DisableTable"
@@ -70,7 +72,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -85,11 +86,9 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -101,7 +100,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -111,8 +109,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -123,12 +120,13 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -140,7 +138,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target20",
@@ -175,28 +172,22 @@
       ],
       "calls": [
         {
-          "routine": "Target20_hit",
-          "effect": "DOFContactors"
+          "routine": "Target20_hit"
         },
         {
-          "routine": "Target21_hit",
-          "effect": "DOFContactors"
+          "routine": "Target21_hit"
         },
         {
-          "routine": "Target22_hit",
-          "effect": "DOFContactors"
+          "routine": "Target22_hit"
         },
         {
-          "routine": "Target23_hit",
-          "effect": "DOFContactors"
+          "routine": "Target23_hit"
         },
         {
-          "routine": "Target24_hit",
-          "effect": "DOFContactors"
+          "routine": "Target24_hit"
         },
         {
-          "routine": "ResetTarget5",
-          "effect": "DOFDropTargets"
+          "routine": "ResetTarget5"
         }
       ]
     },
@@ -208,7 +199,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger001",
@@ -238,7 +228,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger002",
@@ -276,7 +265,6 @@
         "device": 203
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger003",
@@ -378,7 +366,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target5",
@@ -400,7 +387,6 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target10",
@@ -446,7 +432,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -467,12 +452,13 @@
         "group": "dof.event",
         "device": 301
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -483,12 +469,13 @@
         "group": "dof.event",
         "device": 302
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -499,22 +486,23 @@
         "group": "dof.event",
         "device": 303
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Ben-Hur (Staal 1977) V1.1.1 DT-FS-VR-MR Ext2k Conversion.vpx",
-      "version": "1.1",
-      "author": "Klodo81",
-      "events": 16
+      "kind": "vpx_table",
+      "original_filename": "Ben-Hur (Staal 1977) V1.1.1 DT-FS-VR-MR Ext2k Conversion.vpx",
+      "revision": "1.1",
+      "attribution": "Klodo81"
     }
   ]
 }

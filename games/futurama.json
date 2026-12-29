@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "futurama",
   "machine": {
     "name": "Futurama",
@@ -16,8 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -32,8 +30,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -47,9 +43,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Leftslingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -70,9 +67,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rightslingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -94,8 +92,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 1",
       "placements": [
         {
           "object": "Bumper1",
@@ -117,8 +113,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 2",
       "placements": [
         {
           "object": "Bumper2",
@@ -140,8 +134,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 3",
       "placements": [
         {
           "object": "Bumper3",
@@ -163,8 +155,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right drop targets",
       "calls": [
         {
           "routine": "SolDTBank1to5"
@@ -185,8 +175,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "center standup/drop targets",
       "calls": [
         {
           "routine": "SolDT6"
@@ -216,8 +204,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "leftkicker and kicker001 kick",
       "placements": [
         {
           "object": "Kicker001",
@@ -247,8 +233,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball release and autoplunge kicker",
       "placements": [
         {
           "object": "KickerAutoPlunge",
@@ -273,8 +257,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Launch/Fire button pulse",
       "calls": [
         {
           "routine": "ModeSelectChoose"
@@ -292,8 +274,6 @@
         "device": 119
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Fire button ready",
       "placements": [
         {
           "object": "cLightShootAgain",
@@ -315,12 +295,9 @@
         "device": 120
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start game button ready",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "comment": "start button on"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -332,8 +309,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Launch ball ready",
       "placements": [
         {
           "object": "Trigger1",
@@ -358,8 +333,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball fired from plunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -381,8 +354,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner (top center) spinner",
       "placements": [
         {
           "object": "Spinner",
@@ -404,8 +375,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner2 (middle center) spinner",
       "placements": [
         {
           "object": "Spinner2",
@@ -427,8 +396,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner3 (bottom left) spinner",
       "placements": [
         {
           "object": "Spinner3",
@@ -450,8 +417,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball not saved)",
       "calls": [
         {
           "routine": "HandleTilt"
@@ -466,8 +431,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball saved)",
       "placements": [
         {
           "object": "KickerTrough6",
@@ -492,8 +455,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Blast used",
       "calls": [
         {
           "routine": "BlastButtonUsed"
@@ -508,8 +469,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Combo added/awarded",
       "calls": [
         {
           "routine": "AwardCombo"
@@ -527,8 +486,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Extra ball awarded",
       "calls": [
         {
           "routine": "AwardSuperFeature"
@@ -543,8 +500,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mystery awarded",
       "calls": [
         {
           "routine": "DisplayMysteryInit"
@@ -559,8 +514,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 1 (lower left, green)",
       "calls": [
         {
           "routine": "Flash1"
@@ -575,8 +528,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 2 (lower right, red)",
       "calls": [
         {
           "routine": "Flash2"
@@ -591,8 +542,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 3 (upper right, blue)",
       "calls": [
         {
           "routine": "Flash3"
@@ -607,8 +556,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 4 (upper left, white)",
       "calls": [
         {
           "routine": "Flash4"
@@ -622,9 +569,7 @@
         "group": "dof.event",
         "device": 150
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "undercab red fades in and out slowly"
+      "signal": "pulse"
     },
     {
       "label": "Undercab blue fades in and holds",
@@ -634,8 +579,6 @@
         "device": 151
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "undercab blue fades in and holds",
       "calls": [
         {
           "routine": "ToggleGI"
@@ -650,8 +593,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "tilt warning",
       "calls": [
         {
           "routine": "HandleTilt"
@@ -666,8 +607,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "tilt",
       "calls": [
         {
           "routine": "HandleTilt"
@@ -682,16 +621,9 @@
         "device": 155
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "attract mode",
       "calls": [
         {
-          "routine": "DMDChangeScene",
-          "comment": "Attract mode ends"
-        },
-        {
-          "routine": "DMDChangeScene",
-          "comment": "Attract mode begins"
+          "routine": "DMDChangeScene"
         }
       ]
     },
@@ -703,8 +635,6 @@
         "device": 160
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Multiball 1 active",
       "calls": [
         {
           "routine": "ModeMultiball1Init"
@@ -722,8 +652,6 @@
         "device": 161
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Multiball 2 active",
       "calls": [
         {
           "routine": "ReleaseMball2"
@@ -741,8 +669,6 @@
         "device": 180
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "CHAPEK 9 progress (PURPLE)",
       "calls": [
         {
           "routine": "ModeChapekUpdate"
@@ -757,8 +683,6 @@
         "device": 181
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "DECAPOD 10 progress (ORANGE)",
       "calls": [
         {
           "routine": "ModeDecapodUpdate"
@@ -773,8 +697,6 @@
         "device": 182
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "DAILY PLANET progress (TEAL)",
       "calls": [
         {
           "routine": "ModeDailyUpdate"
@@ -789,8 +711,6 @@
         "device": 183
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "OMICRON PERSEI 8 progress (YELLOW)",
       "calls": [
         {
           "routine": "ModeOsirisUpdate"
@@ -805,8 +725,6 @@
         "device": 184
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AMAZONIA progress (PINK)",
       "calls": [
         {
           "routine": "ModeAmazoniaUpdate"
@@ -821,8 +739,6 @@
         "device": 185
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "EARTH progress (BLUE)",
       "calls": [
         {
           "routine": "ModeEarthUpdate"
@@ -837,8 +753,6 @@
         "device": 186
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MOON progress (GRAY)",
       "calls": [
         {
           "routine": "ModeMoonUpdate"
@@ -853,8 +767,6 @@
         "device": 187
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SLUG INVASION progress (BROWN)",
       "calls": [
         {
           "routine": "ModeOmicronUpdate"
@@ -869,8 +781,6 @@
         "device": 188
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MARS progress (RED)",
       "calls": [
         {
           "routine": "ModeMarsUpdate"
@@ -885,8 +795,6 @@
         "device": 189
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MINI WIZARD 1 progress (GREEN)",
       "calls": [
         {
           "routine": "ModeMiniWizard1Update"
@@ -901,8 +809,6 @@
         "device": 190
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MINI WIZARD 2 progress (LIME)",
       "calls": [
         {
           "routine": "ModeMiniWizard2Update"
@@ -917,8 +823,6 @@
         "device": 191
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SLURM jackpot",
       "calls": [
         {
           "routine": "ModeSlurmUpdate"
@@ -933,8 +837,6 @@
         "device": 192
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SLURM super jackpot",
       "calls": [
         {
           "routine": "ModeSlurmUpdate"
@@ -949,8 +851,6 @@
         "device": 193
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Basemultiball jackpot",
       "calls": [
         {
           "routine": "ModeMultiball1Update"
@@ -968,8 +868,6 @@
         "device": 194
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Basemultiball super jackpot",
       "calls": [
         {
           "routine": "ModeMultiball1Update"
@@ -984,12 +882,9 @@
         "device": 195
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bender jackpot",
       "calls": [
         {
-          "routine": "HandleQueueEvent",
-          "comment": "Bender jackpot"
+          "routine": "HandleQueueEvent"
         }
       ]
     },
@@ -1001,22 +896,19 @@
         "device": 196
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bender super jackpot",
       "calls": [
         {
-          "routine": "HandleQueueEvent",
-          "comment": "Bender super jackpot"
+          "routine": "HandleQueueEvent"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Futurama (Original 2024) v1.2.1.vpx",
-      "version": "1.2",
-      "author": "Wizball",
-      "events": 53
+      "kind": "vpx_table",
+      "original_filename": "Futurama (Original 2024) v1.2.1.vpx",
+      "revision": "1.2",
+      "attribution": "Wizball"
     }
   ]
 }

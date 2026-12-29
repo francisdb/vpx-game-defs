@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Jungle_Queen",
   "machine": {
     "name": "Jungle Queen",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -44,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -72,7 +76,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperR1",
@@ -94,7 +97,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperB",
@@ -116,7 +118,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperR2",
@@ -138,7 +139,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "KickerL",
@@ -160,7 +160,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "KickerR",
@@ -185,7 +184,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Match"
@@ -200,7 +198,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -230,7 +227,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table_KeyDown",
@@ -249,7 +245,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "SRub_Slingshot"
@@ -264,21 +259,12 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TimerScoreHdd_Timer"
         },
         {
-          "routine": "TimerScoreHdd_Timer",
-          "comment": ": Me.Interval = 75"
-        },
-        {
           "routine": "TimerScoreHdd2_Timer"
-        },
-        {
-          "routine": "TimerScoreHdd2_Timer",
-          "comment": ": Me.Interval = 75"
         }
       ]
     },
@@ -290,24 +276,19 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TimerScoreTsd_Timer"
-        },
-        {
-          "routine": "TimerScoreTsd_Timer",
-          "comment": ": Me.Interval = 75"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Jungle_Queen.vpx",
-      "version": "1.1.0",
-      "author": "starman",
-      "events": 13
+      "kind": "vpx_table",
+      "original_filename": "Jungle_Queen.vpx",
+      "revision": "1.1.0",
+      "attribution": "starman"
     }
   ]
 }

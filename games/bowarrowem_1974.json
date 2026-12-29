@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "bowarrowEM_1974",
   "machine": {
     "name": "Bow And Arrow EM",
@@ -18,7 +18,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw10",
@@ -51,7 +50,6 @@
         "device": 129
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -76,7 +74,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -98,7 +95,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw10",
@@ -116,12 +112,10 @@
           "routine": "Trigger1_Unhit"
         },
         {
-          "routine": "sw10_Timer",
-          "effect": "DOFContactors"
+          "routine": "sw10_Timer"
         },
         {
-          "routine": "sw2_Timer",
-          "effect": "DOFContactors"
+          "routine": "sw2_Timer"
         }
       ]
     },
@@ -133,7 +127,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -147,12 +140,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -163,12 +157,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -179,28 +174,29 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Bow And Arrow EM (Bally 1975)_Teisen_MOD.vpx",
-      "version": "1.0 EM Version",
-      "author": "Goldchicco, JP Salas, Loserman76",
-      "events": 8
+      "kind": "vpx_table",
+      "original_filename": "Bow And Arrow EM (Bally 1975)_Teisen_MOD.vpx",
+      "revision": "1.0 EM Version",
+      "attribution": "Goldchicco, JP Salas, Loserman76"
     },
     {
-      "file": "Bow And Arrow EM (Bally 1975).vpx",
-      "version": "1.0 EM Version",
-      "author": "Goldchicco, JP Salas, Loserman76",
-      "events": 8
+      "kind": "vpx_table",
+      "original_filename": "Bow And Arrow EM (Bally 1975).vpx",
+      "revision": "1.0 EM Version",
+      "attribution": "Goldchicco, JP Salas, Loserman76"
     }
   ]
 }

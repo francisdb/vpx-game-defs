@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "SoundStage",
   "machine": {
     "name": "Sound Stage",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -64,7 +66,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -74,8 +75,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -87,7 +87,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -97,8 +96,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -110,7 +108,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -120,8 +117,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper002_Hit"
         }
       ]
     },
@@ -133,7 +129,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target003",
@@ -178,36 +173,28 @@
       ],
       "calls": [
         {
-          "routine": "Target003_hit",
-          "effect": "DOFTargets"
+          "routine": "Target003_hit"
         },
         {
-          "routine": "Target004_hit",
-          "effect": "DOFTargets"
+          "routine": "Target004_hit"
         },
         {
-          "routine": "Target005_hit",
-          "effect": "DOFTargets"
+          "routine": "Target005_hit"
         },
         {
-          "routine": "Target007_hit",
-          "effect": "DOFTargets"
+          "routine": "Target007_hit"
         },
         {
-          "routine": "Target006_hit",
-          "effect": "DOFTargets"
+          "routine": "Target006_hit"
         },
         {
-          "routine": "Target008_hit",
-          "effect": "DOFTargets"
+          "routine": "Target008_hit"
         },
         {
-          "routine": "Target001_hit",
-          "effect": "DOFTargets"
+          "routine": "Target001_hit"
         },
         {
-          "routine": "Target002_hit",
-          "effect": "DOFTargets"
+          "routine": "Target002_hit"
         }
       ]
     },
@@ -219,7 +206,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "kicker001",
@@ -229,8 +215,7 @@
       ],
       "calls": [
         {
-          "routine": "Kicker001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker001_Hit"
         }
       ]
     },
@@ -241,12 +226,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         }
       ]
     },
@@ -257,12 +243,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -273,12 +260,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -290,7 +278,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -316,7 +303,6 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -344,7 +330,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "kicker001",
@@ -366,7 +351,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -388,7 +372,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -410,7 +393,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -428,7 +410,6 @@
         "device": 231
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "kicker001",
@@ -450,7 +431,6 @@
         "device": 260
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfGame"
@@ -464,26 +444,26 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Sound Stage (Chicago Coin 1976).vpx",
-      "version": "1.0.0",
-      "author": "jpsalas",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Sound Stage (Chicago Coin 1976).vpx",
+      "revision": "1.0.0",
+      "attribution": "jpsalas"
     }
   ]
 }

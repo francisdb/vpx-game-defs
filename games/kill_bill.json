@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "kill_bill",
   "machine": {
     "name": "Kill Bill",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -26,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -38,8 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -49,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -61,8 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -77,12 +81,10 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         },
         {
-          "routine": "LeftSlingShot001_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot001_Slingshot"
         }
       ]
     },
@@ -93,8 +95,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -104,8 +108,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -116,8 +119,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -146,8 +151,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -169,7 +176,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -189,16 +195,13 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -210,7 +213,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ScoopExit",
@@ -235,20 +237,16 @@
       ],
       "calls": [
         {
-          "routine": "kickBallOut",
-          "effect": "DOFcontactors"
+          "routine": "kickBallOut"
         },
         {
-          "routine": "VukExit",
-          "effect": "DOFcontactors"
+          "routine": "VukExit"
         },
         {
-          "routine": "ClockExit",
-          "effect": "DOFcontactors"
+          "routine": "ClockExit"
         },
         {
-          "routine": "TlockExit",
-          "effect": "DOFcontactors"
+          "routine": "TlockExit"
         }
       ]
     },
@@ -260,7 +258,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOff"
@@ -275,7 +272,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -297,7 +293,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -317,20 +312,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -342,7 +336,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -352,8 +345,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -365,7 +357,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -397,7 +388,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -418,7 +408,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -436,7 +425,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "kickBallOut"
@@ -460,7 +448,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner",
@@ -482,7 +469,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "WinMode"
@@ -497,11 +483,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -513,7 +497,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -523,10 +506,10 @@
   ],
   "sources": [
     {
-      "file": "KILL BILL_VP_Cooks_ENGLISH.vpx",
-      "version": "0.58",
-      "author": "jpsalas, Joe Picasso, Unsavory",
-      "events": 21
+      "kind": "vpx_table",
+      "original_filename": "KILL BILL_VP_Cooks_ENGLISH.vpx",
+      "revision": "0.58",
+      "attribution": "jpsalas, Joe Picasso, Unsavory"
     }
   ]
 }

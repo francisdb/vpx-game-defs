@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "diehard",
   "machine": {
     "name": "Die Hard Trilogy",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -43,9 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -71,9 +73,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Leftslingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -94,9 +97,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rightslingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -118,8 +122,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper left",
       "placements": [
         {
           "object": "Bumper1",
@@ -141,8 +143,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper center",
       "placements": [
         {
           "object": "Bumper2",
@@ -164,8 +164,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top slingshot",
       "placements": [
         {
           "object": "TopSlingSho",
@@ -187,8 +185,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top drop targets",
       "calls": [
         {
           "routine": "DTAction"
@@ -215,8 +211,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "center standup targets",
       "calls": [
         {
           "routine": "STAction"
@@ -231,8 +225,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left standup targets",
       "calls": [
         {
           "routine": "STAction"
@@ -247,8 +239,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right standup targets",
       "calls": [
         {
           "routine": "STAction"
@@ -263,8 +253,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "captive ball target hit",
       "placements": [
         {
           "object": "CaptiveTarget",
@@ -286,8 +274,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "vault kicker",
       "placements": [
         {
           "object": "KickerVault1",
@@ -312,8 +298,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right and subway kickers",
       "calls": [
         {
           "routine": "subwaydelaykick_Timer"
@@ -334,8 +318,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball release kicker",
       "calls": [
         {
           "routine": "SolRelease"
@@ -353,8 +335,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "tower kicker",
       "placements": [
         {
           "object": "TowerVuk",
@@ -379,8 +359,6 @@
         "device": 117
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "taxi gear motor 10 sec max",
       "calls": [
         {
           "routine": "TaxiControl"
@@ -395,8 +373,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "vault door gear motor",
       "calls": [
         {
           "routine": "OpenVaultDoor"
@@ -414,12 +390,9 @@
         "device": 120
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start game button ready",
       "calls": [
         {
-          "routine": "ResetForNewGame",
-          "comment": "start button on"
+          "routine": "ResetForNewGame"
         }
       ]
     },
@@ -431,8 +404,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Launch ball ready",
       "placements": [
         {
           "object": "BIPL",
@@ -457,8 +428,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball fired from plunger",
       "placements": [
         {
           "object": "Plunger",
@@ -481,8 +450,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left spinner",
       "placements": [
         {
           "object": "SpinnerLeft",
@@ -504,8 +471,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right spinner",
       "placements": [
         {
           "object": "SpinnerRight",
@@ -527,8 +492,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball not saved)",
       "placements": [
         {
           "object": "Drain",
@@ -550,8 +513,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball saved)",
       "placements": [
         {
           "object": "Drain",
@@ -573,8 +534,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "attract green/red wipe left",
       "calls": [
         {
           "routine": "pDMDStartUP"
@@ -589,8 +548,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "attract green/red wipe right",
       "calls": [
         {
           "routine": "pDMDStartUP"
@@ -604,9 +561,7 @@
         "group": "dof.event",
         "device": 130
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "left ramp hit"
+      "signal": "pulse"
     },
     {
       "label": "Multiball active",
@@ -616,8 +571,6 @@
         "device": 131
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "multiball active",
       "calls": [
         {
           "routine": "END_AirplaneMB"
@@ -647,8 +600,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "jackpot",
       "calls": [
         {
           "routine": "PUP_Jackpot"
@@ -663,8 +614,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "super jackpot",
       "calls": [
         {
           "routine": "PUP_SuperJackpot"
@@ -678,9 +627,10 @@
         "group": "dof.event",
         "device": 140
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F140",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -701,9 +651,10 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F141",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -725,8 +676,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F142",
       "placements": [
         {
           "object": "SubwayVUK",
@@ -784,8 +733,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F143",
       "placements": [
         {
           "object": "CaptiveTarget",
@@ -795,8 +742,7 @@
       ],
       "calls": [
         {
-          "routine": "CaptiveTarget_hit",
-          "comment": "Pulse flasher once"
+          "routine": "CaptiveTarget_hit"
         }
       ]
     },
@@ -808,8 +754,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F144",
       "placements": [
         {
           "object": "swRightOrb2",
@@ -848,8 +792,6 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F145",
       "placements": [
         {
           "object": "swLeftOrb2",
@@ -880,8 +822,7 @@
           "routine": "swLeftOrb2_Hit"
         },
         {
-          "routine": "autoplungerdelay_timer",
-          "comment": "ball autoplunged"
+          "routine": "autoplungerdelay_timer"
         },
         {
           "routine": "TowerVuk_hit"
@@ -902,8 +843,6 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F146",
       "placements": [
         {
           "object": "TowerVuk",
@@ -944,8 +883,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher F147",
       "placements": [
         {
           "object": "KickerVault1",
@@ -982,8 +919,6 @@
         "device": 150
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "red undercab red fades in and out slowly",
       "calls": [
         {
           "routine": "UCDOF"
@@ -998,8 +933,6 @@
         "device": 151
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "red undercab red fades in and holds",
       "calls": [
         {
           "routine": "UCDOF"
@@ -1014,8 +947,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "red undercab on then fades out",
       "calls": [
         {
           "routine": "UCDOF"
@@ -1030,8 +961,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "blue undercab on then fades out",
       "calls": [
         {
           "routine": "UCDOF"
@@ -1046,8 +975,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "red undercab quick strobe, 10 flashes",
       "calls": [
         {
           "routine": "UCDOF"
@@ -1062,8 +989,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "blue undercab quick strobe, 10 flashes",
       "calls": [
         {
           "routine": "UCDOF"
@@ -1078,8 +1003,6 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "red undercab quick strobe, 27 flashes",
       "calls": [
         {
           "routine": "UCDOF"
@@ -1089,10 +1012,10 @@
   ],
   "sources": [
     {
-      "file": "Die Hard Trilogy (VPW 2023) v0.98.vpx",
-      "version": "0.98",
-      "author": "VPW",
-      "events": 46
+      "kind": "vpx_table",
+      "original_filename": "Die Hard Trilogy (VPW 2023) v0.98.vpx",
+      "revision": "0.98",
+      "attribution": "VPW"
     }
   ]
 }

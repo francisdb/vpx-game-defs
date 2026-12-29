@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "scarface",
   "machine": {
     "name": "Scarface - Balls and Power",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,10 +29,6 @@
       "calls": [
         {
           "routine": "SolLFlipper"
-        },
-        {
-          "routine": "SolLFlipper",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -42,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -55,10 +53,6 @@
       "calls": [
         {
           "routine": "SolRFlipper"
-        },
-        {
-          "routine": "SolRFlipper",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -69,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Leftslingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -82,10 +77,6 @@
       "calls": [
         {
           "routine": "LeftSlingShot_Slingshot"
-        },
-        {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -96,9 +87,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rightslingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -109,10 +101,6 @@
       "calls": [
         {
           "routine": "RightSlingShot_Slingshot"
-        },
-        {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -124,8 +112,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "bumper left",
       "placements": [
         {
           "object": "Bumper1",
@@ -136,10 +122,6 @@
       "calls": [
         {
           "routine": "Bumper1_Hit"
-        },
-        {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -151,8 +133,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "bumper center",
       "placements": [
         {
           "object": "Bumper3",
@@ -163,10 +143,6 @@
       "calls": [
         {
           "routine": "Bumper3_Hit"
-        },
-        {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -178,8 +154,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "bumper right",
       "placements": [
         {
           "object": "Bumper2",
@@ -190,10 +164,6 @@
       "calls": [
         {
           "routine": "Bumper2_Hit"
-        },
-        {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -205,8 +175,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball release",
       "placements": [
         {
           "object": "Ballrelease",
@@ -217,10 +185,6 @@
       "calls": [
         {
           "routine": "NewBall"
-        },
-        {
-          "routine": "NewBall",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -232,8 +196,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "middle yellow target left",
       "placements": [
         {
           "object": "ct1",
@@ -244,10 +206,6 @@
       "calls": [
         {
           "routine": "ct1_Hit"
-        },
-        {
-          "routine": "ct1_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -259,8 +217,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "middle yellow target center",
       "placements": [
         {
           "object": "ct2",
@@ -271,10 +227,6 @@
       "calls": [
         {
           "routine": "ct2_Hit"
-        },
-        {
-          "routine": "ct2_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -286,8 +238,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "middle yellow target right",
       "placements": [
         {
           "object": "ct3",
@@ -298,10 +248,6 @@
       "calls": [
         {
           "routine": "ct3_Hit"
-        },
-        {
-          "routine": "ct3_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -313,8 +259,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "middle yellow targets drop reset",
       "placements": [
         {
           "object": "DeskIn",
@@ -345,8 +289,7 @@
           "routine": "RaiseDTs"
         },
         {
-          "routine": "ResetDroptargets",
-          "effect": "DOFContactors"
+          "routine": "ResetDroptargets"
         }
       ]
     },
@@ -358,8 +301,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "B of Bank target",
       "placements": [
         {
           "object": "lt1",
@@ -370,10 +311,6 @@
       "calls": [
         {
           "routine": "lt1_Hit"
-        },
-        {
-          "routine": "lt1_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -385,8 +322,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "A of Bank target",
       "placements": [
         {
           "object": "lt2",
@@ -397,10 +332,6 @@
       "calls": [
         {
           "routine": "lt2_Hit"
-        },
-        {
-          "routine": "lt2_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -412,8 +343,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "N of Bank target",
       "placements": [
         {
           "object": "lt3",
@@ -424,10 +353,6 @@
       "calls": [
         {
           "routine": "lt3_Hit"
-        },
-        {
-          "routine": "lt3_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -439,8 +364,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "K of Bank target",
       "placements": [
         {
           "object": "lt4",
@@ -451,10 +374,6 @@
       "calls": [
         {
           "routine": "lt4_Hit"
-        },
-        {
-          "routine": "lt4_Hit",
-          "effect": "DOFDropTargets"
         }
       ]
     },
@@ -466,8 +385,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Central bank hit",
       "placements": [
         {
           "object": "door",
@@ -492,8 +409,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "World is yours VUK",
       "placements": [
         {
           "object": "vukout",
@@ -503,8 +418,7 @@
       ],
       "calls": [
         {
-          "routine": "VukEject",
-          "effect": "DOFContactors"
+          "routine": "VukEject"
         }
       ]
     },
@@ -516,8 +430,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Car eject",
       "placements": [
         {
           "object": "CarHole",
@@ -527,8 +439,7 @@
       ],
       "calls": [
         {
-          "routine": "CarHoleExit",
-          "effect": "DOFContactors"
+          "routine": "CarHoleExit"
         }
       ]
     },
@@ -540,8 +451,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Ramp done",
       "placements": [
         {
           "object": "LeftRampDone",
@@ -563,8 +472,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Center door open",
       "calls": [
         {
           "routine": "EndEE"
@@ -579,8 +486,6 @@
         "device": 122
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Platform rotating",
       "calls": [
         {
           "routine": "TurnTableON"
@@ -598,8 +503,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Autoplunger",
       "placements": [
         {
           "object": "Plunger",
@@ -610,10 +513,6 @@
       "calls": [
         {
           "routine": "AutoPlungerFire"
-        },
-        {
-          "routine": "AutoPlungerFire",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -625,8 +524,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Plunger lane exit",
       "placements": [
         {
           "object": "plungerlaneout",
@@ -636,8 +533,7 @@
       ],
       "calls": [
         {
-          "routine": "PlungerLaneExit",
-          "effect": "DOFContactors"
+          "routine": "PlungerLaneExit"
         }
       ]
     },
@@ -649,8 +545,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Plunger lane diverter",
       "placements": [
         {
           "object": "LaneGateT",
@@ -672,8 +566,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Car hit",
       "placements": [
         {
           "object": "rt1",
@@ -694,9 +586,7 @@
         "group": "dof.event",
         "device": 127
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shooter lane switch"
+      "signal": "pulse"
     },
     {
       "label": "Left outer lane",
@@ -706,8 +596,6 @@
         "device": 128
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left outer lane",
       "placements": [
         {
           "object": "lat1",
@@ -732,8 +620,6 @@
         "device": 129
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left inner lane",
       "placements": [
         {
           "object": "lat2",
@@ -758,8 +644,6 @@
         "device": 130
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right inner lane",
       "placements": [
         {
           "object": "lat3",
@@ -784,8 +668,6 @@
         "device": 131
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right outer lane",
       "placements": [
         {
           "object": "lat4",
@@ -810,8 +692,6 @@
         "device": 132
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start button light",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -846,8 +726,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right ramp done",
       "placements": [
         {
           "object": "RightRampDone",
@@ -868,29 +746,25 @@
         "group": "dof.event",
         "device": 134
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "pupDMDExtrabllMessage",
-          "effect": "DOFKnocker"
+          "routine": "pupDMDExtrabllMessage"
         },
         {
-          "routine": "GiveSpecial",
-          "effect": "DOFKnocker"
+          "routine": "GiveSpecial"
         },
         {
-          "routine": "GameOver",
-          "effect": "DOFKnocker"
+          "routine": "GameOver"
         },
         {
-          "routine": "GameTimer_Timer",
-          "effect": "DOFKnocker"
+          "routine": "GameTimer_Timer"
         },
         {
-          "routine": "GiveExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "GiveExtraBall"
         }
       ]
     },
@@ -902,8 +776,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lockpost",
       "placements": [
         {
           "object": "RHelp3",
@@ -949,8 +821,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Backdoorpost",
       "placements": [
         {
           "object": "backdoor",
@@ -993,8 +863,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Win event",
       "calls": [
         {
           "routine": "WinEvent1"
@@ -1039,7 +907,6 @@
         "device": 138
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -1057,8 +924,6 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "rollover middle left",
       "placements": [
         {
           "object": "lat6",
@@ -1083,8 +948,6 @@
         "device": 202
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "rollover middle right",
       "placements": [
         {
           "object": "lat7",
@@ -1109,8 +972,6 @@
         "device": 203
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "rollover left",
       "placements": [
         {
           "object": "lat5",
@@ -1135,8 +996,6 @@
         "device": 204
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "rollover right",
       "placements": [
         {
           "object": "lat8",
@@ -1161,8 +1020,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "rotation lights from platform 1 - missing",
       "placements": [
         {
           "object": "rott3",
@@ -1172,8 +1029,7 @@
       ],
       "calls": [
         {
-          "routine": "rott3_Hit",
-          "effect": "DOFTargets"
+          "routine": "rott3_Hit"
         }
       ]
     },
@@ -1185,8 +1041,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "rotation lights from platform 2 - missing",
       "placements": [
         {
           "object": "rott4",
@@ -1196,8 +1050,7 @@
       ],
       "calls": [
         {
-          "routine": "rott4_Hit",
-          "effect": "DOFTargets"
+          "routine": "rott4_Hit"
         }
       ]
     },
@@ -1209,8 +1062,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "rotation lights from platform 3 - missing",
       "placements": [
         {
           "object": "rott5",
@@ -1220,8 +1071,7 @@
       ],
       "calls": [
         {
-          "routine": "rott5_Hit",
-          "effect": "DOFTargets"
+          "routine": "rott5_Hit"
         }
       ]
     },
@@ -1233,8 +1083,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "rotation lights from platform 4 - missing",
       "placements": [
         {
           "object": "rott6",
@@ -1244,8 +1092,7 @@
       ],
       "calls": [
         {
-          "routine": "rott6_Hit",
-          "effect": "DOFTargets"
+          "routine": "rott6_Hit"
         }
       ]
     },
@@ -1257,8 +1104,6 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "rotation lights from platform 5 - missing",
       "placements": [
         {
           "object": "rott7",
@@ -1268,8 +1113,7 @@
       ],
       "calls": [
         {
-          "routine": "rott7_Hit",
-          "effect": "DOFTargets"
+          "routine": "rott7_Hit"
         }
       ]
     },
@@ -1281,8 +1125,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "flash when skillshot made",
       "placements": [
         {
           "object": "CarHole",
@@ -1295,8 +1137,7 @@
           "routine": "GameOver"
         },
         {
-          "routine": "CarHole_Hit",
-          "effect": "DOFContactors"
+          "routine": "CarHole_Hit"
         },
         {
           "routine": "WinEvent11"
@@ -1311,8 +1152,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper flash",
       "placements": [
         {
           "object": "Bumper1",
@@ -1350,7 +1189,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "InitKillRamp"
@@ -1364,9 +1202,7 @@
         "group": "dof.event",
         "device": 219
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "left lane light -- missing"
+      "signal": "pulse"
     },
     {
       "label": "Easter egg beacon",
@@ -1376,8 +1212,6 @@
         "device": 222
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Easter egg beacon",
       "calls": [
         {
           "routine": "StartEasterEgg"
@@ -1388,28 +1222,18 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "Bump2",
-      "expression": "i"
-    },
-    {
-      "routine": "Bump",
-      "expression": "i"
-    }
-  ],
   "sources": [
     {
-      "file": "Scarface-Original-2025-1.0.4.vpx",
-      "version": "1.0.4",
-      "author": "MerlinRTP, HassanChop,JPSalas",
-      "events": 52
+      "kind": "vpx_table",
+      "original_filename": "Scarface-Original-2025-1.0.4.vpx",
+      "revision": "1.0.4",
+      "attribution": "MerlinRTP, HassanChop,JPSalas"
     },
     {
-      "file": "Scarface - Balls and Power 1.2.vpx",
-      "version": "1.2",
-      "author": "jpsalas, hassanchop,32assassin, Goldchicco",
-      "events": 52
+      "kind": "vpx_table",
+      "original_filename": "Scarface - Balls and Power 1.2.vpx",
+      "revision": "1.2",
+      "attribution": "jpsalas, hassanchop,32assassin, Goldchicco"
     }
   ]
 }

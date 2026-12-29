@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Target_Alpha_1976",
   "machine": {
     "name": "Target Alpha",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -75,8 +75,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -86,8 +88,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -98,8 +99,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -109,8 +112,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -122,7 +124,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -137,12 +138,10 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -154,7 +153,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -164,8 +162,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -177,7 +174,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -199,7 +195,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DoubleBonus",
@@ -224,7 +219,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -239,7 +233,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerEntry",
@@ -261,7 +254,6 @@
         "device": 111
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -285,12 +277,13 @@
         "group": "dof.event",
         "device": 112
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AddSpecial"
         }
       ]
     },
@@ -302,7 +295,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeftOutlane",
@@ -324,7 +316,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeftInlane",
@@ -346,7 +337,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRightInlane",
@@ -368,7 +358,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRightOutlane",
@@ -390,7 +379,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLowerLeftRollover",
@@ -412,7 +400,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLowerRightRollover1",
@@ -434,7 +421,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLowerRightRollover2",
@@ -456,7 +442,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTopB",
@@ -478,7 +463,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTopA",
@@ -500,7 +484,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTopC",
@@ -522,7 +505,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTarget1",
@@ -542,16 +524,13 @@
       ],
       "calls": [
         {
-          "routine": "TopTarget1_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget1_Hit"
         },
         {
-          "routine": "TopTarget2_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget2_Hit"
         },
         {
-          "routine": "TopTarget3_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget3_Hit"
         }
       ]
     },
@@ -563,7 +542,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTarget4",
@@ -588,20 +566,16 @@
       ],
       "calls": [
         {
-          "routine": "TopTarget4_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget4_Hit"
         },
         {
-          "routine": "TopTarget5_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget5_Hit"
         },
         {
-          "routine": "TopTarget6_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget6_Hit"
         },
         {
-          "routine": "TopTarget7_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget7_Hit"
         }
       ]
     },
@@ -613,7 +587,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTarget8",
@@ -633,16 +606,13 @@
       ],
       "calls": [
         {
-          "routine": "TopTarget8_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget8_Hit"
         },
         {
-          "routine": "TopTarget9_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget9_Hit"
         },
         {
-          "routine": "TopTarget10_Hit",
-          "effect": "DOFContactors"
+          "routine": "TopTarget10_Hit"
         }
       ]
     },
@@ -654,7 +624,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LowerTarget1",
@@ -684,24 +653,19 @@
       ],
       "calls": [
         {
-          "routine": "LowerTarget1_Hit",
-          "effect": "DOFContactors"
+          "routine": "LowerTarget1_Hit"
         },
         {
-          "routine": "LowerTarget2_Hit",
-          "effect": "DOFContactors"
+          "routine": "LowerTarget2_Hit"
         },
         {
-          "routine": "LowerTarget3_Hit",
-          "effect": "DOFContactors"
+          "routine": "LowerTarget3_Hit"
         },
         {
-          "routine": "LowerTarget4_Hit",
-          "effect": "DOFContactors"
+          "routine": "LowerTarget4_Hit"
         },
         {
-          "routine": "LowerTarget5_Hit",
-          "effect": "DOFContactors"
+          "routine": "LowerTarget5_Hit"
         }
       ]
     },
@@ -713,7 +677,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TargetLowerLeft1",
@@ -743,7 +706,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTarget1",
@@ -775,7 +737,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTarget4",
@@ -812,7 +773,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTarget8",
@@ -844,7 +804,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LowerTarget1",
@@ -885,8 +844,10 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -907,8 +868,10 @@
         "group": "dof.event",
         "device": 133
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -929,12 +892,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -945,12 +909,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -961,36 +926,32 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Target Alpha (Gottlieb 1976)_Teisen_MOD.vpx",
-      "version": "1.0",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "Target Alpha (Gottlieb 1976)_Teisen_MOD.vpx",
+      "revision": "1.0"
     },
     {
-      "file": "Canada Dry (Gottlieb1976)_Teisen_MOD_1.1.vpx",
-      "version": "1.0",
-      "events": 36
+      "kind": "vpx_table",
+      "original_filename": "Canada Dry (Gottlieb1976)_Teisen_MOD_1.1.vpx",
+      "revision": "1.0"
     },
     {
-      "file": "Target Alpha (Gottlieb 1976).vpx",
-      "version": "1.0",
-      "events": 32
-    },
-    {
-      "file": "Target Alpha (Gottlieb 1976).vpx",
-      "version": "1.0",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "Target Alpha (Gottlieb 1976).vpx",
+      "revision": "1.0"
     }
   ]
 }

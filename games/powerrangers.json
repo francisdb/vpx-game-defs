@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "powerrangers",
   "machine": {
     "name": "Mighty Morphin Power Rangers",
@@ -16,7 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -34,7 +33,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -51,8 +49,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -73,8 +73,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -96,7 +98,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -118,7 +119,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -140,7 +140,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -162,7 +161,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target009",
@@ -182,16 +180,13 @@
       ],
       "calls": [
         {
-          "routine": "Target009_Dropped",
-          "effect": "DOFDropTargets"
+          "routine": "Target009_Dropped"
         },
         {
-          "routine": "Target010_Dropped",
-          "effect": "DOFDropTargets"
+          "routine": "Target010_Dropped"
         },
         {
-          "routine": "Target011_Dropped",
-          "effect": "DOFDropTargets"
+          "routine": "Target011_Dropped"
         }
       ]
     },
@@ -203,7 +198,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "CommandCenter",
@@ -213,8 +207,7 @@
       ],
       "calls": [
         {
-          "routine": "kickBallOut",
-          "effect": "DOFcontactors"
+          "routine": "kickBallOut"
         }
       ]
     },
@@ -225,8 +218,10 @@
         "group": "dof.event",
         "device": 115
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target012",
@@ -236,8 +231,7 @@
       ],
       "calls": [
         {
-          "routine": "Target012_Hit",
-          "effect": "DOFShaker"
+          "routine": "Target012_Hit"
         }
       ]
     },
@@ -249,7 +243,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -267,7 +260,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target010",
@@ -277,8 +269,7 @@
       ],
       "calls": [
         {
-          "routine": "ResetDropTargets",
-          "effect": "DOFcontactors"
+          "routine": "ResetDropTargets"
         }
       ]
     },
@@ -290,7 +281,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -312,7 +302,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -353,8 +342,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger001",
@@ -364,20 +355,16 @@
       ],
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         },
         {
-          "routine": "Trigger001_Hit",
-          "effect": "DOFKnocker"
+          "routine": "Trigger001_Hit"
         }
       ]
     },
@@ -389,7 +376,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -404,7 +390,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner002",
@@ -426,7 +411,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -458,7 +442,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -482,7 +465,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -500,7 +482,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "CommandCenter",
@@ -528,7 +509,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "kickBallOut"
@@ -543,7 +523,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlaySfx"
@@ -564,7 +543,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target012",
@@ -586,7 +564,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Flasher014",
@@ -608,7 +585,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckBlue"
@@ -623,7 +599,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Flasher013",
@@ -645,7 +620,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckPink"
@@ -660,7 +634,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckPowerCrystalHits"
@@ -675,7 +648,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CollectPowerCrystal"
@@ -690,7 +662,6 @@
         "device": 141
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMoon"
@@ -708,7 +679,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -723,19 +693,9 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "UpdateLights",
-          "comment": "White Fire button"
-        },
-        {
-          "routine": "UpdateLights",
-          "comment": "Red Fire button"
-        },
-        {
-          "routine": "UpdateLights",
-          "comment": "Fire button off"
+          "routine": "UpdateLights"
         },
         {
           "routine": "CheckMORPH"
@@ -750,19 +710,9 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "UpdateLights",
-          "comment": "White Fire button"
-        },
-        {
-          "routine": "UpdateLights",
-          "comment": "Red Fire button"
-        },
-        {
-          "routine": "UpdateLights",
-          "comment": "Fire button off"
+          "routine": "UpdateLights"
         },
         {
           "routine": "CheckMORPH"
@@ -772,10 +722,10 @@
   ],
   "sources": [
     {
-      "file": "Mighty Morphin Power Rangers (Original 2024) v1.2.vpx",
-      "version": "1.2",
-      "author": "JSKroll / JPSalas",
-      "events": 34
+      "kind": "vpx_table",
+      "original_filename": "Mighty Morphin Power Rangers (Original 2024) v1.2.vpx",
+      "revision": "1.2",
+      "attribution": "JSKroll / JPSalas"
     }
   ]
 }

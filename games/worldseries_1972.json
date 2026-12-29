@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "WorldSeries_1972",
   "machine": {
     "name": "World Series",
@@ -18,7 +18,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RotoNumLeft",
@@ -38,16 +37,13 @@
       ],
       "calls": [
         {
-          "routine": "RotoNumLeft_Hit",
-          "effect": "DOFContactors"
+          "routine": "RotoNumLeft_Hit"
         },
         {
-          "routine": "RotoNumCenter_Hit",
-          "effect": "DOFContactors"
+          "routine": "RotoNumCenter_Hit"
         },
         {
-          "routine": "RotoNumRight_Hit",
-          "effect": "DOFContactors"
+          "routine": "RotoNumRight_Hit"
         }
       ]
     },
@@ -59,7 +55,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -79,16 +74,13 @@
       ],
       "calls": [
         {
-          "routine": "Kicker1_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker1_Timer"
         },
         {
-          "routine": "Kicker2_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker2_Timer"
         },
         {
-          "routine": "Kicker3_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker3_Timer"
         }
       ]
     },
@@ -100,7 +92,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -138,12 +129,9 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RotoSpin",
-          "effect": "DOFGear",
-          "comment": "Sound \"Kick\" Solenoid"
+          "routine": "RotoSpin"
         }
       ]
     },
@@ -154,8 +142,10 @@
         "group": "dof.event",
         "device": 201
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -166,13 +156,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -183,8 +171,10 @@
         "group": "dof.event",
         "device": 202
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -195,13 +185,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -212,12 +200,13 @@
         "group": "dof.event",
         "device": 203
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -228,8 +217,10 @@
         "group": "dof.event",
         "device": 204
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "LeftSlingShot_Slingshot"
@@ -243,12 +234,13 @@
         "group": "dof.event",
         "device": 205
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -259,8 +251,10 @@
         "group": "dof.event",
         "device": 206
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RightSlingShot_Slingshot"
@@ -275,7 +269,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -297,7 +290,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -307,8 +299,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -320,7 +311,6 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -342,7 +332,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -352,8 +341,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -365,7 +353,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -387,7 +374,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTargetLeft",
@@ -409,7 +395,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopTargetRight",
@@ -431,7 +416,6 @@
         "device": 220
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop1",
@@ -453,7 +437,6 @@
         "device": 221
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop2",
@@ -475,7 +458,6 @@
         "device": 222
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop3",
@@ -505,7 +487,6 @@
         "device": 226
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeftRollover",
@@ -527,7 +508,6 @@
         "device": 227
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRightRollover",
@@ -549,7 +529,6 @@
         "device": 228
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeftInlane",
@@ -579,7 +558,6 @@
         "device": 229
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRightInlane",
@@ -609,11 +587,9 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddSpecial",
-          "effect": "DOFContactors"
+          "routine": "AddSpecial"
         }
       ]
     },
@@ -625,7 +601,6 @@
         "device": 231
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -640,7 +615,6 @@
         "device": 232
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -662,7 +636,6 @@
         "device": 233
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -676,12 +649,13 @@
         "group": "dof.event",
         "device": 234
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -692,12 +666,13 @@
         "group": "dof.event",
         "device": 235
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -708,12 +683,13 @@
         "group": "dof.event",
         "device": 236
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -724,12 +700,13 @@
         "group": "dof.event",
         "device": 237
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddRunToScore",
-          "effect": "DOFChimes"
+          "routine": "AddRunToScore"
         }
       ]
     },
@@ -741,7 +718,6 @@
         "device": 238
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "CloseGateTrigger",
@@ -758,14 +734,14 @@
   ],
   "sources": [
     {
-      "file": "World Series (Gottlieb 1972)_Teisen_MOD.vpx",
-      "version": "1.0",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "World Series (Gottlieb 1972)_Teisen_MOD.vpx",
+      "revision": "1.0"
     },
     {
-      "file": "World Series (Gottlieb 1972).vpx",
-      "version": "1.0",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "World Series (Gottlieb 1972).vpx",
+      "revision": "1.0"
     }
   ]
 }

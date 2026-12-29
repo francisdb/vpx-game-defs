@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "HangGlider_1976",
   "machine": {
     "name": "Hang Glider",
@@ -17,9 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -45,9 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -74,8 +76,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "droptargetreset",
       "calls": [
         {
           "routine": "ResetDrops"
@@ -90,8 +90,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "vn_Kicker",
       "placements": [
         {
           "object": "Kicker1",
@@ -113,8 +111,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner",
       "placements": [
         {
           "object": "Spinner1",
@@ -135,9 +131,10 @@
         "group": "dof.event",
         "device": 121
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Left",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -158,9 +155,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Right",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -182,8 +180,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper2",
@@ -205,8 +201,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper1",
@@ -228,8 +222,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper3",
@@ -251,8 +243,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -267,16 +257,13 @@
         "device": 129
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "comment": "CreditLight.state=1"
+          "routine": "Table1_Init"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "StartGameKey",
-          "comment": ":CreditLight.state=0"
+          "key": "StartGameKey"
         },
         {
           "routine": "AddSpecial"
@@ -294,7 +281,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -316,7 +302,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Trigger1_Unhit"
@@ -331,7 +316,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -345,13 +329,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chimes",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -362,13 +346,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chimes",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -379,32 +363,23 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "TriggerCollection_Hit",
-      "expression": "110 + idx"
-    },
-    {
-      "routine": "TargetCollection_hit",
-      "expression": "130+idx"
-    }
-  ],
   "sources": [
     {
-      "file": "Hang Glider (Bally 1976) VPW v1.2.vpx",
-      "version": "1.0",
-      "author": "VPW",
-      "events": 18
+      "kind": "vpx_table",
+      "original_filename": "Hang Glider (Bally 1976) VPW v1.2.vpx",
+      "revision": "1.0",
+      "attribution": "VPW"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "nags_1960",
   "machine": {
     "name": "Nags",
@@ -17,9 +17,10 @@
         "group": "dof.event",
         "device": 401
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -48,9 +49,10 @@
         "group": "dof.event",
         "device": 402
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -80,8 +82,6 @@
         "device": 420
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumpers",
       "calls": [
         {
           "routine": "OnBallBallCollision"
@@ -95,9 +95,10 @@
         "group": "dof.event",
         "device": 427
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "StartButton",
       "placements": [
         {
           "object": "RightFlipper",
@@ -133,9 +134,10 @@
         "group": "dof.event",
         "device": 428
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
           "routine": "knock"
@@ -149,9 +151,10 @@
         "group": "dof.event",
         "device": 429
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker and Kicker Strobe"
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Chime/Bell 10 pts",
@@ -160,9 +163,10 @@
         "group": "dof.event",
         "device": 441
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime/Bell 10 pts",
       "placements": [
         {
           "object": "RightFlipper",
@@ -187,9 +191,10 @@
         "group": "dof.event",
         "device": 442
       },
+      "roles": [
+        "cabinet.bell"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime/Bell Race Over",
       "calls": [
         {
           "routine": "checkWinner"
@@ -197,18 +202,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "triggers_hit",
-      "expression": "405+index"
-    }
-  ],
   "sources": [
     {
-      "file": "Nags (Williams 1960)v.038.vpx",
-      "version": ".038",
-      "author": "Scottacus",
-      "events": 8
+      "kind": "vpx_table",
+      "original_filename": "Nags (Williams 1960)v.038.vpx",
+      "revision": ".038",
+      "attribution": "Scottacus"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "DragonBallSSE",
   "machine": {
     "name": "Dragonball",
@@ -14,8 +14,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -25,8 +27,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -37,8 +38,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -48,8 +51,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -60,8 +62,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -71,8 +75,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -83,8 +86,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -94,8 +99,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -107,7 +111,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -117,8 +120,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -130,7 +132,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -150,16 +151,13 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         },
         {
-          "routine": "Bumper4_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper4_Hit"
         }
       ]
     },
@@ -171,7 +169,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -181,8 +178,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -193,20 +189,19 @@
         "group": "dof.event",
         "device": 108
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -218,7 +213,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -240,7 +234,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kickback",
@@ -262,7 +255,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "scoopexit",
@@ -272,8 +264,7 @@
       ],
       "calls": [
         {
-          "routine": "kickBallOut",
-          "effect": "DOFcontactors"
+          "routine": "kickBallOut"
         }
       ]
     },
@@ -285,7 +276,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPLunger2",
@@ -307,7 +297,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrapDoorK",
@@ -317,12 +306,10 @@
       ],
       "calls": [
         {
-          "routine": "TrapdoorUp",
-          "effect": "DOFContactors"
+          "routine": "TrapdoorUp"
         },
         {
-          "routine": "TrapdoorDown",
-          "effect": "DOFContactors"
+          "routine": "TrapdoorDown"
         }
       ]
     },
@@ -334,7 +321,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -352,7 +338,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "cball",
@@ -362,8 +347,7 @@
       ],
       "calls": [
         {
-          "routine": "cball_Hit",
-          "effect": "DOFTargets"
+          "routine": "cball_Hit"
         }
       ]
     },
@@ -375,7 +359,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -407,7 +390,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "leftkb",
@@ -417,8 +399,7 @@
       ],
       "calls": [
         {
-          "routine": "leftkb_Hit",
-          "effect": "DOFTargets"
+          "routine": "leftkb_Hit"
         }
       ]
     },
@@ -430,7 +411,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "rightkb",
@@ -440,8 +420,7 @@
       ],
       "calls": [
         {
-          "routine": "rightkb_Hit",
-          "effect": "DOFTargets"
+          "routine": "rightkb_Hit"
         }
       ]
     },
@@ -453,7 +432,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lmyst",
@@ -463,8 +441,7 @@
       ],
       "calls": [
         {
-          "routine": "lmyst_Hit",
-          "effect": "DOFTargets"
+          "routine": "lmyst_Hit"
         },
         {
           "routine": "AwardMinotaurJackpot"
@@ -479,7 +456,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "rmyst",
@@ -492,8 +468,7 @@
           "routine": "AwardSkillshot"
         },
         {
-          "routine": "rmyst_Hit",
-          "effect": "DOFTargets"
+          "routine": "rmyst_Hit"
         }
       ]
     },
@@ -505,7 +480,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lspin",
@@ -527,7 +501,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "rspin",
@@ -549,7 +522,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPLunger2",
@@ -589,7 +561,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -604,11 +575,9 @@
         "device": 132
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "TurnOffPFLayers",
-          "comment": "Turn off magnet"
+          "routine": "TurnOffPFLayers"
         },
         {
           "routine": "CheckBumperHits"
@@ -626,7 +595,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ztgt",
@@ -636,8 +604,7 @@
       ],
       "calls": [
         {
-          "routine": "ztgt_Hit",
-          "effect": "DOFTargets"
+          "routine": "ztgt_Hit"
         }
       ]
     },
@@ -649,7 +616,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "etgt",
@@ -659,8 +625,7 @@
       ],
       "calls": [
         {
-          "routine": "etgt_Hit",
-          "effect": "DOFTargets"
+          "routine": "etgt_Hit"
         }
       ]
     },
@@ -672,7 +637,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "utgt",
@@ -682,8 +646,7 @@
       ],
       "calls": [
         {
-          "routine": "utgt_Hit",
-          "effect": "DOFTargets"
+          "routine": "utgt_Hit"
         }
       ]
     },
@@ -695,7 +658,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "stgt",
@@ -705,8 +667,7 @@
       ],
       "calls": [
         {
-          "routine": "stgt_Hit",
-          "effect": "DOFTargets"
+          "routine": "stgt_Hit"
         }
       ]
     },
@@ -718,7 +679,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -736,7 +696,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSuperSkillshot"
@@ -754,11 +713,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -770,7 +727,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "liup1",
@@ -795,20 +751,16 @@
       ],
       "calls": [
         {
-          "routine": "liup1_Hit",
-          "effect": "DOFTargets"
+          "routine": "liup1_Hit"
         },
         {
-          "routine": "liup2_Hit",
-          "effect": "DOFTargets"
+          "routine": "liup2_Hit"
         },
         {
-          "routine": "liup3_Hit",
-          "effect": "DOFTargets"
+          "routine": "liup3_Hit"
         },
         {
-          "routine": "liup4_Hit",
-          "effect": "DOFTargets"
+          "routine": "liup4_Hit"
         }
       ]
     },
@@ -820,7 +772,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "liup5",
@@ -830,8 +781,7 @@
       ],
       "calls": [
         {
-          "routine": "liup5_Hit",
-          "effect": "DOFTargets"
+          "routine": "liup5_Hit"
         }
       ]
     },
@@ -842,8 +792,10 @@
         "group": "dof.event",
         "device": 144
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -864,8 +816,10 @@
         "group": "dof.event",
         "device": 145
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -887,7 +841,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -933,7 +886,6 @@
         "device": 301
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RBF"
@@ -951,7 +903,6 @@
         "device": 302
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -966,7 +917,6 @@
         "device": 303
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -981,7 +931,6 @@
         "device": 304
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RMF"
@@ -999,7 +948,6 @@
         "device": 305
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1014,7 +962,6 @@
         "device": 306
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1029,7 +976,6 @@
         "device": 307
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RTF"
@@ -1047,7 +993,6 @@
         "device": 308
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1062,7 +1007,6 @@
         "device": 309
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1077,7 +1021,6 @@
         "device": 310
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "LBF"
@@ -1095,7 +1038,6 @@
         "device": 311
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1110,7 +1052,6 @@
         "device": 312
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1125,7 +1066,6 @@
         "device": 313
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "LMF"
@@ -1143,7 +1083,6 @@
         "device": 314
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1158,7 +1097,6 @@
         "device": 315
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1173,7 +1111,6 @@
         "device": 316
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "LTF"
@@ -1191,7 +1128,6 @@
         "device": 317
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1206,7 +1142,6 @@
         "device": 318
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1221,7 +1156,6 @@
         "device": 319
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "HelmetF"
@@ -1239,7 +1173,6 @@
         "device": 320
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1254,7 +1187,6 @@
         "device": 321
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashEffect"
@@ -1269,7 +1201,6 @@
         "device": 322
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ZeusF"
@@ -1279,10 +1210,10 @@
   ],
   "sources": [
     {
-      "file": "Dragon Ball Super Saiyan Edition_1.05.vpx",
-      "version": "1.05",
-      "author": "Cheese3075, JPsalas, T-800, arngrim,VP COOKS",
-      "events": 59
+      "kind": "vpx_table",
+      "original_filename": "Dragon Ball Super Saiyan Edition_1.05.vpx",
+      "revision": "1.05",
+      "attribution": "Cheese3075, JPsalas, T-800, arngrim,VP COOKS"
     }
   ]
 }

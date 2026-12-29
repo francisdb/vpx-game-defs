@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "gemini_1977",
   "machine": {
     "name": "Gemini",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Gemini_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Gemini_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "Gemini_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Gemini_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -75,8 +75,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -92,12 +94,10 @@
       "calls": [
         {
           "routine": "Gemini_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -108,8 +108,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -125,12 +127,10 @@
       "calls": [
         {
           "routine": "Gemini_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -142,7 +142,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -152,8 +151,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -165,7 +163,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -175,8 +172,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -188,7 +184,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -198,12 +193,10 @@
       ],
       "calls": [
         {
-          "routine": "newgame",
-          "effect": "DOFContactors"
+          "routine": "newgame"
         },
         {
-          "routine": "ballreltimer_timer",
-          "effect": "DOFContactors"
+          "routine": "ballreltimer_timer"
         }
       ]
     },
@@ -215,7 +208,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -237,7 +229,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TRed1",
@@ -259,7 +250,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TRed2",
@@ -281,7 +271,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TWhite1",
@@ -303,7 +292,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TWhite2",
@@ -325,7 +313,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TWhite3",
@@ -347,7 +334,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGreen1",
@@ -369,7 +355,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGreen2",
@@ -391,7 +376,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGreen3",
@@ -413,7 +397,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TYellow1",
@@ -435,7 +418,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TYellow2",
@@ -457,7 +439,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigLout",
@@ -479,7 +460,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigRout",
@@ -500,8 +480,10 @@
         "group": "dof.event",
         "device": 121
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigRout",
@@ -511,16 +493,13 @@
       ],
       "calls": [
         {
-          "routine": "matchnum",
-          "effect": "DOFKnocker"
+          "routine": "matchnum"
         },
         {
-          "routine": "TrigRout_Hit",
-          "effect": "DOFKnocker"
+          "routine": "TrigRout_Hit"
         },
         {
-          "routine": "checkreplays",
-          "effect": "DOFKnocker"
+          "routine": "checkreplays"
         }
       ]
     },
@@ -532,7 +511,6 @@
         "device": 122
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "setBackglass_timer"
@@ -554,7 +532,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTRedL",
@@ -569,12 +546,10 @@
       ],
       "calls": [
         {
-          "routine": "DTredL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTredL_dropped"
         },
         {
-          "routine": "DTredR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTredR_dropped"
         }
       ]
     },
@@ -586,7 +561,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTwhiteL",
@@ -601,12 +575,10 @@
       ],
       "calls": [
         {
-          "routine": "DTwhiteL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTwhiteL_dropped"
         },
         {
-          "routine": "DTwhiteR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTwhiteR_dropped"
         }
       ]
     },
@@ -618,7 +590,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTGreenL",
@@ -633,12 +604,10 @@
       ],
       "calls": [
         {
-          "routine": "DTgreenL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTgreenL_dropped"
         },
         {
-          "routine": "DTGreenR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTGreenR_dropped"
         }
       ]
     },
@@ -650,7 +619,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTYellowR",
@@ -665,16 +633,13 @@
       ],
       "calls": [
         {
-          "routine": "DTreset_timer",
-          "effect": "DOFContactors"
+          "routine": "DTreset_timer"
         },
         {
-          "routine": "DTyellowL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTyellowL_dropped"
         },
         {
-          "routine": "DTyellowR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTyellowR_dropped"
         }
       ]
     },
@@ -686,7 +651,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTRedL",
@@ -696,8 +660,7 @@
       ],
       "calls": [
         {
-          "routine": "DTreset_timer",
-          "effect": "DOFContactors"
+          "routine": "DTreset_timer"
         }
       ]
     },
@@ -709,7 +672,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ballhome",
@@ -730,12 +692,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -746,12 +709,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -762,12 +726,13 @@
         "group": "dof.event",
         "device": 133
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -778,12 +743,13 @@
         "group": "dof.event",
         "device": 138
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "HStimer_timer",
-          "effect": "DOFKnocker"
+          "routine": "HStimer_timer"
         }
       ]
     },
@@ -795,7 +761,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "HStimer_timer"
@@ -805,9 +770,9 @@
   ],
   "sources": [
     {
-      "file": "Gemini (Gottlieb 1978).vpx",
-      "author": "BorgDog",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "Gemini (Gottlieb 1978).vpx",
+      "attribution": "BorgDog"
     }
   ]
 }

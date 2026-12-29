@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Nudgy_1947",
   "machine": {
     "name": "Nudgy",
@@ -18,7 +18,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "kickBall"
@@ -33,7 +32,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_init"
@@ -58,12 +56,13 @@
         "group": "dof.event",
         "device": 128
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "checkHighScores",
-          "effect": "DOFKnocker"
+          "routine": "checkHighScores"
         }
       ]
     },
@@ -74,8 +73,10 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -85,18 +86,17 @@
           "routine": "totalUp"
         },
         {
-          "routine": "initialEntry",
-          "effect": "DOFChimes"
+          "routine": "initialEntry"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Nudgy (Bally 1947).vpx",
-      "version": "1.05",
-      "author": "Scottacus",
-      "events": 4
+      "kind": "vpx_table",
+      "original_filename": "Nudgy (Bally 1947).vpx",
+      "revision": "1.05",
+      "attribution": "Scottacus"
     }
   ]
 }

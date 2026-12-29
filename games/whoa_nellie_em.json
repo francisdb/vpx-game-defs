@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "whoa_nellie_em",
   "machine": {
     "name": "Whoa Nellie! Big Juicy Melons",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -36,8 +38,7 @@
           "key": "LeftFlipperKey"
         },
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -48,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -67,8 +70,7 @@
           "key": "RightFlipperKey"
         },
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -79,8 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -101,8 +105,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -124,7 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -149,7 +154,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -174,7 +178,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -199,7 +202,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper4",
@@ -224,7 +226,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper5",
@@ -246,7 +247,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T9",
@@ -268,7 +268,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T10",
@@ -290,7 +289,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T11",
@@ -312,7 +310,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T12",
@@ -334,7 +331,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T13",
@@ -356,7 +352,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutLaneTrigger",
@@ -378,7 +373,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInLaneTrigger",
@@ -400,7 +394,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInLaneTrigger",
@@ -422,7 +415,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutLaneTrigger",
@@ -444,7 +436,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "BallReleaseTimer_Timer"
@@ -459,7 +450,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LampSplashOn",
@@ -472,8 +462,7 @@
           "routine": "LampSplashOn_UnHit"
         },
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -485,7 +474,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "table1_init"
@@ -510,26 +498,18 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSpecial"
         },
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFknocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFknocker"
-        },
-        {
-          "routine": "AwardAddaBall",
-          "effect": "DOFknocker"
+          "routine": "AwardAddaBall"
         }
       ]
     },
@@ -541,7 +521,6 @@
         "device": 123
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -573,7 +552,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -603,7 +581,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "target2",
@@ -625,7 +602,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger5",
@@ -647,7 +623,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -669,7 +644,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger2",
@@ -691,7 +665,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger3",
@@ -713,7 +686,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger4",
@@ -735,7 +707,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger7",
@@ -748,8 +719,7 @@
           "routine": "Trigger7_Hit"
         },
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -760,12 +730,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -777,7 +748,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -799,7 +769,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger14",
@@ -816,16 +785,16 @@
   ],
   "sources": [
     {
-      "file": "Whoa Nellie! Big Juicy Melons (Stern 2015) v2.1.4.vpx",
-      "version": "2.1.2",
-      "author": "HauntFreaks. AllKnowing",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "Whoa Nellie! Big Juicy Melons (Stern 2015) v2.1.4.vpx",
+      "revision": "2.1.2",
+      "attribution": "HauntFreaks. AllKnowing"
     },
     {
-      "file": "JP's Whoa Nellie! v55_VPX8.vpx",
-      "version": "5.5.0",
-      "author": "jpsalas",
-      "events": 8
+      "kind": "vpx_table",
+      "original_filename": "JP's Whoa Nellie! v55_VPX8.vpx",
+      "revision": "5.5.0",
+      "attribution": "jpsalas"
     }
   ]
 }

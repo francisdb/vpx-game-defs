@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "exorcist",
   "machine": {
     "name": "The Exorcist",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "L FLIPPER",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "R FLIPPER",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -64,8 +64,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BUMPER 1",
       "placements": [
         {
           "object": "Bumper001",
@@ -75,8 +73,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_hit",
-          "comment": "DOF Solenoid + MX"
+          "routine": "Bumper001_hit"
         }
       ]
     },
@@ -88,8 +85,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BUMPER 2",
       "placements": [
         {
           "object": "Bumper002",
@@ -99,8 +94,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_hit",
-          "comment": "DOF Solenoid + MX"
+          "routine": "Bumper002_hit"
         }
       ]
     },
@@ -112,8 +106,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BUMPER 3",
       "placements": [
         {
           "object": "Bumper003",
@@ -123,8 +115,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper003_hit",
-          "comment": "DOF Solenoid + MX"
+          "routine": "Bumper003_hit"
         }
       ]
     },
@@ -135,9 +126,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "LEFT SLING",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -147,8 +139,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "comment": "DOF Solenoid/MX"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -159,9 +150,10 @@
         "group": "dof.event",
         "device": 107
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RIGHT SLING",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -171,8 +163,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "comment": "DOF Solenoid/MX"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -184,13 +175,10 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ADD CREDIT",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "comment": "CREDIT MX"
+          "key": "AddCreditKey"
         }
       ]
     },
@@ -202,12 +190,9 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TILT  WARNING",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "TILT WARNING"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -219,12 +204,9 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TILTED",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "TILT"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -236,8 +218,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "PUKE KICKER",
       "placements": [
         {
           "object": "vuk2",
@@ -247,9 +227,7 @@
       ],
       "calls": [
         {
-          "routine": "kickeroutexochallange",
-          "effect": "DOFContactors",
-          "comment": "PUKE KICKER MX"
+          "routine": "kickeroutexochallange"
         }
       ]
     },
@@ -261,16 +239,12 @@
         "device": 115
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "ATTRACT",
       "calls": [
         {
-          "routine": "StartAttractMode",
-          "comment": "ATTRACT MX"
+          "routine": "StartAttractMode"
         },
         {
-          "routine": "StopAttractMode",
-          "comment": "ATTRACT MX"
+          "routine": "StopAttractMode"
         }
       ]
     },
@@ -282,8 +256,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "E EVIL",
       "placements": [
         {
           "object": "TR001",
@@ -293,8 +265,7 @@
       ],
       "calls": [
         {
-          "routine": "TR001_hit",
-          "comment": "E TARGET MX"
+          "routine": "TR001_hit"
         }
       ]
     },
@@ -306,7 +277,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target006",
@@ -316,8 +286,7 @@
       ],
       "calls": [
         {
-          "routine": "resett5678",
-          "effect": "DOFDropTargets"
+          "routine": "resett5678"
         }
       ]
     },
@@ -329,8 +298,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "I EVIL",
       "placements": [
         {
           "object": "TR003",
@@ -340,8 +307,7 @@
       ],
       "calls": [
         {
-          "routine": "TR003_hit",
-          "comment": "I TARGET MX"
+          "routine": "TR003_hit"
         }
       ]
     },
@@ -353,8 +319,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "L EVIL",
       "placements": [
         {
           "object": "TR004",
@@ -364,8 +328,7 @@
       ],
       "calls": [
         {
-          "routine": "TR004_hit",
-          "comment": "L TARGET MX"
+          "routine": "TR004_hit"
         }
       ]
     },
@@ -377,8 +340,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "D DEMON",
       "placements": [
         {
           "object": "TR009",
@@ -388,8 +349,7 @@
       ],
       "calls": [
         {
-          "routine": "TR009_hit",
-          "comment": "DEMON D TARGET MX"
+          "routine": "TR009_hit"
         }
       ]
     },
@@ -401,8 +361,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "STROBE",
       "placements": [
         {
           "object": "Trigger1",
@@ -432,16 +390,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "NOCKER",
       "calls": [
         {
           "routine": "AwardExtraBall"
-        },
-        {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
         },
         {
           "routine": "CheckHighscore"
@@ -456,8 +411,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TROUGH EJECT",
       "placements": [
         {
           "object": "BallRelease",
@@ -467,8 +420,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -480,8 +432,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "N DEMON",
       "placements": [
         {
           "object": "TR008",
@@ -491,8 +441,7 @@
       ],
       "calls": [
         {
-          "routine": "TR008_hit",
-          "comment": "DEMON N TARGET MX"
+          "routine": "TR008_hit"
         }
       ]
     },
@@ -504,8 +453,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "XX USED",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -528,7 +475,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -546,8 +492,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "H HOLY",
       "placements": [
         {
           "object": "Target004",
@@ -557,8 +501,7 @@
       ],
       "calls": [
         {
-          "routine": "Target004_hit",
-          "comment": "HOLY H TARGET MX"
+          "routine": "Target004_hit"
         }
       ]
     },
@@ -570,8 +513,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "O HOLY",
       "placements": [
         {
           "object": "Target003",
@@ -581,8 +522,7 @@
       ],
       "calls": [
         {
-          "routine": "Target003_hit",
-          "comment": "HOLY O TARGET MX"
+          "routine": "Target003_hit"
         }
       ]
     },
@@ -594,8 +534,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "L HOLY",
       "placements": [
         {
           "object": "Target002",
@@ -605,8 +543,7 @@
       ],
       "calls": [
         {
-          "routine": "Target002_hit",
-          "comment": "HOLY L TARGET MX"
+          "routine": "Target002_hit"
         }
       ]
     },
@@ -618,8 +555,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Y HOLY",
       "placements": [
         {
           "object": "Target001",
@@ -629,8 +564,7 @@
       ],
       "calls": [
         {
-          "routine": "Target001_hit",
-          "comment": "HOLY Y TARGET MX"
+          "routine": "Target001_hit"
         }
       ]
     },
@@ -642,12 +576,9 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ALL HOLY",
       "calls": [
         {
-          "routine": "checkT1234",
-          "comment": "HOLY COMPLETE MX"
+          "routine": "checkT1234"
         }
       ]
     },
@@ -659,8 +590,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "P PRAY",
       "placements": [
         {
           "object": "Target008",
@@ -670,8 +599,7 @@
       ],
       "calls": [
         {
-          "routine": "Target008_hit",
-          "comment": "PRAY P TARGET MX"
+          "routine": "Target008_hit"
         }
       ]
     },
@@ -683,8 +611,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "R PRAY",
       "placements": [
         {
           "object": "Target007",
@@ -694,8 +620,7 @@
       ],
       "calls": [
         {
-          "routine": "Target007_hit",
-          "comment": "PRAY R TARGET MX"
+          "routine": "Target007_hit"
         }
       ]
     },
@@ -707,8 +632,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "A PRAY",
       "placements": [
         {
           "object": "Target006",
@@ -718,8 +641,7 @@
       ],
       "calls": [
         {
-          "routine": "Target006_hit",
-          "comment": "PRAY A TARGET MX"
+          "routine": "Target006_hit"
         }
       ]
     },
@@ -731,8 +653,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Y PRAY",
       "placements": [
         {
           "object": "Target005",
@@ -742,8 +662,7 @@
       ],
       "calls": [
         {
-          "routine": "Target005_hit",
-          "comment": "PRAY Y TARGET MX"
+          "routine": "Target005_hit"
         }
       ]
     },
@@ -755,12 +674,9 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ALL PRAY",
       "calls": [
         {
-          "routine": "checkT5678",
-          "comment": "PRAY COMPLETE MX"
+          "routine": "checkT5678"
         }
       ]
     },
@@ -772,8 +688,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SPINNER",
       "placements": [
         {
           "object": "Spinner001",
@@ -783,8 +697,7 @@
       ],
       "calls": [
         {
-          "routine": "Spinner001_Spin",
-          "comment": "SPINNER MX"
+          "routine": "Spinner001_Spin"
         }
       ]
     },
@@ -796,12 +709,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "XX USED",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -813,8 +723,6 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "DRAIN HIT",
       "placements": [
         {
           "object": "Drain",
@@ -824,8 +732,7 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "DRAIN MX"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -837,8 +744,6 @@
         "device": 147
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "BALL READY",
       "placements": [
         {
           "object": "Trigger1",
@@ -848,12 +753,10 @@
       ],
       "calls": [
         {
-          "routine": "Trigger1_Hit",
-          "comment": "BALL READY MX"
+          "routine": "Trigger1_Hit"
         },
         {
-          "routine": "Trigger1_UnHit",
-          "comment": "BALL READY MX"
+          "routine": "Trigger1_UnHit"
         }
       ]
     },
@@ -865,8 +768,6 @@
         "device": 148
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BALL LAUNCH",
       "placements": [
         {
           "object": "Trigger1",
@@ -876,12 +777,10 @@
       ],
       "calls": [
         {
-          "routine": "Trigger1_Hit",
-          "comment": "LAUNCH MX"
+          "routine": "Trigger1_Hit"
         },
         {
-          "routine": "Trigger1_UnHit",
-          "comment": "LAUNCH MX"
+          "routine": "Trigger1_UnHit"
         }
       ]
     },
@@ -893,8 +792,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "V EVIL",
       "placements": [
         {
           "object": "TR002",
@@ -904,8 +801,7 @@
       ],
       "calls": [
         {
-          "routine": "TR002_hit",
-          "comment": "V TARGET MX"
+          "routine": "TR002_hit"
         }
       ]
     },
@@ -917,8 +813,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "E DEMON",
       "placements": [
         {
           "object": "TR005",
@@ -928,8 +822,7 @@
       ],
       "calls": [
         {
-          "routine": "TR005_hit",
-          "comment": "DEMON E TARGET MX"
+          "routine": "TR005_hit"
         }
       ]
     },
@@ -941,8 +834,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "M DEMON",
       "placements": [
         {
           "object": "TR006",
@@ -952,8 +843,7 @@
       ],
       "calls": [
         {
-          "routine": "TR006_hit",
-          "comment": "DEMON M TARGET MX"
+          "routine": "TR006_hit"
         }
       ]
     },
@@ -965,8 +855,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "O DEMON",
       "placements": [
         {
           "object": "TR007",
@@ -976,8 +864,7 @@
       ],
       "calls": [
         {
-          "routine": "TR007_hit",
-          "comment": "DEMON O TARGET MX"
+          "routine": "TR007_hit"
         }
       ]
     },
@@ -989,12 +876,9 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ALL EVIL",
       "calls": [
         {
-          "routine": "CheckEvil",
-          "comment": "EVIL COMPLETE MX"
+          "routine": "CheckEvil"
         }
       ]
     },
@@ -1006,12 +890,9 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ALL DEMON",
       "calls": [
         {
-          "routine": "CheckDemon",
-          "comment": "DEMON COMPLETE MX"
+          "routine": "CheckDemon"
         }
       ]
     },
@@ -1023,12 +904,9 @@
         "device": 160
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RIGHT KICKER",
       "calls": [
         {
-          "routine": "kickoutkick001",
-          "comment": "RIGHT KICKER MX"
+          "routine": "kickoutkick001"
         }
       ]
     },
@@ -1040,8 +918,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BIBLE MX",
       "placements": [
         {
           "object": "tSlice001",
@@ -1061,16 +937,13 @@
       ],
       "calls": [
         {
-          "routine": "tSlice001_Hit",
-          "comment": "BIBLE IMAGE MX"
+          "routine": "tSlice001_Hit"
         },
         {
-          "routine": "tSlice002_Hit",
-          "comment": "BIBLE IMAGE MX"
+          "routine": "tSlice002_Hit"
         },
         {
-          "routine": "tSlice003_Hit",
-          "comment": "BIBLE IMAGE MX"
+          "routine": "tSlice003_Hit"
         }
       ]
     },
@@ -1082,8 +955,6 @@
         "device": 162
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "OUIJA PLANCHETTE MX",
       "placements": [
         {
           "object": "tPresent001",
@@ -1103,16 +974,13 @@
       ],
       "calls": [
         {
-          "routine": "tPresent001_Hit",
-          "comment": "OUIJA IMAGE MX"
+          "routine": "tPresent001_Hit"
         },
         {
-          "routine": "tPresent002_Hit",
-          "comment": "OUIJA IMAGE MX"
+          "routine": "tPresent002_Hit"
         },
         {
-          "routine": "tPresent003_Hit",
-          "comment": "OUIJA IMAGE MX"
+          "routine": "tPresent003_Hit"
         }
       ]
     },
@@ -1124,8 +992,6 @@
         "device": 163
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RITUAL MX",
       "placements": [
         {
           "object": "tCanz001",
@@ -1145,16 +1011,13 @@
       ],
       "calls": [
         {
-          "routine": "tCanz001_Hit",
-          "comment": "PRAYER HANDS IMAGE MX"
+          "routine": "tCanz001_Hit"
         },
         {
-          "routine": "tCanz002_Hit",
-          "comment": "PRAYER HANDS IMAGE MX"
+          "routine": "tCanz002_Hit"
         },
         {
-          "routine": "tCanz003_Hit",
-          "comment": "PRAYER HANDS IMAGE MX"
+          "routine": "tCanz003_Hit"
         }
       ]
     },
@@ -1166,8 +1029,6 @@
         "device": 164
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "CROSS MX",
       "placements": [
         {
           "object": "tMilkshake001",
@@ -1187,16 +1048,13 @@
       ],
       "calls": [
         {
-          "routine": "tMilkshake001_Hit",
-          "comment": "CROSS IMAGE MX"
+          "routine": "tMilkshake001_Hit"
         },
         {
-          "routine": "tMilkshake002_Hit",
-          "comment": "CROSS IMAGE MX"
+          "routine": "tMilkshake002_Hit"
         },
         {
-          "routine": "tMilkshake003_Hit",
-          "comment": "CROSS IMAGE MX"
+          "routine": "tMilkshake003_Hit"
         }
       ]
     },
@@ -1208,8 +1066,6 @@
         "device": 165
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "HOLY WATER MX",
       "placements": [
         {
           "object": "TPizza001",
@@ -1239,24 +1095,19 @@
       ],
       "calls": [
         {
-          "routine": "tPizza001_Hit",
-          "comment": "HOLY WATER IMAGE MX"
+          "routine": "tPizza001_Hit"
         },
         {
-          "routine": "tPizza002_Hit",
-          "comment": "HOLY WATER IMAGE MX"
+          "routine": "tPizza002_Hit"
         },
         {
-          "routine": "tPizza003_Hit",
-          "comment": "HOLY WATER IMAGE MX"
+          "routine": "tPizza003_Hit"
         },
         {
-          "routine": "elock001_hit",
-          "comment": "JACKPOT MX"
+          "routine": "elock001_hit"
         },
         {
-          "routine": "flock001_hit",
-          "comment": "JACKPOT MX"
+          "routine": "flock001_hit"
         }
       ]
     },
@@ -1267,9 +1118,7 @@
         "group": "dof.event",
         "device": 166
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "JACKPOT IMAGE"
+      "signal": "pulse"
     },
     {
       "label": "Puke multiball",
@@ -1279,12 +1128,9 @@
         "device": 167
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "PUKE MULTIBALL",
       "calls": [
         {
-          "routine": "startmultibally",
-          "comment": "PUKE MB MX"
+          "routine": "startmultibally"
         }
       ]
     },
@@ -1295,9 +1141,10 @@
         "group": "dof.event",
         "device": 168
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "SHAKER"
+      "roles": [
+        "cabinet.shaker"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Shaker long",
@@ -1307,8 +1154,6 @@
         "device": 169
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SHAKER LONG",
       "placements": [
         {
           "object": "vuk2",
@@ -1318,24 +1163,19 @@
       ],
       "calls": [
         {
-          "routine": "vuk2_Hit",
-          "comment": "SHAKER LONG DOF"
+          "routine": "vuk2_Hit"
         },
         {
-          "routine": "startmultibally",
-          "comment": "SHAKER LONG DOF"
+          "routine": "startmultibally"
         },
         {
-          "routine": "bedshaky_timer",
-          "comment": "SHAKER LONG DOF"
+          "routine": "bedshaky_timer"
         },
         {
-          "routine": "soundexor_timer",
-          "comment": "SHAKER LONG DOF"
+          "routine": "soundexor_timer"
         },
         {
-          "routine": "soundexor2_timer",
-          "comment": "SHAKER LONG DOF"
+          "routine": "soundexor2_timer"
         }
       ]
     },
@@ -1347,12 +1187,9 @@
         "device": 170
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BED KICKER",
       "calls": [
         {
-          "routine": "kickoutvuk2",
-          "comment": "KICKER MX"
+          "routine": "kickoutvuk2"
         }
       ]
     },
@@ -1364,8 +1201,6 @@
         "device": 171
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "REDEMPTION MX",
       "placements": [
         {
           "object": "Drain",
@@ -1375,18 +1210,17 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "REDEMPTION MX"
+          "routine": "Drain_Hit"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "The Exorcist (Original 2023).vpx",
-      "version": "1",
-      "author": "Remdwaas, Joe Picasso",
-      "events": 56
+      "kind": "vpx_table",
+      "original_filename": "The Exorcist (Original 2023).vpx",
+      "revision": "1",
+      "attribution": "Remdwaas, Joe Picasso"
     }
   ]
 }

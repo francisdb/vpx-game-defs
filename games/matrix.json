@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Matrix",
   "machine": {
     "name": "The Matrix",
@@ -16,8 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "calls": [
         {
           "routine": "EndOfBall2"
@@ -35,8 +33,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "calls": [
         {
           "routine": "EndOfBall2"
@@ -53,9 +49,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -76,9 +73,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -100,8 +98,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper1",
       "placements": [
         {
           "object": "Bumper1",
@@ -123,8 +119,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper2",
       "placements": [
         {
           "object": "Bumper2",
@@ -146,8 +140,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker Mode Start Kick",
       "placements": [
         {
           "object": "KickerModeStart",
@@ -172,8 +164,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mode Scoop Kick",
       "placements": [
         {
           "object": "ModeScoop",
@@ -195,8 +185,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker Popback Kick",
       "placements": [
         {
           "object": "KickerPopBack",
@@ -218,8 +206,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball release",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -234,8 +220,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Autoplunger",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -245,8 +229,7 @@
       ],
       "calls": [
         {
-          "routine": "AutoPlungeDelayed",
-          "comment": "autoplunger"
+          "routine": "AutoPlungeDelayed"
         },
         {
           "routine": "swPlungerRest_Hit"
@@ -261,12 +244,9 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Strobe",
       "calls": [
         {
-          "routine": "AutoPlungeDelayed",
-          "comment": "strobe"
+          "routine": "AutoPlungeDelayed"
         }
       ]
     },
@@ -277,9 +257,10 @@
         "group": "dof.event",
         "device": 113
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
           "routine": "DoMatchAward"
@@ -297,8 +278,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Plunger launch streak",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -308,8 +287,7 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "MX ball streak"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -321,13 +299,10 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Add Credit",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "comment": "strobes for credit"
+          "key": "AddCreditKey"
         }
       ]
     },
@@ -339,8 +314,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kickback",
       "placements": [
         {
           "object": "sw24",
@@ -362,8 +335,6 @@
         "device": 117
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MX Ball Waiting",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -373,12 +344,10 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_Hit",
-          "comment": "MX ball waiting"
+          "routine": "swPlungerRest_Hit"
         },
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "turn off waiting indicator"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -390,8 +359,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start Button Flashing",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -420,16 +387,9 @@
         "device": 119
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Fire Button Flashing",
       "calls": [
         {
-          "routine": "SternButtonFlash",
-          "comment": "Fire Button Flashing"
-        },
-        {
-          "routine": "SternButtonFlash",
-          "comment": "Fire Button Off"
+          "routine": "SternButtonFlash"
         }
       ]
     },
@@ -441,12 +401,9 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain",
       "calls": [
         {
-          "routine": "EndOfBall",
-          "comment": "Drain Effect"
+          "routine": "EndOfBall"
         }
       ]
     },
@@ -458,12 +415,9 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Tilt Warning",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "Tilt Warning"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -475,12 +429,9 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Tilt",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "Tilt Effect"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -492,8 +443,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Match Award",
       "calls": [
         {
           "routine": "DoMatchAward"
@@ -508,8 +457,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Extra ball",
       "placements": [
         {
           "object": "LBSav",
@@ -519,8 +466,7 @@
       ],
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "comment": "EB effects"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -532,8 +478,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Award Skill Shots",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -554,8 +498,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Red Pill",
       "calls": [
         {
           "routine": "CheckDiverter2"
@@ -570,8 +512,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Blue Pill",
       "calls": [
         {
           "routine": "CheckDiverter2"
@@ -586,8 +526,6 @@
         "device": 130
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Undercab Green",
       "calls": [
         {
           "routine": "GiOn"
@@ -608,8 +546,6 @@
         "device": 131
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Undercab Yellow",
       "calls": [
         {
           "routine": "GiOn"
@@ -630,8 +566,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner Left",
       "placements": [
         {
           "object": "SpinnerLeft",
@@ -653,8 +587,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner Center",
       "placements": [
         {
           "object": "SpinnerCenter",
@@ -676,8 +608,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner Right",
       "placements": [
         {
           "object": "SpinnerRight",
@@ -699,8 +629,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jackpot",
       "calls": [
         {
           "routine": "ProcessSubwayMB"
@@ -715,12 +643,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Jackpot A",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         },
         {
           "routine": "ProcessSubwayMB"
@@ -746,9 +671,7 @@
         "group": "dof.event",
         "device": 142
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Misc effect (not used)"
+      "signal": "pulse"
     },
     {
       "label": "Super Jackpot B",
@@ -758,8 +681,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Jackpot B",
       "calls": [
         {
           "routine": "ProcessFreeMorpheus"
@@ -773,9 +694,7 @@
         "group": "dof.event",
         "device": 170
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Misc effect Magenta (not used)"
+      "signal": "pulse"
     },
     {
       "label": "Misc effect Yellow (not used)",
@@ -784,9 +703,7 @@
         "group": "dof.event",
         "device": 171
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Misc effect Yellow (not used)"
+      "signal": "pulse"
     },
     {
       "label": "Misc effect Cyan (not used)",
@@ -795,9 +712,7 @@
         "group": "dof.event",
         "device": 172
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Misc effect Cyan (not used)"
+      "signal": "pulse"
     },
     {
       "label": "Misc effect White (not used)",
@@ -806,9 +721,7 @@
         "group": "dof.event",
         "device": 173
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Misc effect White (not used)"
+      "signal": "pulse"
     },
     {
       "label": "MX Attract",
@@ -818,8 +731,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MX Attract",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -837,8 +748,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "F2a Flasher (squidy)",
       "calls": [
         {
           "routine": "SquiddyDoArmLock"
@@ -859,8 +768,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "F17 Flasher (upper right)",
       "placements": [
         {
           "object": "wallGateRight",
@@ -897,8 +804,6 @@
         "device": 218
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "F18 Flasher (upper left)",
       "placements": [
         {
           "object": "wallGate",
@@ -929,8 +834,6 @@
         "device": 219
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "F19 Flasher (scoop front)",
       "placements": [
         {
           "object": "ModeScoop",
@@ -951,9 +854,7 @@
         "group": "dof.event",
         "device": 220
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "F20 Flasher (apron left)"
+      "signal": "pulse"
     },
     {
       "label": "F21 Flasher (apron right)",
@@ -962,9 +863,7 @@
         "group": "dof.event",
         "device": 221
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "F21 Flasher (apron right)"
+      "signal": "pulse"
     },
     {
       "label": "F22 Flasher (right)",
@@ -974,8 +873,6 @@
         "device": 222
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "F22 Flasher (right)",
       "calls": [
         {
           "routine": "KickSubwayDelay"
@@ -990,8 +887,6 @@
         "device": 223
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "F23 Flasher (scoop top)",
       "calls": [
         {
           "routine": "setMysteryLight"
@@ -1006,8 +901,6 @@
         "device": 224
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB Fire Button R",
       "calls": [
         {
           "routine": "SternButtonFlash"
@@ -1025,8 +918,6 @@
         "device": 225
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB Fire Button G",
       "calls": [
         {
           "routine": "SternButtonFlash"
@@ -1044,8 +935,6 @@
         "device": 226
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB Fire Button B",
       "calls": [
         {
           "routine": "SternButtonFlash"
@@ -1058,10 +947,10 @@
   ],
   "sources": [
     {
-      "file": "The Matrix (Original) 0.99.0.vpx",
-      "version": "0.99",
-      "author": "Pincredibles",
-      "events": 52
+      "kind": "vpx_table",
+      "original_filename": "The Matrix (Original) 0.99.0.vpx",
+      "revision": "0.99",
+      "attribution": "Pincredibles"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Megadeth",
   "machine": {
     "name": "Megadeth",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,13 +29,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "comment": "VPCLE"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "comment": "VPCLE"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -45,9 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +58,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "comment": "VPCLE"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "comment": "VPCLE"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -75,9 +73,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -98,9 +97,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -122,8 +122,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chopper Blades On",
       "placements": [
         {
           "object": "Spinner001",
@@ -144,9 +142,7 @@
         "group": "dof.event",
         "device": 111
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start Battle"
+      "signal": "pulse"
     },
     {
       "label": "Nuke Bomb Spinning",
@@ -156,8 +152,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Nuke Bomb Spinning",
       "placements": [
         {
           "object": "Spinner002",
@@ -179,8 +173,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 12 (Lower Left PF)",
       "placements": [
         {
           "object": "Target12",
@@ -190,8 +182,7 @@
       ],
       "calls": [
         {
-          "routine": "Target12_Hit",
-          "comment": "VPCLE"
+          "routine": "Target12_Hit"
         }
       ]
     },
@@ -203,8 +194,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 10 (Right Inner)",
       "placements": [
         {
           "object": "Target10",
@@ -214,8 +203,7 @@
       ],
       "calls": [
         {
-          "routine": "Target10_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target10_Hit"
         }
       ]
     },
@@ -226,9 +214,7 @@
         "group": "dof.event",
         "device": 115
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 1 (Right Reload)"
+      "signal": "pulse"
     },
     {
       "label": "Target 13 (Left Reload)",
@@ -238,8 +224,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 13 (Left Reload)",
       "placements": [
         {
           "object": "Target13",
@@ -254,12 +238,10 @@
       ],
       "calls": [
         {
-          "routine": "Target13_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target13_Hit"
         },
         {
-          "routine": "Target1_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target1_Hit"
         }
       ]
     },
@@ -271,8 +253,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Locked",
       "placements": [
         {
           "object": "Lock",
@@ -282,8 +262,7 @@
       ],
       "calls": [
         {
-          "routine": "lock_Hit",
-          "comment": "VPCLE"
+          "routine": "lock_Hit"
         }
       ]
     },
@@ -295,8 +274,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "GI ON",
       "calls": [
         {
           "routine": "GiOn"
@@ -314,8 +291,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUK",
       "placements": [
         {
           "object": "JackalHole",
@@ -325,8 +300,7 @@
       ],
       "calls": [
         {
-          "routine": "JackalExit",
-          "effect": "DOFContactors"
+          "routine": "JackalExit"
         }
       ]
     },
@@ -338,8 +312,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 4 (Left Inner)",
       "placements": [
         {
           "object": "Target4",
@@ -349,8 +321,7 @@
       ],
       "calls": [
         {
-          "routine": "Target4_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target4_Hit"
         }
       ]
     },
@@ -362,8 +333,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Canon Fire/Auto plunger",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -396,21 +365,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -422,8 +389,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Kick into Shooter Lane",
       "placements": [
         {
           "object": "BallRelease",
@@ -433,8 +398,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -446,8 +410,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 2 (R)",
       "placements": [
         {
           "object": "Spinner2",
@@ -457,8 +419,7 @@
       ],
       "calls": [
         {
-          "routine": "spinner2_Spin",
-          "comment": "VPCLE"
+          "routine": "spinner2_Spin"
         }
       ]
     },
@@ -470,8 +431,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Credits Exist or Freeplay Mode (ON/OFF)",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -479,11 +438,6 @@
         {
           "routine": "Table1_KeyDown",
           "key": "AddCreditKey"
-        },
-        {
-          "routine": "Table1_KeyDown",
-          "key": "StartGameKey",
-          "comment": "VPCLE"
         },
         {
           "routine": "Table1_KeyDown",
@@ -508,8 +462,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Thunder",
       "calls": [
         {
           "routine": "CheckWinBattle"
@@ -524,8 +476,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Skill Shot",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -540,8 +490,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 1 Hit (Top Lane Left)",
       "placements": [
         {
           "object": "sw1",
@@ -551,8 +499,7 @@
       ],
       "calls": [
         {
-          "routine": "sw1_Hit",
-          "comment": "VPCLE"
+          "routine": "sw1_Hit"
         }
       ]
     },
@@ -564,8 +511,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 6 Hit (Top Lane Right)",
       "placements": [
         {
           "object": "sw6",
@@ -575,8 +520,7 @@
       ],
       "calls": [
         {
-          "routine": "sw6_Hit",
-          "comment": "VPCLE"
+          "routine": "sw6_Hit"
         }
       ]
     },
@@ -588,8 +532,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 8 (Left Orbital)",
       "placements": [
         {
           "object": "sw8",
@@ -611,8 +553,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 7 (Right Orbital)",
       "placements": [
         {
           "object": "sw7",
@@ -634,8 +574,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 2 Hit (Left Outlane) - NOT LIT",
       "placements": [
         {
           "object": "sw2",
@@ -645,8 +583,7 @@
       ],
       "calls": [
         {
-          "routine": "sw2_Hit",
-          "comment": "VPCLE"
+          "routine": "sw2_Hit"
         }
       ]
     },
@@ -658,8 +595,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 4 Hit (Left Inlane) - NOT LIT",
       "placements": [
         {
           "object": "sw4",
@@ -669,8 +604,7 @@
       ],
       "calls": [
         {
-          "routine": "sw4_Hit",
-          "comment": "VPCLE"
+          "routine": "sw4_Hit"
         }
       ]
     },
@@ -682,8 +616,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 3 Hit (Right Inlane) - NOT LIT",
       "placements": [
         {
           "object": "sw3",
@@ -693,8 +625,7 @@
       ],
       "calls": [
         {
-          "routine": "sw3_Hit",
-          "comment": "VPCLE"
+          "routine": "sw3_Hit"
         }
       ]
     },
@@ -706,8 +637,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 5 Hit (Right Outlane) - NOT LIT",
       "placements": [
         {
           "object": "sw5",
@@ -717,8 +646,7 @@
       ],
       "calls": [
         {
-          "routine": "sw5_Hit",
-          "comment": "VPCLE"
+          "routine": "sw5_Hit"
         }
       ]
     },
@@ -730,8 +658,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 1 (L)",
       "placements": [
         {
           "object": "Spinner1",
@@ -741,8 +667,7 @@
       ],
       "calls": [
         {
-          "routine": "spinner1_Spin",
-          "comment": "VPCLE"
+          "routine": "spinner1_Spin"
         }
       ]
     },
@@ -754,8 +679,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #3 (Center)",
       "placements": [
         {
           "object": "Bumper3",
@@ -777,8 +700,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #1 (Upper Left)",
       "placements": [
         {
           "object": "Bumper1",
@@ -800,8 +721,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Battle Compare",
       "calls": [
         {
           "routine": "WinBattle"
@@ -816,8 +735,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #2 (Upper Right)",
       "placements": [
         {
           "object": "Bumper2",
@@ -839,12 +756,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Auto Plunger",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -855,9 +769,7 @@
         "group": "dof.event",
         "device": 142
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Release Dropped Ball"
+      "signal": "pulse"
     },
     {
       "label": "Multiball (ON/OFF)",
@@ -867,8 +779,6 @@
         "device": 143
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Multiball (ON/OFF)",
       "placements": [
         {
           "object": "Drain",
@@ -878,12 +788,10 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "comment": "VPCLE"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "Drain_Hit",
-          "comment": "VPCLE"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -895,8 +803,6 @@
         "device": 144
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in Plunger Lane (ON/OFF)",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -906,12 +812,10 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_Hit",
-          "comment": "VPCLE"
+          "routine": "swPlungerRest_Hit"
         },
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "VPCLE"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -923,16 +827,12 @@
         "device": 145
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract Mode (ON/OFF)",
       "calls": [
         {
-          "routine": "StartAttractMode",
-          "comment": "VPCLE"
+          "routine": "StartAttractMode"
         },
         {
-          "routine": "StopAttractMode",
-          "comment": "VPCLE"
+          "routine": "StopAttractMode"
         }
       ]
     },
@@ -944,8 +844,6 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Drain",
       "placements": [
         {
           "object": "Drain",
@@ -955,8 +853,7 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "VPCLE"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -968,8 +865,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Has Been Launched",
       "placements": [
         {
           "object": "sw2",
@@ -984,8 +879,7 @@
       ],
       "calls": [
         {
-          "routine": "sw2_Hit",
-          "comment": "VPCLE"
+          "routine": "sw2_Hit"
         },
         {
           "routine": "sw99_Hit"
@@ -1000,8 +894,6 @@
         "device": 148
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 2 Hit (Left Outlane) - LIT",
       "placements": [
         {
           "object": "sw5",
@@ -1011,8 +903,7 @@
       ],
       "calls": [
         {
-          "routine": "sw5_Hit",
-          "comment": "VPCLE"
+          "routine": "sw5_Hit"
         }
       ]
     },
@@ -1023,9 +914,7 @@
         "group": "dof.event",
         "device": 149
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 5 Hit (Right Outlane) - LIT"
+      "signal": "pulse"
     },
     {
       "label": "Target 2 (Left Outer)",
@@ -1035,8 +924,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 2 (Left Outer)",
       "placements": [
         {
           "object": "Target2",
@@ -1046,9 +933,7 @@
       ],
       "calls": [
         {
-          "routine": "Target2_Hit",
-          "effect": "DOFTargets",
-          "comment": "VPCLE"
+          "routine": "Target2_Hit"
         }
       ]
     },
@@ -1060,8 +945,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 5 (Center Left)",
       "placements": [
         {
           "object": "Target5",
@@ -1071,9 +954,7 @@
       ],
       "calls": [
         {
-          "routine": "Target5_Hit",
-          "effect": "DOFTargets",
-          "comment": "VPCLE"
+          "routine": "Target5_Hit"
         }
       ]
     },
@@ -1085,8 +966,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 7 (Center Right)",
       "placements": [
         {
           "object": "Target7",
@@ -1096,9 +975,7 @@
       ],
       "calls": [
         {
-          "routine": "Target7_Hit",
-          "effect": "DOFTargets",
-          "comment": "VPCLE"
+          "routine": "Target7_Hit"
         }
       ]
     },
@@ -1110,8 +987,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 8 (Right Outer)",
       "placements": [
         {
           "object": "Target8",
@@ -1121,9 +996,7 @@
       ],
       "calls": [
         {
-          "routine": "Target8_Hit",
-          "effect": "DOFTargets",
-          "comment": "VPCLE"
+          "routine": "Target8_Hit"
         }
       ]
     },
@@ -1135,7 +1008,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target9",
@@ -1145,9 +1017,7 @@
       ],
       "calls": [
         {
-          "routine": "Target9_Hit",
-          "effect": "DOFTargets",
-          "comment": "VPCLE"
+          "routine": "Target9_Hit"
         }
       ]
     },
@@ -1159,8 +1029,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 4 Hit (Left Inlane) - LIT",
       "placements": [
         {
           "object": "sw4",
@@ -1170,8 +1038,7 @@
       ],
       "calls": [
         {
-          "routine": "sw4_Hit",
-          "comment": "VPCLE"
+          "routine": "sw4_Hit"
         }
       ]
     },
@@ -1183,8 +1050,6 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 3 Hit (Right Inlane) - LIT",
       "placements": [
         {
           "object": "sw3",
@@ -1194,8 +1059,7 @@
       ],
       "calls": [
         {
-          "routine": "sw3_Hit",
-          "comment": "VPCLE"
+          "routine": "sw3_Hit"
         }
       ]
     },
@@ -1207,12 +1071,9 @@
         "device": 157
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jackpot",
       "calls": [
         {
-          "routine": "AwardJackpot",
-          "comment": "VPCLE"
+          "routine": "AwardJackpot"
         }
       ]
     },
@@ -1224,12 +1085,9 @@
         "device": 158
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Jackpot",
       "calls": [
         {
-          "routine": "AwardSuperJackpot",
-          "comment": "VPCLE"
+          "routine": "AwardSuperJackpot"
         }
       ]
     },
@@ -1241,12 +1099,9 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TILT!",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "VPCLE"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -1258,27 +1113,23 @@
         "device": 160
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Game Over (ON/OFF)",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "StartGameKey",
-          "comment": "VPCLE"
+          "key": "StartGameKey"
         },
         {
-          "routine": "EndOfBallComplete",
-          "comment": "VPCLE"
+          "routine": "EndOfBallComplete"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Megadeth (original).vpx",
-      "version": "1",
-      "author": "Joe Picasso",
-      "events": 55
+      "kind": "vpx_table",
+      "original_filename": "Megadeth (original).vpx",
+      "revision": "1",
+      "attribution": "Joe Picasso"
     }
   ]
 }

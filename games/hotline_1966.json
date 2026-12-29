@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "HotLine_1966",
   "machine": {
     "name": "Hot Line",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "leftFlipper",
@@ -43,8 +45,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "rightFlipper",
@@ -70,7 +74,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lsling",
@@ -92,7 +95,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "rsling",
@@ -114,7 +116,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "bumperlight5a",
@@ -141,7 +142,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "bumperlight4a",
@@ -163,7 +163,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "bumperlight1a",
@@ -185,7 +184,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "bumperlight2a",
@@ -207,7 +205,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": ""
@@ -222,7 +219,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -247,7 +243,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": ""
@@ -262,7 +257,6 @@
         "device": 130
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "table1_init"
@@ -272,28 +266,16 @@
         },
         {
           "routine": "coindelay_timer"
-        },
-        {
-          "routine": "",
-          "comment": "playsound \"click\"\r    end if\r    if score=>replay2 and rep=1 then\r\t\tcredit=credit+1\r\t\tplaysound \"knocke\"\r\t\tif credit>37 then credit=37\r\t\tcredittxt.text=credit\r\t\trep=2\r\t\t'playsound \"click\"\r    end if\r    if score=>replay3 and rep=2 then\r\t\tcredit=credit+1\r\t\tplaysound \"knocke\""
-        },
-        {
-          "routine": "",
-          "comment": "playsound \"click\"\r    end if\r    end if\rend sub    \r\rsub lout2_hit\r    addscore 100"
-        },
-        {
-          "routine": "",
-          "comment": "playsound \"click\"\r    end if\r    end if\rend sub    \r\rsub rout2_hit\r    addscore 100"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Hot Line (Williams 1966) SG1bsoN.vpx",
-      "version": "1.0",
-      "author": "SG1bsoN",
-      "events": 12
+      "kind": "vpx_table",
+      "original_filename": "Hot Line (Williams 1966) SG1bsoN.vpx",
+      "revision": "1.0",
+      "attribution": "SG1bsoN"
     }
   ]
 }

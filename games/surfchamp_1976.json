@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "SurfChamp_1976",
   "machine": {
     "name": "Surf Champ",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -75,8 +75,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -86,8 +88,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -98,8 +99,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -109,8 +112,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -122,7 +124,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DropTarget1",
@@ -176,7 +177,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -186,8 +186,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -199,7 +198,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -221,7 +219,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -243,7 +240,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -253,8 +249,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -265,8 +260,10 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -287,8 +284,10 @@
         "group": "dof.event",
         "device": 111
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -310,15 +309,12 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ResetDropsTimer_timer",
-          "effect": "DOFContactors"
+          "routine": "ResetDropsTimer_timer"
         },
         {
-          "routine": "ResetDropsTimer2_timer",
-          "effect": "DOFContactors"
+          "routine": "ResetDropsTimer2_timer"
         }
       ]
     },
@@ -330,7 +326,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner1",
@@ -352,7 +347,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -374,7 +368,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bonus2xLight",
@@ -396,7 +389,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftKicker",
@@ -406,8 +398,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftKicker_timer",
-          "effect": "DOFContactors"
+          "routine": "LeftKicker_timer"
         }
       ]
     },
@@ -419,7 +410,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftKicker",
@@ -444,7 +434,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -466,7 +455,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -493,12 +481,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AddSpecial"
         }
       ]
     },
@@ -509,12 +498,13 @@
         "group": "dof.event",
         "device": 153
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -525,12 +515,13 @@
         "group": "dof.event",
         "device": 154
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -541,12 +532,13 @@
         "group": "dof.event",
         "device": 155
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -558,7 +550,6 @@
         "device": 200
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop1",
@@ -580,7 +571,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop2",
@@ -602,7 +592,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop3",
@@ -624,7 +613,6 @@
         "device": 203
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop4",
@@ -646,7 +634,6 @@
         "device": 204
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop5",
@@ -668,7 +655,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop7",
@@ -690,7 +676,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop6",
@@ -712,7 +697,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeftOutlane",
@@ -734,7 +718,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeftInlane",
@@ -756,7 +739,6 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRightInlane",
@@ -778,7 +760,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerRightOutlane",
@@ -808,7 +789,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "StarTrigger2",
@@ -830,7 +810,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "StarTrigger3",
@@ -852,7 +831,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "StarTrigger4",
@@ -874,7 +852,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "StarTrigger5",
@@ -891,9 +868,9 @@
   ],
   "sources": [
     {
-      "file": "Surf Champ (Gottlieb 1976)_Teisen_MOD.vpx",
-      "version": "1.0",
-      "events": 38
+      "kind": "vpx_table",
+      "original_filename": "Surf Champ (Gottlieb 1976)_Teisen_MOD.vpx",
+      "revision": "1.0"
     }
   ]
 }

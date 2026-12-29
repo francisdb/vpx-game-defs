@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "KingRock_1972",
   "machine": {
     "name": "King Kool",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -76,7 +76,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -97,12 +96,13 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AddSpecial"
         }
       ]
     },
@@ -114,7 +114,6 @@
         "device": 107
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -139,7 +138,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -149,8 +147,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -162,7 +159,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -172,8 +168,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -185,7 +180,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -195,8 +189,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -208,7 +201,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop1",
@@ -230,7 +222,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop2",
@@ -252,7 +243,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop3",
@@ -274,7 +264,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerTop4",
@@ -296,7 +285,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftRollover",
@@ -318,7 +306,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightRollover",
@@ -340,7 +327,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -362,7 +348,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutlane",
@@ -384,7 +369,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TargetCenter1",
@@ -394,8 +378,7 @@
       ],
       "calls": [
         {
-          "routine": "TargetCenter1_Hit",
-          "effect": "DOFContactors"
+          "routine": "TargetCenter1_Hit"
         }
       ]
     },
@@ -407,7 +390,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner2",
@@ -429,7 +411,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner1",
@@ -451,7 +432,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -473,7 +453,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TargetLeft1",
@@ -488,12 +467,10 @@
       ],
       "calls": [
         {
-          "routine": "TargetLeft1_Hit",
-          "effect": "DOFContactors"
+          "routine": "TargetLeft1_Hit"
         },
         {
-          "routine": "TargetLeft2_Hit",
-          "effect": "DOFContactors"
+          "routine": "TargetLeft2_Hit"
         }
       ]
     },
@@ -505,7 +482,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TargetRight1",
@@ -520,12 +496,10 @@
       ],
       "calls": [
         {
-          "routine": "TargetRight1_Hit",
-          "effect": "DOFContactors"
+          "routine": "TargetRight1_Hit"
         },
         {
-          "routine": "TargetRight2_Hit",
-          "effect": "DOFContactors"
+          "routine": "TargetRight2_Hit"
         }
       ]
     },
@@ -537,7 +511,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckKing"
@@ -552,7 +525,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -566,12 +538,13 @@
         "group": "dof.event",
         "device": 129
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -582,12 +555,13 @@
         "group": "dof.event",
         "device": 130
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -598,12 +572,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -615,7 +590,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -637,7 +611,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -659,7 +632,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -676,9 +648,9 @@
   ],
   "sources": [
     {
-      "file": "VR Room King Kool (Gottlieb 1972) 1.0.0.vpx",
-      "version": "1.0",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "VR Room King Kool (Gottlieb 1972) 1.0.0.vpx",
+      "revision": "1.0"
     }
   ]
 }

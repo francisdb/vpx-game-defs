@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "ledzeppelin",
   "machine": {
     "name": "Led Zeppelin",
@@ -14,8 +14,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -41,8 +43,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -68,8 +72,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -90,8 +96,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -113,7 +121,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -135,7 +142,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -173,7 +179,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -195,7 +200,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -225,7 +229,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInlane",
@@ -255,7 +258,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutlane",
@@ -277,7 +279,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightTarget",
@@ -299,7 +300,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SpinnerLeft",
@@ -321,7 +321,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SpinnerRight",
@@ -343,7 +342,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -365,7 +363,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -380,7 +377,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Trigger0_Unhit"
@@ -395,7 +391,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -420,7 +415,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -435,7 +429,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerPlunge",
@@ -445,8 +438,7 @@
       ],
       "calls": [
         {
-          "routine": "TriggerPlunge_Hit",
-          "comment": "apophis"
+          "routine": "TriggerPlunge_Hit"
         }
       ]
     },
@@ -457,12 +449,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -473,12 +466,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -489,12 +483,13 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -506,11 +501,9 @@
         "device": 232
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DTAction",
-          "comment": "apophis"
+          "routine": "DTAction"
         }
       ]
     },
@@ -522,7 +515,6 @@
         "device": 233
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightTarget",
@@ -532,18 +524,17 @@
       ],
       "calls": [
         {
-          "routine": "RightTarget_Hit",
-          "comment": "apophis"
+          "routine": "RightTarget_Hit"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Led Zeppelin Pinball 2.5.vpx",
-      "version": "2.0",
-      "author": "iDigStuff, Apophis,Bord",
-      "events": 24
+      "kind": "vpx_table",
+      "original_filename": "Led Zeppelin Pinball 2.5.vpx",
+      "revision": "2.0",
+      "attribution": "iDigStuff, Apophis,Bord"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "LTDKungFu",
   "machine": {
     "name": "Kung Fu",
@@ -16,8 +16,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +29,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,8 +40,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -50,8 +53,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,7 +65,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target001",
@@ -93,24 +94,19 @@
       ],
       "calls": [
         {
-          "routine": "Target001_hit",
-          "effect": "DOFtargets"
+          "routine": "Target001_hit"
         },
         {
-          "routine": "Target002_hit",
-          "effect": "DOFtargets"
+          "routine": "Target002_hit"
         },
         {
-          "routine": "Target003_hit",
-          "effect": "DOFtargets"
+          "routine": "Target003_hit"
         },
         {
-          "routine": "Target004_hit",
-          "effect": "DOFtargets"
+          "routine": "Target004_hit"
         },
         {
-          "routine": "Target005_hit",
-          "effect": "DOFtargets"
+          "routine": "Target005_hit"
         }
       ]
     },
@@ -122,7 +118,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -132,8 +127,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -144,24 +138,22 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFknocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFknocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "AwardAddaBall",
-          "effect": "DOFknocker"
+          "routine": "AwardAddaBall"
         }
       ]
     },
@@ -173,7 +165,6 @@
         "device": 123
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -192,7 +183,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -213,12 +203,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -229,22 +220,23 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Kung Fu (LTD do Brasil 1975).vpx",
-      "version": "1.0.1",
-      "author": "jpsalas, Halen",
-      "events": 9
+      "kind": "vpx_table",
+      "original_filename": "Kung Fu (LTD do Brasil 1975).vpx",
+      "revision": "1.0.1",
+      "attribution": "jpsalas, Halen"
     }
   ]
 }

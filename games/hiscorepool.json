@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "hiscorepool",
   "machine": {
     "name": "Hi-Score Pool",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.upper.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,16 +31,14 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "turnoff"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -49,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.upper.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -61,16 +63,14 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "turnoff"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -82,7 +82,6 @@
         "device": 103
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -107,12 +106,13 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckBalls",
-          "effect": "DOFKnocker"
+          "routine": "CheckBalls"
         }
       ]
     },
@@ -124,19 +124,13 @@
         "device": 105
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyUp",
-          "key": "StartGameKey",
-          "effect": "DOFGear"
+          "key": "StartGameKey"
         },
         {
           "routine": "DiscTimer_Timer"
-        },
-        {
-          "routine": "DiscTimer_Timer",
-          "effect": "DOFGear"
         },
         {
           "routine": "GameOver"
@@ -151,12 +145,10 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "PlungerKey",
-          "effect": "DOFContactors"
+          "key": "PlungerKey"
         }
       ]
     },
@@ -168,7 +160,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -184,7 +175,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckBalls"
@@ -198,8 +188,10 @@
         "group": "dof.event",
         "device": 109
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLeft",
@@ -214,44 +206,29 @@
       ],
       "calls": [
         {
-          "routine": "EndScoresTimer_Timer",
-          "effect": "DOFChimes"
+          "routine": "EndScoresTimer_Timer"
         },
         {
-          "routine": "TriggerLeft_Hit",
-          "effect": "DOFChimes"
+          "routine": "TriggerLeft_Hit"
         },
         {
-          "routine": "TriggerRight_Hit",
-          "effect": "DOFChimes"
+          "routine": "TriggerRight_Hit"
         },
         {
-          "routine": "Rubber1_Hit",
-          "effect": "DOFChimes"
+          "routine": "Rubber1_Hit"
         },
         {
-          "routine": "Rubber2_Hit",
-          "effect": "DOFChimes"
+          "routine": "Rubber2_Hit"
         }
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "Triggers_hit",
-      "expression": "200+idx"
-    },
-    {
-      "routine": "Triggers_hit",
-      "expression": "300+idx"
-    }
-  ],
   "sources": [
     {
-      "file": "Hi-Score Pool (Chicago Coin 1971).vpx",
-      "version": "1.21",
-      "author": "STAT, stefanaustria, BorgDog",
-      "events": 9
+      "kind": "vpx_table",
+      "original_filename": "Hi-Score Pool (Chicago Coin 1971).vpx",
+      "revision": "1.21",
+      "attribution": "STAT, stefanaustria, BorgDog"
     }
   ]
 }

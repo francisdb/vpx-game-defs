@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "CARtoonsNailed",
   "machine": {
     "name": "CARtoons RC",
@@ -14,8 +14,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -26,13 +28,11 @@
       "calls": [
         {
           "routine": "CARtoonsNailed_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFflippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "CARtoonsNailed_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFflippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "CARtoonsNailed_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFflippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "CARtoonsNailed_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFflippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -78,8 +78,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -89,8 +91,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -101,8 +102,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -112,8 +115,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -125,7 +127,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -135,8 +136,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -148,7 +148,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -158,8 +157,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -171,7 +169,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -181,12 +178,10 @@
       ],
       "calls": [
         {
-          "routine": "Multiball_Timer",
-          "effect": "DOFContactors"
+          "routine": "Multiball_Timer"
         },
         {
-          "routine": "ballreltimer_timer",
-          "effect": "DOFContactors"
+          "routine": "ballreltimer_timer"
         }
       ]
     },
@@ -198,7 +193,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -220,7 +214,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TRed1",
@@ -242,7 +235,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TRed2",
@@ -264,7 +256,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TWhite1",
@@ -286,7 +277,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TWhite2",
@@ -308,7 +298,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TWhite3",
@@ -330,7 +319,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGreen1",
@@ -352,7 +340,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGreen2",
@@ -374,7 +361,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGreen3",
@@ -396,7 +382,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TYellow1",
@@ -418,7 +403,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TYellow2",
@@ -440,7 +424,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigLout",
@@ -462,7 +445,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigRout",
@@ -483,8 +465,10 @@
         "group": "dof.event",
         "device": 121
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigRout",
@@ -494,28 +478,22 @@
       ],
       "calls": [
         {
-          "routine": "lacucaracha_timer",
-          "effect": "DOFKnocker"
+          "routine": "lacucaracha_timer"
         },
         {
-          "routine": "HStimer_timer",
-          "effect": "DOFKnocker"
+          "routine": "HStimer_timer"
         },
         {
-          "routine": "RStimer_timer",
-          "effect": "DOFKnocker"
+          "routine": "RStimer_timer"
         },
         {
-          "routine": "matchnum",
-          "effect": "DOFKnocker"
+          "routine": "matchnum"
         },
         {
-          "routine": "TrigRout_Hit",
-          "effect": "DOFKnocker"
+          "routine": "TrigRout_Hit"
         },
         {
-          "routine": "checkreplays",
-          "effect": "DOFKnocker"
+          "routine": "checkreplays"
         }
       ]
     },
@@ -527,7 +505,6 @@
         "device": 122
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "CARtoonsNailed_init"
@@ -549,7 +526,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTRedL",
@@ -564,12 +540,10 @@
       ],
       "calls": [
         {
-          "routine": "DTredL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTredL_dropped"
         },
         {
-          "routine": "DTredR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTredR_dropped"
         }
       ]
     },
@@ -581,7 +555,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTwhiteL",
@@ -596,12 +569,10 @@
       ],
       "calls": [
         {
-          "routine": "DTwhiteL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTwhiteL_dropped"
         },
         {
-          "routine": "DTwhiteR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTwhiteR_dropped"
         }
       ]
     },
@@ -613,7 +584,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTGreenL",
@@ -628,12 +598,10 @@
       ],
       "calls": [
         {
-          "routine": "DTgreenL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTgreenL_dropped"
         },
         {
-          "routine": "DTGreenR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTGreenR_dropped"
         }
       ]
     },
@@ -645,7 +613,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DTYellowL",
@@ -660,12 +627,10 @@
       ],
       "calls": [
         {
-          "routine": "DTyellowL_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTyellowL_dropped"
         },
         {
-          "routine": "DTyellowR_dropped",
-          "effect": "DOFContactors"
+          "routine": "DTyellowR_dropped"
         }
       ]
     },
@@ -677,7 +642,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -692,12 +656,10 @@
       ],
       "calls": [
         {
-          "routine": "Multiball_Timer",
-          "effect": "DOFContactors"
+          "routine": "Multiball_Timer"
         },
         {
-          "routine": "DTResetTimer_timer",
-          "effect": "DOFContactors"
+          "routine": "DTResetTimer_timer"
         }
       ]
     },
@@ -709,7 +671,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ballhome",
@@ -730,21 +691,19 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "lacucaracha_timer",
-          "effect": "DOFChimes"
+          "routine": "lacucaracha_timer"
         },
         {
-          "routine": "shavehaircut_timer",
-          "effect": "DOFChimes",
-          "comment": "playsound\"bell10\""
+          "routine": "shavehaircut_timer"
         },
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -755,21 +714,19 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "lacucaracha_timer",
-          "effect": "DOFChimes"
+          "routine": "lacucaracha_timer"
         },
         {
-          "routine": "shavehaircut_timer",
-          "effect": "DOFChimes",
-          "comment": "playsound\"bell100\""
+          "routine": "shavehaircut_timer"
         },
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -780,26 +737,19 @@
         "group": "dof.event",
         "device": 133
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "lacucaracha_timer",
-          "effect": "DOFChimes"
+          "routine": "lacucaracha_timer"
         },
         {
-          "routine": "shavehaircut_timer",
-          "effect": "DOFChimes",
-          "comment": "playsound\"bell1000\""
+          "routine": "shavehaircut_timer"
         },
         {
-          "routine": "shavehaircut_timer",
-          "effect": "DOFChimes",
-          "comment": "playsound \"bell1000\""
-        },
-        {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -810,8 +760,10 @@
         "group": "dof.event",
         "device": 134
       },
+      "roles": [
+        "cabinet.bell"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TrigRout",
@@ -826,16 +778,13 @@
       ],
       "calls": [
         {
-          "routine": "TrigRout_Hit",
-          "effect": "DOFBell"
+          "routine": "TrigRout_Hit"
         },
         {
-          "routine": "TrigLout_Hit",
-          "effect": "DOFBell"
+          "routine": "TrigLout_Hit"
         },
         {
-          "routine": "checkreplays",
-          "effect": "DOFBell"
+          "routine": "checkreplays"
         }
       ]
     },
@@ -847,7 +796,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "HStimer_timer"
@@ -860,16 +808,16 @@
   ],
   "sources": [
     {
-      "file": "CARtoons RC (Nailed 2021) v1.3f.vpx",
-      "version": "v1.3f",
-      "author": "BorgDog, HauntFreaks, Wylte",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "CARtoons RC (Nailed 2021) v1.3f.vpx",
+      "revision": "v1.3f",
+      "attribution": "BorgDog, HauntFreaks, Wylte"
     },
     {
-      "file": "2104398928_CARtoonsRC(Nailed2021)v1.3.vpx",
-      "version": "v1.2",
-      "author": "BorgDog, HauntFreaks, Wylte",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "2104398928_CARtoonsRC(Nailed2021)v1.3.vpx",
+      "revision": "v1.2",
+      "attribution": "BorgDog, HauntFreaks, Wylte"
     }
   ]
 }

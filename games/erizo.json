@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Erizo",
   "machine": {
     "name": "Sonic The Hedgehog",
@@ -16,11 +16,9 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         },
         {
           "routine": "DisableTable"
@@ -35,11 +33,9 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         },
         {
           "routine": "DisableTable"
@@ -54,7 +50,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingshotRubber",
@@ -69,12 +64,10 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingshotRubber_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingshotRubber_Slingshot"
         },
         {
-          "routine": "RightSlingshotRubber_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingshotRubber_Slingshot"
         }
       ]
     },
@@ -86,7 +79,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -109,11 +101,9 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -124,12 +114,13 @@
         "group": "dof.event",
         "device": 124
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CreditsHighScoreReward_Timer",
-          "effect": "DOFKnocker"
+          "routine": "CreditsHighScoreReward_Timer"
         }
       ]
     },
@@ -141,7 +132,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -164,7 +154,6 @@
         "device": 126
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -184,7 +173,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -202,7 +190,6 @@
         "device": 136
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -217,7 +204,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingshotRubber",
@@ -242,10 +228,10 @@
   ],
   "sources": [
     {
-      "file": "Sonic The Hedgehog (Brendan Bailey 2005) VPX MOD 1.33.vpx",
-      "version": "1.01",
-      "author": "Brendan Bailey & Javier",
-      "events": 11
+      "kind": "vpx_table",
+      "original_filename": "Sonic The Hedgehog (Brendan Bailey 2005) VPX MOD 1.33.vpx",
+      "revision": "1.01",
+      "attribution": "Brendan Bailey & Javier"
     }
   ]
 }

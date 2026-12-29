@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "FNAF",
   "machine": {
     "name": "Five Nights at Freddy's",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -75,9 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -88,9 +87,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -100,9 +100,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -114,8 +112,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper001",
@@ -125,8 +121,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_hit"
         }
       ]
     },
@@ -138,8 +133,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper002",
@@ -149,8 +142,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper002_hit"
         }
       ]
     },
@@ -162,8 +154,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper003",
@@ -173,8 +163,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper003_hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper003_hit"
         }
       ]
     },
@@ -186,8 +175,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 1 Left",
       "placements": [
         {
           "object": "Spinner001",
@@ -209,8 +196,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 2 Right",
       "placements": [
         {
           "object": "Spinner002",
@@ -232,12 +217,9 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker 1 Left  Solenoid",
       "calls": [
         {
-          "routine": "SuperVukAddBall",
-          "effect": "DOFContactors"
+          "routine": "SuperVukAddBall"
         }
       ]
     },
@@ -249,12 +231,9 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kicker 2 Right Solenoid",
       "calls": [
         {
-          "routine": "SuperVukAddBall1",
-          "effect": "DOFContactors"
+          "routine": "SuperVukAddBall1"
         }
       ]
     },
@@ -266,8 +245,6 @@
         "device": 116
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Beacon kicker",
       "placements": [
         {
           "object": "Kicker001",
@@ -292,8 +269,6 @@
         "device": 117
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Beacon kicker",
       "placements": [
         {
           "object": "Kicker002",
@@ -318,8 +293,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoPlunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -340,17 +313,16 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -362,8 +334,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BallRelease",
@@ -373,8 +343,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -386,7 +355,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -409,7 +377,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -427,21 +394,19 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "FNAF.vpx",
-      "version": "1.4",
-      "author": "drjameshouse and Remdwaas1986",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "FNAF.vpx",
+      "revision": "1.4",
+      "attribution": "drjameshouse and Remdwaas1986"
     }
   ]
 }

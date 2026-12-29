@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "captfantastic",
   "machine": {
     "name": "Capt. Fantastic and The Brown Dirt Cowboy",
@@ -303,7 +303,9 @@
   "coils": [
     {
       "label": "Flippers",
-      "part_number": "AF-25-500/28-1000",
+      "physical": {
+        "part_number": "AF-25-500/28-1000"
+      },
       "objects": [
         "LeftFlipper",
         "RightFlipper",
@@ -313,7 +315,9 @@
     },
     {
       "label": "Thumper bumpers",
-      "part_number": "AP-27-1300",
+      "physical": {
+        "part_number": "AP-27-1300"
+      },
       "objects": [
         "Bumper1",
         "Bumper2",
@@ -322,7 +326,9 @@
     },
     {
       "label": "Slingshots",
-      "part_number": "AP-27-1300",
+      "physical": {
+        "part_number": "AP-27-1300"
+      },
       "objects": [
         "LeftSlingShot",
         "RightSlingShot"
@@ -330,14 +336,18 @@
     },
     {
       "label": "Outhole kicker",
-      "part_number": "A-25-850",
+      "physical": {
+        "part_number": "A-25-850"
+      },
       "objects": [
         "Drain"
       ]
     },
     {
       "label": "Drop target reset",
-      "part_number": "N-21-650",
+      "physical": {
+        "part_number": "N-21-650"
+      },
       "objects": [
         "sw1",
         "sw2",
@@ -348,35 +358,33 @@
     },
     {
       "label": "Chime: 10 points",
-      "part_number": "CG-29-1600"
+      "physical": {
+        "part_number": "CG-29-1600"
+      }
     },
     {
       "label": "Chime: 100 points",
-      "part_number": "CG-29-1600"
+      "physical": {
+        "part_number": "CG-29-1600"
+      }
     },
     {
       "label": "Chime: 1000 points",
-      "part_number": "CG-29-1600"
+      "physical": {
+        "part_number": "CG-29-1600"
+      }
     },
     {
       "label": "Knocker",
-      "part_number": "AK-27-1300"
+      "physical": {
+        "part_number": "AK-27-1300"
+      }
     },
     {
       "label": "Coin lockout",
-      "part_number": "FC-33-2600"
-    }
-  ],
-  "documents": [
-    {
-      "title": "Manual",
-      "publisher": "Bally",
-      "number": "1062"
-    },
-    {
-      "title": "Schematic",
-      "publisher": "Bally",
-      "number": "W-1042-143A"
+      "physical": {
+        "part_number": "FC-33-2600"
+      }
     }
   ],
   "events": [
@@ -387,8 +395,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -403,12 +413,10 @@
         },
         {
           "routine": "captfant_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
-          "routine": "TiltOn",
-          "effect": "DOFFlippers"
+          "routine": "TiltOn"
         }
       ]
     },
@@ -419,8 +427,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -435,12 +445,10 @@
         },
         {
           "routine": "captfant_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
-          "routine": "TiltOn",
-          "effect": "DOFFlippers"
+          "routine": "TiltOn"
         }
       ]
     },
@@ -452,7 +460,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -474,7 +481,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -496,7 +502,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -517,8 +522,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -539,8 +546,10 @@
         "group": "dof.event",
         "device": 107
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -562,7 +571,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ReplayAction"
@@ -577,7 +585,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker2",
@@ -599,7 +606,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -621,7 +627,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger2",
@@ -643,7 +648,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger3",
@@ -665,7 +669,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger4",
@@ -687,7 +690,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger5",
@@ -709,7 +711,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger6",
@@ -731,7 +732,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T11",
@@ -753,7 +753,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "T21",
@@ -775,7 +774,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw1",
@@ -829,7 +827,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ReplayAction"
@@ -844,7 +841,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -866,7 +862,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ShooterLane",
@@ -888,7 +883,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw1",
@@ -929,12 +923,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScoresToPlayer",
-          "effect": "DOFChimes"
+          "routine": "AddScoresToPlayer"
         }
       ]
     },
@@ -945,12 +940,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScoresToPlayer",
-          "effect": "DOFChimes"
+          "routine": "AddScoresToPlayer"
         }
       ]
     },
@@ -961,12 +957,13 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScoresToPlayer",
-          "effect": "DOFChimes"
+          "routine": "AddScoresToPlayer"
         }
       ]
     },
@@ -978,7 +975,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Flipper1",
@@ -1003,7 +999,6 @@
         "device": 165
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "captfant_Init"
@@ -1029,7 +1024,6 @@
         "device": 166
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "captfant_KeyDown",
@@ -1047,9 +1041,19 @@
   ],
   "sources": [
     {
-      "file": "Capt. Fantastic and The Brown Dirt Cowboy (Bally 1976) 2.0.2.vpx",
-      "version": "2.0.0",
-      "events": 28
+      "kind": "vpx_table",
+      "original_filename": "Capt. Fantastic and The Brown Dirt Cowboy (Bally 1976) 2.0.2.vpx",
+      "revision": "2.0.0"
+    },
+    {
+      "kind": "manual",
+      "locator": "Manual 1062",
+      "attribution": "Bally"
+    },
+    {
+      "kind": "manual",
+      "locator": "Schematic W-1042-143A",
+      "attribution": "Bally"
     }
   ]
 }

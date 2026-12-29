@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "CBBaseball",
   "machine": {
     "name": "Charlie Brown Baseball",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -64,8 +64,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left target",
       "placements": [
         {
           "object": "Target001",
@@ -75,8 +73,7 @@
       ],
       "calls": [
         {
-          "routine": "target001_Hit",
-          "effect": "DOFTargets"
+          "routine": "target001_Hit"
         }
       ]
     },
@@ -88,8 +85,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "center target",
       "placements": [
         {
           "object": "Target007",
@@ -99,8 +94,7 @@
       ],
       "calls": [
         {
-          "routine": "target007_Hit",
-          "effect": "DOFTargets"
+          "routine": "target007_Hit"
         }
       ]
     },
@@ -112,8 +106,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right target",
       "placements": [
         {
           "object": "Target002",
@@ -123,8 +115,7 @@
       ],
       "calls": [
         {
-          "routine": "target002_Hit",
-          "effect": "DOFTargets"
+          "routine": "target002_Hit"
         }
       ]
     },
@@ -136,8 +127,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "bumper center",
       "placements": [
         {
           "object": "Bumper001",
@@ -147,8 +136,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -160,8 +148,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top left target",
       "placements": [
         {
           "object": "Target004",
@@ -171,8 +157,7 @@
       ],
       "calls": [
         {
-          "routine": "target004_Hit",
-          "effect": "DOFTargets"
+          "routine": "target004_Hit"
         }
       ]
     },
@@ -184,8 +169,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top center target",
       "placements": [
         {
           "object": "Target005",
@@ -195,8 +178,7 @@
       ],
       "calls": [
         {
-          "routine": "target005_Hit",
-          "effect": "DOFTargets"
+          "routine": "target005_Hit"
         }
       ]
     },
@@ -208,8 +190,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top right target",
       "placements": [
         {
           "object": "Target006",
@@ -219,8 +199,7 @@
       ],
       "calls": [
         {
-          "routine": "target006_Hit",
-          "effect": "DOFTargets"
+          "routine": "target006_Hit"
         }
       ]
     },
@@ -232,8 +211,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Captive ball target",
       "placements": [
         {
           "object": "Target003",
@@ -243,8 +220,7 @@
       ],
       "calls": [
         {
-          "routine": "target003_Hit",
-          "effect": "DOFTargets"
+          "routine": "target003_Hit"
         }
       ]
     },
@@ -255,24 +231,22 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFknocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFknocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "AwardAddaBall",
-          "effect": "DOFknocker"
+          "routine": "AwardAddaBall"
         }
       ]
     },
@@ -284,7 +258,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "drain",
@@ -306,7 +279,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddCredits"
@@ -327,7 +299,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -348,7 +319,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfGame"
@@ -362,22 +332,23 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "NewHighScore",
-          "effect": "DOFknocker"
+          "routine": "NewHighScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Charlie Brown Baseball (original 2026).vpx",
-      "version": "1.0.0",
-      "author": "jpsalas",
-      "events": 16
+      "kind": "vpx_table",
+      "original_filename": "Charlie Brown Baseball (original 2026).vpx",
+      "revision": "1.0.0",
+      "attribution": "jpsalas"
     }
   ]
 }

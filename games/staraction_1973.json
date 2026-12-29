@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "StarAction_1973",
   "machine": {
     "name": "Star Action",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -44,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -71,8 +75,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -93,8 +99,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -116,7 +124,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -138,7 +145,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -160,7 +166,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -182,7 +187,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -197,7 +201,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "CloseGateTrigger",
@@ -219,7 +222,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -234,7 +236,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -262,7 +263,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddSpecial"
@@ -283,7 +283,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -305,7 +304,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayChime"
@@ -320,7 +318,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayChime"
@@ -335,7 +332,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayChime"
@@ -343,25 +339,11 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "AllTargets_Hit",
-      "expression": "DOF_TARGET_BASE + idx"
-    },
-    {
-      "routine": "TriggerCollection_Hit",
-      "expression": "DOF_TRIGGER_BASE + idx"
-    },
-    {
-      "routine": "ButtonsCollection_Hit",
-      "expression": "DOF_BUTTON_BASE + idx"
-    }
-  ],
   "sources": [
     {
-      "file": "Star Action (Williams 1973) 1.1.vpx",
-      "version": "1.1",
-      "events": 16
+      "kind": "vpx_table",
+      "original_filename": "Star Action (Williams 1973) 1.1.vpx",
+      "revision": "1.1"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "FireballXL5",
   "machine": {
     "name": "Fireball XL5",
@@ -16,11 +16,9 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SoundFlippers",
-          "effect": "DOFContactors"
+          "routine": "SoundFlippers"
         }
       ]
     },
@@ -32,11 +30,9 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SoundFlippers",
-          "effect": "DOFContactors"
+          "routine": "SoundFlippers"
         }
       ]
     },
@@ -47,8 +43,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "KickBack",
@@ -63,8 +61,7 @@
       ],
       "calls": [
         {
-          "routine": "KickBack_Hit",
-          "effect": "DOFContactors"
+          "routine": "KickBack_Hit"
         },
         {
           "routine": "LeftSlingShot_Slingshot"
@@ -78,8 +75,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "PlungeBot",
@@ -105,8 +104,7 @@
           "routine": "PlungeBot_Hit"
         },
         {
-          "routine": "KickBack2_Hit",
-          "effect": "DOFContactors"
+          "routine": "KickBack2_Hit"
         },
         {
           "routine": "Start_Game"
@@ -124,7 +122,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "UpperSlingShot",
@@ -137,8 +134,7 @@
           "routine": "UpperSlingShot_Slingshot"
         },
         {
-          "routine": "SoundBumperHit",
-          "effect": "DOFContactors"
+          "routine": "SoundBumperHit"
         }
       ]
     },
@@ -150,7 +146,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -163,8 +158,7 @@
           "routine": "BallRelease_Hit"
         },
         {
-          "routine": "SoundBumperHit",
-          "effect": "DOFContactors"
+          "routine": "SoundBumperHit"
         }
       ]
     },
@@ -175,8 +169,10 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "UpRightSlingShot",
@@ -189,8 +185,7 @@
           "routine": "UpRightSlingShot_Slingshot"
         },
         {
-          "routine": "SoundBumperHit",
-          "effect": "DOFContactors"
+          "routine": "SoundBumperHit"
         }
       ]
     },
@@ -201,8 +196,10 @@
         "group": "dof.event",
         "device": 115
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "MidLeftSlingShot",
@@ -223,8 +220,10 @@
         "group": "dof.event",
         "device": 116
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LowRightSlingShot",
@@ -245,8 +244,10 @@
         "group": "dof.event",
         "device": 120
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "MidRightSlingShot",
@@ -268,7 +269,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "LoadData"
@@ -278,10 +278,10 @@
   ],
   "sources": [
     {
-      "file": "Fireball XL5.vpx",
-      "version": "1.2",
-      "author": "Sir Random",
-      "events": 11
+      "kind": "vpx_table",
+      "original_filename": "Fireball XL5.vpx",
+      "revision": "1.2",
+      "attribution": "Sir Random"
     }
   ]
 }

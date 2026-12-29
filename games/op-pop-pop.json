@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "op-pop-pop",
   "machine": {
     "name": "Op-Pop-Pop",
@@ -17,9 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -41,9 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -53,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -65,9 +65,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -77,8 +78,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -89,9 +89,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -101,8 +102,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -114,8 +114,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left mushroom",
       "placements": [
         {
           "object": "mushroom002",
@@ -125,8 +123,7 @@
       ],
       "calls": [
         {
-          "routine": "mushroom002_Hit",
-          "effect": "DOFContactors"
+          "routine": "mushroom002_Hit"
         }
       ]
     },
@@ -138,8 +135,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "center mushroom",
       "placements": [
         {
           "object": "mushroom001",
@@ -149,8 +144,7 @@
       ],
       "calls": [
         {
-          "routine": "mushroom001_Hit",
-          "effect": "DOFContactors"
+          "routine": "mushroom001_Hit"
         }
       ]
     },
@@ -162,8 +156,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right mushroom",
       "placements": [
         {
           "object": "mushroom004",
@@ -173,8 +165,7 @@
       ],
       "calls": [
         {
-          "routine": "mushroom004_Hit",
-          "effect": "DOFContactors"
+          "routine": "mushroom004_Hit"
         }
       ]
     },
@@ -186,8 +177,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kicker",
       "placements": [
         {
           "object": "kicker001",
@@ -197,8 +186,7 @@
       ],
       "calls": [
         {
-          "routine": "Kicker001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker001_Hit"
         }
       ]
     },
@@ -210,8 +198,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Top mushroom",
       "placements": [
         {
           "object": "mushroom005",
@@ -221,8 +207,7 @@
       ],
       "calls": [
         {
-          "routine": "mushroom005_Hit",
-          "effect": "DOFContactors"
+          "routine": "mushroom005_Hit"
         }
       ]
     },
@@ -234,8 +219,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Top mushroom",
       "placements": [
         {
           "object": "mushroom003",
@@ -245,8 +228,7 @@
       ],
       "calls": [
         {
-          "routine": "mushroom003_Hit",
-          "effect": "DOFContactors"
+          "routine": "mushroom003_Hit"
         }
       ]
     },
@@ -258,7 +240,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -268,8 +249,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -280,28 +260,25 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFknocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFknocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "AwardAddaBall",
-          "effect": "DOFknocker"
+          "routine": "AwardAddaBall"
         },
         {
-          "routine": "NewHighScore",
-          "effect": "DOFknocker"
+          "routine": "NewHighScore"
         }
       ]
     },
@@ -313,7 +290,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -334,12 +310,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -350,12 +327,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -366,12 +344,13 @@
         "group": "dof.event",
         "device": 133
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -383,7 +362,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddCredits"
@@ -404,7 +382,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -425,7 +402,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfGame"
@@ -435,10 +411,10 @@
   ],
   "sources": [
     {
-      "file": "Op-Pop-Pop (Bally 1969).vpx",
-      "version": "1.0.0",
-      "author": "jpsalas",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Op-Pop-Pop (Bally 1969).vpx",
+      "revision": "1.0.0",
+      "attribution": "jpsalas"
     }
   ]
 }

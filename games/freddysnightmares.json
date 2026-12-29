@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "FreddysNightmares",
   "machine": {
     "name": "Freddys Nightmares",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -75,8 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -87,9 +87,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot Shake",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -110,9 +111,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -122,8 +124,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -134,9 +135,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot Shake",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -158,8 +160,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper1",
@@ -169,8 +169,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -182,8 +181,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper2",
@@ -193,8 +190,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -206,8 +202,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper3",
@@ -217,8 +211,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -230,8 +223,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "Ballrelease",
@@ -241,8 +232,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -254,8 +244,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoPlunger",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -280,8 +268,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "White Flash on Strobe Toy for autoplunger, Chestout kicker, extra ball, party award",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -315,8 +301,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain Light",
       "placements": [
         {
           "object": "Drain",
@@ -338,8 +322,6 @@
         "device": 114
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start Button Light, when credit is bigger than 0",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -365,8 +347,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chestout kicker",
       "placements": [
         {
           "object": "ChestOut",
@@ -376,8 +356,7 @@
       ],
       "calls": [
         {
-          "routine": "ChestExit",
-          "effect": "DOFContactors"
+          "routine": "ChestExit"
         }
       ]
     },
@@ -389,8 +368,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ChestDoor Drop or Reset",
       "placements": [
         {
           "object": "ChestDoor",
@@ -400,8 +377,7 @@
       ],
       "calls": [
         {
-          "routine": "ChestDoor_Hit",
-          "effect": "DOFContactors"
+          "routine": "ChestDoor_Hit"
         },
         {
           "routine": "DropChestDoor"
@@ -422,8 +398,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Strobe 250ms",
       "placements": [
         {
           "object": "dt1",
@@ -534,8 +508,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop targets left hit",
       "placements": [
         {
           "object": "dt1",
@@ -560,20 +532,16 @@
       ],
       "calls": [
         {
-          "routine": "dt1_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt1_Hit"
         },
         {
-          "routine": "dt2_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt2_Hit"
         },
         {
-          "routine": "dt3_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt3_Hit"
         },
         {
-          "routine": "dt4_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt4_Hit"
         }
       ]
     },
@@ -585,8 +553,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop targets center hit",
       "placements": [
         {
           "object": "dt5",
@@ -606,16 +572,13 @@
       ],
       "calls": [
         {
-          "routine": "dt5_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt5_Hit"
         },
         {
-          "routine": "dt6_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt6_Hit"
         },
         {
-          "routine": "dt7_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt7_Hit"
         }
       ]
     },
@@ -627,8 +590,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop targets right hit",
       "placements": [
         {
           "object": "dt8",
@@ -643,12 +604,10 @@
       ],
       "calls": [
         {
-          "routine": "dt8_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt8_Hit"
         },
         {
-          "routine": "dt9_Hit",
-          "effect": "DOFTargets"
+          "routine": "dt9_Hit"
         }
       ]
     },
@@ -659,9 +618,10 @@
         "group": "dof.event",
         "device": 121
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker for extra ball and award special",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -679,8 +639,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Triggertop1 Light",
       "placements": [
         {
           "object": "triggertop1",
@@ -702,8 +660,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Triggertop2 Light",
       "placements": [
         {
           "object": "triggertop2",
@@ -725,8 +681,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Triggertop3 Light",
       "placements": [
         {
           "object": "triggertop3",
@@ -748,8 +702,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Strobe 500ms",
       "placements": [
         {
           "object": "OrbitTrigger1",
@@ -816,8 +768,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Beacon when mutliball start",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -831,9 +781,10 @@
         "group": "dof.event",
         "device": 127
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "small shaker effect when magnets are ON",
       "calls": [
         {
           "routine": "DisableMagnets"
@@ -851,8 +802,6 @@
         "device": 128
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "beacon effect when ball is on chest hole",
       "placements": [
         {
           "object": "ChestHole",
@@ -877,8 +826,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Bumper Flash",
       "placements": [
         {
           "object": "Bumper1",
@@ -900,8 +847,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Center Bumper Flash",
       "placements": [
         {
           "object": "Bumper2",
@@ -923,8 +868,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Bumper Flash",
       "placements": [
         {
           "object": "Bumper3",
@@ -946,8 +889,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Outlane Left Light",
       "placements": [
         {
           "object": "sw1",
@@ -969,8 +910,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Inlanes Left Light",
       "placements": [
         {
           "object": "sw2",
@@ -1000,8 +939,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Inlane Riht Light",
       "placements": [
         {
           "object": "sw4",
@@ -1023,8 +960,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Outlane Right Light",
       "placements": [
         {
           "object": "sw5",
@@ -1046,8 +981,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chest flasher 2000 ms",
       "placements": [
         {
           "object": "ChestHole",
@@ -1069,8 +1002,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chest flasher 1000 ms",
       "calls": [
         {
           "routine": "ChestExit"
@@ -1085,8 +1016,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left Blink Flasher",
       "placements": [
         {
           "object": "triggertop1",
@@ -1108,8 +1037,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center Blink Flasher",
       "placements": [
         {
           "object": "triggertop2",
@@ -1131,8 +1058,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right Blink Flasher",
       "placements": [
         {
           "object": "triggertop3",
@@ -1153,9 +1078,7 @@
         "group": "dof.event",
         "device": 141
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI White"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Purple",
@@ -1164,9 +1087,7 @@
         "group": "dof.event",
         "device": 142
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Purple"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Darkblue",
@@ -1175,9 +1096,7 @@
         "group": "dof.event",
         "device": 143
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Darkblue"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Blue",
@@ -1186,9 +1105,7 @@
         "group": "dof.event",
         "device": 144
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Blue"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Green",
@@ -1197,9 +1114,7 @@
         "group": "dof.event",
         "device": 145
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Green"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Darkgreen",
@@ -1208,9 +1123,7 @@
         "group": "dof.event",
         "device": 146
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Darkgreen"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Yellow",
@@ -1219,9 +1132,7 @@
         "group": "dof.event",
         "device": 147
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Yellow"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Amber",
@@ -1230,9 +1141,7 @@
         "group": "dof.event",
         "device": 148
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Amber"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Orange",
@@ -1241,9 +1150,7 @@
         "group": "dof.event",
         "device": 149
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Orange"
+      "signal": "pulse"
     },
     {
       "label": "RGB GI Red",
@@ -1252,9 +1159,7 @@
         "group": "dof.event",
         "device": 150
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "RGB GI Red"
+      "signal": "pulse"
     },
     {
       "label": "Flasher Center Purple Blink",
@@ -1264,8 +1169,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher Center Purple Blink",
       "calls": [
         {
           "routine": "MalthaelAttackTimer_Timer"
@@ -1280,8 +1183,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher Left Purple Blink",
       "calls": [
         {
           "routine": "MalthaelAttackTimer_Timer"
@@ -1296,8 +1197,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher Right Purple Blink",
       "calls": [
         {
           "routine": "MalthaelAttackTimer_Timer"
@@ -1312,8 +1211,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rear Flashers Blink 1000ms",
       "placements": [
         {
           "object": "Bumper1",
@@ -1428,8 +1325,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rear Flashers Blink 500ms",
       "calls": [
         {
           "routine": "CheckQUESTLanes"
@@ -1437,30 +1332,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "ChangeGi",
-      "expression": "ActiveDOFCol"
-    },
-    {
-      "routine": "ChangeGi",
-      "expression": "i"
-    },
-    {
-      "routine": "GiOn",
-      "expression": "ActiveDOFCol"
-    },
-    {
-      "routine": "GiOff",
-      "expression": "ActiveDOFCol"
-    }
-  ],
   "sources": [
     {
-      "file": "Freddys Nightmares.vpx",
-      "version": "1.0.0",
-      "author": "RetroRommy aka Out of My Mind Arcade",
-      "events": 55
+      "kind": "vpx_table",
+      "original_filename": "Freddys Nightmares.vpx",
+      "revision": "1.0.0",
+      "attribution": "RetroRommy aka Out of My Mind Arcade"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "firequeen_1977",
   "machine": {
     "name": "Fire Queen",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "FireQueen_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "FireQueen_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -49,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -61,13 +63,11 @@
       "calls": [
         {
           "routine": "FireQueen_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "FireQueen_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -81,8 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -93,8 +95,7 @@
       "calls": [
         {
           "routine": "FireQueen_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -105,8 +106,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -117,8 +120,7 @@
       "calls": [
         {
           "routine": "FireQueen_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -130,7 +132,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -145,8 +146,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         },
         {
           "routine": "Bumper2_Hit"
@@ -161,7 +161,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -183,7 +182,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -201,8 +199,7 @@
           "routine": "Bumper1_Hit"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -214,7 +211,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -236,7 +232,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "W1a",
@@ -246,9 +241,7 @@
       ],
       "calls": [
         {
-          "routine": "DTreset_timer",
-          "effect": "DOFContactors",
-          "comment": "white"
+          "routine": "DTreset_timer"
         }
       ]
     },
@@ -260,7 +253,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "W1a",
@@ -314,7 +306,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "G1a",
@@ -360,7 +351,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "G4a",
@@ -370,9 +360,7 @@
       ],
       "calls": [
         {
-          "routine": "DTreset_timer",
-          "effect": "DOFContactors",
-          "comment": "green"
+          "routine": "DTreset_timer"
         }
       ]
     },
@@ -384,7 +372,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane1",
@@ -406,7 +393,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane2",
@@ -428,7 +414,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane3",
@@ -450,7 +435,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane4",
@@ -472,7 +456,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover1",
@@ -494,7 +477,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover2",
@@ -516,7 +498,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover3",
@@ -538,7 +519,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover4",
@@ -560,7 +540,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover5",
@@ -582,7 +561,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -604,7 +582,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -626,7 +603,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutlane",
@@ -648,7 +624,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInlane",
@@ -670,7 +645,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -680,8 +654,7 @@
       ],
       "calls": [
         {
-          "routine": "TroughTimer_timer",
-          "effect": "DOFContactors"
+          "routine": "TroughTimer_timer"
         }
       ]
     },
@@ -693,7 +666,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -714,8 +686,10 @@
         "group": "dof.event",
         "device": 130
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -730,24 +704,19 @@
       ],
       "calls": [
         {
-          "routine": "HStimer_timer",
-          "effect": "DOFKnocker"
+          "routine": "HStimer_timer"
         },
         {
-          "routine": "matchnum",
-          "effect": "DOFKnocker"
+          "routine": "matchnum"
         },
         {
-          "routine": "LeftOutlane_Hit",
-          "effect": "DOFKnocker"
+          "routine": "LeftOutlane_Hit"
         },
         {
-          "routine": "RightOutlane_Hit",
-          "effect": "DOFKnocker"
+          "routine": "RightOutlane_Hit"
         },
         {
-          "routine": "checkreplay",
-          "effect": "DOFKnocker"
+          "routine": "checkreplay"
         }
       ]
     },
@@ -759,7 +728,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopHole",
@@ -806,7 +774,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopHole",
@@ -816,8 +783,7 @@
       ],
       "calls": [
         {
-          "routine": "TopHole_timer",
-          "effect": "DOFContactors"
+          "routine": "TopHole_timer"
         }
       ]
     },
@@ -829,7 +795,6 @@
         "device": 133
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "setBackglass_timer"
@@ -851,7 +816,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallHome",
@@ -873,7 +837,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SpotTarget",
@@ -883,8 +846,7 @@
       ],
       "calls": [
         {
-          "routine": "SpotTarget_hit",
-          "effect": "DOFContactors"
+          "routine": "SpotTarget_hit"
         }
       ]
     },
@@ -895,12 +857,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -911,12 +874,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -927,20 +891,21 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Fire Queen (Gottlieb 1977).vpx",
-      "events": 36
+      "kind": "vpx_table",
+      "original_filename": "Fire Queen (Gottlieb 1977).vpx"
     }
   ]
 }

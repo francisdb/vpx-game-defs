@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "DUCKTALES",
   "machine": {
     "name": "Duck Tales",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -75,9 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -88,9 +87,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -100,9 +100,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -114,8 +112,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper1",
@@ -137,8 +133,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper2",
@@ -160,8 +154,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoPlunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -183,8 +175,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "hole 1 Kicker",
       "placements": [
         {
           "object": "hole1",
@@ -194,8 +184,7 @@
       ],
       "calls": [
         {
-          "routine": "CatchHoleExit",
-          "effect": "DOFContactors"
+          "routine": "CatchHoleExit"
         }
       ]
     },
@@ -207,8 +196,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "hole 2 Kicker",
       "placements": [
         {
           "object": "hole2",
@@ -218,8 +205,7 @@
       ],
       "calls": [
         {
-          "routine": "CatchHoleExit",
-          "effect": "DOFContactors"
+          "routine": "CatchHoleExit"
         }
       ]
     },
@@ -231,8 +217,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "hole 3 Kicker",
       "placements": [
         {
           "object": "hole4",
@@ -242,8 +226,7 @@
       ],
       "calls": [
         {
-          "routine": "CatchHoleExit",
-          "effect": "DOFContactors"
+          "routine": "CatchHoleExit"
         }
       ]
     },
@@ -255,8 +238,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "hole 4 Kicker",
       "placements": [
         {
           "object": "hole5",
@@ -266,8 +247,7 @@
       ],
       "calls": [
         {
-          "routine": "CatchHoleExit",
-          "effect": "DOFContactors"
+          "routine": "CatchHoleExit"
         }
       ]
     },
@@ -279,8 +259,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Reset Drop 1,2,3",
       "placements": [
         {
           "object": "Target3",
@@ -290,20 +268,16 @@
       ],
       "calls": [
         {
-          "routine": "ResetForNewGame",
-          "effect": "DOFDropTargets"
+          "routine": "ResetForNewGame"
         },
         {
-          "routine": "",
-          "effect": "DOFDropTargets"
+          "routine": ""
         },
         {
-          "routine": "resetmoney",
-          "effect": "DOFDropTargets"
+          "routine": "resetmoney"
         },
         {
-          "routine": "resett123",
-          "effect": "DOFDropTargets"
+          "routine": "resett123"
         }
       ]
     },
@@ -315,8 +289,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Reset Drop 4,5,6",
       "placements": [
         {
           "object": "Target6",
@@ -326,8 +298,7 @@
       ],
       "calls": [
         {
-          "routine": "resett456",
-          "effect": "DOFDropTargets"
+          "routine": "resett456"
         }
       ]
     },
@@ -339,8 +310,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "See Table Script",
       "calls": [
         {
           "routine": "GiOn"
@@ -358,8 +327,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner1",
       "placements": [
         {
           "object": "Spinner1",
@@ -381,8 +348,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner2",
       "placements": [
         {
           "object": "Spinner2",
@@ -404,8 +369,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "See Table Script",
       "placements": [
         {
           "object": "Trigger1",
@@ -435,17 +398,16 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -457,8 +419,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BallRelease",
@@ -468,8 +428,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -481,8 +440,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "See Table Script",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -505,8 +462,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Reset Monsters Drop Gates",
       "placements": [
         {
           "object": "CatchHole",
@@ -516,8 +471,7 @@
       ],
       "calls": [
         {
-          "routine": "CatchHole_hit",
-          "comment": "DOF Reset Monsters Drop Gates"
+          "routine": "CatchHole_hit"
         }
       ]
     },
@@ -529,8 +483,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Piggybank hit  (Beacon)",
       "placements": [
         {
           "object": "TP1",
@@ -560,8 +512,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Treasure hit  (Strobe)",
       "placements": [
         {
           "object": "kluismuur",
@@ -582,9 +532,7 @@
         "group": "dof.event",
         "device": 129
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Hit the Moneybin  (Beacon)"
+      "signal": "pulse"
     },
     {
       "label": "Hole 4 Kicker",
@@ -594,8 +542,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Hole 4 Kicker",
       "placements": [
         {
           "object": "hole4",
@@ -605,8 +551,7 @@
       ],
       "calls": [
         {
-          "routine": "hole4_Hit",
-          "comment": "DOF Kicker  (Time Delay added to DOF Website)"
+          "routine": "hole4_Hit"
         }
       ]
     },
@@ -618,8 +563,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Hole 5 Kicker",
       "placements": [
         {
           "object": "hole5",
@@ -629,8 +572,7 @@
       ],
       "calls": [
         {
-          "routine": "hole5_Hit",
-          "comment": "DOF Kicker  (Time Delay added to DOF Website)"
+          "routine": "hole5_Hit"
         }
       ]
     },
@@ -642,20 +584,18 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "DUCKTALES.vpx",
-      "version": "1.1",
-      "events": 27
+      "kind": "vpx_table",
+      "original_filename": "DUCKTALES.vpx",
+      "revision": "1.1"
     }
   ]
 }

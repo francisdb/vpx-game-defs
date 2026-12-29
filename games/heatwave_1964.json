@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "HeatWave_1964",
   "machine": {
     "name": "Heat Wave",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -43,8 +45,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -70,7 +74,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -85,7 +88,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -100,7 +102,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -115,7 +116,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -130,8 +130,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Launch Ball",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -146,7 +144,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "turnOff"
@@ -161,7 +158,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "turnOff"
@@ -175,9 +171,7 @@
         "group": "dof.event",
         "device": 124
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain"
+      "signal": "pulse"
     },
     {
       "label": "Ball Release",
@@ -186,9 +180,7 @@
         "group": "dof.event",
         "device": 125
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release"
+      "signal": "pulse"
     },
     {
       "label": "Credit light",
@@ -197,9 +189,10 @@
         "group": "dof.event",
         "device": 127
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "credit light",
       "placements": [
         {
           "object": "RightFlipper",
@@ -240,25 +233,22 @@
         "group": "dof.event",
         "device": 128
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "special",
-          "effect": "DOFKnocker"
+          "routine": "special"
         },
         {
-          "routine": "totalUp",
-          "effect": "DOFKnocker"
+          "routine": "totalUp"
         },
         {
-          "routine": "match",
-          "effect": "DOFKnocker"
+          "routine": "match"
         },
         {
-          "routine": "checkHighScores",
-          "effect": "DOFKnocker"
+          "routine": "checkHighScores"
         }
       ]
     },
@@ -269,9 +259,10 @@
         "group": "dof.event",
         "device": 129
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker and Kicker Strobe"
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Initial entry",
@@ -280,12 +271,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "initialEntry",
-          "effect": "DOFChimes"
+          "routine": "initialEntry"
         }
       ]
     },
@@ -297,7 +289,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "special"
@@ -314,9 +305,10 @@
         "group": "dof.event",
         "device": 153
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime1-10s",
       "calls": [
         {
           "routine": "addScore"
@@ -333,9 +325,10 @@
         "group": "dof.event",
         "device": 154
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime2-100s",
       "calls": [
         {
           "routine": "addScore"
@@ -352,9 +345,10 @@
         "group": "dof.event",
         "device": 155
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime3-1000s",
       "placements": [
         {
           "object": "RightFlipper",
@@ -377,8 +371,6 @@
         "device": 160
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball In Shooter Lane",
       "placements": [
         {
           "object": "ballhome",
@@ -403,7 +395,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ballLaunchedTrigger_hit"
@@ -418,7 +409,6 @@
         "device": 199
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "scoremotor5_Timer"
@@ -432,9 +422,10 @@
         "group": "dof.event",
         "device": 203
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left sling",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -455,9 +446,10 @@
         "group": "dof.event",
         "device": 204
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right sling",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -478,9 +470,7 @@
         "group": "dof.event",
         "device": 205
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper1"
+      "signal": "pulse"
     },
     {
       "label": "Bumper 2",
@@ -489,9 +479,7 @@
         "group": "dof.event",
         "device": 206
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper2"
+      "signal": "pulse"
     },
     {
       "label": "Bumper 3",
@@ -500,9 +488,7 @@
         "group": "dof.event",
         "device": 207
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper3"
+      "signal": "pulse"
     },
     {
       "label": "Bumper 4",
@@ -511,9 +497,7 @@
         "group": "dof.event",
         "device": 208
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper4"
+      "signal": "pulse"
     },
     {
       "label": "Left Flipper",
@@ -522,9 +506,10 @@
         "group": "dof.event",
         "device": 220
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -546,9 +531,10 @@
         "group": "dof.event",
         "device": 221
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -570,17 +556,15 @@
         "group": "dof.event",
         "device": 230
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Middle Target"
+      "signal": "pulse"
     }
   ],
   "sources": [
     {
-      "file": "Heat Wave (Williams 1964).vpx",
-      "version": "1.0",
-      "author": "bord/scottacus",
-      "events": 31
+      "kind": "vpx_table",
+      "original_filename": "Heat Wave (Williams 1964).vpx",
+      "revision": "1.0",
+      "attribution": "bord/scottacus"
     }
   ]
 }

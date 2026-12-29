@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "RUSH2112_B2S",
   "machine": {
     "name": "Van Halen",
@@ -16,7 +16,6 @@
         "device": 101
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -26,8 +25,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -39,7 +37,6 @@
         "device": 102
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -49,8 +46,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -62,7 +58,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -72,8 +67,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -84,8 +78,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -95,8 +91,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingshot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingshot_Slingshot"
         }
       ]
     },
@@ -107,8 +102,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshot",
@@ -118,8 +115,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingshot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingshot_Slingshot"
         }
       ]
     },
@@ -131,7 +127,6 @@
         "device": 107
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -146,22 +141,18 @@
       ],
       "calls": [
         {
-          "routine": "LeftOutlane_Hit",
-          "effect": "DOFContactors"
+          "routine": "LeftOutlane_Hit"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
-          "routine": "WMStartTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "WMStartTimer_Timer"
         }
       ]
     },
@@ -172,8 +163,10 @@
         "group": "dof.event",
         "device": 108
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -184,21 +177,17 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
-          "routine": "TimerPlungerFire_Timer",
-          "effect": "DOFContactors"
+          "routine": "TimerPlungerFire_Timer"
         },
         {
-          "routine": "WMStartTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "WMStartTimer_Timer"
         }
       ]
     },
@@ -209,12 +198,13 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Timer_AwardKnocker_Timer",
-          "effect": "DOFKnocker"
+          "routine": "Timer_AwardKnocker_Timer"
         }
       ]
     },
@@ -226,15 +216,12 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "Timer_AutoBallEject_Timer",
-          "effect": "DOFContactors"
+          "routine": "Timer_AutoBallEject_Timer"
         }
       ]
     },
@@ -246,7 +233,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker5",
@@ -256,12 +242,10 @@
       ],
       "calls": [
         {
-          "routine": "Kicker5_Hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker5_Hit"
         },
         {
-          "routine": "SubwayExit_Timer",
-          "effect": "DOFContactors"
+          "routine": "SubwayExit_Timer"
         }
       ]
     },
@@ -273,7 +257,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RStand1",
@@ -293,25 +276,22 @@
       ],
       "calls": [
         {
-          "routine": "RStand1_Hit",
-          "effect": "DOFContactors"
+          "routine": "RStand1_Hit"
         },
         {
-          "routine": "RStand2_Hit",
-          "effect": "DOFContactors"
+          "routine": "RStand2_Hit"
         },
         {
-          "routine": "RStand3_Hit",
-          "effect": "DOFContactors"
+          "routine": "RStand3_Hit"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Van Halen 1.2.vpx",
-      "version": "1.2",
-      "events": 11
+      "kind": "vpx_table",
+      "original_filename": "Van Halen 1.2.vpx",
+      "revision": "1.2"
     }
   ]
 }

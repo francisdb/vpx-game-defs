@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "pathand1975",
   "machine": {
     "name": "Pat Hand",
@@ -17,8 +17,11 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left",
+        "flipper.upper.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -33,8 +36,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         },
         {
           "routine": "DisableTable"
@@ -48,8 +50,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -59,8 +63,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         },
         {
           "routine": "DisableTable"
@@ -74,8 +77,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshot",
@@ -85,12 +90,10 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -102,7 +105,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -112,8 +114,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -125,7 +126,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -135,8 +135,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper002_Hit"
         }
       ]
     },
@@ -147,12 +146,13 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -164,7 +164,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target1",
@@ -218,7 +217,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TargetJoker1",
@@ -264,7 +262,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger001",
@@ -286,7 +283,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger002",
@@ -308,7 +304,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddBonus"
@@ -323,7 +318,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -344,12 +338,13 @@
         "group": "dof.event",
         "device": 301
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -360,12 +355,13 @@
         "group": "dof.event",
         "device": 302
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -376,28 +372,29 @@
         "group": "dof.event",
         "device": 303
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Pat Hand (Williams 1975) 1.5.1.vpx",
-      "version": "1.5.1",
-      "author": "Klodo81, EMUnderdogs",
-      "events": 15
+      "kind": "vpx_table",
+      "original_filename": "Pat Hand (Williams 1975) 1.5.1.vpx",
+      "revision": "1.5.1",
+      "attribution": "Klodo81, EMUnderdogs"
     },
     {
-      "file": "Pat Hand (Williams 1975)V1.4.vpx",
-      "version": "1.4",
-      "author": "Klodo81",
-      "events": 15
+      "kind": "vpx_table",
+      "original_filename": "Pat Hand (Williams 1975)V1.4.vpx",
+      "revision": "1.4",
+      "attribution": "Klodo81"
     }
   ]
 }

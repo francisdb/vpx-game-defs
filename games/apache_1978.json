@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Apache_1978",
   "machine": {
     "name": "Apache!",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         },
         {
           "routine": "DisableTable"
@@ -43,8 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -54,8 +57,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         },
         {
           "routine": "DisableTable"
@@ -70,7 +72,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -80,8 +81,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -93,7 +93,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -103,8 +102,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -116,7 +114,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -126,8 +123,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -139,7 +135,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -149,8 +144,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -162,7 +156,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "dt003",
@@ -177,8 +170,7 @@
       ],
       "calls": [
         {
-          "routine": "ResetLeftDroptargets",
-          "effect": "DOFContactors"
+          "routine": "ResetLeftDroptargets"
         },
         {
           "routine": "kicker001_Hit"
@@ -193,7 +185,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lifull",
@@ -203,8 +194,7 @@
       ],
       "calls": [
         {
-          "routine": "ResetWhiteTargets",
-          "effect": "DOFContactors"
+          "routine": "ResetWhiteTargets"
         }
       ]
     },
@@ -216,7 +206,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "dt008",
@@ -231,8 +220,7 @@
       ],
       "calls": [
         {
-          "routine": "ResetRightDroptargets",
-          "effect": "DOFContactors"
+          "routine": "ResetRightDroptargets"
         },
         {
           "routine": "kicker002_Hit"
@@ -247,7 +235,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "dt006",
@@ -277,24 +264,19 @@
       ],
       "calls": [
         {
-          "routine": "dt006_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt006_Hit"
         },
         {
-          "routine": "dt007_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt007_Hit"
         },
         {
-          "routine": "dt008_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt008_Hit"
         },
         {
-          "routine": "dt009_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt009_Hit"
         },
         {
-          "routine": "dt010_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt010_Hit"
         }
       ]
     },
@@ -306,7 +288,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "dt001",
@@ -336,24 +317,19 @@
       ],
       "calls": [
         {
-          "routine": "dt001_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt001_Hit"
         },
         {
-          "routine": "dt002_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt002_Hit"
         },
         {
-          "routine": "dt003_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt003_Hit"
         },
         {
-          "routine": "dt004_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt004_Hit"
         },
         {
-          "routine": "dt005_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "dt005_Hit"
         }
       ]
     },
@@ -365,7 +341,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target001",
@@ -390,20 +365,16 @@
       ],
       "calls": [
         {
-          "routine": "Target001_hit",
-          "effect": "DOFTargets"
+          "routine": "Target001_hit"
         },
         {
-          "routine": "Target002_hit",
-          "effect": "DOFTargets"
+          "routine": "Target002_hit"
         },
         {
-          "routine": "Target003_hit",
-          "effect": "DOFTargets"
+          "routine": "Target003_hit"
         },
         {
-          "routine": "Target004_hit",
-          "effect": "DOFTargets"
+          "routine": "Target004_hit"
         }
       ]
     },
@@ -414,12 +385,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         }
       ]
     },
@@ -431,7 +403,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckHighscore"
@@ -454,20 +425,19 @@
         "group": "dof.event",
         "device": 130
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -479,7 +449,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -495,7 +464,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -533,7 +501,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -555,7 +522,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -577,7 +543,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -599,7 +564,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker001",
@@ -621,7 +585,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker002",
@@ -643,7 +606,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw001",
@@ -665,7 +627,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw002",
@@ -687,7 +648,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw003",
@@ -709,7 +669,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw004",
@@ -731,7 +690,6 @@
         "device": 215
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw005",
@@ -753,7 +711,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw006",
@@ -775,7 +732,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw007",
@@ -797,7 +753,6 @@
         "device": 218
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw008",
@@ -819,7 +774,6 @@
         "device": 219
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw009",
@@ -841,7 +795,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker001",
@@ -880,7 +833,6 @@
         "device": 231
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target001",
@@ -902,7 +854,6 @@
         "device": 232
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target002",
@@ -924,7 +875,6 @@
         "device": 233
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target003",
@@ -946,7 +896,6 @@
         "device": 234
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target004",
@@ -968,7 +917,6 @@
         "device": 255
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -986,7 +934,6 @@
         "device": 256
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -1008,7 +955,6 @@
         "device": 260
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TriggerLaunch",
@@ -1025,16 +971,16 @@
   ],
   "sources": [
     {
-      "file": "Apache! UPC (Taito do Brasil 1978) v55_VPX8.vpx",
-      "version": "5.0.0",
-      "author": "jpsalas, Halen",
-      "events": 39
+      "kind": "vpx_table",
+      "original_filename": "Apache! UPC (Taito do Brasil 1978) v55_VPX8.vpx",
+      "revision": "5.0.0",
+      "attribution": "jpsalas, Halen"
     },
     {
-      "file": "Apache! EM (Taito do Brasil 1978) v55_VPX8.vpx",
-      "version": "5.5.0",
-      "author": "jpsalas, Halen",
-      "events": 39
+      "kind": "vpx_table",
+      "original_filename": "Apache! EM (Taito do Brasil 1978) v55_VPX8.vpx",
+      "revision": "5.5.0",
+      "attribution": "jpsalas, Halen"
     }
   ]
 }

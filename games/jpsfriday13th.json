@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "jpsfriday13th",
   "machine": {
     "name": "JP's Friday the 13th",
@@ -13,9 +13,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -25,8 +26,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -37,9 +37,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -49,8 +50,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -61,9 +61,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left slingshot",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -73,8 +74,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -85,9 +85,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right slingshot",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -97,8 +98,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -109,8 +109,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -131,8 +133,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -154,7 +158,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target007",
@@ -164,8 +167,7 @@
       ],
       "calls": [
         {
-          "routine": "Target007_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target007_Hit"
         }
       ]
     },
@@ -177,8 +179,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RIGHT Bumper",
       "placements": [
         {
           "object": "Bumper1",
@@ -188,8 +188,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -201,7 +200,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target004",
@@ -221,16 +219,13 @@
       ],
       "calls": [
         {
-          "routine": "Target004_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target004_Hit"
         },
         {
-          "routine": "Target005_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target005_Hit"
         },
         {
-          "routine": "Target006_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target006_Hit"
         }
       ]
     },
@@ -242,8 +237,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Scoop",
       "placements": [
         {
           "object": "scoop",
@@ -253,8 +246,7 @@
       ],
       "calls": [
         {
-          "routine": "kickBallOut",
-          "effect": "DOFcontactors"
+          "routine": "kickBallOut"
         }
       ]
     },
@@ -266,7 +258,6 @@
         "device": 112
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger007",
@@ -291,7 +282,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -309,8 +299,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoFire",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -332,7 +320,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -352,21 +339,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "knocker",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -378,8 +363,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ballrelease",
       "placements": [
         {
           "object": "BallRelease",
@@ -389,8 +372,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -402,7 +384,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -433,7 +414,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -465,7 +445,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger005",
@@ -519,7 +498,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -603,7 +581,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -625,7 +602,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "WinMode"
@@ -640,11 +616,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -656,7 +630,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -671,7 +644,6 @@
         "device": 200
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner001",
@@ -693,7 +665,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner002",
@@ -715,7 +686,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner003",
@@ -737,8 +707,6 @@
         "device": 204
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lamp posts (teenagers)",
       "placements": [
         {
           "object": "Trigger017",
@@ -763,8 +731,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Blue targets",
       "placements": [
         {
           "object": "Target001",
@@ -784,16 +750,13 @@
       ],
       "calls": [
         {
-          "routine": "Target001_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target001_Hit"
         },
         {
-          "routine": "Target002_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target002_Hit"
         },
         {
-          "routine": "Target003_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target003_Hit"
         }
       ]
     },
@@ -805,8 +768,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ramps, lanes and spinners",
       "placements": [
         {
           "object": "Trigger008",
@@ -876,8 +837,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "In and outlanes",
       "placements": [
         {
           "object": "Trigger001",
@@ -923,8 +882,6 @@
         "device": 208
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Plunger",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -944,16 +901,16 @@
   ],
   "sources": [
     {
-      "file": "JP's Friday the 13th v4.3.vpx",
-      "version": "4.3.0",
-      "author": "jpsalas",
-      "events": 32
+      "kind": "vpx_table",
+      "original_filename": "JP's Friday the 13th v4.3.vpx",
+      "revision": "4.3.0",
+      "attribution": "jpsalas"
     },
     {
-      "file": "JP's Friday the 13th v4.vpx",
-      "version": "4.0.0",
-      "author": "jpsalas",
-      "events": 32
+      "kind": "vpx_table",
+      "original_filename": "JP's Friday the 13th v4.vpx",
+      "revision": "4.0.0",
+      "attribution": "jpsalas"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Mphisto",
   "machine": {
     "name": "Dragon's Lair",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -25,10 +27,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
-        },
         {
           "routine": "SolLFlipper"
         }
@@ -41,8 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,10 +51,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
-        },
         {
           "routine": "SolRFlipper"
         }
@@ -68,7 +64,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -78,8 +73,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -91,7 +85,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -101,8 +94,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -114,7 +106,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -124,8 +115,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -137,7 +127,6 @@
         "device": 108
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -159,7 +148,6 @@
         "device": 109
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -181,7 +169,6 @@
         "device": 110
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -202,8 +189,10 @@
         "group": "dof.event",
         "device": 118
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -219,13 +208,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "comment": "Fan"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "PlungerKey",
-          "comment": "Fan"
+          "key": "PlungerKey"
         }
       ]
     },
@@ -237,7 +224,6 @@
         "device": 119
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -263,18 +249,15 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "PlungerKey",
-          "comment": "Strobe"
+          "key": "PlungerKey"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "comment": "Strobe"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "comment": "Strobe"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "GiOn"
@@ -283,8 +266,7 @@
           "routine": "GiOff"
         },
         {
-          "routine": "kicker003_hit",
-          "comment": "Strobe"
+          "routine": "kicker003_hit"
         }
       ]
     },
@@ -296,7 +278,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "CatchHole",
@@ -306,8 +287,7 @@
       ],
       "calls": [
         {
-          "routine": "CatchHoleExit",
-          "effect": "DOFContactors"
+          "routine": "CatchHoleExit"
         }
       ]
     },
@@ -319,7 +299,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swplungerRest",
@@ -352,20 +331,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -377,7 +355,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -387,8 +364,7 @@
       ],
       "calls": [
         {
-          "routine": "Brelease",
-          "effect": "DOFContactors"
+          "routine": "Brelease"
         }
       ]
     },
@@ -400,7 +376,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -432,7 +407,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -450,7 +424,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -465,7 +438,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartSlotmachine"
@@ -480,7 +452,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -490,10 +461,10 @@
   ],
   "sources": [
     {
-      "file": "Dragon's lair.vpx",
-      "version": "1.0.0",
-      "author": "CEZ",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Dragon's lair.vpx",
+      "revision": "1.0.0",
+      "attribution": "CEZ"
     }
   ]
 }

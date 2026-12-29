@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "NMTB77",
   "machine": {
     "name": "Never mind the Bollocks",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,13 +29,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -44,8 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -56,13 +58,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -74,7 +74,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Wall005",
@@ -84,8 +83,7 @@
       ],
       "calls": [
         {
-          "routine": "Wall005_SlingShot",
-          "effect": "DOFcontactors"
+          "routine": "Wall005_SlingShot"
         }
       ]
     },
@@ -97,7 +95,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -107,8 +104,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper001_Hit"
         }
       ]
     },
@@ -120,7 +116,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -130,8 +125,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper002_Hit"
         }
       ]
     },
@@ -143,7 +137,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner002",
@@ -165,7 +158,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner003",
@@ -187,7 +179,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker001",
@@ -202,12 +193,10 @@
       ],
       "calls": [
         {
-          "routine": "Kicker001_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker001_Timer"
         },
         {
-          "routine": "Kicker002_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker002_Timer"
         }
       ]
     },
@@ -218,16 +207,16 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFknocker"
+          "routine": "AddScore"
         },
         {
-          "routine": "Verification_Match2",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match2"
         }
       ]
     },
@@ -239,7 +228,6 @@
         "device": 123
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -252,8 +240,7 @@
           "routine": "Table1_Init"
         },
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -265,7 +252,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -287,7 +273,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckBandCollect"
@@ -305,7 +290,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "police1",
@@ -345,32 +329,25 @@
       ],
       "calls": [
         {
-          "routine": "police1_Timer",
-          "effect": "DOFContactors"
+          "routine": "police1_Timer"
         },
         {
-          "routine": "police2_Timer",
-          "effect": "DOFContactors"
+          "routine": "police2_Timer"
         },
         {
-          "routine": "police3_Timer",
-          "effect": "DOFContactors"
+          "routine": "police3_Timer"
         },
         {
-          "routine": "lane001_Hit",
-          "effect": "DOFContactors"
+          "routine": "lane001_Hit"
         },
         {
-          "routine": "lane003_Hit",
-          "effect": "DOFContactors"
+          "routine": "lane003_Hit"
         },
         {
-          "routine": "lane004_Hit",
-          "effect": "DOFContactors"
+          "routine": "lane004_Hit"
         },
         {
-          "routine": "lane005_Hit",
-          "effect": "DOFContactors"
+          "routine": "lane005_Hit"
         }
       ]
     },
@@ -382,7 +359,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger001",
@@ -392,8 +368,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Trigger001_Hit"
         }
       ]
     },
@@ -405,7 +380,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "pogodoor002",
@@ -415,8 +389,7 @@
       ],
       "calls": [
         {
-          "routine": "GOTIME",
-          "effect": "DOFContactors"
+          "routine": "GOTIME"
         }
       ]
     },
@@ -428,7 +401,6 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "HandlePlunger2"
@@ -438,10 +410,10 @@
   ],
   "sources": [
     {
-      "file": "Nevermind the Bollocks 1977 - dea TEE v1.04.vpx",
-      "version": "1.03",
-      "author": "dea TEE",
-      "events": 16
+      "kind": "vpx_table",
+      "original_filename": "Nevermind the Bollocks 1977 - dea TEE v1.04.vpx",
+      "revision": "1.03",
+      "attribution": "dea TEE"
     }
   ]
 }

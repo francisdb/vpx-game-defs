@@ -60,7 +60,7 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
     })?;
     let found = find_calls(&script);
     let sent = found.iter().filter_map(|f| f.event.clone().ok()).collect();
-    let (mut events, unresolved) = build(&found, &listed_events(&script, &sent), &parts);
+    let mut events = build(&found, &listed_events(&script, &sent), &parts);
     place_by_light(&mut events, &names_per_routine(&script), &parts);
     let collections: Vec<(String, Vec<String>)> = vpx
         .read_collections()?
@@ -72,7 +72,11 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         schema_version: SCHEMA_VERSION,
         game_name: name.clone(),
         file: file.clone(),
-        aspect: round(width / height),
+        playfield: Playfield {
+            width: round(width),
+            height: round(height),
+            units: Units::Vpx,
+        },
         parts: parts_to_draw(parts, &found, &switches),
     };
     let text = |s: Option<String>| s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
@@ -82,15 +86,14 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         machine: machine(&file, &folder),
         parts: Vec::new(),
         coils: Vec::new(),
-        documents: Vec::new(),
         sources: vec![Source {
-            file,
-            version: text(info.table_version),
-            author: text(info.author_name),
-            events: events.len(),
+            kind: SourceKind::VpxTable,
+            original_filename: Some(file),
+            revision: text(info.table_version),
+            locator: None,
+            attribution: text(info.author_name),
         }],
         events,
-        unresolved,
     };
     Ok((game, layout))
 }
@@ -359,33 +362,18 @@ fn machine(file: &str, folder: &str) -> Machine {
     }
 }
 
-fn build(
-    found: &[Found],
-    listed: &BTreeMap<u32, String>,
-    parts: &[Part],
-) -> (Vec<Event>, Vec<Unresolved>) {
+fn build(found: &[Found], listed: &BTreeMap<u32, String>, parts: &[Part]) -> Vec<Event> {
     let mut by_number: BTreeMap<u32, Vec<&Found>> =
         listed.keys().map(|n| (*n, Vec::new())).collect();
-    let mut unresolved = Vec::new();
     for f in found {
-        match &f.event {
-            Ok(n) => by_number.entry(*n).or_default().push(f),
-            Err(expression) => {
-                let u = Unresolved {
-                    routine: f.call.routine.clone(),
-                    expression: expression.clone(),
-                };
-                if !unresolved.contains(&u) {
-                    unresolved.push(u);
-                }
-            }
+        if let Ok(n) = &f.event {
+            by_number.entry(*n).or_default().push(f);
         }
     }
-    let events = by_number
+    by_number
         .into_iter()
         .map(|(number, found)| event(number, &found, listed.get(&number), parts))
-        .collect();
-    (events, unresolved)
+        .collect()
 }
 
 fn event<'a>(number: u32, found: &[&Found], listed: Option<&String>, parts: &'a [Part]) -> Event {
@@ -426,9 +414,22 @@ fn event<'a>(number: u32, found: &[&Found], listed: Option<&String>, parts: &'a 
                 .any(|c| part_of(&c.routine, parts).is_some_and(|q| q.name == p.name))
         });
     }
+    let label = listed.map_or_else(|| label_of(&calls, kind), |text| tidy(text));
+    let placements: Vec<_> = placed.iter().map(|p| placement(p)).collect();
+    let mut sent_by: Vec<Call> = Vec::new();
+    for call in calls {
+        let call = Call {
+            effect: None,
+            comment: None,
+            ..call
+        };
+        if !sent_by.contains(&call) {
+            sent_by.push(call);
+        }
+    }
     Event {
-        label: listed.map_or_else(|| label_of(&calls, kind), |text| tidy(text)),
-        author_text: listed.cloned(),
+        roles: roles(kind, &label, &placements),
+        label,
         kind,
         binding: Binding {
             group: "dof.event".to_string(),
@@ -439,10 +440,46 @@ fn event<'a>(number: u32, found: &[&Found], listed: Option<&String>, parts: &'a 
         } else {
             Signal::Pulse
         },
-        status: Status::Draft,
-        placements: placed.iter().map(|p| placement(p)).collect(),
-        calls,
+        placements,
+        calls: sent_by,
     }
+}
+
+/// The role of a part, for those that vpinball/pinmame-game-defs has a name for.
+fn roles(kind: EventKind, label: &str, placements: &[Placement]) -> Vec<String> {
+    let side = |text: &str| {
+        let text = text.to_lowercase();
+        match (text.contains("left"), text.contains("right")) {
+            (true, false) => Some("left"),
+            (false, true) => Some("right"),
+            _ => None,
+        }
+    };
+    let fixed = |role: &str| vec![role.to_string()];
+    let mut roles: Vec<String> = match kind {
+        EventKind::Knocker => fixed("cabinet.knocker"),
+        EventKind::Chime => fixed("cabinet.chime"),
+        EventKind::Bell => fixed("cabinet.bell"),
+        EventKind::Shaker => fixed("cabinet.shaker"),
+        EventKind::Slingshot => placements
+            .iter()
+            .filter_map(|p| side(&p.object))
+            .chain(side(label))
+            .map(|side| format!("slingshot.{side}"))
+            .collect(),
+        EventKind::Flipper => placements
+            .iter()
+            .filter_map(|p| {
+                let level = if p.y > 0.75 { "lower" } else { "upper" };
+                let side = side(&p.object).or_else(|| side(label))?;
+                Some(format!("flipper.{level}.{side}"))
+            })
+            .collect(),
+        _ => Vec::new(),
+    };
+    roles.sort();
+    roles.dedup();
+    roles
 }
 
 /// `Bumper1_Hit` is the routine of the part `Bumper1`.
@@ -662,9 +699,6 @@ pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
                         }
                     }
                 }
-                if e.author_text.is_none() {
-                    e.author_text = event.author_text;
-                }
                 if event.signal == Signal::Hold {
                     e.signal = Signal::Hold;
                 }
@@ -680,14 +714,8 @@ pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
                 (placed.x, placed.y) = (p.x, p.y);
             }
         }
-    }
-    for u in new.unresolved {
-        let filled_in = known
-            .events
-            .iter()
-            .any(|e| e.calls.iter().any(|c| c.routine == u.routine));
-        if !filled_in && !known.unresolved.contains(&u) {
-            known.unresolved.push(u);
+        if e.roles.is_empty() {
+            e.roles = roles(e.kind, &e.label, &e.placements);
         }
     }
     for s in new.sources {
@@ -702,16 +730,14 @@ mod tests {
     use super::*;
 
     fn game(script: &str, parts: &[Part]) -> Game {
-        let (events, unresolved) = build(&find_calls(script), &BTreeMap::new(), parts);
+        let events = build(&find_calls(script), &BTreeMap::new(), parts);
         Game {
             schema_version: SCHEMA_VERSION,
             game_name: "test".into(),
             machine: machine("Fast Draw (Gottlieb 1975)_MOD.vpx", ""),
             parts: Vec::new(),
             coils: Vec::new(),
-            documents: Vec::new(),
             events,
-            unresolved,
             sources: vec![],
         }
     }
@@ -741,7 +767,7 @@ mod tests {
     #[test]
     fn list_gives_the_label_and_events_without_a_call() {
         let listed = BTreeMap::from([(129, "KNOCKER".to_string())]);
-        let (events, _) = build(&[], &listed, &[]);
+        let events = build(&[], &listed, &[]);
         assert_eq!(events[0].label, "Knocker");
         assert_eq!(events[0].kind, EventKind::Knocker);
         assert!(events[0].calls.is_empty());
@@ -883,10 +909,32 @@ mod tests {
     }
 
     #[test]
+    fn roles_have_side_and_level() {
+        let place = |object: &str, y| Placement {
+            object: object.into(),
+            x: 0.3,
+            y,
+        };
+        let flipper = |label, places: &[Placement]| roles(EventKind::Flipper, label, places);
+        assert_eq!(
+            flipper(
+                "Left flipper",
+                &[place("LeftFlipper", 0.85), place("Flipper3", 0.4)]
+            ),
+            ["flipper.lower.left", "flipper.upper.left"]
+        );
+        assert!(flipper("Left flipper", &[]).is_empty());
+        assert_eq!(
+            roles(EventKind::Slingshot, "Right slingshot", &[]),
+            ["slingshot.right"]
+        );
+        assert!(roles(EventKind::Bumper, "Left bumper", &[]).is_empty());
+    }
+
+    #[test]
     fn merging_keeps_labels_and_adds_events() {
         let mut a = game("Sub A_Hit\nDOF 110, 2\nEnd Sub", &[]);
         a.events[0].label = "Castle gate".into();
-        a.events[0].status = Status::Checked;
         let b = game("Sub A_Hit\nDOF 110, 2\nDOF 105, 2\nEnd Sub", &[]);
         let place = |object: &str, x| Placement {
             object: object.into(),
@@ -898,7 +946,11 @@ mod tests {
             schema_version: SCHEMA_VERSION,
             game_name: String::new(),
             file: String::new(),
-            aspect: 0.5,
+            playfield: Playfield {
+                width: 1.0,
+                height: 2.0,
+                units: Units::Vpx,
+            },
             parts: vec![Part {
                 name: "A".into(),
                 kind: PartKind::Target,
@@ -916,6 +968,5 @@ mod tests {
         assert_eq!(a.events.len(), 2);
         assert_eq!(a.events[0].binding.device, 105);
         assert_eq!(a.events[1].label, "Castle gate");
-        assert_eq!(a.events[1].status, Status::Checked);
     }
 }

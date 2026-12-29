@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "SpaceMission_1976",
   "machine": {
     "name": "SpaceMission",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,16 +29,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
-        },
-        {
-          "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
-        },
         {
           "routine": "Table1_KeyDown",
           "key": "LeftFlipperKey"
@@ -54,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -64,16 +58,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
-        },
-        {
-          "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
-        },
         {
           "routine": "Table1_KeyDown",
           "key": "RightFlipperKey"
@@ -92,7 +76,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -107,8 +90,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         },
         {
           "routine": "Bumper2_Hit"
@@ -123,7 +105,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -138,8 +119,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
           "routine": "Bumper1_Hit"
@@ -154,7 +134,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker001",
@@ -163,10 +142,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "Kicker001_Timer",
-          "effect": "DOFContactors"
-        },
         {
           "routine": "Kicker001_Timer"
         }
@@ -180,7 +155,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker002",
@@ -189,10 +163,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "kicker002_Timer",
-          "effect": "DOFContactors"
-        },
         {
           "routine": "kicker002_Timer"
         }
@@ -206,7 +176,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSpinner",
@@ -228,7 +197,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ResetBalls"
@@ -243,7 +211,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "CloseGateTrigger",
@@ -265,7 +232,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker001",
@@ -301,7 +267,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -326,16 +291,7 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
-        {
-          "routine": "AddSpecial",
-          "effect": "DOFContactors"
-        },
-        {
-          "routine": "AddExtraBall",
-          "effect": "DOFContactors"
-        },
         {
           "routine": "AddSpecial"
         },
@@ -352,7 +308,6 @@
         "device": 130
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -386,13 +341,11 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
-        {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
-        },
         {
           "routine": "PlayChime"
         }
@@ -405,13 +358,11 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
-        {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
-        },
         {
           "routine": "PlayChime"
         }
@@ -424,47 +375,27 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
-        {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
-        },
         {
           "routine": "PlayChime"
         }
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "AllTargets_Hit",
-      "expression": "107+idx"
-    },
-    {
-      "routine": "TriggerCollection_Hit",
-      "expression": "116+idx"
-    },
-    {
-      "routine": "AllTargets_Hit",
-      "expression": "kDOF_TargetsBase + idx"
-    },
-    {
-      "routine": "TriggerCollection_Hit",
-      "expression": "kDOF_TriggerBase + idx"
-    }
-  ],
   "sources": [
     {
-      "file": "110719374_SpaceMission(Williams1976).vpx",
-      "version": "1.0",
-      "events": 16
+      "kind": "vpx_table",
+      "original_filename": "110719374_SpaceMission(Williams1976).vpx",
+      "revision": "1.0"
     },
     {
-      "file": "Space Mission (Williams 1976) 1.1.vpx",
-      "version": "1.0",
-      "events": 15
+      "kind": "vpx_table",
+      "original_filename": "Space Mission (Williams 1976) 1.1.vpx",
+      "revision": "1.0"
     }
   ]
 }

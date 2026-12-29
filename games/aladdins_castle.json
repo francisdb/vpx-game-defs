@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Aladdins_Castle",
   "machine": {
     "name": "Aladdin's Castle",
@@ -18,8 +18,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Aladdin",
       "calls": [
         {
           "routine": "ScoreAladdinsAlley"
@@ -34,7 +32,6 @@
         "device": 114
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "s_LeftOut",
@@ -59,7 +56,6 @@
         "device": 115
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftinlane",
@@ -72,8 +68,7 @@
           "routine": "LeftInlane_Unhit"
         },
         {
-          "routine": "LeftInlane_Hit",
-          "comment": "fire the DOF effect"
+          "routine": "LeftInlane_Hit"
         }
       ]
     },
@@ -85,8 +80,6 @@
         "device": 116
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Outlane",
       "placements": [
         {
           "object": "s_RightOut",
@@ -110,9 +103,7 @@
         "group": "dof.event",
         "device": 117
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left stand-up target"
+      "signal": "pulse"
     },
     {
       "label": "Right stand-up target",
@@ -121,9 +112,7 @@
         "group": "dof.event",
         "device": 118
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right stand-up target"
+      "signal": "pulse"
     },
     {
       "label": "Top bumper",
@@ -133,8 +122,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Top bumper",
       "placements": [
         {
           "object": "Bumper1",
@@ -144,8 +131,7 @@
       ],
       "calls": [
         {
-          "routine": "bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "bumper1_Hit"
         }
       ]
     },
@@ -157,8 +143,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left bumper",
       "placements": [
         {
           "object": "Bumper2",
@@ -168,8 +152,7 @@
       ],
       "calls": [
         {
-          "routine": "bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "bumper2_Hit"
         }
       ]
     },
@@ -181,8 +164,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bottom bumper",
       "placements": [
         {
           "object": "Bumper3",
@@ -192,8 +173,7 @@
       ],
       "calls": [
         {
-          "routine": "bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "bumper3_Hit"
         }
       ]
     },
@@ -204,9 +184,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -216,8 +197,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -229,8 +209,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain",
       "placements": [
         {
           "object": "Drain",
@@ -255,8 +233,6 @@
         "device": 124
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in shooter lane",
       "placements": [
         {
           "object": "Trigger1",
@@ -281,8 +257,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner - 10pts",
       "placements": [
         {
           "object": "Spinner1",
@@ -304,8 +278,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner - 100pts",
       "placements": [
         {
           "object": "Spinner1",
@@ -314,10 +286,6 @@
         }
       ],
       "calls": [
-        {
-          "routine": "Spinner1_Spin",
-          "comment": "Add the score."
-        },
         {
           "routine": "Spinner1_Spin"
         }
@@ -330,19 +298,17 @@
         "group": "dof.event",
         "device": 127
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "effect": "DOFKnocker",
-          "comment": "Play the sound."
+          "key": "AddCreditKey"
         },
         {
-          "routine": "Addcredit",
-          "effect": "DOFKnocker"
+          "routine": "Addcredit"
         }
       ]
     },
@@ -353,9 +319,10 @@
         "group": "dof.event",
         "device": 128
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -365,26 +332,21 @@
       ],
       "calls": [
         {
-          "routine": "",
-          "effect": "DOFFlippers"
+          "routine": ""
         },
         {
-          "routine": "TiltIt",
-          "effect": "DOFFlippers"
+          "routine": "TiltIt"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
-          "routine": "GameOver",
-          "effect": "DOFFlippers"
+          "routine": "GameOver"
         }
       ]
     },
@@ -395,9 +357,10 @@
         "group": "dof.event",
         "device": 129
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -410,30 +373,18 @@
           "routine": ""
         },
         {
-          "routine": "",
-          "effect": "DOFFlippers"
-        },
-        {
-          "routine": "TiltIt",
-          "effect": "DOFFlippers"
+          "routine": "TiltIt"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
           "key": "RightFlipperKey"
         },
         {
-          "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
-        },
-        {
-          "routine": "GameOver",
-          "effect": "DOFFlippers"
+          "routine": "GameOver"
         }
       ]
     },
@@ -445,8 +396,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain kicker (serve new ball to plunger)",
       "placements": [
         {
           "object": "Ballrelease",
@@ -456,12 +405,10 @@
       ],
       "calls": [
         {
-          "routine": "DelayTimer1_Timer",
-          "effect": "DOFContactors"
+          "routine": "DelayTimer1_Timer"
         },
         {
-          "routine": "DelayTimer2_Timer",
-          "effect": "DOFContactors"
+          "routine": "DelayTimer2_Timer"
         }
       ]
     },
@@ -472,12 +419,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore10",
-          "effect": "DOFChimes"
+          "routine": "AddScore10"
         }
       ]
     },
@@ -488,13 +436,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore100",
-          "effect": "DOFChimes",
-          "comment": "100-point chime"
+          "routine": "AddScore100"
         }
       ]
     },
@@ -505,12 +453,13 @@
         "group": "dof.event",
         "device": 133
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore1000",
-          "effect": "DOFChimes"
+          "routine": "AddScore1000"
         }
       ]
     },
@@ -521,8 +470,11 @@
         "group": "dof.event",
         "device": 165
       },
+      "roles": [
+        "flipper.lower.left",
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -559,8 +511,11 @@
         "group": "dof.event",
         "device": 166
       },
+      "roles": [
+        "flipper.lower.left",
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -588,48 +543,18 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "BgLights_Timer",
-      "expression": "200+lno"
-    },
-    {
-      "routine": "Toplanes_Hit",
-      "expression": "105+x"
-    },
-    {
-      "routine": "Toplanes_Unhit",
-      "expression": "105+x"
-    },
-    {
-      "routine": "Toptriggers_Hit",
-      "expression": "101+x"
-    },
-    {
-      "routine": "Toptriggers_Unhit",
-      "expression": "101+x"
-    },
-    {
-      "routine": "Bottomtriggers_Hit",
-      "expression": "109+x"
-    },
-    {
-      "routine": "Bottomtriggers_Unhit",
-      "expression": "109+x"
-    }
-  ],
   "sources": [
     {
-      "file": "Aladdin's Castle (Bally 1976)_1.0.vpx",
-      "version": "2.0",
-      "author": "Greywolf/Itchigo",
-      "events": 23
+      "kind": "vpx_table",
+      "original_filename": "Aladdin's Castle (Bally 1976)_1.0.vpx",
+      "revision": "2.0",
+      "attribution": "Greywolf/Itchigo"
     },
     {
-      "file": "Aladdin's Castle (Bally 1976) - DOZER - MJR_1.01.vpx",
-      "version": "2.0",
-      "author": "Greywolf/Itchigo",
-      "events": 23
+      "kind": "vpx_table",
+      "original_filename": "Aladdin's Castle (Bally 1976) - DOZER - MJR_1.01.vpx",
+      "revision": "2.0",
+      "attribution": "Greywolf/Itchigo"
     }
   ]
 }

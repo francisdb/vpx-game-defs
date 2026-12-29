@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "SPP",
   "machine": {
     "name": "South Park Pinball",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -86,9 +87,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -110,8 +112,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper001",
@@ -133,8 +133,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper002",
@@ -156,8 +154,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper003",
@@ -179,12 +175,9 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker001",
       "calls": [
         {
-          "routine": "kickeroutchef",
-          "effect": "DOFContactors"
+          "routine": "kickeroutchef"
         }
       ]
     },
@@ -196,12 +189,9 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Reset drop Targets",
       "calls": [
         {
-          "routine": "Resettargets",
-          "effect": "DOFContactors"
+          "routine": "Resettargets"
         }
       ]
     },
@@ -213,12 +203,9 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Church Kicker",
       "calls": [
         {
-          "routine": "kickeroutchurch",
-          "effect": "DOFContactors"
+          "routine": "kickeroutchurch"
         }
       ]
     },
@@ -230,8 +217,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker = Gate002 and Gate003",
       "placements": [
         {
           "object": "Gate002",
@@ -261,8 +246,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kick the Baby KickBack Right",
       "placements": [
         {
           "object": "KickbackPulse2",
@@ -284,8 +267,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kick the Baby kickBack Left",
       "placements": [
         {
           "object": "KickbackPulse",
@@ -307,7 +288,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -329,7 +309,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -346,12 +325,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -363,7 +343,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -373,8 +352,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -386,7 +364,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -409,7 +386,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -427,21 +403,19 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "SPP.vpx",
-      "version": "1.2",
-      "author": "Remdwaas1986",
-      "events": 20
+      "kind": "vpx_table",
+      "original_filename": "SPP.vpx",
+      "revision": "1.2",
+      "attribution": "Remdwaas1986"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "libertybell_1977",
   "machine": {
     "name": "Liberty Bell",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "TiltOn"
@@ -49,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -61,13 +63,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "TiltOn"
@@ -81,8 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -92,8 +94,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -104,8 +105,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -115,8 +118,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -128,7 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -138,8 +139,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -151,7 +151,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -161,8 +160,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -174,7 +172,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target1",
@@ -196,7 +193,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target2",
@@ -218,7 +214,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target3",
@@ -240,7 +235,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target4",
@@ -262,14 +256,12 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TiltOn"
         },
         {
-          "routine": "Kicker2Timer_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker2Timer_Timer"
         }
       ]
     },
@@ -281,14 +273,12 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TiltOn"
         },
         {
-          "routine": "kicker3Timer_Timer",
-          "effect": "DOFContactors"
+          "routine": "kicker3Timer_Timer"
         }
       ]
     },
@@ -300,7 +290,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker4",
@@ -313,8 +302,7 @@
           "routine": "TiltOn"
         },
         {
-          "routine": "kicker4_Timer",
-          "effect": "DOFContactors"
+          "routine": "kicker4_Timer"
         }
       ]
     },
@@ -326,7 +314,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner1",
@@ -348,7 +335,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner2",
@@ -370,7 +356,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "trigger2",
@@ -392,7 +377,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "trigger3",
@@ -414,11 +398,9 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SeqTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "SeqTimer_Timer"
         }
       ]
     },
@@ -430,7 +412,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -452,7 +433,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker4",
@@ -492,7 +472,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -516,24 +495,22 @@
         "group": "dof.event",
         "device": 128
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SeqTimer_Timer",
-          "effect": "DOFKnocker"
+          "routine": "SeqTimer_Timer"
         },
         {
-          "routine": "CheckAB",
-          "effect": "DOFKnocker"
+          "routine": "CheckAB"
         },
         {
-          "routine": "CheckCD",
-          "effect": "DOFKnocker"
+          "routine": "CheckCD"
         },
         {
-          "routine": "checkreplays",
-          "effect": "DOFKnocker"
+          "routine": "checkreplays"
         }
       ]
     },
@@ -545,7 +522,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -567,7 +543,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target2",
@@ -582,12 +557,10 @@
       ],
       "calls": [
         {
-          "routine": "TARGET2_Timer",
-          "effect": "DOFContactors"
+          "routine": "TARGET2_Timer"
         },
         {
-          "routine": "TARGET4_Timer",
-          "effect": "DOFContactors"
+          "routine": "TARGET4_Timer"
         }
       ]
     },
@@ -598,12 +571,13 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -614,12 +588,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -630,22 +605,23 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Liberty Bell (Williams 1977) V1.01.vpx",
-      "version": "1.0",
-      "author": "allknowing2012",
-      "events": 27
+      "kind": "vpx_table",
+      "original_filename": "Liberty Bell (Williams 1977) V1.01.vpx",
+      "revision": "1.0",
+      "attribution": "allknowing2012"
     }
   ]
 }

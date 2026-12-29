@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "gameofthrones",
   "machine": {
     "name": "Game of Thrones LE",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -30,8 +31,7 @@
           "routine": "SolLFlipper"
         },
         {
-          "routine": "EndOfBall2",
-          "effect": "DOFFlippers"
+          "routine": "EndOfBall2"
         }
       ]
     },
@@ -42,9 +42,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -57,8 +58,7 @@
           "routine": "SolRFlipper"
         },
         {
-          "routine": "EndOfBall2",
-          "effect": "DOFFlippers"
+          "routine": "EndOfBall2"
         }
       ]
     },
@@ -69,9 +69,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left slingshot",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -92,9 +93,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right slingshot",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -116,8 +118,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Center Bumper",
       "placements": [
         {
           "object": "Bumper1",
@@ -139,8 +139,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RIGHT Bumper",
       "placements": [
         {
           "object": "Bumper2",
@@ -162,8 +160,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left bumper",
       "placements": [
         {
           "object": "Bumper3",
@@ -185,8 +181,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rear Elevator VUK",
       "calls": [
         {
           "routine": "ElevatorKick"
@@ -201,8 +195,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Iron Throne VUK",
       "calls": [
         {
           "routine": "IronThroneKickout"
@@ -217,8 +209,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Dragon Kicker",
       "placements": [
         {
           "object": "Kicker37",
@@ -232,8 +222,7 @@
           "key": "LockBarKey"
         },
         {
-          "routine": "Kicker37_Hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker37_Hit"
         }
       ]
     },
@@ -245,8 +234,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Reset drop Targets",
       "calls": [
         {
           "routine": "IncreaseUPFLevel"
@@ -264,8 +251,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoFire",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -286,9 +271,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "knocker",
       "calls": [
         {
           "routine": "CheckHighscore"
@@ -309,8 +295,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ballrelease",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -331,8 +315,6 @@
         "device": 140
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start button",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -341,10 +323,6 @@
         {
           "routine": "Table1_KeyDown",
           "key": "StartGameKey"
-        },
-        {
-          "routine": "Loadhs",
-          "effect": "DOFOn"
         },
         {
           "routine": "Loadhs"
@@ -364,9 +342,7 @@
         "group": "dof.event",
         "device": 141
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Action button white"
+      "signal": "pulse"
     },
     {
       "label": "Action button yellow",
@@ -375,9 +351,7 @@
         "group": "dof.event",
         "device": 142
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Action button yellow"
+      "signal": "pulse"
     },
     {
       "label": "Create new ball",
@@ -387,7 +361,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -402,7 +375,6 @@
         "device": 330
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner001",
@@ -417,26 +389,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "SetLockbarLight",
-      "expression": "140+b"
-    },
-    {
-      "routine": "li230_Timer",
-      "expression": "i"
-    },
-    {
-      "routine": "li230_Timer",
-      "expression": "140+li230States(tmp"
-    }
-  ],
   "sources": [
     {
-      "file": "Game of Thrones LE (Stern 2015) VPW v1.0.2.vpx",
-      "version": "0.1",
-      "author": "skillman",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Game of Thrones LE (Stern 2015) VPW v1.0.2.vpx",
+      "revision": "0.1",
+      "attribution": "skillman"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "OKIES_TornadoRally",
   "machine": {
     "name": "Tornado Rally",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,13 +29,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -44,8 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -56,13 +58,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -74,14 +74,12 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
         },
         {
-          "routine": "RandomSoundBumperMiddle",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundBumperMiddle"
         }
       ]
     },
@@ -93,11 +91,9 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundBumperTop",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundBumperTop"
         }
       ]
     },
@@ -109,15 +105,12 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundTargetHitStrong",
-          "effect": "DOFTargets"
+          "routine": "RandomSoundTargetHitStrong"
         },
         {
-          "routine": "RandomSoundTargetHitWeak",
-          "effect": "DOFTargets"
+          "routine": "RandomSoundTargetHitWeak"
         }
       ]
     },
@@ -129,11 +122,9 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundBumperBottom",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundBumperBottom"
         }
       ]
     },
@@ -145,11 +136,9 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundSlingshotLeft",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundSlingshotLeft"
         }
       ]
     },
@@ -161,15 +150,12 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundBallRelease",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundBallRelease"
         },
         {
-          "routine": "RandomSoundSlingshotRight",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundSlingshotRight"
         }
       ]
     },
@@ -181,7 +167,6 @@
         "device": 137
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -202,22 +187,23 @@
         "group": "dof.event",
         "device": 138
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "KnockerSolenoid",
-          "effect": "DOFKnocker"
+          "routine": "KnockerSolenoid"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Tornado Rally (Original 2024).vpx",
-      "version": "1.3.0",
-      "author": "Flying Rabbit Studios",
-      "events": 10
+      "kind": "vpx_table",
+      "original_filename": "Tornado Rally (Original 2024).vpx",
+      "revision": "1.3.0",
+      "attribution": "Flying Rabbit Studios"
     }
   ]
 }

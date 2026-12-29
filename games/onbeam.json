@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "onbeam",
   "machine": {
     "name": "On Beam",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,8 +65,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -74,8 +78,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -86,8 +89,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -107,16 +112,13 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "EndOfBall2",
-          "effect": "DOFContactors"
+          "routine": "EndOfBall2"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -128,7 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperD",
@@ -143,12 +144,10 @@
       ],
       "calls": [
         {
-          "routine": "BumperD_Hit",
-          "effect": "DOFContactors"
+          "routine": "BumperD_Hit"
         },
         {
-          "routine": "BumperB_Hit",
-          "effect": "DOFContactors"
+          "routine": "BumperB_Hit"
         }
       ]
     },
@@ -160,7 +159,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperA",
@@ -175,12 +173,10 @@
       ],
       "calls": [
         {
-          "routine": "BumperA_Hit",
-          "effect": "DOFContactors"
+          "routine": "BumperA_Hit"
         },
         {
-          "routine": "BumperC_Hit",
-          "effect": "DOFContactors"
+          "routine": "BumperC_Hit"
         }
       ]
     },
@@ -192,7 +188,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "kicker001",
@@ -202,8 +197,7 @@
       ],
       "calls": [
         {
-          "routine": "Kicker001_Hit",
-          "effect": "DOFContactors"
+          "routine": "Kicker001_Hit"
         }
       ]
     },
@@ -215,7 +209,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target001",
@@ -225,8 +218,7 @@
       ],
       "calls": [
         {
-          "routine": "Target001_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target001_Hit"
         }
       ]
     },
@@ -238,7 +230,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -260,7 +251,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -290,8 +280,10 @@
         "group": "dof.event",
         "device": 203
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -312,8 +304,10 @@
         "group": "dof.event",
         "device": 205
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -335,7 +329,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperD",
@@ -365,7 +358,6 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BumperA",
@@ -395,7 +387,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "kicker001",
@@ -417,7 +408,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Verification_Match"
@@ -441,7 +431,6 @@
         "device": 231
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "kicker001",
@@ -463,7 +452,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FirstBall"
@@ -480,38 +468,35 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFknocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFknocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "AwardAddaBall",
-          "effect": "DOFknocker"
+          "routine": "AwardAddaBall"
         },
         {
-          "routine": "NewHighScore",
-          "effect": "DOFknocker"
+          "routine": "NewHighScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "On Beam (Bally 1969).vpx",
-      "version": "1.0.1",
-      "author": "jpsalas",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "On Beam (Bally 1969).vpx",
+      "revision": "1.0.1",
+      "attribution": "jpsalas"
     }
   ]
 }

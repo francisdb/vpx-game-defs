@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "contest_1958",
   "machine": {
     "name": "Contest",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "leftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "rightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -75,8 +75,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -86,8 +88,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -98,8 +99,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -109,8 +112,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -121,8 +123,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -143,8 +147,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -166,7 +172,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -176,8 +181,7 @@
       ],
       "calls": [
         {
-          "routine": "bumper1_hit",
-          "effect": "DOFContactors"
+          "routine": "bumper1_hit"
         }
       ]
     },
@@ -189,7 +193,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -199,8 +202,7 @@
       ],
       "calls": [
         {
-          "routine": "bumper2_hit",
-          "effect": "DOFContactors"
+          "routine": "bumper2_hit"
         }
       ]
     },
@@ -212,7 +214,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -234,7 +235,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -256,7 +256,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SW24",
@@ -278,7 +277,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SW25",
@@ -300,7 +298,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SW26",
@@ -322,7 +319,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SWheelPrice",
@@ -344,12 +340,10 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "StartGameKey",
-          "effect": "DOFContactors"
+          "key": "StartGameKey"
         },
         {
           "routine": "AutomaticBallLaunch_Timer"
@@ -364,7 +358,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -385,16 +378,16 @@
         "group": "dof.event",
         "device": 117
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "addscore",
-          "effect": "DOFKnocker"
+          "routine": "addscore"
         },
         {
-          "routine": "matchnum",
-          "effect": "DOFKnocker"
+          "routine": "matchnum"
         }
       ]
     },
@@ -406,7 +399,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "addscore"
@@ -424,7 +416,6 @@
         "device": 119
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "table1_init"
@@ -452,7 +443,6 @@
         "device": 120
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShotd",
@@ -462,8 +452,7 @@
       ],
       "calls": [
         {
-          "routine": "rotort_timer",
-          "effect": "DOFGear"
+          "routine": "rotort_timer"
         },
         {
           "routine": "rotationW_timer"
@@ -481,7 +470,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShotd",
@@ -511,7 +499,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShotc",
@@ -541,7 +528,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShotc",
@@ -563,7 +549,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShotb",
@@ -585,7 +570,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShotb",
@@ -607,7 +591,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShote",
@@ -636,16 +619,16 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "addscore",
-          "effect": "DOFChimes"
+          "routine": "addscore"
         },
         {
-          "routine": "scntimer_timer",
-          "effect": "DOFChimes"
+          "routine": "scntimer_timer"
         }
       ]
     },
@@ -656,26 +639,26 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "addscore",
-          "effect": "DOFChimes"
+          "routine": "addscore"
         },
         {
-          "routine": "scntimer1_timer",
-          "effect": "DOFChimes"
+          "routine": "scntimer1_timer"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Contest (Gottlieb 1958) 52 Final 1.5.vpx",
-      "version": "1.5",
-      "author": "VP by Leon Spalding - VPX by Team PP JPJ, Chucky and Arngrim",
-      "events": 28
+      "kind": "vpx_table",
+      "original_filename": "Contest (Gottlieb 1958) 52 Final 1.5.vpx",
+      "revision": "1.5",
+      "attribution": "VP by Leon Spalding - VPX by Team PP JPJ, Chucky and Arngrim"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "BTILC",
   "machine": {
     "name": "Big Trouble in Little China",
@@ -16,8 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -32,8 +30,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -47,8 +43,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -69,8 +67,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -92,8 +92,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mind Target",
       "calls": [
         {
           "routine": "STHit"
@@ -108,8 +106,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Body Target",
       "calls": [
         {
           "routine": "STHit"
@@ -124,8 +120,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spirit Target",
       "calls": [
         {
           "routine": "STHit"
@@ -140,8 +134,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball release/NewBall **",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -156,8 +148,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - J Target Flashing",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -172,8 +162,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - A Target Flashing",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -188,8 +176,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - C Target Flashing",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -204,8 +190,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - K Target Flashing",
       "calls": [
         {
           "routine": "RandomizeThunder"
@@ -220,15 +204,9 @@
         "device": 113
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Burton Reset",
       "calls": [
         {
           "routine": "CheckBurton"
-        },
-        {
-          "routine": "CheckBurton",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -240,8 +218,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mystery Lane *",
       "placements": [
         {
           "object": "LeftEndTrigger",
@@ -263,8 +239,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Quest LAne *",
       "placements": [
         {
           "object": "LeftInsideOrbit",
@@ -286,8 +260,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lock LAne *",
       "placements": [
         {
           "object": "RightInsideShortOrbitEnd",
@@ -309,8 +281,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Ramp *",
       "placements": [
         {
           "object": "MLEndTrigger",
@@ -332,8 +302,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Ramp *",
       "placements": [
         {
           "object": "MREndTrigger",
@@ -355,8 +323,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Mini Orbit *",
       "placements": [
         {
           "object": "RightOrbit",
@@ -378,8 +344,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Orbit *",
       "placements": [
         {
           "object": "RightInsideOrbit",
@@ -401,8 +365,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Egg Shen Orbit *",
       "placements": [
         {
           "object": "EggSecret1",
@@ -423,9 +385,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "EB Award  - Knocker",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -446,8 +409,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Autoplunger *",
       "placements": [
         {
           "object": "Trigger1",
@@ -474,9 +435,7 @@
         "group": "dof.event",
         "device": 124
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Plunger lane exit *"
+      "signal": "pulse"
     },
     {
       "label": "Captive Ball",
@@ -486,8 +445,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Captive Ball",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -510,8 +467,6 @@
         "device": 126
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -529,8 +484,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left outer lane * W Solid",
       "calls": [
         {
           "routine": "DisplayDOFWang"
@@ -548,8 +501,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left inner lane * A Solid",
       "calls": [
         {
           "routine": "DisplayDOFWang"
@@ -567,8 +518,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right inner lane * N Solid",
       "calls": [
         {
           "routine": "DisplayDOFWang"
@@ -586,8 +535,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right outer lane * G Solid",
       "calls": [
         {
           "routine": "DisplayDOFWang"
@@ -604,9 +551,7 @@
         "group": "dof.event",
         "device": 132
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start button light *"
+      "signal": "pulse"
     },
     {
       "label": "Shaker - Quest Scoop Open/Wildman Bash/ Ball Locks/ Jackpots",
@@ -616,8 +561,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker - Quest Scoop Open/Wildman Bash/ Ball Locks/ Jackpots",
       "placements": [
         {
           "object": "EggSecret2",
@@ -655,9 +598,7 @@
         "group": "dof.event",
         "device": 134
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "SAVED"
+      "signal": "pulse"
     },
     {
       "label": "WANG Reset",
@@ -667,8 +608,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "WANG Reset",
       "calls": [
         {
           "routine": "ResetDOFWang"
@@ -686,8 +625,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Wildman Model *",
       "placements": [
         {
           "object": "BashHitTrig",
@@ -709,8 +646,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Win event *",
       "calls": [
         {
           "routine": "WinMode"
@@ -724,9 +659,7 @@
         "group": "dof.event",
         "device": 138
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lopan Model *"
+      "signal": "pulse"
     },
     {
       "label": "Rain Jackpot",
@@ -736,8 +669,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rain Jackpot",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -753,12 +684,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rain Super Jackpot",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -770,8 +698,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mystery Award",
       "calls": [
         {
           "routine": "MysteryKickOut"
@@ -785,9 +711,7 @@
         "group": "dof.event",
         "device": 143
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Thunder Super Jackpot"
+      "signal": "pulse"
     },
     {
       "label": "Lightning Jackpot",
@@ -796,9 +720,7 @@
         "group": "dof.event",
         "device": 144
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lightning Jackpot"
+      "signal": "pulse"
     },
     {
       "label": "Lightning Super Jackpot",
@@ -807,9 +729,7 @@
         "group": "dof.event",
         "device": 145
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lightning Super Jackpot"
+      "signal": "pulse"
     },
     {
       "label": "Lopan Jackpot",
@@ -819,8 +739,6 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lopan Jackpot",
       "calls": [
         {
           "routine": "LopanHitAnimation"
@@ -835,8 +753,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lopan Super Jackpot",
       "calls": [
         {
           "routine": "LopanHitAnimation"
@@ -850,9 +766,7 @@
         "group": "dof.event",
         "device": 148
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Miao Yen Jackpot"
+      "signal": "pulse"
     },
     {
       "label": "Miao Yen Super Jackpot",
@@ -861,9 +775,7 @@
         "group": "dof.event",
         "device": 149
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Miao Yen Super Jackpot"
+      "signal": "pulse"
     },
     {
       "label": "Super Spinners",
@@ -873,8 +785,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Spinners",
       "placements": [
         {
           "object": "Spinner001",
@@ -912,8 +822,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sewer Targets",
       "placements": [
         {
           "object": "Target014",
@@ -991,8 +899,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sewer Spinners",
       "placements": [
         {
           "object": "Spinner003",
@@ -1021,9 +927,7 @@
         "group": "dof.event",
         "device": 153
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Huge Buzz Jackpot ?"
+      "signal": "pulse"
     },
     {
       "label": "Mystery Award",
@@ -1032,9 +936,7 @@
         "group": "dof.event",
         "device": 154
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mystery Award"
+      "signal": "pulse"
     },
     {
       "label": "Captive Ball Hit",
@@ -1043,9 +945,7 @@
         "group": "dof.event",
         "device": 155
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Captive Ball Hit"
+      "signal": "pulse"
     },
     {
       "label": "Eddie Assist",
@@ -1054,9 +954,7 @@
         "group": "dof.event",
         "device": 156
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Eddie Assist"
+      "signal": "pulse"
     },
     {
       "label": "Eddie Save/Collect",
@@ -1065,9 +963,7 @@
         "group": "dof.event",
         "device": 157
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Eddie Save/Collect"
+      "signal": "pulse"
     },
     {
       "label": "Mode Start",
@@ -1077,8 +973,6 @@
         "device": 158
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mode Start",
       "calls": [
         {
           "routine": "StartMode"
@@ -1093,8 +987,6 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mode Progress",
       "calls": [
         {
           "routine": "CheckWinMode"
@@ -1108,9 +1000,7 @@
         "group": "dof.event",
         "device": 160
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mode Completion"
+      "signal": "pulse"
     },
     {
       "label": "Egg Shen Bridge Pass",
@@ -1120,8 +1010,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Egg Shen Bridge Pass",
       "placements": [
         {
           "object": "BridgeLightTrigger",
@@ -1142,9 +1030,7 @@
         "group": "dof.event",
         "device": 162
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Dragon Tube Pass"
+      "signal": "pulse"
     },
     {
       "label": "Sewer Time Add",
@@ -1153,9 +1039,7 @@
         "group": "dof.event",
         "device": 163
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sewer Time Add"
+      "signal": "pulse"
     },
     {
       "label": "Extraball is Lit",
@@ -1165,8 +1049,6 @@
         "device": 164
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Extraball is Lit",
       "calls": [
         {
           "routine": "CheckSewerEB"
@@ -1187,8 +1069,6 @@
         "device": 165
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mystery is Lit",
       "calls": [
         {
           "routine": "MysteryControllerOpen"
@@ -1202,9 +1082,7 @@
         "group": "dof.event",
         "device": 166
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sewer Is Lit"
+      "signal": "pulse"
     },
     {
       "label": "Wizard Mode/Ramp Ready",
@@ -1214,8 +1092,6 @@
         "device": 167
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Wizard Mode/Ramp Ready",
       "calls": [
         {
           "routine": "RampDoorOpen"
@@ -1229,9 +1105,7 @@
         "group": "dof.event",
         "device": 169
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "SUPER"
+      "signal": "pulse"
     },
     {
       "label": "JACKPOT (green)",
@@ -1241,8 +1115,6 @@
         "device": 170
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "JACKPOT (green)",
       "calls": [
         {
           "routine": "AwardPorkchopJackpot"
@@ -1257,8 +1129,6 @@
         "device": 171
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "JACKPOT (blue)",
       "calls": [
         {
           "routine": "AwardCaptiveBallPoints"
@@ -1273,8 +1143,6 @@
         "device": 172
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "JACKPOT (yellow)",
       "placements": [
         {
           "object": "Target013",
@@ -1312,8 +1180,6 @@
         "device": 173
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "JACKPOT (red)",
       "calls": [
         {
           "routine": "CheckBallLockEnable"
@@ -1330,9 +1196,7 @@
         "group": "dof.event",
         "device": 174
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "JACKPOT (purple)"
+      "signal": "pulse"
     },
     {
       "label": "End of ball 2",
@@ -1342,7 +1206,6 @@
         "device": 175
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfBall2"
@@ -1357,8 +1220,6 @@
         "device": 179
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - K Target Solid",
       "calls": [
         {
           "routine": "DisplayDOFTarget"
@@ -1376,8 +1237,6 @@
         "device": 180
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - C Target Solid",
       "calls": [
         {
           "routine": "DisplayDOFTarget"
@@ -1395,8 +1254,6 @@
         "device": 181
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - A Target Solid",
       "calls": [
         {
           "routine": "DisplayDOFTarget"
@@ -1414,8 +1271,6 @@
         "device": 182
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Burton - J Target Solid",
       "calls": [
         {
           "routine": "DisplayDOFTarget"
@@ -1433,8 +1288,6 @@
         "device": 183
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left outer lane * W Flash",
       "calls": [
         {
           "routine": "CheckLanes"
@@ -1449,8 +1302,6 @@
         "device": 184
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left inner lane * A Flash",
       "calls": [
         {
           "routine": "CheckLanes"
@@ -1465,8 +1316,6 @@
         "device": 185
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right inner lane * N Flash",
       "calls": [
         {
           "routine": "CheckLanes"
@@ -1481,8 +1330,6 @@
         "device": 186
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right outer lane * G Flash",
       "calls": [
         {
           "routine": "CheckLanes"
@@ -1496,9 +1343,7 @@
         "group": "dof.event",
         "device": 190
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "QUEST Flashing"
+      "signal": "pulse"
     },
     {
       "label": "SEWER Flashing",
@@ -1507,9 +1352,7 @@
         "group": "dof.event",
         "device": 191
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "SEWER Flashing"
+      "signal": "pulse"
     },
     {
       "label": "Instant Multbiall",
@@ -1519,19 +1362,9 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Instant Multbiall",
       "calls": [
         {
-          "routine": "RandomMysteryAward",
-          "effect": "DOFON"
-        },
-        {
           "routine": "RandomMysteryAward"
-        },
-        {
-          "routine": "RandomMysteryAward",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1543,8 +1376,6 @@
         "device": 202
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Dragon Shot",
       "placements": [
         {
           "object": "RightInsideOrbitEnd",
@@ -1554,15 +1385,7 @@
       ],
       "calls": [
         {
-          "routine": "RightInsideOrbitEnd_Hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "RightInsideOrbitEnd_Hit"
-        },
-        {
-          "routine": "RightInsideOrbitEnd_Hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1574,8 +1397,6 @@
         "device": 203
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -1592,9 +1413,7 @@
         "group": "dof.event",
         "device": 205
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Quest"
+      "signal": "pulse"
     },
     {
       "label": "Eddie Collect",
@@ -1604,8 +1423,6 @@
         "device": 206
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Eddie Collect",
       "placements": [
         {
           "object": "RightInsideOrbitEnd",
@@ -1615,15 +1432,7 @@
       ],
       "calls": [
         {
-          "routine": "RightInsideOrbitEnd_Hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "RightInsideOrbitEnd_Hit"
-        },
-        {
-          "routine": "RightInsideOrbitEnd_Hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1635,19 +1444,9 @@
         "device": 207
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Eddie Assist",
       "calls": [
         {
-          "routine": "EddieAssist",
-          "effect": "DOFON"
-        },
-        {
           "routine": "EddieAssist"
-        },
-        {
-          "routine": "EddieAssist",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1659,19 +1458,9 @@
         "device": 208
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Gracie Gauntlet Start",
       "calls": [
         {
-          "routine": "CheckGracie",
-          "effect": "DOFON"
-        },
-        {
           "routine": "CheckGracie"
-        },
-        {
-          "routine": "CheckGracie",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1683,8 +1472,6 @@
         "device": 209
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Skull Ramp",
       "placements": [
         {
           "object": "MREndTrigger",
@@ -1694,15 +1481,7 @@
       ],
       "calls": [
         {
-          "routine": "MREndTrigger_hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "MREndTrigger_hit"
-        },
-        {
-          "routine": "MREndTrigger_hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1714,19 +1493,9 @@
         "device": 211
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mode 1",
       "calls": [
         {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayModeStartVideo"
-        },
-        {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1738,19 +1507,9 @@
         "device": 212
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mode 2",
       "calls": [
         {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayModeStartVideo"
-        },
-        {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1762,19 +1521,9 @@
         "device": 213
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mode 3",
       "calls": [
         {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayModeStartVideo"
-        },
-        {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1786,19 +1535,9 @@
         "device": 214
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mode 4",
       "calls": [
         {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayModeStartVideo"
-        },
-        {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1810,19 +1549,9 @@
         "device": 215
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mode 5",
       "calls": [
         {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayModeStartVideo"
-        },
-        {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1834,19 +1563,9 @@
         "device": 216
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mode 6",
       "calls": [
         {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayModeStartVideo"
-        },
-        {
-          "routine": "PlayModeStartVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1858,19 +1577,9 @@
         "device": 217
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Sewer",
       "calls": [
         {
-          "routine": "StartSewer",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartSewer"
-        },
-        {
-          "routine": "StartSewer",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1881,9 +1590,7 @@
         "group": "dof.event",
         "device": 218
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Spinner Spin"
+      "signal": "pulse"
     },
     {
       "label": "Super Spinner Mode Start",
@@ -1893,19 +1600,9 @@
         "device": 219
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Super Spinner Mode Start",
       "calls": [
         {
-          "routine": "StartSuperSpinnerMode",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartSuperSpinnerMode"
-        },
-        {
-          "routine": "StartSuperSpinnerMode",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1917,19 +1614,9 @@
         "device": 220
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Secret Passage",
       "calls": [
         {
-          "routine": "AddSewerTime",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AddSewerTime"
-        },
-        {
-          "routine": "AddSewerTime",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1941,19 +1628,9 @@
         "device": 221
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Wildman Mode Start",
       "calls": [
         {
-          "routine": "StartWildmanBashMode",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartWildmanBashMode"
-        },
-        {
-          "routine": "StartWildmanBashMode",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1965,8 +1642,6 @@
         "device": 222
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Wildman Defeat",
       "placements": [
         {
           "object": "BashHitTrig",
@@ -1976,15 +1651,7 @@
       ],
       "calls": [
         {
-          "routine": "bashhitTrig_Hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "bashhitTrig_Hit"
-        },
-        {
-          "routine": "bashhitTrig_Hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -1996,19 +1663,9 @@
         "device": 223
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "BALL SavedLUTImage",
       "calls": [
         {
-          "routine": "PlayBallSaveVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayBallSaveVideo"
-        },
-        {
-          "routine": "PlayBallSaveVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2020,19 +1677,9 @@
         "device": 224
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "KICKBACK",
       "calls": [
         {
-          "routine": "EnableKickBacks",
-          "effect": "DOFON"
-        },
-        {
           "routine": "EnableKickBacks"
-        },
-        {
-          "routine": "EnableKickBacks",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2044,19 +1691,9 @@
         "device": 225
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "M - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2068,19 +1705,9 @@
         "device": 226
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MY - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2092,19 +1719,9 @@
         "device": 227
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MYS - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2116,19 +1733,9 @@
         "device": 228
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MYST - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2140,19 +1747,9 @@
         "device": 229
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MYSTE - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2164,19 +1761,9 @@
         "device": 230
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MYSTER - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2188,19 +1775,9 @@
         "device": 231
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "MYSTERY - Mystery",
       "calls": [
         {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFON"
-        },
-        {
           "routine": "UpdateBridgeDOF"
-        },
-        {
-          "routine": "UpdateBridgeDOF",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2212,19 +1789,9 @@
         "device": 232
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 2X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2236,19 +1803,9 @@
         "device": 233
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 3X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2260,19 +1817,9 @@
         "device": 234
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 4X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2284,19 +1831,9 @@
         "device": 235
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 5X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2308,19 +1845,9 @@
         "device": 236
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 6X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2332,19 +1859,9 @@
         "device": 237
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 7X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2356,19 +1873,9 @@
         "device": 238
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 8X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2380,19 +1887,9 @@
         "device": 239
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 9X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2404,19 +1901,9 @@
         "device": 240
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 10X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2428,19 +1915,9 @@
         "device": 241
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 11X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2452,19 +1929,9 @@
         "device": 242
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 12X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2476,19 +1943,9 @@
         "device": 243
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Playfield 14X",
       "calls": [
         {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreasePlayfieldMultiplier"
-        },
-        {
-          "routine": "IncreasePlayfieldMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2500,19 +1957,9 @@
         "device": 244
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 2X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2524,19 +1971,9 @@
         "device": 245
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 3X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2548,19 +1985,9 @@
         "device": 246
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 4X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2572,19 +1999,9 @@
         "device": 247
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 5X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2596,19 +2013,9 @@
         "device": 248
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 6X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2620,19 +2027,9 @@
         "device": 249
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 7X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2644,19 +2041,9 @@
         "device": 250
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 8X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2668,19 +2055,9 @@
         "device": 251
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 9X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2692,19 +2069,9 @@
         "device": 252
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 10X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2716,19 +2083,9 @@
         "device": 253
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 11X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2740,19 +2097,9 @@
         "device": 254
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 12X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2764,19 +2111,9 @@
         "device": 255
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Bonus 14X",
       "calls": [
         {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFON"
-        },
-        {
           "routine": "IncreaseBonusMultiplier"
-        },
-        {
-          "routine": "IncreaseBonusMultiplier",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2788,19 +2125,9 @@
         "device": 256
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Huge Buzz Multiball Start",
       "calls": [
         {
-          "routine": "StartEggShenMagicShow",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartEggShenMagicShow"
-        },
-        {
-          "routine": "StartEggShenMagicShow",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2812,30 +2139,12 @@
         "device": 257
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Miao-Yin Multiball Start",
       "calls": [
-        {
-          "routine": "StartMiaoMultiball",
-          "effect": "DOFON"
-        },
         {
           "routine": "StartMiaoMultiball"
         },
         {
-          "routine": "StartMiaoMultiball",
-          "effect": "DOFOFF"
-        },
-        {
-          "routine": "StartMiaoMultiballDelayed",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartMiaoMultiballDelayed"
-        },
-        {
-          "routine": "StartMiaoMultiballDelayed",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2847,19 +2156,9 @@
         "device": 258
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Jackpot - Red",
       "calls": [
         {
-          "routine": "AwardJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardJackpot"
-        },
-        {
-          "routine": "AwardJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2871,19 +2170,9 @@
         "device": 259
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Jackpot - Yellow",
       "calls": [
         {
-          "routine": "AwardJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardJackpot"
-        },
-        {
-          "routine": "AwardJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2895,19 +2184,9 @@
         "device": 260
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Jackpot - Blue",
       "calls": [
         {
-          "routine": "AwardJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardJackpot"
-        },
-        {
-          "routine": "AwardJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2919,19 +2198,9 @@
         "device": 261
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Jackpot - Green",
       "calls": [
         {
-          "routine": "AwardJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardJackpot"
-        },
-        {
-          "routine": "AwardJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2943,19 +2212,9 @@
         "device": 262
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Jackpot - Purple",
       "calls": [
         {
-          "routine": "AwardJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardJackpot"
-        },
-        {
-          "routine": "AwardJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2967,19 +2226,9 @@
         "device": 263
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Super Jackpot - Red",
       "calls": [
         {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardSuperJackpot"
-        },
-        {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -2991,19 +2240,9 @@
         "device": 264
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Super Jackpot - Yellow",
       "calls": [
         {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardSuperJackpot"
-        },
-        {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3015,19 +2254,9 @@
         "device": 265
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Super Jackpot - Blue",
       "calls": [
         {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardSuperJackpot"
-        },
-        {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3039,19 +2268,9 @@
         "device": 266
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Super Jackpot - Green",
       "calls": [
         {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardSuperJackpot"
-        },
-        {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3063,19 +2282,9 @@
         "device": 267
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Super Jackpot - Purple",
       "calls": [
         {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardSuperJackpot"
-        },
-        {
-          "routine": "AwardSuperJackpot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3087,19 +2296,9 @@
         "device": 268
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start Rain",
       "calls": [
         {
-          "routine": "StartRainMultiBall",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartRainMultiBall"
-        },
-        {
-          "routine": "StartRainMultiBall",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3111,19 +2310,9 @@
         "device": 269
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start Thunder",
       "calls": [
         {
-          "routine": "StartThunderMultiBall",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartThunderMultiBall"
-        },
-        {
-          "routine": "StartThunderMultiBall",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3135,19 +2324,9 @@
         "device": 270
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start Lightning",
       "calls": [
         {
-          "routine": "StartLightningMultiBall",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartLightningMultiBall"
-        },
-        {
-          "routine": "StartLightningMultiBall",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3159,19 +2338,9 @@
         "device": 271
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start Lopan",
       "calls": [
         {
-          "routine": "StartFinalWizardMode",
-          "effect": "DOFON"
-        },
-        {
           "routine": "StartFinalWizardMode"
-        },
-        {
-          "routine": "StartFinalWizardMode",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3182,9 +2351,7 @@
         "group": "dof.event",
         "device": 272
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kickback used"
+      "signal": "pulse"
     },
     {
       "label": "Secret PAssage 2",
@@ -3194,19 +2361,9 @@
         "device": 273
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Secret PAssage 2",
       "calls": [
         {
-          "routine": "AddSewerTime",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AddSewerTime"
-        },
-        {
-          "routine": "AddSewerTime",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3218,19 +2375,9 @@
         "device": 274
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Quest Complete",
       "calls": [
         {
-          "routine": "PlayWinModeVideo",
-          "effect": "DOFON"
-        },
-        {
           "routine": "PlayWinModeVideo"
-        },
-        {
-          "routine": "PlayWinModeVideo",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3242,8 +2389,6 @@
         "device": 275
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Quest Day",
       "placements": [
         {
           "object": "EggSecret2",
@@ -3253,15 +2398,7 @@
       ],
       "calls": [
         {
-          "routine": "EggSecret2_Hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "EggSecret2_Hit"
-        },
-        {
-          "routine": "EggSecret2_Hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3273,8 +2410,6 @@
         "device": 276
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Quest NightmodeLights",
       "placements": [
         {
           "object": "EggSecret2",
@@ -3284,15 +2419,7 @@
       ],
       "calls": [
         {
-          "routine": "EggSecret2_Hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "EggSecret2_Hit"
-        },
-        {
-          "routine": "EggSecret2_Hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3304,19 +2431,9 @@
         "device": 277
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "ExtraBall",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFON"
-        },
-        {
           "routine": "AwardExtraBall"
-        },
-        {
-          "routine": "AwardExtraBall",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3328,19 +2445,9 @@
         "device": 278
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Lock 1",
       "calls": [
         {
-          "routine": "CheckLockedBalls",
-          "effect": "DOFON"
-        },
-        {
           "routine": "CheckLockedBalls"
-        },
-        {
-          "routine": "CheckLockedBalls",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3352,19 +2459,9 @@
         "device": 279
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Lock 2",
       "calls": [
         {
-          "routine": "CheckLockedBalls",
-          "effect": "DOFON"
-        },
-        {
           "routine": "CheckLockedBalls"
-        },
-        {
-          "routine": "CheckLockedBalls",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3376,19 +2473,9 @@
         "device": 280
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Lock 3",
       "calls": [
         {
-          "routine": "CheckLockedBalls",
-          "effect": "DOFON"
-        },
-        {
           "routine": "CheckLockedBalls"
-        },
-        {
-          "routine": "CheckLockedBalls",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3400,19 +2487,9 @@
         "device": 281
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Mystery Award",
       "calls": [
         {
-          "routine": "RandomMysteryAward",
-          "effect": "DOFON"
-        },
-        {
           "routine": "RandomMysteryAward"
-        },
-        {
-          "routine": "RandomMysteryAward",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3423,9 +2500,10 @@
         "group": "dof.event",
         "device": 282
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left sling Animation",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -3435,15 +2513,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "LeftSlingShot_Slingshot"
-        },
-        {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3454,9 +2524,10 @@
         "group": "dof.event",
         "device": 283
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right sling animation",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -3466,15 +2537,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFON"
-        },
-        {
           "routine": "RightSlingShot_Slingshot"
-        },
-        {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3486,8 +2549,6 @@
         "device": 284
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Green eyes animation",
       "placements": [
         {
           "object": "Target001",
@@ -3497,15 +2558,7 @@
       ],
       "calls": [
         {
-          "routine": "Target001_Hit",
-          "effect": "DOFON"
-        },
-        {
           "routine": "Target001_Hit"
-        },
-        {
-          "routine": "Target001_Hit",
-          "effect": "DOFOFF"
         }
       ]
     },
@@ -3517,8 +2570,6 @@
         "device": 300
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Lightning Wiz",
       "placements": [
         {
           "object": "swplunger",
@@ -3542,9 +2593,7 @@
         "group": "dof.event",
         "device": 301
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Thunder Wiz"
+      "signal": "pulse"
     },
     {
       "label": "Rain Wiz",
@@ -3553,9 +2602,7 @@
         "group": "dof.event",
         "device": 302
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rain Wiz"
+      "signal": "pulse"
     },
     {
       "label": "Lopan Wiz/Sewer",
@@ -3565,8 +2612,6 @@
         "device": 304
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Lopan Wiz/Sewer",
       "calls": [
         {
           "routine": "StopSewer"
@@ -3581,8 +2626,6 @@
         "device": 305
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Huge Buzz",
       "calls": [
         {
           "routine": "StopEggShenMagicShow"
@@ -3597,8 +2640,6 @@
         "device": 307
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Modes",
       "calls": [
         {
           "routine": "StartMode"
@@ -3613,7 +2654,6 @@
         "device": 309
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -3628,7 +2668,6 @@
         "device": 310
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -3643,7 +2682,6 @@
         "device": 311
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -3658,7 +2696,6 @@
         "device": 312
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckJackDOF"
@@ -3673,7 +2710,6 @@
         "device": 320
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "SkillShotTargetReset",
@@ -3697,8 +2733,10 @@
         "group": "dof.event",
         "device": 325
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -3719,8 +2757,10 @@
         "group": "dof.event",
         "device": 326
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -3737,22 +2777,22 @@
   ],
   "sources": [
     {
-      "file": "BTILC_2026_Original_1.0.1.vpx",
-      "version": "1.0.0",
-      "author": "JoePicaso/MerlinRTP/ZandysArcade",
-      "events": 177
+      "kind": "vpx_table",
+      "original_filename": "BTILC_2026_Original_1.0.1.vpx",
+      "revision": "1.0.0",
+      "attribution": "JoePicaso/MerlinRTP/ZandysArcade"
     },
     {
-      "file": "BTILC_2026_Original_1.0.0.vpx",
-      "version": "1.0.0",
-      "author": "JoePicaso/MerlinRTP/ZandysArcade",
-      "events": 177
+      "kind": "vpx_table",
+      "original_filename": "BTILC_2026_Original_1.0.0.vpx",
+      "revision": "1.0.0",
+      "attribution": "JoePicaso/MerlinRTP/ZandysArcade"
     },
     {
-      "file": "BTILC_2026_Original_1.0.1-MiniGame.vpx",
-      "version": "1.0.0",
-      "author": "JoePicaso/MerlinRTP/ZandysArcade",
-      "events": 177
+      "kind": "vpx_table",
+      "original_filename": "BTILC_2026_Original_1.0.1-MiniGame.vpx",
+      "revision": "1.0.0",
+      "attribution": "JoePicaso/MerlinRTP/ZandysArcade"
     }
   ]
 }

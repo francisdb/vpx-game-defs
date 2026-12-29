@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "schuss",
   "machine": {
     "name": "Schuss",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,18 +54,17 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Schuss JP_VPX8.vpx",
-      "version": "5.01",
-      "author": "jpsalas, wiesshund",
-      "events": 2
+      "kind": "vpx_table",
+      "original_filename": "Schuss JP_VPX8.vpx",
+      "revision": "5.01",
+      "attribution": "jpsalas, wiesshund"
     }
   ]
 }

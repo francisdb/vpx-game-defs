@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "CheckMate",
   "machine": {
     "name": "Check Mate",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,8 +65,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingshot",
@@ -74,8 +78,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -86,8 +89,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -102,12 +107,10 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -119,7 +122,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -129,8 +131,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -142,7 +143,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "drop14",
@@ -187,44 +187,31 @@
       ],
       "calls": [
         {
-          "routine": "Drop14_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop14_Hit"
         },
         {
-          "routine": "Drop13_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop13_Hit"
         },
         {
-          "routine": "Drop12_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop12_Hit"
         },
         {
-          "routine": "Drop11_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop11_Hit"
         },
         {
-          "routine": "Drop10_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop10_Hit"
         },
         {
-          "routine": "Drop9_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop9_Hit"
         },
         {
-          "routine": "Drop8_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop8_Hit"
         },
         {
-          "routine": "Drop7_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop7_Hit"
         },
         {
-          "routine": "BankRDropup",
-          "effect": "DOFDropTargets"
-        },
-        {
-          "routine": "Drop10_Hit",
-          "effect": "DOFTargets"
+          "routine": "BankRDropup"
         }
       ]
     },
@@ -236,7 +223,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -246,8 +232,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -259,7 +244,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "drop1",
@@ -294,32 +278,25 @@
       ],
       "calls": [
         {
-          "routine": "Drop1_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop1_Hit"
         },
         {
-          "routine": "Drop2_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop2_Hit"
         },
         {
-          "routine": "Drop3_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop3_Hit"
         },
         {
-          "routine": "Drop4_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop4_Hit"
         },
         {
-          "routine": "Drop5_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop5_Hit"
         },
         {
-          "routine": "Drop6_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Drop6_Hit"
         },
         {
-          "routine": "BankLDropup",
-          "effect": "DOFDropTargets"
+          "routine": "BankLDropup"
         }
       ]
     },
@@ -331,7 +308,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target1",
@@ -341,8 +317,7 @@
       ],
       "calls": [
         {
-          "routine": "Target1_hit",
-          "effect": "DOFTargets"
+          "routine": "Target1_hit"
         }
       ]
     },
@@ -353,12 +328,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Verification_Match",
-          "effect": "DOFknocker"
+          "routine": "Verification_Match"
         }
       ]
     },
@@ -369,12 +345,13 @@
         "group": "dof.event",
         "device": 131
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -385,12 +362,13 @@
         "group": "dof.event",
         "device": 132
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -402,7 +380,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -431,7 +408,6 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -458,8 +434,10 @@
         "group": "dof.event",
         "device": 210
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingshot",
@@ -480,8 +458,10 @@
         "group": "dof.event",
         "device": 211
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshot",
@@ -503,7 +483,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -525,7 +504,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -547,7 +525,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target1",
@@ -569,7 +546,6 @@
         "device": 215
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -591,7 +567,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger2",
@@ -613,7 +588,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger3",
@@ -635,7 +609,6 @@
         "device": 218
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger4",
@@ -657,7 +630,6 @@
         "device": 219
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger5",
@@ -679,7 +651,6 @@
         "device": 220
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Trigger001_Hit"
@@ -694,7 +665,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -712,7 +682,6 @@
         "device": 240
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "drop1",
@@ -774,7 +743,6 @@
         "device": 241
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "drop14",
@@ -852,7 +820,6 @@
         "device": 260
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfGame"
@@ -866,38 +833,38 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Check Mate (Recel - 1975) VPX8.vpx",
-      "version": "1.0.0",
-      "author": "jpsalas, akiles50000, pedator",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Check Mate (Recel - 1975) VPX8.vpx",
+      "revision": "1.0.0",
+      "attribution": "jpsalas, akiles50000, pedator"
     },
     {
-      "file": "Check (Petaco - 1975) VPX8.vpx",
-      "version": "1.0.0",
-      "author": "jpsalas, akiles50000, pedator",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Check (Petaco - 1975) VPX8.vpx",
+      "revision": "1.0.0",
+      "attribution": "jpsalas, akiles50000, pedator"
     },
     {
-      "file": "Jake Mate (Petaco - 1974) VPX8.vpx",
-      "version": "1.0.1",
-      "author": "jpsalas, akiles50000, pedator",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Jake Mate (Petaco - 1974) VPX8.vpx",
+      "revision": "1.0.1",
+      "attribution": "jpsalas, akiles50000, pedator"
     }
   ]
 }

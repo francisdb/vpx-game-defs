@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "gatos",
   "machine": {
     "name": "Junkyard Cats",
@@ -16,11 +16,9 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         },
         {
           "routine": "DisableTable"
@@ -35,11 +33,9 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         },
         {
           "routine": "DisableTable"
@@ -54,7 +50,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingshotRubber",
@@ -64,8 +59,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingshotRubber_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingshotRubber_Slingshot"
         }
       ]
     },
@@ -77,7 +71,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshotRubber",
@@ -87,8 +80,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingshotRubber_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingshotRubber_Slingshot"
         }
       ]
     },
@@ -100,7 +92,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -120,16 +111,13 @@
       ],
       "calls": [
         {
-          "routine": "bumper1_hit",
-          "effect": "DOFContactors"
+          "routine": "bumper1_hit"
         },
         {
-          "routine": "bumper2_hit",
-          "effect": "DOFContactors"
+          "routine": "bumper2_hit"
         },
         {
-          "routine": "bumper3_hit",
-          "effect": "DOFContactors"
+          "routine": "bumper3_hit"
         }
       ]
     },
@@ -141,7 +129,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutLaneTrigger",
@@ -171,7 +158,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInLaneTrigger",
@@ -201,7 +187,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInLaneTrigger",
@@ -231,7 +216,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutLaneTrigger",
@@ -253,7 +237,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -269,7 +252,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshotRubber",
@@ -291,11 +273,9 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -307,7 +287,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -328,15 +307,16 @@
         "group": "dof.event",
         "device": 124
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "scoreextraball"
         },
         {
-          "routine": "CreditsHighScoreReward_Timer",
-          "effect": "DOFKnocker"
+          "routine": "CreditsHighScoreReward_Timer"
         }
       ]
     },
@@ -348,7 +328,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "PlungerLaneTrigger",
@@ -377,7 +356,6 @@
         "device": 126
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -397,7 +375,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -415,7 +392,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "PlungerLaneTrigger",
@@ -437,7 +413,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddJackpot"
@@ -452,7 +427,6 @@
         "device": 135
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "randomaward"
@@ -470,7 +444,6 @@
         "device": 136
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -485,7 +458,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingshotRubber",
@@ -507,7 +479,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingshotRubber",
@@ -529,7 +500,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "PlungerLaneTrigger",
@@ -546,10 +516,10 @@
   ],
   "sources": [
     {
-      "file": "Junkyard Cats_1.07.vpx",
-      "version": "1.06",
-      "author": "Brendan Bailey & Javier",
-      "events": 24
+      "kind": "vpx_table",
+      "original_filename": "Junkyard Cats_1.07.vpx",
+      "revision": "1.06",
+      "attribution": "Brendan Bailey & Javier"
     }
   ]
 }

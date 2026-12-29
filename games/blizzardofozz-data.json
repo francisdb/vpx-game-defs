@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "BlizzardOfOzz-Data",
   "machine": {
     "name": "The Blizzard of Ozz",
@@ -16,8 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -32,8 +30,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -47,9 +43,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -70,9 +67,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -94,8 +92,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Target",
       "placements": [
         {
           "object": "Target12",
@@ -117,8 +113,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 5 & 7 (Center Near Blizzard Drop Target009)",
       "placements": [
         {
           "object": "Target5",
@@ -136,15 +130,7 @@
           "routine": "Target5_Hit"
         },
         {
-          "routine": "Target5_Hit",
-          "effect": "DOFTargets"
-        },
-        {
           "routine": "Target7_Hit"
-        },
-        {
-          "routine": "Target7_Hit",
-          "effect": "DOFTargets"
         }
       ]
     },
@@ -156,8 +142,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 8 & 10 (Right Ramp)",
       "placements": [
         {
           "object": "Target10",
@@ -175,15 +159,7 @@
           "routine": "Target10_Hit"
         },
         {
-          "routine": "Target10_Hit",
-          "effect": "DOFTargets"
-        },
-        {
           "routine": "Target8_Hit"
-        },
-        {
-          "routine": "Target8_Hit",
-          "effect": "DOFTargets"
         }
       ]
     },
@@ -195,8 +171,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 9 (Ozzy Target)",
       "placements": [
         {
           "object": "Target9",
@@ -218,8 +192,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 13 (Ball Lock)",
       "placements": [
         {
           "object": "Target13",
@@ -230,10 +202,6 @@
       "calls": [
         {
           "routine": "Target13_Hit"
-        },
-        {
-          "routine": "Target13_Hit",
-          "effect": "DOFTargets"
         }
       ]
     },
@@ -245,8 +213,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 1",
       "placements": [
         {
           "object": "Target1",
@@ -257,10 +223,6 @@
       "calls": [
         {
           "routine": "Target1_Hit"
-        },
-        {
-          "routine": "Target1_Hit",
-          "effect": "DOFTargets"
         }
       ]
     },
@@ -272,8 +234,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "GI ON",
       "calls": [
         {
           "routine": "GiOn"
@@ -291,7 +251,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "JackalHole",
@@ -301,8 +260,7 @@
       ],
       "calls": [
         {
-          "routine": "JackalHole_timer",
-          "effect": "DOFContactors"
+          "routine": "JackalHole_timer"
         }
       ]
     },
@@ -314,8 +272,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target Blizzard Drop & Spinner",
       "placements": [
         {
           "object": "Target009",
@@ -405,15 +361,7 @@
           "routine": "Target2_Hit"
         },
         {
-          "routine": "Target2_Hit",
-          "effect": "DOFTargets"
-        },
-        {
           "routine": "Target4_Hit"
-        },
-        {
-          "routine": "Target4_Hit",
-          "effect": "DOFTargets"
         }
       ]
     },
@@ -425,8 +373,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Extraball, Special, Autofire & highscore",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -464,20 +410,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -489,7 +434,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -499,12 +443,10 @@
       ],
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         },
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -516,8 +458,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 2 (R)",
       "placements": [
         {
           "object": "Spinner2",
@@ -539,8 +479,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Credits Exist or Freeplay Mode (ON/OFF)",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -572,8 +510,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Check WinBattle & Mr.Crowley Van",
       "calls": [
         {
           "routine": "AwardCombo"
@@ -591,8 +527,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Skill Shot",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -607,8 +541,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 1 Hit (Top Lane Left)",
       "placements": [
         {
           "object": "sw1",
@@ -630,8 +562,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 6 Hit (Top Lane Right)",
       "placements": [
         {
           "object": "sw6",
@@ -653,8 +583,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 8 (Left Orbital)",
       "placements": [
         {
           "object": "sw8",
@@ -676,8 +604,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 7 (Right Orbital)",
       "placements": [
         {
           "object": "sw7",
@@ -699,8 +625,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 2 Hit (Left Outlane) - NOT LIT",
       "placements": [
         {
           "object": "sw2",
@@ -722,8 +646,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 4 Hit (Left Inlane) - NOT LIT",
       "placements": [
         {
           "object": "sw4",
@@ -745,8 +667,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 3 Hit (Right Inlane) - NOT LIT",
       "placements": [
         {
           "object": "sw3",
@@ -768,8 +688,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SW 5 Hit (Right Outlane) - NOT LIT",
       "placements": [
         {
           "object": "sw5",
@@ -791,8 +709,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 1 (L)",
       "placements": [
         {
           "object": "Spinner1",
@@ -814,8 +730,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #3 (Center)",
       "placements": [
         {
           "object": "Bumper3",
@@ -837,8 +751,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #1 (Upper Left)",
       "placements": [
         {
           "object": "Bumper1",
@@ -860,8 +772,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Album Collection",
       "calls": [
         {
           "routine": "WinBattle"
@@ -876,8 +786,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #2 (Upper Right)",
       "placements": [
         {
           "object": "Bumper2",
@@ -899,8 +807,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Auto Plunger",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -922,8 +828,6 @@
         "device": 142
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Release Dropped Ball",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -948,8 +852,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Multiball (ON/OFF)",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -963,9 +865,7 @@
         "group": "dof.event",
         "device": 144
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball in Plunger Lane (ON/OFF)"
+      "signal": "pulse"
     },
     {
       "label": "Ball Drain",
@@ -975,8 +875,6 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Drain",
       "calls": [
         {
           "routine": "EndOfBall"
@@ -991,8 +889,6 @@
         "device": 157
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jackpot",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -1007,8 +903,6 @@
         "device": 158
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Jackpot",
       "calls": [
         {
           "routine": "AwardSuperJackpot"
@@ -1023,8 +917,6 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TILT!",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -1038,9 +930,7 @@
         "group": "dof.event",
         "device": 160
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Game Over (ON/OFF)"
+      "signal": "pulse"
     },
     {
       "label": "Left ramp done hit",
@@ -1050,7 +940,6 @@
         "device": 311
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftRampDone",
@@ -1072,7 +961,6 @@
         "device": 312
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightRampDone",
@@ -1094,8 +982,6 @@
         "device": 323
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract Mode (ON/OFF)",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -1108,10 +994,10 @@
   ],
   "sources": [
     {
-      "file": "BLIZZARDOFOZZ_v1.0.3a.vpx",
-      "version": "1.0",
-      "author": "ZandysArcade",
-      "events": 45
+      "kind": "vpx_table",
+      "original_filename": "BLIZZARDOFOZZ_v1.0.3a.vpx",
+      "revision": "1.0",
+      "attribution": "ZandysArcade"
     }
   ]
 }

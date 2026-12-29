@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "JackInTheBox_1973",
   "machine": {
     "name": "Jack In The Box",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "TiltIt"
@@ -49,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -61,13 +63,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "TiltIt"
@@ -82,7 +82,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -92,8 +91,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -105,7 +103,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -115,8 +112,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -128,11 +124,9 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DropTargetsCollection_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "DropTargetsCollection_Hit"
         }
       ]
     },
@@ -144,11 +138,9 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DropTargetsCollection_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "DropTargetsCollection_Hit"
         }
       ]
     },
@@ -160,11 +152,9 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DropTargetsCollection_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "DropTargetsCollection_Hit"
         }
       ]
     },
@@ -176,7 +166,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -186,8 +175,7 @@
       ],
       "calls": [
         {
-          "routine": "ResetBalls",
-          "effect": "DOFContactors"
+          "routine": "ResetBalls"
         }
       ]
     },
@@ -199,7 +187,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -221,7 +208,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -245,12 +231,13 @@
         "group": "dof.event",
         "device": 119
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AddSpecial"
         }
       ]
     },
@@ -262,7 +249,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -277,12 +263,10 @@
       ],
       "calls": [
         {
-          "routine": "Kicker1_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker1_Timer"
         },
         {
-          "routine": "Kicker2_Timer",
-          "effect": "DOFContactors"
+          "routine": "Kicker2_Timer"
         }
       ]
     },
@@ -293,12 +277,13 @@
         "group": "dof.event",
         "device": 121
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -309,12 +294,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -325,12 +311,13 @@
         "group": "dof.event",
         "device": 123
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayChime",
-          "effect": "DOFChimes"
+          "routine": "PlayChime"
         }
       ]
     },
@@ -342,7 +329,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -375,7 +361,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DropTarget5",
@@ -385,8 +370,7 @@
       ],
       "calls": [
         {
-          "routine": "ResetDrops",
-          "effect": "DOFContactors"
+          "routine": "ResetDrops"
         }
       ]
     },
@@ -398,7 +382,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "newgame"
@@ -419,7 +402,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -449,7 +431,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DropTargetsCollection_Hit"
@@ -464,7 +445,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DropTargetsCollection_Hit"
@@ -479,7 +459,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DropTargetsCollection_Hit"
@@ -494,7 +473,6 @@
         "device": 220
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Kicker1",
@@ -524,7 +502,6 @@
         "device": 221
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -546,7 +523,6 @@
         "device": 222
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -568,7 +544,6 @@
         "device": 260
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger001",
@@ -583,17 +558,11 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "TriggerCollection_Hit",
-      "expression": "108 + idx"
-    }
-  ],
   "sources": [
     {
-      "file": "Jack In The Box (Gottlieb 1973).vpx",
-      "version": "1.0",
-      "events": 26
+      "kind": "vpx_table",
+      "original_filename": "Jack In The Box (Gottlieb 1973).vpx",
+      "revision": "1.0"
     }
   ]
 }

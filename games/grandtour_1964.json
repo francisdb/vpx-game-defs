@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "GrandTour_1964",
   "machine": {
     "name": "Grand Tour",
@@ -17,9 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -48,9 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -79,9 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Sling",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -102,9 +105,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Sling",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -126,8 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper1",
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -142,8 +144,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper2",
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -158,8 +158,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper3",
       "calls": [
         {
           "routine": "bumpers_Hit"
@@ -174,7 +172,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "turnOff"
@@ -189,7 +186,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "turnOff"
@@ -203,9 +199,7 @@
         "group": "dof.event",
         "device": 124
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain"
+      "signal": "pulse"
     },
     {
       "label": "Ball Release",
@@ -215,8 +209,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "calls": [
         {
           "routine": "releaseBall"
@@ -230,9 +222,10 @@
         "group": "dof.event",
         "device": 128
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker & Strobe",
       "calls": [
         {
           "routine": "knock"
@@ -246,9 +239,10 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime1-10s",
       "calls": [
         {
           "routine": "totalUp"
@@ -262,9 +256,10 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime2-100s",
       "placements": [
         {
           "object": "RightFlipper",
@@ -289,9 +284,10 @@
         "group": "dof.event",
         "device": 143
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime3-1000s"
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Butterfly 1 hit",
@@ -301,7 +297,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Butterfly1",
@@ -323,7 +318,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Butterfly2",
@@ -345,8 +339,6 @@
         "device": 165
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball In Shooter Lane",
       "placements": [
         {
           "object": "ballhome",
@@ -370,9 +362,10 @@
         "group": "dof.event",
         "device": 199
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "credit light",
       "placements": [
         {
           "object": "RightFlipper",
@@ -401,26 +394,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "Trigger_Hit",
-      "expression": "130 + Index"
-    },
-    {
-      "routine": "rollOver_Hit",
-      "expression": "160 + Index"
-    },
-    {
-      "routine": "mushroom_Hit",
-      "expression": "170 + Index"
-    }
-  ],
   "sources": [
     {
-      "file": "Grand Tour (Bally 1964).vpx",
-      "version": "2.06",
-      "author": "Scottacus",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Grand Tour (Bally 1964).vpx",
+      "revision": "2.06",
+      "attribution": "Scottacus"
     }
   ]
 }

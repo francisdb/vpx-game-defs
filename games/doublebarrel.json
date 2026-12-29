@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "doublebarrel",
   "machine": {
     "name": "Double Barrel",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "leftSlingShot",
@@ -28,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -40,8 +41,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -51,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -63,8 +65,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "leftSlingShot",
@@ -85,8 +89,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -108,7 +114,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -133,20 +138,16 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         },
         {
-          "routine": "PBumper001_Hit",
-          "effect": "DOFContactors"
+          "routine": "PBumper001_Hit"
         },
         {
-          "routine": "PBumper002_Hit",
-          "effect": "DOFContactors"
+          "routine": "PBumper002_Hit"
         },
         {
-          "routine": "PBumper003_Hit",
-          "effect": "DOFContactors"
+          "routine": "PBumper003_Hit"
         }
       ]
     },
@@ -158,7 +159,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -191,8 +191,7 @@
           "routine": "Bumper1_Hit"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
           "routine": "PBumper001_Hit"
@@ -213,7 +212,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -235,16 +233,13 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DoubleBarrel_KeyDown",
-          "key": "CenterTiltKey",
-          "effect": "DOFContactors"
+          "key": "CenterTiltKey"
         },
         {
-          "routine": "BallLifter_Timer",
-          "effect": "DOFContactors"
+          "routine": "BallLifter_Timer"
         }
       ]
     },
@@ -256,7 +251,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "SinglePlayer"
@@ -274,7 +268,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "New_Ball"
@@ -289,7 +282,6 @@
         "device": 119
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "DoubleBarrel_Init"
@@ -308,7 +300,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddCredits"
@@ -322,22 +313,23 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddCredits",
-          "effect": "DOFKnocker"
+          "routine": "AddCredits"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Double Barrel (Williams 1961) r1.0.vpx",
-      "version": "1.0",
-      "author": "JINO0372",
-      "events": 13
+      "kind": "vpx_table",
+      "original_filename": "Double Barrel (Williams 1961) r1.0.vpx",
+      "revision": "1.0",
+      "attribution": "JINO0372"
     }
   ]
 }

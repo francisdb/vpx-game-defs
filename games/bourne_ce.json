@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "bourne_ce",
   "machine": {
     "name": "The Bourne Identity - Challenge Edition",
@@ -14,9 +14,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -26,8 +27,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -38,9 +38,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -50,8 +51,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -62,9 +62,11 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Sligshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -74,8 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "comment": "JWK"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -86,9 +87,11 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Sligshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -98,8 +101,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "comment": "JWK"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -111,8 +113,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #1",
       "placements": [
         {
           "object": "Bumper001",
@@ -122,8 +122,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper001_hit",
-          "comment": "JWK"
+          "routine": "Bumper001_hit"
         }
       ]
     },
@@ -135,8 +134,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #2",
       "placements": [
         {
           "object": "Bumper002",
@@ -146,8 +143,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper002_hit",
-          "comment": "JWK"
+          "routine": "Bumper002_hit"
         }
       ]
     },
@@ -159,8 +155,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper #3",
       "placements": [
         {
           "object": "Bumper003",
@@ -170,8 +164,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper003_hit",
-          "comment": "JWK"
+          "routine": "Bumper003_hit"
         }
       ]
     },
@@ -183,16 +176,12 @@
         "device": 111
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract Mode ON",
       "calls": [
         {
-          "routine": "StartAttractMode",
-          "comment": "JWK"
+          "routine": "StartAttractMode"
         },
         {
-          "routine": "StopAttractMode",
-          "comment": "JWK"
+          "routine": "StopAttractMode"
         }
       ]
     },
@@ -204,115 +193,6 @@
         "device": 112
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in Plunger Lane",
-      "placements": [
-        {
-          "object": "Trigger1",
-          "x": 0.9451,
-          "y": 0.9034
-        }
-      ],
-      "calls": [
-        {
-          "routine": "Trigger1_Hit",
-          "comment": "JWK"
-        },
-        {
-          "routine": "Trigger1_UnHit",
-          "comment": "JWK"
-        }
-      ]
-    },
-    {
-      "label": "Drain",
-      "kind": "kicker",
-      "binding": {
-        "group": "dof.event",
-        "device": 113
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "DRAIN",
-      "placements": [
-        {
-          "object": "Drain",
-          "x": 0.5546,
-          "y": 0.9427
-        }
-      ],
-      "calls": [
-        {
-          "routine": "Drain_Hit",
-          "comment": "JWK 1.0.1"
-        }
-      ]
-    },
-    {
-      "label": "Jason Target #1",
-      "kind": "target",
-      "binding": {
-        "group": "dof.event",
-        "device": 115
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jason Target #1"
-    },
-    {
-      "label": "Jason Target #2",
-      "kind": "target",
-      "binding": {
-        "group": "dof.event",
-        "device": 116
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jason Target #2"
-    },
-    {
-      "label": "Jason Target #3",
-      "kind": "target",
-      "binding": {
-        "group": "dof.event",
-        "device": 117
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jason Target #3"
-    },
-    {
-      "label": "Jason Target #4",
-      "kind": "target",
-      "binding": {
-        "group": "dof.event",
-        "device": 118
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jason Target #4"
-    },
-    {
-      "label": "Jason Target #5",
-      "kind": "target",
-      "binding": {
-        "group": "dof.event",
-        "device": 119
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jason Target #5"
-    },
-    {
-      "label": "Auto Plunger",
-      "kind": "trigger",
-      "binding": {
-        "group": "dof.event",
-        "device": 121
-      },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Auto Plunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -325,8 +205,97 @@
           "routine": "Trigger1_Hit"
         },
         {
-          "routine": "Trigger1_UnHit",
-          "comment": "JWK"
+          "routine": "Trigger1_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5546,
+          "y": 0.9427
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Jason Target #1",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse"
+    },
+    {
+      "label": "Jason Target #2",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse"
+    },
+    {
+      "label": "Jason Target #3",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse"
+    },
+    {
+      "label": "Jason Target #4",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse"
+    },
+    {
+      "label": "Jason Target #5",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse"
+    },
+    {
+      "label": "Auto Plunger",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9451,
+          "y": 0.9034
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        },
+        {
+          "routine": "Trigger1_UnHit"
         },
         {
           "routine": "AwardExtraBall"
@@ -343,17 +312,16 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -365,8 +333,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Released to Shooter Lane",
       "placements": [
         {
           "object": "BallRelease",
@@ -376,8 +342,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -389,12 +354,9 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TILTED!",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "JWK"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -406,8 +368,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Credits > 1 (Freeplay Off) (1/0)",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -433,12 +393,9 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Game Over",
       "calls": [
         {
-          "routine": "EndOfBallComplete",
-          "comment": "JWK"
+          "routine": "EndOfBallComplete"
         }
       ]
     },
@@ -450,8 +407,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "GI On (1/0)",
       "calls": [
         {
           "routine": "GiOn"
@@ -475,8 +430,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Skillshot #1",
       "placements": [
         {
           "object": "SKILLSHOT1",
@@ -486,8 +439,7 @@
       ],
       "calls": [
         {
-          "routine": "SKILLSHOT1_Hit",
-          "comment": "JWK"
+          "routine": "SKILLSHOT1_Hit"
         }
       ]
     },
@@ -499,8 +451,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Mini Cooper",
       "placements": [
         {
           "object": "MiniCooper",
@@ -510,12 +460,10 @@
       ],
       "calls": [
         {
-          "routine": "MiniCooper_Hit",
-          "comment": "JWK"
+          "routine": "MiniCooper_Hit"
         },
         {
-          "routine": "Mode_Getaway_start",
-          "comment": "JWK"
+          "routine": "Mode_Getaway_start"
         }
       ]
     },
@@ -527,8 +475,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Fish Target #1",
       "placements": [
         {
           "object": "Target_Aim001",
@@ -538,8 +484,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Aim001_Hit",
-          "comment": "JWK"
+          "routine": "Target_Aim001_Hit"
         }
       ]
     },
@@ -551,8 +496,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Fish Target #2",
       "placements": [
         {
           "object": "Target_Aim002",
@@ -562,8 +505,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Aim002_Hit",
-          "comment": "JWK"
+          "routine": "Target_Aim002_Hit"
         }
       ]
     },
@@ -575,8 +517,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Safehouse Target #1",
       "placements": [
         {
           "object": "Target_Safe001",
@@ -586,8 +526,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Safe001_Hit",
-          "comment": "JWK"
+          "routine": "Target_Safe001_Hit"
         }
       ]
     },
@@ -599,8 +538,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Safehouse Target #2",
       "placements": [
         {
           "object": "Target_Safe002",
@@ -610,8 +547,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Safe002_Hit",
-          "comment": "JWK"
+          "routine": "Target_Safe002_Hit"
         }
       ]
     },
@@ -623,8 +559,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bonus Target #1",
       "placements": [
         {
           "object": "Target_Bonus1",
@@ -634,8 +568,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Bonus1_Hit",
-          "comment": "JWK"
+          "routine": "Target_Bonus1_Hit"
         }
       ]
     },
@@ -647,8 +580,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bonus Target #2",
       "placements": [
         {
           "object": "Target_Bonus2",
@@ -658,8 +589,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Bonus2_Hit",
-          "comment": "JWK"
+          "routine": "Target_Bonus2_Hit"
         }
       ]
     },
@@ -671,8 +601,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bonus Target #3",
       "placements": [
         {
           "object": "Target_Bonus3",
@@ -682,8 +610,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Bonus3_Hit",
-          "comment": "JWK"
+          "routine": "Target_Bonus3_Hit"
         }
       ]
     },
@@ -695,8 +622,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bonus Target #4",
       "placements": [
         {
           "object": "Target_Bonus4",
@@ -706,8 +631,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Bonus4_Hit",
-          "comment": "JWK"
+          "routine": "Target_Bonus4_Hit"
         }
       ]
     },
@@ -719,8 +643,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner #1",
       "placements": [
         {
           "object": "Spinner001",
@@ -730,8 +652,7 @@
       ],
       "calls": [
         {
-          "routine": "Spinner001_Spin",
-          "comment": "JWK"
+          "routine": "Spinner001_Spin"
         }
       ]
     },
@@ -743,8 +664,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner #2",
       "placements": [
         {
           "object": "Spinner002",
@@ -754,8 +673,7 @@
       ],
       "calls": [
         {
-          "routine": "Spinner002_Spin",
-          "comment": "JWK"
+          "routine": "Spinner002_Spin"
         }
       ]
     },
@@ -767,8 +685,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner #3",
       "placements": [
         {
           "object": "Spinner003",
@@ -778,8 +694,7 @@
       ],
       "calls": [
         {
-          "routine": "Spinner003_Spin",
-          "comment": "JWK"
+          "routine": "Spinner003_Spin"
         }
       ]
     },
@@ -791,12 +706,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Plunger Activated",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -808,11 +720,9 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckBonusLights",
-          "comment": "JWK"
+          "routine": "CheckBonusLights"
         }
       ]
     },
@@ -824,11 +734,9 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckBonusLights",
-          "comment": "JWK"
+          "routine": "CheckBonusLights"
         }
       ]
     },
@@ -840,11 +748,9 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckBonusLights",
-          "comment": "JWK"
+          "routine": "CheckBonusLights"
         }
       ]
     },
@@ -856,11 +762,9 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckBonusLights",
-          "comment": "JWK"
+          "routine": "CheckBonusLights"
         }
       ]
     },
@@ -872,13 +776,10 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "CREDIT",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "comment": "JWK"
+          "key": "AddCreditKey"
         }
       ]
     },
@@ -890,8 +791,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker Lock Ramp 1",
       "placements": [
         {
           "object": "Kicker_LockRamp001",
@@ -901,8 +800,7 @@
       ],
       "calls": [
         {
-          "routine": "Kicker_LockRamp001_Hit",
-          "comment": "JWK"
+          "routine": "Kicker_LockRamp001_Hit"
         }
       ]
     },
@@ -913,9 +811,7 @@
         "group": "dof.event",
         "device": 148
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker Left Lane 1"
+      "signal": "pulse"
     },
     {
       "label": "Thunder (Lightning)",
@@ -925,8 +821,6 @@
         "device": 149
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Thunder (Lightning)",
       "placements": [
         {
           "object": "Flasher_PF001",
@@ -936,8 +830,7 @@
       ],
       "calls": [
         {
-          "routine": "PlayThunder",
-          "comment": "JWK"
+          "routine": "PlayThunder"
         }
       ]
     },
@@ -949,8 +842,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #1",
       "placements": [
         {
           "object": "Target_Acct001",
@@ -960,8 +851,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct001_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct001_Hit"
         }
       ]
     },
@@ -973,8 +863,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #2",
       "placements": [
         {
           "object": "Target_Acct002",
@@ -984,8 +872,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct002_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct002_Hit"
         }
       ]
     },
@@ -997,8 +884,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #3",
       "placements": [
         {
           "object": "Target_Acct003",
@@ -1008,8 +893,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct003_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct003_Hit"
         }
       ]
     },
@@ -1021,8 +905,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #4",
       "placements": [
         {
           "object": "Target_Acct004",
@@ -1032,8 +914,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct004_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct004_Hit"
         }
       ]
     },
@@ -1045,8 +926,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #5",
       "placements": [
         {
           "object": "Target_Acct005",
@@ -1056,8 +935,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct005_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct005_Hit"
         }
       ]
     },
@@ -1069,8 +947,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #6",
       "placements": [
         {
           "object": "Target_Acct006",
@@ -1080,8 +956,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct006_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct006_Hit"
         }
       ]
     },
@@ -1093,8 +968,6 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Acct Target #7",
       "placements": [
         {
           "object": "Target_Acct007",
@@ -1104,8 +977,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_Acct007_Hit",
-          "comment": "JWK"
+          "routine": "Target_Acct007_Hit"
         }
       ]
     },
@@ -1117,8 +989,6 @@
         "device": 157
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Magnet Enabled (ON/OFF)",
       "placements": [
         {
           "object": "Trigger_LeftInlane",
@@ -1133,20 +1003,16 @@
       ],
       "calls": [
         {
-          "routine": "ResetForNewGame",
-          "comment": "JWK"
+          "routine": "ResetForNewGame"
         },
         {
-          "routine": "EndOfBallComplete",
-          "comment": "JWK"
+          "routine": "EndOfBallComplete"
         },
         {
-          "routine": "Trigger_LeftInLane_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_LeftInLane_Hit"
         },
         {
-          "routine": "Trigger_RightInLane_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_RightInLane_Hit"
         }
       ]
     },
@@ -1157,9 +1023,10 @@
         "group": "dof.event",
         "device": 158
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Magnet ON (ON/OFF)",
       "placements": [
         {
           "object": "RightFlipper",
@@ -1170,13 +1037,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "comment": "JWK"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "comment": "JWK"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -1188,12 +1053,9 @@
         "device": 160
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "All Acct Targets Down",
       "calls": [
         {
-          "routine": "CheckSwissBankTargets",
-          "comment": "JWK"
+          "routine": "CheckSwissBankTargets"
         }
       ]
     },
@@ -1205,8 +1067,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left U-Turn Hit (L>R)",
       "placements": [
         {
           "object": "Trigger_UTurn001",
@@ -1216,8 +1076,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_UTurn001_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_UTurn001_Hit"
         }
       ]
     },
@@ -1229,8 +1088,6 @@
         "device": 162
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right U-Turn Hit (R>L)",
       "placements": [
         {
           "object": "Trigger_UTurn002",
@@ -1240,8 +1097,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_UTurn002_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_UTurn002_Hit"
         }
       ]
     },
@@ -1253,8 +1109,6 @@
         "device": 163
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Getaway Completed",
       "placements": [
         {
           "object": "Trigger_UTurnRight001",
@@ -1264,8 +1118,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_UTurnRight001_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_UTurnRight001_Hit"
         }
       ]
     },
@@ -1277,8 +1130,6 @@
         "device": 164
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ramp Block Hit",
       "placements": [
         {
           "object": "Trigger_MiniRamp001",
@@ -1288,12 +1139,10 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_MiniRamp001_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_MiniRamp001_Hit"
         },
         {
-          "routine": "Mode_Getaway_Complete",
-          "comment": "JWK"
+          "routine": "Mode_Getaway_Complete"
         }
       ]
     },
@@ -1305,8 +1154,6 @@
         "device": 165
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Outlane Hit",
       "placements": [
         {
           "object": "Trigger_LeftOutlane",
@@ -1316,8 +1163,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_LeftOutLane_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_LeftOutLane_Hit"
         }
       ]
     },
@@ -1329,8 +1175,6 @@
         "device": 166
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left inlane Hit",
       "placements": [
         {
           "object": "Trigger_LeftInlane",
@@ -1340,8 +1184,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_LeftInLane_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_LeftInLane_Hit"
         }
       ]
     },
@@ -1353,8 +1196,6 @@
         "device": 167
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Outlane Hit",
       "placements": [
         {
           "object": "Trigger_RightOutlane",
@@ -1364,8 +1205,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_RightOutLane_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_RightOutLane_Hit"
         }
       ]
     },
@@ -1377,8 +1217,6 @@
         "device": 168
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right inlane Hit",
       "placements": [
         {
           "object": "Trigger_RightInlane",
@@ -1388,8 +1226,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_RightInLane_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_RightInLane_Hit"
         }
       ]
     },
@@ -1401,8 +1238,6 @@
         "device": 169
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball LOCKED",
       "placements": [
         {
           "object": "TriggerMultiballLock",
@@ -1412,8 +1247,7 @@
       ],
       "calls": [
         {
-          "routine": "TriggerMultiballLock_Hit",
-          "comment": "JWK"
+          "routine": "TriggerMultiballLock_Hit"
         }
       ]
     },
@@ -1424,9 +1258,7 @@
         "group": "dof.event",
         "device": 170
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sidewall Target #4"
+      "signal": "pulse"
     },
     {
       "label": "Sidewall Target #6",
@@ -1435,9 +1267,7 @@
         "group": "dof.event",
         "device": 171
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sidewall Target #6"
+      "signal": "pulse"
     },
     {
       "label": "Sidewall Target #7",
@@ -1446,9 +1276,7 @@
         "group": "dof.event",
         "device": 172
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sidewall Target #7"
+      "signal": "pulse"
     },
     {
       "label": "Sidewall Target #8",
@@ -1457,9 +1285,7 @@
         "group": "dof.event",
         "device": 173
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sidewall Target #8"
+      "signal": "pulse"
     },
     {
       "label": "Extra Ball!",
@@ -1469,12 +1295,9 @@
         "device": 175
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Extra Ball!",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "comment": "JWK"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -1486,8 +1309,6 @@
         "device": 176
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Saved",
       "placements": [
         {
           "object": "Drain",
@@ -1497,8 +1318,7 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "JWK"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -1510,7 +1330,6 @@
         "device": 179
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger_MBallStart001",
@@ -1520,8 +1339,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_MBallStart001_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_MBallStart001_Hit"
         }
       ]
     },
@@ -1533,12 +1351,9 @@
         "device": 180
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start Mode GETAWAY",
       "calls": [
         {
-          "routine": "Mode_Getaway_start",
-          "comment": "JWK"
+          "routine": "Mode_Getaway_start"
         }
       ]
     },
@@ -1550,12 +1365,9 @@
         "device": 181
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Complete Mode GETAWAY",
       "calls": [
         {
-          "routine": "Mode_Getaway_Complete",
-          "comment": "JWK"
+          "routine": "Mode_Getaway_Complete"
         }
       ]
     },
@@ -1567,8 +1379,6 @@
         "device": 182
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start Mode SWISSBANK",
       "placements": [
         {
           "object": "Light_Mission002",
@@ -1578,8 +1388,7 @@
       ],
       "calls": [
         {
-          "routine": "Mode_SwissBank_Start",
-          "comment": "JWK"
+          "routine": "Mode_SwissBank_Start"
         }
       ]
     },
@@ -1591,12 +1400,9 @@
         "device": 183
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Complete Mode SWISSBANK",
       "calls": [
         {
-          "routine": "Mode_SwissBank_Complete",
-          "comment": "JWK"
+          "routine": "Mode_SwissBank_Complete"
         }
       ]
     },
@@ -1608,8 +1414,6 @@
         "device": 184
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start Mode FIGHT",
       "placements": [
         {
           "object": "Light_Mission003",
@@ -1619,8 +1423,7 @@
       ],
       "calls": [
         {
-          "routine": "Mode_Fight_Start",
-          "comment": "JWK"
+          "routine": "Mode_Fight_Start"
         }
       ]
     },
@@ -1632,12 +1435,9 @@
         "device": 185
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Complete Mode FIGHT",
       "calls": [
         {
-          "routine": "Mode_Fight_Complete",
-          "comment": "JWK"
+          "routine": "Mode_Fight_Complete"
         }
       ]
     },
@@ -1649,8 +1449,6 @@
         "device": 186
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start Mode PASSPORTS",
       "placements": [
         {
           "object": "Light_Mission004",
@@ -1660,8 +1458,7 @@
       ],
       "calls": [
         {
-          "routine": "Mode_Passports_Start",
-          "comment": "JWK"
+          "routine": "Mode_Passports_Start"
         }
       ]
     },
@@ -1673,12 +1470,9 @@
         "device": 187
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Complete Mode PASSPORTS",
       "calls": [
         {
-          "routine": "Mode_Passports_Complete",
-          "comment": "JWK"
+          "routine": "Mode_Passports_Complete"
         }
       ]
     },
@@ -1690,12 +1484,9 @@
         "device": 188
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Start Mode SAFEHOUSE",
       "calls": [
         {
-          "routine": "Mode_Safehouse_Start",
-          "comment": "JWK"
+          "routine": "Mode_Safehouse_Start"
         }
       ]
     },
@@ -1707,12 +1498,9 @@
         "device": 189
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Complete Mode SAFEHOUSE",
       "calls": [
         {
-          "routine": "Mode_Safehouse_Complete",
-          "comment": "JWK"
+          "routine": "Mode_Safehouse_Complete"
         }
       ]
     },
@@ -1724,8 +1512,6 @@
         "device": 190
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker Modes001",
       "placements": [
         {
           "object": "Kicker_Aim001",
@@ -1740,12 +1526,10 @@
       ],
       "calls": [
         {
-          "routine": "Kicker_Aim001_Hit",
-          "comment": "JWK"
+          "routine": "Kicker_Aim001_Hit"
         },
         {
-          "routine": "Kicker_Modes001_Timer",
-          "comment": "JWK"
+          "routine": "Kicker_Modes001_Timer"
         }
       ]
     },
@@ -1757,8 +1541,6 @@
         "device": 191
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker MBall001",
       "placements": [
         {
           "object": "Trigger_MBallStart001",
@@ -1768,8 +1550,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_MBallStart001_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_MBallStart001_Hit"
         }
       ]
     },
@@ -1781,8 +1562,6 @@
         "device": 192
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker Ramp002",
       "placements": [
         {
           "object": "Trigger_MBallStart001",
@@ -1792,8 +1571,7 @@
       ],
       "calls": [
         {
-          "routine": "Trigger_MBallStart001_Hit",
-          "comment": "JWK"
+          "routine": "Trigger_MBallStart001_Hit"
         }
       ]
     },
@@ -1805,8 +1583,6 @@
         "device": 193
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker LeftLane001",
       "placements": [
         {
           "object": "Kicker_LeftLane001",
@@ -1816,12 +1592,10 @@
       ],
       "calls": [
         {
-          "routine": "Kicker_LeftLane001_Hit",
-          "comment": "JWK"
+          "routine": "Kicker_LeftLane001_Hit"
         },
         {
-          "routine": "Kicker_LeftLane001_Timer",
-          "comment": "JWK"
+          "routine": "Kicker_LeftLane001_Timer"
         }
       ]
     },
@@ -1833,7 +1607,6 @@
         "device": 194
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckModeTargets"
@@ -1848,7 +1621,6 @@
         "device": 195
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckModeTargets"
@@ -1863,7 +1635,6 @@
         "device": 196
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckModeTargets"
@@ -1878,7 +1649,6 @@
         "device": 197
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckModeTargets"
@@ -1893,7 +1663,6 @@
         "device": 198
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckModeTargets"
@@ -1903,10 +1672,10 @@
   ],
   "sources": [
     {
-      "file": "Bourne Challenge Edition 1.2.vpx",
-      "version": "1",
-      "author": "Super Tilted Originals",
-      "events": 89
+      "kind": "vpx_table",
+      "original_filename": "Bourne Challenge Edition 1.2.vpx",
+      "revision": "1",
+      "attribution": "Super Tilted Originals"
     }
   ]
 }

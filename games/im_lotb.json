@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "IM_LOTB",
   "machine": {
     "name": "Iron Maiden",
@@ -15,7 +15,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -33,7 +32,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -50,8 +48,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -72,8 +72,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -95,7 +97,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -117,7 +118,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -139,7 +139,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -161,11 +160,9 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AutoPlungeDelayed",
-          "comment": "strobe"
+          "routine": "AutoPlungeDelayed"
         }
       ]
     },
@@ -177,7 +174,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -195,7 +191,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -208,8 +203,7 @@
           "routine": "DoMatchAward"
         },
         {
-          "routine": "AutoPlungeDelayed",
-          "comment": "autoplunger"
+          "routine": "AutoPlungeDelayed"
         },
         {
           "routine": "swPlungerRest_Hit"
@@ -232,19 +226,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DoMatchAward"
         },
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
           "routine": "CheckHighscore"
@@ -259,7 +253,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -291,7 +284,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -318,7 +310,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -339,11 +330,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -355,7 +344,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -370,7 +358,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashFlasher"
@@ -385,7 +372,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lOrbArrow",
@@ -407,7 +393,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashFlasher"
@@ -422,7 +407,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashBeacon"
@@ -437,7 +421,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashBeacon"
@@ -452,7 +435,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashBeacon"
@@ -467,7 +449,6 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "FlashBeacon"
@@ -482,7 +463,6 @@
         "device": 157
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger008",
@@ -504,7 +484,6 @@
         "device": 158
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger009",
@@ -526,7 +505,6 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckPharohTargets"
@@ -541,7 +519,6 @@
         "device": 160
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckPharohTargets"
@@ -556,7 +533,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckPharohTargets"
@@ -571,7 +547,6 @@
         "device": 162
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger001",
@@ -593,7 +568,6 @@
         "device": 163
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger002",
@@ -615,7 +589,6 @@
         "device": 164
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger004",
@@ -637,7 +610,6 @@
         "device": 165
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger003",
@@ -659,7 +631,6 @@
         "device": 166
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner001",
@@ -689,7 +660,6 @@
         "device": 167
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DMD",
@@ -699,8 +669,7 @@
       ],
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "Tilt Effect"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -712,7 +681,6 @@
         "device": 170
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -722,12 +690,10 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_Hit",
-          "comment": "MX ball waiting"
+          "routine": "swPlungerRest_Hit"
         },
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "turn off waiting indicator"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -739,7 +705,6 @@
         "device": 171
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -749,8 +714,7 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "MX ball streak"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -762,11 +726,9 @@
         "device": 172
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProcessRevive",
-          "comment": "Revive Effect"
+          "routine": "ProcessRevive"
         }
       ]
     },
@@ -778,15 +740,12 @@
         "device": 173
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RampUp",
-          "comment": "Ramp up indicator"
+          "routine": "RampUp"
         },
         {
-          "routine": "RampDown",
-          "comment": "Ramp up indicator off"
+          "routine": "RampDown"
         }
       ]
     },
@@ -798,11 +757,9 @@
         "device": 174
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "HandleRevive",
-          "comment": "Revive Used"
+          "routine": "HandleRevive"
         }
       ]
     },
@@ -814,7 +771,6 @@
         "device": 175
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target004",
@@ -836,7 +792,6 @@
         "device": 176
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target005",
@@ -858,7 +813,6 @@
         "device": 177
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target006",
@@ -880,11 +834,9 @@
         "device": 178
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "EndOfBall",
-          "comment": "Drain Effect"
+          "routine": "EndOfBall"
         }
       ]
     },
@@ -896,15 +848,12 @@
         "device": 179
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RampUp",
-          "comment": "Gear Motor for when ramp opens/closes"
+          "routine": "RampUp"
         },
         {
-          "routine": "RampDown",
-          "comment": "Gear Motor for when ramp opens/closes"
+          "routine": "RampDown"
         }
       ]
     },
@@ -916,11 +865,9 @@
         "device": 180
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "comment": "Additional EB effects"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -932,7 +879,6 @@
         "device": 183
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger013",
@@ -954,7 +900,6 @@
         "device": 184
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger007",
@@ -976,7 +921,6 @@
         "device": 185
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger012",
@@ -998,7 +942,6 @@
         "device": 186
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger005",
@@ -1020,7 +963,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -1038,15 +980,12 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "StopAttractMode",
-          "comment": "Regular play Gold Lighting for undercab"
+          "routine": "StopAttractMode"
         },
         {
-          "routine": "StopTwoMinutesToMidnight",
-          "comment": "back to gold"
+          "routine": "StopTwoMinutesToMidnight"
         },
         {
           "routine": "StopFlightOfIcarus"
@@ -1076,7 +1015,6 @@
         "device": 202
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartTwoMinutesToMidnight"
@@ -1094,7 +1032,6 @@
         "device": 203
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartFlightOfIcarus"
@@ -1112,7 +1049,6 @@
         "device": 204
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartFearOfTheDark"
@@ -1130,7 +1066,6 @@
         "device": 205
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartAcesHigh"
@@ -1148,7 +1083,6 @@
         "device": 206
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartHallowed"
@@ -1166,7 +1100,6 @@
         "device": 207
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMariner"
@@ -1184,7 +1117,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddMummyletter"
@@ -1199,7 +1131,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddMummyletter"
@@ -1214,7 +1145,6 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddMummyletter"
@@ -1229,7 +1159,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddMummyletter"
@@ -1244,7 +1173,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddMummyletter"
@@ -1259,12 +1187,10 @@
         "device": 220
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "comment": "strobes for credit"
+          "key": "AddCreditKey"
         }
       ]
     },
@@ -1276,20 +1202,18 @@
         "device": 221
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "tmrOpenGuardian_Timer",
-          "comment": "gear motor"
+          "routine": "tmrOpenGuardian_Timer"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Iron Maiden (Original 2022) VPW 1.0.12.vpx",
-      "version": "1.0.11",
-      "events": 64
+      "kind": "vpx_table",
+      "original_filename": "Iron Maiden (Original 2022) VPW 1.0.12.vpx",
+      "revision": "1.0.11"
     }
   ]
 }

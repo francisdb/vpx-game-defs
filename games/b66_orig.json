@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "b66_orig",
   "machine": {
     "name": "Batman 66",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,20 +31,13 @@
           "routine": "EndOfBall2"
         },
         {
-          "routine": "RandomSoundFlipperUpLeft",
-          "effect": "DOFFlippers"
+          "routine": "RandomSoundFlipperUpLeft"
         },
         {
-          "routine": "RandomSoundFlipperDownLeft",
-          "effect": "DOFFlippers"
+          "routine": "RandomSoundFlipperDownLeft"
         },
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
-        },
-        {
-          "routine": "EndOfBall2",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -53,8 +48,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -67,20 +64,13 @@
           "routine": "EndOfBall2"
         },
         {
-          "routine": "RandomSoundFlipperUpRight",
-          "effect": "DOFFlippers"
+          "routine": "RandomSoundFlipperUpRight"
         },
         {
-          "routine": "RandomSoundFlipperDownRight",
-          "effect": "DOFFlippers"
+          "routine": "RandomSoundFlipperDownRight"
         },
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
-        },
-        {
-          "routine": "EndOfBall2",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -92,15 +82,12 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundSlingshotLeft",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundSlingshotLeft"
         },
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -112,15 +99,12 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "RandomSoundSlingshotRight",
-          "effect": "DOFContactors"
+          "routine": "RandomSoundSlingshotRight"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -132,7 +116,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -145,12 +128,7 @@
           "routine": "CreateNewBall"
         },
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
-        },
-        {
-          "routine": "Plunger_Init",
-          "effect": "DOFContactors"
+          "routine": "Plunger_Init"
         }
       ]
     },
@@ -162,7 +140,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper001",
@@ -173,10 +150,6 @@
       "calls": [
         {
           "routine": "Bumper001_Hit"
-        },
-        {
-          "routine": "Bumper001_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -188,7 +161,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper002",
@@ -199,10 +171,6 @@
       "calls": [
         {
           "routine": "Bumper002_Hit"
-        },
-        {
-          "routine": "Bumper002_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -214,7 +182,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper003",
@@ -225,10 +192,6 @@
       "calls": [
         {
           "routine": "Bumper003_Hit"
-        },
-        {
-          "routine": "Bumper003_Hit",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -240,7 +203,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "KickerPeng",
@@ -251,10 +213,6 @@
       "calls": [
         {
           "routine": "KickerPengKick"
-        },
-        {
-          "routine": "KickerPengKick",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -266,7 +224,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "flshBatSignal",
@@ -282,10 +239,6 @@
       "calls": [
         {
           "routine": "Kicker001Kick"
-        },
-        {
-          "routine": "Kicker001Kick",
-          "effect": "DOFContactors"
         }
       ]
     },
@@ -297,16 +250,13 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LockBarKey",
-          "comment": "strobe"
+          "key": "LockBarKey"
         },
         {
-          "routine": "AutoPlungeDelayed",
-          "comment": "strobe"
+          "routine": "AutoPlungeDelayed"
         }
       ]
     },
@@ -318,7 +268,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Flasherflash5_Timer"
@@ -333,7 +282,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Flasherflash5_Timer"
@@ -348,7 +296,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Flasherflash5_Timer"
@@ -363,16 +310,13 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LockBarKey",
-          "comment": "autoplunger"
+          "key": "LockBarKey"
         },
         {
-          "routine": "AutoPlungeDelayed",
-          "comment": "autoplunger"
+          "routine": "AutoPlungeDelayed"
         }
       ]
     },
@@ -383,12 +327,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "PlayYouMatched",
-          "effect": "DOFKnocker"
+          "routine": "PlayYouMatched"
         }
       ]
     },
@@ -400,7 +345,6 @@
         "device": 126
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -418,7 +362,6 @@
         "device": 128
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RPFA_Target05Pos4",
@@ -433,84 +376,49 @@
       ],
       "calls": [
         {
-          "routine": "SceneMVEnd",
-          "comment": "Beacon Off"
+          "routine": "SceneMVEnd"
         },
         {
-          "routine": "Table1_Init",
-          "comment": "Beacon Off"
+          "routine": "Table1_Init"
         },
         {
-          "routine": "Game_Init",
-          "comment": "Beacon Off"
+          "routine": "Game_Init"
         },
         {
-          "routine": "EndOfGame",
-          "comment": "Beacon Off"
+          "routine": "EndOfGame"
         },
         {
-          "routine": "EndVillainMB",
-          "comment": "Beacon Off"
+          "routine": "EndVillainMB"
         },
         {
-          "routine": "EnableBatTurn",
-          "comment": "Beacon On"
+          "routine": "EnableBatTurn"
         },
         {
-          "routine": "EnableBatTurn",
-          "comment": "Beacon Off"
+          "routine": "EndBatTurn"
         },
         {
-          "routine": "EndBatTurn",
-          "comment": "Beacon Off"
+          "routine": "ProgressVMB"
         },
         {
-          "routine": "ProgressVMB",
-          "comment": "Beacon Off"
+          "routine": "ProgressBatTurn"
         },
         {
-          "routine": "ProgressVMB",
-          "comment": "Beacon On"
+          "routine": "ProgressGas"
         },
         {
-          "routine": "ProgressBatTurn",
-          "comment": "Beacon On"
+          "routine": "ProgressHoly"
         },
         {
-          "routine": "ProgressBatTurn",
-          "comment": "Beacon Off"
+          "routine": "StartPFMultiplier"
         },
         {
-          "routine": "ProgressGas",
-          "comment": "Beacon On"
+          "routine": "StopPFMTimer"
         },
         {
-          "routine": "ProgressGas",
-          "comment": "Beacon Off"
+          "routine": "RPFA_Target05Pos4_Hit"
         },
         {
-          "routine": "ProgressHoly",
-          "comment": "Beacon On"
-        },
-        {
-          "routine": "ProgressHoly",
-          "comment": "Beacon Off"
-        },
-        {
-          "routine": "StartPFMultiplier",
-          "comment": "Beacon Off"
-        },
-        {
-          "routine": "StopPFMTimer",
-          "comment": "Beacon Off"
-        },
-        {
-          "routine": "RPFA_Target05Pos4_Hit",
-          "comment": "Beacon On"
-        },
-        {
-          "routine": "RPFA_Target06Pos4_Hit",
-          "comment": "Beacon On"
+          "routine": "RPFA_Target06Pos4_Hit"
         }
       ]
     },
@@ -522,7 +430,6 @@
         "device": 139
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -547,7 +454,6 @@
         "device": 140
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayYouMatched"
@@ -570,19 +476,12 @@
         "device": 141
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SternButtonFlash",
-          "comment": "Fure Button Flashing"
+          "routine": "SternButtonFlash"
         },
         {
-          "routine": "SternButtonFlash",
-          "comment": "Fire Button Off"
-        },
-        {
-          "routine": "tmrSternButtonFlash_Timer",
-          "comment": "Fire Button"
+          "routine": "tmrSternButtonFlash_Timer"
         }
       ]
     },
@@ -594,7 +493,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swLeftOutlane",
@@ -616,7 +514,6 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swLeftInlane",
@@ -638,7 +535,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swRightInlane",
@@ -660,7 +556,6 @@
         "device": 148
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swRightOutlane",
@@ -682,11 +577,9 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "BatTurnProgress",
-          "comment": "shaker, fan, mx"
+          "routine": "BatTurnProgress"
         }
       ]
     },
@@ -698,7 +591,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "SceneMVEnd"
@@ -713,7 +605,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lCrane0",
@@ -723,8 +614,7 @@
       ],
       "calls": [
         {
-          "routine": "CraneHit_Hit",
-          "comment": "crane hit"
+          "routine": "CraneHit_Hit"
         }
       ]
     },
@@ -736,7 +626,6 @@
         "device": 154
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrTurntable_Timer"
@@ -745,12 +634,10 @@
           "routine": "UpdatePFA_timer"
         },
         {
-          "routine": "UpdateCrane_timer",
-          "comment": "Gear motor off"
+          "routine": "UpdateCrane_timer"
         },
         {
-          "routine": "UpdateCraneMech",
-          "comment": "Gear motor ON"
+          "routine": "UpdateCraneMech"
         }
       ]
     },
@@ -762,7 +649,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "lBatPhone",
@@ -772,8 +658,7 @@
       ],
       "calls": [
         {
-          "routine": "lBatPhone_Timer",
-          "comment": "BatPhone"
+          "routine": "lBatPhone_Timer"
         }
       ]
     },
@@ -785,7 +670,6 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner001",
@@ -807,11 +691,9 @@
         "device": 157
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SceneMinorEnd",
-          "comment": "Villain Complete"
+          "routine": "SceneMinorEnd"
         }
       ]
     },
@@ -823,11 +705,9 @@
         "device": 158
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SceneMinorEnd",
-          "comment": "Villain Fail"
+          "routine": "SceneMinorEnd"
         }
       ]
     },
@@ -839,12 +719,10 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LockBarKey",
-          "comment": "shaker 1 sec"
+          "key": "LockBarKey"
         }
       ]
     },
@@ -856,11 +734,9 @@
         "device": 200
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "GadgetProgress",
-          "comment": "Gadget Hit"
+          "routine": "GadgetProgress"
         }
       ]
     },
@@ -872,11 +748,9 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "GadgetProgress",
-          "comment": "Gadget Complete"
+          "routine": "GadgetProgress"
         }
       ]
     },
@@ -888,7 +762,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TVProgress"
@@ -903,7 +776,6 @@
         "device": 203
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "tgGordon",
@@ -918,12 +790,10 @@
       ],
       "calls": [
         {
-          "routine": "tgGordon_Hit",
-          "comment": "Gordon Hit"
+          "routine": "tgGordon_Hit"
         },
         {
-          "routine": "tgtPow_Hit",
-          "comment": "Pow Hit"
+          "routine": "tgtPow_Hit"
         }
       ]
     },
@@ -935,7 +805,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RPFA_Target06Pos4",
@@ -945,8 +814,7 @@
       ],
       "calls": [
         {
-          "routine": "RPFA_Target06Pos4_Hit",
-          "comment": "Bat Analyzer Hit"
+          "routine": "RPFA_Target06Pos4_Hit"
         }
       ]
     },
@@ -958,7 +826,6 @@
         "device": 206
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RPFA_Target05Pos4",
@@ -968,8 +835,7 @@
       ],
       "calls": [
         {
-          "routine": "RPFA_Target05Pos4_Hit",
-          "comment": "Bat Computer Hit"
+          "routine": "RPFA_Target05Pos4_Hit"
         }
       ]
     },
@@ -981,39 +847,30 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressRiddlerS1",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressRiddlerS1"
         },
         {
-          "routine": "ProgressRiddlerS2",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressRiddlerS2"
         },
         {
-          "routine": "ProgressCatWomanS1",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressCatWomanS1"
         },
         {
-          "routine": "ProgressCatWomanS2",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressCatWomanS2"
         },
         {
-          "routine": "ProgressJokerS1",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressJokerS1"
         },
         {
-          "routine": "ProgressJokerS2",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressJokerS2"
         },
         {
-          "routine": "ProgressPengS1",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressPengS1"
         },
         {
-          "routine": "ProgressPengS2",
-          "comment": "Bat Phone Hit"
+          "routine": "ProgressPengS2"
         }
       ]
     },
@@ -1025,7 +882,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RPFA_Target07Pos4",
@@ -1035,8 +891,7 @@
       ],
       "calls": [
         {
-          "routine": "RPFA_Target07Pos4_Hit",
-          "comment": "BatCave Hit"
+          "routine": "RPFA_Target07Pos4_Hit"
         }
       ]
     },
@@ -1048,23 +903,18 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressJokerS1",
-          "comment": "Joker Hit"
+          "routine": "ProgressJokerS1"
         },
         {
-          "routine": "ProgressJokerS2",
-          "comment": "Joker Hit"
+          "routine": "ProgressJokerS2"
         },
         {
-          "routine": "ProgressPengS1",
-          "comment": "Joker Hit"
+          "routine": "ProgressPengS1"
         },
         {
-          "routine": "ProgressPengS2",
-          "comment": "Joker Hit"
+          "routine": "ProgressPengS2"
         }
       ]
     },
@@ -1076,7 +926,6 @@
         "device": 302
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "BumperScore"
@@ -1091,7 +940,6 @@
         "device": 303
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "BumperScore"
@@ -1106,7 +954,6 @@
         "device": 304
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "BumperScore"
@@ -1121,11 +968,9 @@
         "device": 310
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "TILT"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -1137,11 +982,9 @@
         "device": 311
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "Tilt Warning"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -1153,7 +996,6 @@
         "device": 312
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -1163,8 +1005,7 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "Drain"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -1176,7 +1017,6 @@
         "device": 400
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1194,7 +1034,6 @@
         "device": 401
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1212,7 +1051,6 @@
         "device": 402
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1230,7 +1068,6 @@
         "device": 403
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1248,7 +1085,6 @@
         "device": 404
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1266,7 +1102,6 @@
         "device": 405
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1284,7 +1119,6 @@
         "device": 406
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1302,7 +1136,6 @@
         "device": 407
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DOF_Batman_Song_Timer"
@@ -1320,11 +1153,9 @@
         "device": 408
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "pDMDStartGame",
-          "comment": "Start Game"
+          "routine": "pDMDStartGame"
         }
       ]
     },
@@ -1336,11 +1167,9 @@
         "device": 500
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "tmrBonus_Timer",
-          "comment": "Bonus End"
+          "routine": "tmrBonus_Timer"
         }
       ]
     },
@@ -1352,15 +1181,12 @@
         "device": 501
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Bonus - Cyan"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Bonus Start - Cyan"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1372,15 +1198,12 @@
         "device": 502
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "BatPhone - Red"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "BatPhone - Red"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1392,15 +1215,12 @@
         "device": 503
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Combos - Orange"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Combos - Orange"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1412,15 +1232,12 @@
         "device": 504
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Gadgets - Yellow"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Gadgets - Yellow"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1432,15 +1249,12 @@
         "device": 505
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Joker - Pink"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Joker - Pink"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1452,15 +1266,12 @@
         "device": 506
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Catwoman - White"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Catwoman - White"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1472,15 +1283,12 @@
         "device": 507
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Riddler - Green"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Riddler - Green"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1492,15 +1300,12 @@
         "device": 508
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Penguin - Purple"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Penguin - Purple"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1512,15 +1317,12 @@
         "device": 509
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Bonus End"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Bonus End - Blue"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1532,15 +1334,12 @@
         "device": 510
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Black"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Black"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1552,15 +1351,12 @@
         "device": 511
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Bonus - Cyan"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Default - Cyan"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1572,15 +1368,12 @@
         "device": 512
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "BatPhone - Red"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "BatPhone - Red"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1592,15 +1385,12 @@
         "device": 513
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Combos - Orange"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Combos - Orange"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1612,15 +1402,12 @@
         "device": 514
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Gadgets - Yellow"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Gadgets - Yellow"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1632,15 +1419,12 @@
         "device": 515
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Joker - Pink"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Joker - Pink"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1652,15 +1436,12 @@
         "device": 516
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Catwoman - White"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Catwoman - White"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1672,15 +1453,12 @@
         "device": 517
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Riddler - Green"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Riddler - Green"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1692,15 +1470,12 @@
         "device": 518
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Penguin - Purple"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Penguin - Purple"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1712,15 +1487,12 @@
         "device": 519
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DOF_UnderCab",
-          "comment": "Bonus End"
+          "routine": "DOF_UnderCab"
         },
         {
-          "routine": "DOF_UnderCab_Off",
-          "comment": "Misc - Blue"
+          "routine": "DOF_UnderCab_Off"
         }
       ]
     },
@@ -1732,11 +1504,9 @@
         "device": 601
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVESC",
-          "comment": "EEEYOW"
+          "routine": "ProgressVESC"
         }
       ]
     },
@@ -1748,11 +1518,9 @@
         "device": 602
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVESC",
-          "comment": "KRUNCH"
+          "routine": "ProgressVESC"
         }
       ]
     },
@@ -1764,11 +1532,9 @@
         "device": 603
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVESC",
-          "comment": "POWIE"
+          "routine": "ProgressVESC"
         }
       ]
     },
@@ -1780,11 +1546,9 @@
         "device": 604
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVESC",
-          "comment": "THWACK"
+          "routine": "ProgressVESC"
         }
       ]
     },
@@ -1796,11 +1560,9 @@
         "device": 611
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "CRUNCH"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1812,11 +1574,9 @@
         "device": 612
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "JACKPOT"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1828,11 +1588,9 @@
         "device": 613
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "OUCH"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1844,11 +1602,9 @@
         "device": 614
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "SOCK"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1860,11 +1616,9 @@
         "device": 615
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "THWACK"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1876,11 +1630,9 @@
         "device": 616
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "ZOK"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1892,11 +1644,9 @@
         "device": 617
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "CRASH"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1908,11 +1658,9 @@
         "device": 618
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "KAPOW"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1924,11 +1672,9 @@
         "device": 619
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "KLONK"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1940,11 +1686,9 @@
         "device": 620
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "POWIE"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1956,11 +1700,9 @@
         "device": 621
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ProgressVMB",
-          "comment": "POW"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1972,19 +1714,15 @@
         "device": 622
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "SceneMVEnd",
-          "comment": "Super Jackpot"
+          "routine": "SceneMVEnd"
         },
         {
-          "routine": "StartVillainEscape2",
-          "comment": "SUPER JACKPOT"
+          "routine": "StartVillainEscape2"
         },
         {
-          "routine": "ProgressVMB",
-          "comment": "SUPER JACKPOT"
+          "routine": "ProgressVMB"
         }
       ]
     },
@@ -1996,7 +1734,6 @@
         "device": 625
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swLeftOrbit",
@@ -2006,8 +1743,7 @@
       ],
       "calls": [
         {
-          "routine": "swLeftOrbit_Hit",
-          "comment": "Riddler - Left Orbit"
+          "routine": "swLeftOrbit_Hit"
         }
       ]
     },
@@ -2019,7 +1755,6 @@
         "device": 626
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Gate004",
@@ -2029,8 +1764,7 @@
       ],
       "calls": [
         {
-          "routine": "Gate004_Hit",
-          "comment": "Riddler Right Orbit"
+          "routine": "Gate004_Hit"
         }
       ]
     },
@@ -2042,7 +1776,6 @@
         "device": 627
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swCat1",
@@ -2052,8 +1785,7 @@
       ],
       "calls": [
         {
-          "routine": "swCat1_Hit",
-          "comment": "Left Ramp"
+          "routine": "swCat1_Hit"
         }
       ]
     },
@@ -2065,7 +1797,6 @@
         "device": 628
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swCat2",
@@ -2075,24 +1806,23 @@
       ],
       "calls": [
         {
-          "routine": "swCat2_Hit",
-          "comment": "Right Ramp"
+          "routine": "swCat2_Hit"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Batman66_1.2.32.vpx",
-      "version": "1.1.0",
-      "author": "Mr H & Daphishbowl",
-      "events": 98
+      "kind": "vpx_table",
+      "original_filename": "Batman66_1.2.32.vpx",
+      "revision": "1.1.0",
+      "attribution": "Mr H & Daphishbowl"
     },
     {
-      "file": "Batman66_1.1.0.vpx",
-      "version": "1.1.0",
-      "author": "Mr H & Daphishbowl",
-      "events": 98
+      "kind": "vpx_table",
+      "original_filename": "Batman66_1.1.0.vpx",
+      "revision": "1.1.0",
+      "attribution": "Mr H & Daphishbowl"
     }
   ]
 }

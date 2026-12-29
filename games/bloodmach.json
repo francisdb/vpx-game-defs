@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "bloodmach",
   "machine": {
     "name": "Blood Machines",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -43,9 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -71,9 +73,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Leftslingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -94,9 +97,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rightslingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -118,8 +122,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper left",
       "placements": [
         {
           "object": "Bumper1",
@@ -141,8 +143,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper center / EB Slot",
       "placements": [
         {
           "object": "ShipCannonKicker",
@@ -172,8 +172,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper right",
       "placements": [
         {
           "object": "Bumper3",
@@ -195,8 +193,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "cockpit target",
       "placements": [
         {
           "object": "CaptiveTrigger",
@@ -218,8 +214,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "mima target",
       "placements": [
         {
           "object": "MimaTargetBig",
@@ -241,8 +235,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "scavenge targets",
       "calls": [
         {
           "routine": "CheckBallSearch"
@@ -260,8 +252,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kickback",
       "placements": [
         {
           "object": "swLeftOutLane",
@@ -283,8 +273,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "vascan targets",
       "calls": [
         {
           "routine": "DTAction"
@@ -317,8 +305,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUK1",
       "placements": [
         {
           "object": "VUK1",
@@ -340,8 +326,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUK2, scavenge kicker -> right bumber or middle right",
       "placements": [
         {
           "object": "ScavengeKicker",
@@ -374,8 +358,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 1",
       "placements": [
         {
           "object": "cLightFlash1",
@@ -397,8 +379,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 2",
       "placements": [
         {
           "object": "cLightFlash2",
@@ -420,8 +400,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 3",
       "placements": [
         {
           "object": "cLightFlash3",
@@ -443,8 +421,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 4",
       "placements": [
         {
           "object": "cLightFlash4",
@@ -466,8 +442,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 5",
       "placements": [
         {
           "object": "cLightFlash5",
@@ -489,8 +463,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 6",
       "placements": [
         {
           "object": "cLightFlash6",
@@ -512,8 +484,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher 7",
       "placements": [
         {
           "object": "cLightFlash7",
@@ -535,22 +505,17 @@
         "device": 122
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Start game button ready",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "comment": "start button light"
+          "routine": "Table1_Init"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "comment": "start button light"
+          "key": "AddCreditKey"
         },
         {
           "routine": "Table1_KeyDown",
-          "key": "StartGameKey",
-          "comment": "Turn off start button light"
+          "key": "StartGameKey"
         }
       ]
     },
@@ -562,13 +527,10 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "start game",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "StartGameKey",
-          "comment": "start game"
+          "key": "StartGameKey"
         }
       ]
     },
@@ -580,8 +542,6 @@
         "device": 124
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in plunger lane",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -591,12 +551,10 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_Hit",
-          "comment": "ball in plunger lane"
+          "routine": "swPlungerRest_Hit"
         },
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "ball not in plunger lane"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -608,8 +566,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball exits plunger lane",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -619,8 +575,7 @@
       ],
       "calls": [
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "ball exits plunger lane"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -632,8 +587,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball not saved)",
       "placements": [
         {
           "object": "Drain",
@@ -643,8 +596,7 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "drain hit"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -656,8 +608,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain hit (ball saved)",
       "placements": [
         {
           "object": "Drain",
@@ -667,8 +617,7 @@
       ],
       "calls": [
         {
-          "routine": "Drain_Hit",
-          "comment": "ball saved"
+          "routine": "Drain_Hit"
         }
       ]
     },
@@ -680,8 +629,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "spinner",
       "placements": [
         {
           "object": "Spinner1",
@@ -703,12 +650,9 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "skill shot 1",
       "calls": [
         {
-          "routine": "AwardSkillshot",
-          "comment": "skill shot 1"
+          "routine": "AwardSkillshot"
         }
       ]
     },
@@ -720,8 +664,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "skill shot 2",
       "placements": [
         {
           "object": "cLightCoreyMB",
@@ -731,8 +673,7 @@
       ],
       "calls": [
         {
-          "routine": "AwardSkillshot2",
-          "comment": "skill shot 2"
+          "routine": "AwardSkillshot2"
         }
       ]
     },
@@ -744,8 +685,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "skill shot 3",
       "placements": [
         {
           "object": "cLightCollectExtraBall",
@@ -755,8 +694,7 @@
       ],
       "calls": [
         {
-          "routine": "AwardSkillshot3",
-          "comment": "skill shot 3"
+          "routine": "AwardSkillshot3"
         }
       ]
     },
@@ -768,12 +706,9 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "award extra ball",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "comment": "award extra ball"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -785,13 +720,10 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "add credits",
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "AddCreditKey",
-          "comment": "add credits"
+          "key": "AddCreditKey"
         }
       ]
     },
@@ -803,12 +735,9 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "lite kickback",
       "calls": [
         {
-          "routine": "CheckLiteKB",
-          "comment": "lite kickback"
+          "routine": "CheckLiteKB"
         }
       ]
     },
@@ -820,8 +749,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Flasher Undership",
       "placements": [
         {
           "object": "FlasherUndership",
@@ -848,8 +775,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left orbit",
       "placements": [
         {
           "object": "swLeftOrbTrigger2",
@@ -859,8 +784,7 @@
       ],
       "calls": [
         {
-          "routine": "swLeftOrbTrigger2_hit",
-          "comment": "left orbit"
+          "routine": "swLeftOrbTrigger2_hit"
         }
       ]
     },
@@ -872,8 +796,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "right orbit",
       "placements": [
         {
           "object": "swRightOrbTrigger2",
@@ -883,8 +805,7 @@
       ],
       "calls": [
         {
-          "routine": "swRightOrbTrigger2_hit",
-          "comment": "right orbit"
+          "routine": "swRightOrbTrigger2_hit"
         }
       ]
     },
@@ -896,8 +817,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "main ramp",
       "placements": [
         {
           "object": "swMainRamp",
@@ -907,8 +826,7 @@
       ],
       "calls": [
         {
-          "routine": "swMainRamp_hit",
-          "comment": "main ramp"
+          "routine": "swMainRamp_hit"
         }
       ]
     },
@@ -920,7 +838,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swSkyRamp",
@@ -930,8 +847,7 @@
       ],
       "calls": [
         {
-          "routine": "swSkyRamp_hit",
-          "comment": "sky ramp"
+          "routine": "swSkyRamp_hit"
         }
       ]
     },
@@ -943,20 +859,15 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "jackpot",
       "calls": [
         {
-          "routine": "CheckMimaMBJackpot",
-          "comment": "jackpot"
+          "routine": "CheckMimaMBJackpot"
         },
         {
-          "routine": "CheckCoreyMBJackpot",
-          "comment": "jackpot"
+          "routine": "CheckCoreyMBJackpot"
         },
         {
-          "routine": "CheckTracyMBJackpot",
-          "comment": "jackpot"
+          "routine": "CheckTracyMBJackpot"
         }
       ]
     },
@@ -968,20 +879,15 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "super jackpot",
       "calls": [
         {
-          "routine": "CheckMimaMBSuperJackpot",
-          "comment": "super jackpot"
+          "routine": "CheckMimaMBSuperJackpot"
         },
         {
-          "routine": "CheckCoreyMBSuperJackpot",
-          "comment": "super jackpot"
+          "routine": "CheckCoreyMBSuperJackpot"
         },
         {
-          "routine": "CheckTracyMBSuperJackpot",
-          "comment": "super jackpot"
+          "routine": "CheckTracyMBSuperJackpot"
         }
       ]
     },
@@ -993,16 +899,12 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MB wizard mode jackpot",
       "calls": [
         {
-          "routine": "CheckWizardOrbShot",
-          "comment": "MB wizard orb shot"
+          "routine": "CheckWizardOrbShot"
         },
         {
-          "routine": "CheckWizardGaldorShot",
-          "comment": "MB wizard jackpot"
+          "routine": "CheckWizardGaldorShot"
         }
       ]
     },
@@ -1014,8 +916,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "mission wizard mode completed",
       "placements": [
         {
           "object": "cLightMissionStart1",
@@ -1025,8 +925,7 @@
       ],
       "calls": [
         {
-          "routine": "StartPhase5",
-          "comment": "wizard completed"
+          "routine": "StartPhase5"
         }
       ]
     },
@@ -1038,8 +937,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "fire lazer cannon",
       "calls": [
         {
           "routine": "ShootGun"
@@ -1054,16 +951,12 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball released / autoplunger",
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "comment": "ball released"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "autoplungerdelay_timer",
-          "comment": "ball autoplunged"
+          "routine": "autoplungerdelay_timer"
         }
       ]
     },
@@ -1075,8 +968,6 @@
         "device": 146
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "red undercab",
       "calls": [
         {
           "routine": "UndercabGIOff"
@@ -1094,8 +985,6 @@
         "device": 147
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "orange undercab",
       "calls": [
         {
           "routine": "UndercabGIOff"
@@ -1113,8 +1002,6 @@
         "device": 148
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "green undercab",
       "calls": [
         {
           "routine": "UndercabGIOff"
@@ -1132,8 +1019,6 @@
         "device": 149
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "blue undercab",
       "calls": [
         {
           "routine": "UndercabGIOff"
@@ -1151,8 +1036,6 @@
         "device": 150
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "purple undercab",
       "calls": [
         {
           "routine": "UndercabGIOff"
@@ -1170,8 +1053,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "magnet pulling ball",
       "placements": [
         {
           "object": "MimaMagnetFlicker",
@@ -1181,8 +1062,7 @@
       ],
       "calls": [
         {
-          "routine": "MimaMagnetFlicker_hit",
-          "comment": "magnet pulling ball"
+          "routine": "MimaMagnetFlicker_hit"
         }
       ]
     },
@@ -1193,13 +1073,13 @@
         "group": "dof.event",
         "device": 152
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "shaker motor (5 sec max time limit)",
       "calls": [
         {
-          "routine": "SoundShakerDOF",
-          "effect": "DOFShaker"
+          "routine": "SoundShakerDOF"
         },
         {
           "routine": "TracyTimer_timer"
@@ -1214,8 +1094,6 @@
         "device": 153
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "fire button",
       "placements": [
         {
           "object": "Sw45",
@@ -1239,13 +1117,13 @@
         "group": "dof.event",
         "device": 154
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "knocker",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "comment": "ssftodo: check number"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -1257,11 +1135,9 @@
         "device": 403
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "comment": "DOF MX - Hi Score"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -1273,7 +1149,6 @@
         "device": 450
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1288,7 +1163,6 @@
         "device": 451
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartPhase3"
@@ -1303,7 +1177,6 @@
         "device": 452
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardUPFShot"
@@ -1318,7 +1191,6 @@
         "device": 453
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardUPFShot"
@@ -1333,7 +1205,6 @@
         "device": 454
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardGaldorShot"
@@ -1348,7 +1219,6 @@
         "device": 455
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartPhase5"
@@ -1363,7 +1233,6 @@
         "device": 460
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "cLightMissionStart1",
@@ -1390,7 +1259,6 @@
         "device": 461
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1405,7 +1273,6 @@
         "device": 462
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1420,7 +1287,6 @@
         "device": 463
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1435,7 +1301,6 @@
         "device": 464
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1450,7 +1315,6 @@
         "device": 465
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1465,7 +1329,6 @@
         "device": 466
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardOrbShot"
@@ -1480,7 +1343,6 @@
         "device": 467
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardGaldorShot"
@@ -1495,7 +1357,6 @@
         "device": 468
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardGaldorShot"
@@ -1510,7 +1371,6 @@
         "device": 469
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardGaldorShot"
@@ -1525,7 +1385,6 @@
         "device": 470
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartSuperSpinners"
@@ -1540,7 +1399,6 @@
         "device": 471
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Superjetspop"
@@ -1555,7 +1413,6 @@
         "device": 472
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot2"
@@ -1573,7 +1430,6 @@
         "device": 501
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DrainPupvideo_Timer"
@@ -1588,7 +1444,6 @@
         "device": 502
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PupBallSaveMBControl"
@@ -1603,7 +1458,6 @@
         "device": 503
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfBallComplete"
@@ -1618,7 +1472,6 @@
         "device": 504
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -1633,7 +1486,6 @@
         "device": 505
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -1648,7 +1500,6 @@
         "device": 507
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission7"
@@ -1669,7 +1520,6 @@
         "device": 508
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission4"
@@ -1690,7 +1540,6 @@
         "device": 509
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission3"
@@ -1711,7 +1560,6 @@
         "device": 510
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission6"
@@ -1732,7 +1580,6 @@
         "device": 511
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission5"
@@ -1753,7 +1600,6 @@
         "device": 512
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission2"
@@ -1774,7 +1620,6 @@
         "device": 513
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMission1"
@@ -1795,7 +1640,6 @@
         "device": 514
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -1810,7 +1654,6 @@
         "device": 515
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -1825,7 +1668,6 @@
         "device": 518
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "pDMDStartGame"
@@ -1843,7 +1685,6 @@
         "device": 525
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndMission7"
@@ -1858,7 +1699,6 @@
         "device": 532
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1873,7 +1713,6 @@
         "device": 533
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1891,7 +1730,6 @@
         "device": 534
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1909,7 +1747,6 @@
         "device": 535
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1927,7 +1764,6 @@
         "device": 536
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1942,7 +1778,6 @@
         "device": 537
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1957,7 +1792,6 @@
         "device": 538
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1972,7 +1806,6 @@
         "device": 539
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -1987,7 +1820,6 @@
         "device": 540
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckEOBmulti"
@@ -2002,7 +1834,6 @@
         "device": 541
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DMD_EOB_Bonus"
@@ -2017,7 +1848,6 @@
         "device": 542
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DMD_EOB_Bonus"
@@ -2032,7 +1862,6 @@
         "device": 543
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DMD_EOB_Bonus"
@@ -2047,7 +1876,6 @@
         "device": 544
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DMD_EOB_Bonus"
@@ -2062,7 +1890,6 @@
         "device": 545
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DMD_EOB_Bonus"
@@ -2077,7 +1904,6 @@
         "device": 546
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DMD_EOB_Bonus"
@@ -2092,7 +1918,6 @@
         "device": 547
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "MimaLock",
@@ -2114,7 +1939,6 @@
         "device": 548
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "MimaLock",
@@ -2136,7 +1960,6 @@
         "device": 549
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "MimaLock",
@@ -2158,7 +1981,6 @@
         "device": 550
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartMimaMB"
@@ -2179,7 +2001,6 @@
         "device": 551
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckCoreyMB"
@@ -2194,7 +2015,6 @@
         "device": 552
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartCoreyMB"
@@ -2215,7 +2035,6 @@
         "device": 553
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTracyMB"
@@ -2230,7 +2049,6 @@
         "device": 554
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartTracyMB"
@@ -2251,7 +2069,6 @@
         "device": 555
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartPhase1"
@@ -2266,7 +2083,6 @@
         "device": 556
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartTracyChange"
@@ -2281,7 +2097,6 @@
         "device": 557
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckMimaMBJackpot"
@@ -2296,7 +2111,6 @@
         "device": 558
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckCoreyMBJackpot"
@@ -2311,7 +2125,6 @@
         "device": 559
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTracyMBJackpot"
@@ -2326,7 +2139,6 @@
         "device": 561
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckMimaMBSuperJackpot"
@@ -2341,7 +2153,6 @@
         "device": 562
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckCoreyMBSuperJackpot"
@@ -2356,7 +2167,6 @@
         "device": 563
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTracyMBSuperJackpot"
@@ -2371,7 +2181,6 @@
         "device": 565
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ScavengeKicker",
@@ -2393,7 +2202,6 @@
         "device": 566
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ScavengeKicker",
@@ -2415,7 +2223,6 @@
         "device": 567
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "ScavengeKicker",
@@ -2437,7 +2244,6 @@
         "device": 568
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2452,7 +2258,6 @@
         "device": 569
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2467,7 +2272,6 @@
         "device": 570
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2482,7 +2286,6 @@
         "device": 571
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2497,7 +2300,6 @@
         "device": 572
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2512,7 +2314,6 @@
         "device": 573
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2527,7 +2328,6 @@
         "device": 574
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RewardMystery"
@@ -2542,7 +2342,6 @@
         "device": 575
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swLeftOutLane",
@@ -2564,7 +2363,6 @@
         "device": 576
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swMainRamp",
@@ -2586,7 +2384,6 @@
         "device": 577
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swSkyRamp",
@@ -2608,7 +2405,6 @@
         "device": 579
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swLoopUpTrigger",
@@ -2630,7 +2426,6 @@
         "device": 580
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "MimaTargetWasHit"
@@ -2645,7 +2440,6 @@
         "device": 583
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "VUK2",
@@ -2667,7 +2461,6 @@
         "device": 585
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "VUK2",
@@ -2689,7 +2482,6 @@
         "device": 587
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckLiteKB"
@@ -2704,7 +2496,6 @@
         "device": 588
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckLiteKB"
@@ -2719,7 +2510,6 @@
         "device": 632
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TracyPupCount"
@@ -2734,7 +2524,6 @@
         "device": 877
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ShootGun"
@@ -2749,7 +2538,6 @@
         "device": 888
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayerUpFull"
@@ -2764,7 +2552,6 @@
         "device": 889
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayerUpFull"
@@ -2779,7 +2566,6 @@
         "device": 890
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayerUpFull"
@@ -2794,7 +2580,6 @@
         "device": 891
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlayerUpFull"
@@ -2802,28 +2587,18 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "TracyTimer_timer",
-      "expression": "soundoff"
-    },
-    {
-      "routine": "TracyTimer_timer",
-      "expression": "soundon"
-    }
-  ],
   "sources": [
     {
-      "file": "Blood Machines 2.0.vpx",
-      "version": "v1.0",
-      "author": "VPW",
-      "events": 146
+      "kind": "vpx_table",
+      "original_filename": "Blood Machines 2.0.vpx",
+      "revision": "v1.0",
+      "attribution": "VPW"
     },
     {
-      "file": "Blood Machines (VPW 2022) V1.21.vpx",
-      "version": "v1.0",
-      "author": "VPW",
-      "events": 54
+      "kind": "vpx_table",
+      "original_filename": "Blood Machines (VPW 2022) V1.21.vpx",
+      "revision": "v1.0",
+      "attribution": "VPW"
     }
   ]
 }

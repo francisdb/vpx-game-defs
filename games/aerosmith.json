@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "aerosmith",
   "machine": {
     "name": "Aerosmith",
@@ -14,8 +14,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -25,8 +27,7 @@
       ],
       "calls": [
         {
-          "routine": "EndOfBall2",
-          "effect": "DOFFlippers"
+          "routine": "EndOfBall2"
         }
       ]
     },
@@ -37,8 +38,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -48,8 +51,7 @@
       ],
       "calls": [
         {
-          "routine": "EndOfBall2",
-          "effect": "DOFFlippers"
+          "routine": "EndOfBall2"
         }
       ]
     },
@@ -61,7 +63,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -86,7 +87,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrBallSearch_Timer"
@@ -101,7 +101,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSpecial"
@@ -115,12 +114,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -132,7 +132,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -154,7 +153,6 @@
         "device": 126
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -175,7 +173,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "sw61",
@@ -221,7 +218,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckWizardModeProgress"
@@ -236,7 +232,6 @@
         "device": 140
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSpecial"
@@ -259,7 +254,6 @@
         "device": 141
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "SmartButtonFlash"
@@ -274,7 +268,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "PinCab_DMD",
@@ -296,7 +289,6 @@
         "device": 200
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrLightFlash_Timer"
@@ -311,7 +303,6 @@
         "device": 201
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrLightFlash_Timer"
@@ -326,7 +317,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrLightFlash_Timer"
@@ -341,7 +331,6 @@
         "device": 203
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrLightFlash_Timer"
@@ -356,7 +345,6 @@
         "device": 204
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "tmrSmartButtonLightFlash_Timer"
@@ -371,21 +359,19 @@
         "device": 400
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "comment": "DOF MX - Special"
+          "routine": "AwardSpecial"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Aerosmith (Original 2021) 1.02 with VR.vpx",
-      "version": "1.00a",
-      "author": "Allknowing2012",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "Aerosmith (Original 2021) 1.02 with VR.vpx",
+      "revision": "1.00a",
+      "attribution": "Allknowing2012"
     }
   ]
 }

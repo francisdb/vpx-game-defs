@@ -144,11 +144,10 @@ fn extract(tables: &[PathBuf], games: &Path, layouts: &Path) -> Result<()> {
         save(&target, &game)?;
         save(&layouts.join(file_name(&game.game_name)), &layout)?;
         println!(
-            "{}: {sent} events in the table, {} in {}, {} calculated numbers, {} parts",
+            "{}: {sent} events in the table, {} in {}, {} parts",
             path.file_name().unwrap_or_default().to_string_lossy(),
             game.events.len(),
             target.display(),
-            game.unresolved.len(),
             layout.parts.len(),
         );
     }

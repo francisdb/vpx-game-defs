@@ -16,10 +16,8 @@
       "description": "The table file it was read from.",
       "type": "string"
     },
-    "aspect": {
-      "description": "Playfield width divided by its length.",
-      "type": "number",
-      "format": "double"
+    "playfield": {
+      "$ref": "#/$defs/Playfield"
     },
     "parts": {
       "type": "array",
@@ -33,10 +31,39 @@
     "schema_version",
     "game_name",
     "file",
-    "aspect",
+    "playfield",
     "parts"
   ],
   "$defs": {
+    "Playfield": {
+      "description": "The size of the playfield, as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "format": "double"
+        },
+        "height": {
+          "type": "number",
+          "format": "double"
+        },
+        "units": {
+          "$ref": "#/$defs/Units"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "units"
+      ]
+    },
+    "Units": {
+      "type": "string",
+      "enum": [
+        "vpx"
+      ]
+    },
     "Part": {
       "description": "A named part. Places are as in [`Placement`].",
       "type": "object",

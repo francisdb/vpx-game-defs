@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Abracadabra",
   "machine": {
     "name": "Abra Ca Dabra",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Abra_Ca_Dabra_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Abra_Ca_Dabra_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -49,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -61,13 +63,11 @@
       "calls": [
         {
           "routine": "Abra_Ca_Dabra_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Abra_Ca_Dabra_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -82,7 +82,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target",
@@ -92,8 +91,7 @@
       ],
       "calls": [
         {
-          "routine": "Target_hit",
-          "effect": "DOFTargets"
+          "routine": "Target_hit"
         }
       ]
     },
@@ -105,7 +103,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -115,8 +112,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -128,7 +124,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -138,8 +133,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -151,7 +145,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DT1",
@@ -181,24 +174,19 @@
       ],
       "calls": [
         {
-          "routine": "DT1_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT1_dropped"
         },
         {
-          "routine": "DT2_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT2_dropped"
         },
         {
-          "routine": "DT3_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT3_dropped"
         },
         {
-          "routine": "DT4_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT4_dropped"
         },
         {
-          "routine": "DT5_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT5_dropped"
         }
       ]
     },
@@ -210,7 +198,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DT6",
@@ -240,24 +227,19 @@
       ],
       "calls": [
         {
-          "routine": "DT6_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT6_dropped"
         },
         {
-          "routine": "DT7_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT7_dropped"
         },
         {
-          "routine": "DT8_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT8_dropped"
         },
         {
-          "routine": "DT9_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT9_dropped"
         },
         {
-          "routine": "DT10_dropped",
-          "effect": "DOFDropTargets"
+          "routine": "DT10_dropped"
         }
       ]
     },
@@ -269,7 +251,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Abra_Ca_Dabra_init"
@@ -290,8 +271,10 @@
         "group": "dof.event",
         "device": 126
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -301,8 +284,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -313,8 +295,10 @@
         "group": "dof.event",
         "device": 127
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -324,8 +308,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -337,7 +320,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGtop1",
@@ -359,7 +341,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGtop2",
@@ -381,7 +362,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGtop3",
@@ -403,7 +383,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGtop4",
@@ -424,24 +403,22 @@
         "group": "dof.event",
         "device": 140
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "HStimer_timer",
-          "effect": "DOFKnocker"
+          "routine": "HStimer_timer"
         },
         {
-          "routine": "matchnum",
-          "effect": "DOFKnocker"
+          "routine": "matchnum"
         },
         {
-          "routine": "addspecial",
-          "effect": "DOFKnocker"
+          "routine": "addspecial"
         },
         {
-          "routine": "AddPoints",
-          "effect": "DOFKnocker"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -453,7 +430,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -463,8 +439,7 @@
       ],
       "calls": [
         {
-          "routine": "ballreltimer_timer",
-          "effect": "DOFContactors"
+          "routine": "ballreltimer_timer"
         }
       ]
     },
@@ -476,7 +451,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DT1",
@@ -491,12 +465,10 @@
       ],
       "calls": [
         {
-          "routine": "DT1_timer",
-          "effect": "DOFContactors"
+          "routine": "DT1_timer"
         },
         {
-          "routine": "DT2_timer",
-          "effect": "DOFContactors"
+          "routine": "DT2_timer"
         }
       ]
     },
@@ -508,7 +480,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "DT6",
@@ -518,8 +489,7 @@
       ],
       "calls": [
         {
-          "routine": "DT6_timer",
-          "effect": "DOFContactors"
+          "routine": "DT6_timer"
         }
       ]
     },
@@ -531,7 +501,6 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGBonusL",
@@ -553,7 +522,6 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGoutL",
@@ -583,7 +551,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGinR",
@@ -613,7 +580,6 @@
         "device": 148
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TGBonusR",
@@ -634,12 +600,13 @@
         "group": "dof.event",
         "device": 151
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -650,12 +617,13 @@
         "group": "dof.event",
         "device": 152
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -666,40 +634,41 @@
         "group": "dof.event",
         "device": 153
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "VRRoomAbraCaDabra(Gottlieb1975)1.1.0.vpx",
-      "version": "VP10",
-      "author": "Batch, BorgDog, Hauntfreaks",
-      "events": 25
+      "kind": "vpx_table",
+      "original_filename": "VRRoomAbraCaDabra(Gottlieb1975)1.1.0.vpx",
+      "revision": "VP10",
+      "attribution": "Batch, BorgDog, Hauntfreaks"
     },
     {
-      "file": "Comic Book Guy.vpx",
-      "version": "VPX",
-      "author": "Batch, BorgDog, Hauntfreaks, MellerMeller",
-      "events": 25
+      "kind": "vpx_table",
+      "original_filename": "Comic Book Guy.vpx",
+      "revision": "VPX",
+      "attribution": "Batch, BorgDog, Hauntfreaks, MellerMeller"
     },
     {
-      "file": "The Wizard.vpx",
-      "version": "VP10",
-      "author": "Batch, BorgDog, Hauntfreaks, MellerMeller",
-      "events": 25
+      "kind": "vpx_table",
+      "original_filename": "The Wizard.vpx",
+      "revision": "VP10",
+      "attribution": "Batch, BorgDog, Hauntfreaks, MellerMeller"
     },
     {
-      "file": "Abra Ca Dabra (Gottlieb 1975).vpx",
-      "version": "VP10",
-      "author": "Batch, BorgDog, Hauntfreaks",
-      "events": 25
+      "kind": "vpx_table",
+      "original_filename": "Abra Ca Dabra (Gottlieb 1975).vpx",
+      "revision": "VP10",
+      "attribution": "Batch, BorgDog, Hauntfreaks"
     }
   ]
 }

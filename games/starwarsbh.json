@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "starwarsbh",
   "machine": {
     "name": "Star Wars Bounty Hunter",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "LeftFlipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -28,8 +29,7 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "comment": ": 'Debug.print \"DOF 101, 1\"  'apophis"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
@@ -44,9 +44,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "RightFlipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -57,8 +58,7 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "comment": ": 'Debug.print \"DOF 102, 1\"  'apophis"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
@@ -73,9 +73,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Leftslingshot",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -96,9 +97,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Rightslingshot",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -120,8 +122,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper left ( blue )",
       "placements": [
         {
           "object": "Bumper1",
@@ -143,8 +143,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper center ( red )",
       "placements": [
         {
           "object": "Bumper2",
@@ -166,8 +164,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top bumper right ( yellow )",
       "placements": [
         {
           "object": "Bumper3",
@@ -188,13 +184,13 @@
         "group": "dof.event",
         "device": 111
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "trippleknocker_Timer",
-          "comment": "Debug.print \"DOF 111, 2\"  'apophis"
+          "routine": "trippleknocker_Timer"
         }
       ]
     },
@@ -206,8 +202,6 @@
         "device": 112
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Shaker  ( fighters moving )",
       "placements": [
         {
           "object": "shiptrigger",
@@ -249,16 +243,9 @@
         "device": 113
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Gear Motor ( tie turning )",
       "calls": [
         {
-          "routine": "turningtiefighter_Timer",
-          "comment": "Debug.print \"DOF 113, 1\"  'apophis"
-        },
-        {
-          "routine": "turningtiefighter_Timer",
-          "comment": "Debug.print \"DOF 113, 0\"  'apophis"
+          "routine": "turningtiefighter_Timer"
         }
       ]
     },
@@ -270,8 +257,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Red Flasher",
       "placements": [
         {
           "object": "rightrampscore",
@@ -304,8 +289,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Green Flasher",
       "placements": [
         {
           "object": "rightrampscore",
@@ -338,8 +321,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Blue Flasher",
       "placements": [
         {
           "object": "rightrampscore",
@@ -372,8 +353,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "White Flashers  many",
       "calls": [
         {
           "routine": "ManualLightSequencer_Timer"
@@ -391,8 +370,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "fan ( boss active)",
       "placements": [
         {
           "object": "Wall025",
@@ -440,10 +417,6 @@
         },
         {
           "routine": "DisplayUpdate_Timer"
-        },
-        {
-          "routine": "DisplayUpdate_Timer",
-          "comment": "Debug.print \"DOF 118, 0\" 'apophis"
         }
       ]
     },
@@ -455,8 +428,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "strobes",
       "calls": [
         {
           "routine": "ManualLightSequencer_Timer"
@@ -471,8 +442,6 @@
         "device": 120
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Red undercab",
       "calls": [
         {
           "routine": "RedBorders"
@@ -499,8 +468,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Yellow undercab",
       "calls": [
         {
           "routine": "RedBorders"
@@ -527,8 +494,6 @@
         "device": 122
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Green undercab",
       "calls": [
         {
           "routine": "RedBorders"
@@ -555,8 +520,6 @@
         "device": 123
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Blue undercab",
       "calls": [
         {
           "routine": "RedBorders"
@@ -583,8 +546,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bell ( yellow DT hit )",
       "placements": [
         {
           "object": "dt001",
@@ -678,13 +639,10 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "startgame",
       "calls": [
         {
           "routine": "Table1_KeyUp",
-          "key": "Startgamekey",
-          "comment": ": debug.print \"DOF 129, 2\"  'apophis"
+          "key": "Startgamekey"
         }
       ]
     },
@@ -696,8 +654,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "moving boss hit",
       "calls": [
         {
           "routine": "EvasiveOne_Timer"
@@ -712,8 +668,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "moving boss down",
       "calls": [
         {
           "routine": "EvasiveOne_Timer"
@@ -728,8 +682,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "smal redhit",
       "placements": [
         {
           "object": "TargetBounty1",
@@ -791,8 +743,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "blue DT hit",
       "placements": [
         {
           "object": "WallDT7",
@@ -846,8 +796,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "top middle droptarget x2",
       "placements": [
         {
           "object": "WallDT1",
@@ -862,12 +810,10 @@
       ],
       "calls": [
         {
-          "routine": "WallDT1_hit",
-          "comment": "Debug.print \"DOF 134, 2\"  'apophis"
+          "routine": "WallDT1_hit"
         },
         {
-          "routine": "WallDT2_hit",
-          "comment": "Debug.print \"DOF 134, 2\"  'apophis"
+          "routine": "WallDT2_hit"
         }
       ]
     },
@@ -878,9 +824,11 @@
         "group": "dof.event",
         "device": 135
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "blueflasher mid left",
       "placements": [
         {
           "object": "leftrampenter",
@@ -905,32 +853,25 @@
       ],
       "calls": [
         {
-          "routine": "rewardskillshot",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "rewardskillshot"
         },
         {
-          "routine": "leftrampenter_Hit",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "leftrampenter_Hit"
         },
         {
-          "routine": "skillshottrigger_Hit",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "skillshottrigger_Hit"
         },
         {
-          "routine": "ManualLightSequencer_Timer",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "ManualLightSequencer_Timer"
         },
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "LeftSlingShot_Slingshot"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "RightSlingShot_Slingshot"
         },
         {
-          "routine": "Finalflashers_Timer",
-          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+          "routine": "Finalflashers_Timer"
         },
         {
           "routine": "DisplayUpdate_Timer"
@@ -945,8 +886,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Redflasher mid left",
       "placements": [
         {
           "object": "sw51",
@@ -956,28 +895,22 @@
       ],
       "calls": [
         {
-          "routine": "ManualLightSequencer_Timer",
-          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+          "routine": "ManualLightSequencer_Timer"
         },
         {
-          "routine": "Sw51BLinker_Timer",
-          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+          "routine": "Sw51BLinker_Timer"
         },
         {
-          "routine": "sw51_Hit",
-          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+          "routine": "sw51_Hit"
         },
         {
-          "routine": "EmptyLock_Timer",
-          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+          "routine": "EmptyLock_Timer"
         },
         {
-          "routine": "sw51_Timer",
-          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+          "routine": "sw51_Timer"
         },
         {
-          "routine": "Finalflashers_Timer",
-          "comment": "Debug.print \"DOF 136, 2\" 'red left"
+          "routine": "Finalflashers_Timer"
         },
         {
           "routine": "DisplayUpdate_Timer"
@@ -992,8 +925,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Yellowflasher mid right",
       "placements": [
         {
           "object": "rightrampenter",
@@ -1013,28 +944,22 @@
       ],
       "calls": [
         {
-          "routine": "rewardskillshot",
-          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+          "routine": "rewardskillshot"
         },
         {
-          "routine": "rightrampenter_Hit",
-          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+          "routine": "rightrampenter_Hit"
         },
         {
-          "routine": "skillshottrigger_Hit",
-          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+          "routine": "skillshottrigger_Hit"
         },
         {
-          "routine": "ManualLightSequencer_Timer",
-          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+          "routine": "ManualLightSequencer_Timer"
         },
         {
-          "routine": "RLaser011_Timer",
-          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+          "routine": "RLaser011_Timer"
         },
         {
-          "routine": "Finalflashers_Timer",
-          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+          "routine": "Finalflashers_Timer"
         },
         {
           "routine": "DisplayUpdate_Timer"
@@ -1049,8 +974,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kicker blast Left",
       "placements": [
         {
           "object": "sw002",
@@ -1060,16 +983,13 @@
       ],
       "calls": [
         {
-          "routine": "ManualLightSequencer_Timer",
-          "comment": "Debug.print \"DOF 138, 2\"  'apophis"
+          "routine": "ManualLightSequencer_Timer"
         },
         {
-          "routine": "Sw51BLinker_Timer",
-          "comment": "Debug.print \"DOF 138, 2\"  'apophis"
+          "routine": "Sw51BLinker_Timer"
         },
         {
-          "routine": "sw002_hit",
-          "comment": "Debug.print \"DOF 138, 2\"  'apophis"
+          "routine": "sw002_hit"
         }
       ]
     },
@@ -1081,8 +1001,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kicker blast Right",
       "placements": [
         {
           "object": "LiSecret2",
@@ -1092,12 +1010,10 @@
       ],
       "calls": [
         {
-          "routine": "ManualLightSequencer_Timer",
-          "comment": "Debug.print \"DOF 139, 2\"  'apophis"
+          "routine": "ManualLightSequencer_Timer"
         },
         {
-          "routine": "LiSecret2_Timer",
-          "comment": "Debug.print \"DOF 139, 2\"  'apophis"
+          "routine": "LiSecret2_Timer"
         }
       ]
     },
@@ -1109,8 +1025,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kicker blast Top",
       "placements": [
         {
           "object": "Lockholeblast001",
@@ -1120,8 +1034,7 @@
       ],
       "calls": [
         {
-          "routine": "timer7_Timer",
-          "comment": "Debug.print \"DOF 140, 2\"  'apophis"
+          "routine": "timer7_Timer"
         }
       ]
     },
@@ -1133,8 +1046,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "big boss Hit",
       "placements": [
         {
           "object": "Wall025",
@@ -1144,8 +1055,7 @@
       ],
       "calls": [
         {
-          "routine": "Wall025_Hit",
-          "comment": "Debug.print \"DOF 141, 2\"  'apophis"
+          "routine": "Wall025_Hit"
         }
       ]
     },
@@ -1157,8 +1067,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "big boss Down",
       "placements": [
         {
           "object": "Wall025",
@@ -1168,8 +1076,7 @@
       ],
       "calls": [
         {
-          "routine": "Wall025_Hit",
-          "comment": "Debug.print \"DOF 142, 2\"  'apophis"
+          "routine": "Wall025_Hit"
         },
         {
           "routine": "DisplayUpdate_Timer"
@@ -1184,8 +1091,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "finalboss Rampscore",
       "placements": [
         {
           "object": "rightrampscore",
@@ -1200,12 +1105,10 @@
       ],
       "calls": [
         {
-          "routine": "rightrampscore_Hit",
-          "comment": "Debug.print \"DOF 143, 2\"  'apophis"
+          "routine": "rightrampscore_Hit"
         },
         {
-          "routine": "leftrampscore_Hit",
-          "comment": "Debug.print \"DOF 143, 2\"  'apophis"
+          "routine": "leftrampscore_Hit"
         }
       ]
     },
@@ -1217,8 +1120,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "kickback fire",
       "placements": [
         {
           "object": "leftoutlane",
@@ -1233,12 +1134,10 @@
       ],
       "calls": [
         {
-          "routine": "leftoutlane_Hit",
-          "comment": "Debug.print \"DOF 144, 2\"  'apophis"
+          "routine": "leftoutlane_Hit"
         },
         {
-          "routine": "plunger1_Timer",
-          "comment": "Debug.print \"DOF 144, 2\"  'apophis"
+          "routine": "plunger1_Timer"
         }
       ]
     },
@@ -1250,8 +1149,6 @@
         "device": 145
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ballrelease kicks out new ball - new",
       "calls": [
         {
           "routine": "displayletters"
@@ -1281,8 +1178,6 @@
         "device": 146
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Big RED",
       "calls": [
         {
           "routine": "ButtonController"
@@ -1297,8 +1192,6 @@
         "device": 202
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "plungerlane STARWARS starts",
       "placements": [
         {
           "object": "rightrampscore",
@@ -1323,36 +1216,28 @@
       ],
       "calls": [
         {
-          "routine": "displayletters",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "displayletters"
         },
         {
-          "routine": "rightrampscore_Hit",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "rightrampscore_Hit"
         },
         {
-          "routine": "leftrampscore_Hit",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "leftrampscore_Hit"
         },
         {
-          "routine": "LightSeq002_Timer",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "LightSeq002_Timer"
         },
         {
-          "routine": "plungerlane_PlayDone",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "plungerlane_PlayDone"
         },
         {
-          "routine": "SWPlunger_Hit",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "SWPlunger_Hit"
         },
         {
-          "routine": "SWPlunger_UnHit",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "SWPlunger_UnHit"
         },
         {
-          "routine": "sw51_Hit",
-          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+          "routine": "sw51_Hit"
         }
       ]
     },
@@ -1364,8 +1249,6 @@
         "device": 203
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "LeftRamp",
       "placements": [
         {
           "object": "leftrampscore",
@@ -1387,8 +1270,6 @@
         "device": 204
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RightRamp",
       "placements": [
         {
           "object": "rightrampscore",
@@ -1410,8 +1291,6 @@
         "device": 205
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jackpot",
       "placements": [
         {
           "object": "rightrampscore",
@@ -1441,8 +1320,6 @@
         "device": 208
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in front of plunger",
       "placements": [
         {
           "object": "swPlunger",
@@ -1455,8 +1332,7 @@
           "routine": "SWPlunger_Hit"
         },
         {
-          "routine": "SWPlunger_UnHit",
-          "comment": "ball launched"
+          "routine": "SWPlunger_UnHit"
         }
       ]
     },
@@ -1468,8 +1344,6 @@
         "device": 209
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Balllaunced",
       "placements": [
         {
           "object": "swPlunger",
@@ -1491,8 +1365,6 @@
         "device": 210
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Multiball active",
       "placements": [
         {
           "object": "sw51",
@@ -1502,12 +1374,10 @@
       ],
       "calls": [
         {
-          "routine": "Drainwaiting_timer",
-          "comment": "multiball end"
+          "routine": "Drainwaiting_timer"
         },
         {
-          "routine": "sw51_Hit",
-          "comment": "multiball start"
+          "routine": "sw51_Hit"
         }
       ]
     },
@@ -1519,13 +1389,10 @@
         "device": 212
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "nocredits",
       "calls": [
         {
           "routine": "Table1_KeyUp",
-          "key": "Startgamekey",
-          "comment": "debug.print \"DOF 212, 2\"  'apophis"
+          "key": "Startgamekey"
         }
       ]
     },
@@ -1537,13 +1404,10 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "add credits",
       "calls": [
         {
           "routine": "Table1_KeyUp",
-          "key": "AddCreditKey",
-          "comment": ":debug.print \"DOF 213, 2\"  'apophis"
+          "key": "AddCreditKey"
         }
       ]
     },
@@ -1555,12 +1419,9 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "drain_hit",
       "calls": [
         {
-          "routine": "Drainwaiting_timer",
-          "comment": "drain hit"
+          "routine": "Drainwaiting_timer"
         }
       ]
     },
@@ -1572,8 +1433,6 @@
         "device": 215
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "extraball awarded",
       "placements": [
         {
           "object": "sw7",
@@ -1603,12 +1462,9 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "awarded skillshot",
       "calls": [
         {
-          "routine": "rewardskillshot",
-          "comment": "Debug.print \"DOF 217, 2\"  'apophis"
+          "routine": "rewardskillshot"
         }
       ]
     },
@@ -1620,8 +1476,6 @@
         "device": 218
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Spinner",
       "placements": [
         {
           "object": "Spinner001",
@@ -1643,8 +1497,6 @@
         "device": 219
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ballsaved",
       "calls": [
         {
           "routine": "DisplayUpdate_Timer"
@@ -1659,8 +1511,6 @@
         "device": 220
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "quickmultiballstart",
       "calls": [
         {
           "routine": "displayletters"
@@ -1675,8 +1525,6 @@
         "device": 221
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right spinner",
       "placements": [
         {
           "object": "Spinner002",
@@ -1698,8 +1546,6 @@
         "device": 224
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "doublescoring",
       "calls": [
         {
           "routine": "checkhunters"
@@ -1714,8 +1560,6 @@
         "device": 225
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "tripplescoring",
       "calls": [
         {
           "routine": "checkhunters"
@@ -1725,10 +1569,10 @@
   ],
   "sources": [
     {
-      "file": "StarWars BountyHunter 3.02.vpx",
-      "version": "1.00",
-      "author": "Tartzani",
-      "events": 57
+      "kind": "vpx_table",
+      "original_filename": "StarWars BountyHunter 3.02.vpx",
+      "revision": "1.00",
+      "attribution": "Tartzani"
     }
   ]
 }

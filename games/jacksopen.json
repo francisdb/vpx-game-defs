@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "jacksopen",
   "machine": {
     "name": "Jacks Open",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         }
       ]
     },
@@ -46,8 +46,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -58,13 +60,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         }
       ]
     },
@@ -76,7 +76,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwTop2",
@@ -94,8 +93,7 @@
           "routine": "SwTop2_Hit"
         },
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -107,7 +105,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwTop3",
@@ -125,8 +122,7 @@
           "routine": "SwTop3_Hit"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -138,7 +134,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwTop4",
@@ -156,8 +151,7 @@
           "routine": "SwTop4_Hit"
         },
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -169,7 +163,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -179,8 +172,7 @@
       ],
       "calls": [
         {
-          "routine": "DelayTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "DelayTimer_Timer"
         }
       ]
     },
@@ -191,16 +183,16 @@
         "group": "dof.event",
         "device": 110
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "GetSpecial",
-          "effect": "DOFKnocker"
+          "routine": "GetSpecial"
         },
         {
-          "routine": "DelayTimer_Timer",
-          "effect": "DOFKnocker"
+          "routine": "DelayTimer_Timer"
         }
       ]
     },
@@ -212,7 +204,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target1",
@@ -232,16 +223,13 @@
       ],
       "calls": [
         {
-          "routine": "Target1_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target1_Hit"
         },
         {
-          "routine": "Target2_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target2_Hit"
         },
         {
-          "routine": "Target3_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target3_Hit"
         }
       ]
     },
@@ -253,7 +241,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target4",
@@ -273,16 +260,13 @@
       ],
       "calls": [
         {
-          "routine": "Target4_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target4_Hit"
         },
         {
-          "routine": "Target5_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target5_Hit"
         },
         {
-          "routine": "Target6_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target6_Hit"
         }
       ]
     },
@@ -294,7 +278,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target7",
@@ -314,16 +297,13 @@
       ],
       "calls": [
         {
-          "routine": "Target7_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target7_Hit"
         },
         {
-          "routine": "Target8_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target8_Hit"
         },
         {
-          "routine": "Target9_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target9_Hit"
         }
       ]
     },
@@ -335,7 +315,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwTop1",
@@ -357,11 +336,9 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DelayTimer_Timer",
-          "effect": "DOFContactors"
+          "routine": "DelayTimer_Timer"
         }
       ]
     },
@@ -373,7 +350,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwLRO",
@@ -403,7 +379,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwLIL",
@@ -425,7 +400,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwRIL",
@@ -447,7 +421,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwRRO",
@@ -477,7 +450,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "EndOfBall"
@@ -492,7 +464,6 @@
         "device": 142
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -518,12 +489,13 @@
         "group": "dof.event",
         "device": 144
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -534,16 +506,16 @@
         "group": "dof.event",
         "device": 145
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DelayTimer_Timer",
-          "effect": "DOFChimes"
+          "routine": "DelayTimer_Timer"
         },
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     },
@@ -554,26 +526,26 @@
         "group": "dof.event",
         "device": 146
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "DelayTimer_Timer",
-          "effect": "DOFChimes"
+          "routine": "DelayTimer_Timer"
         },
         {
-          "routine": "AddScore",
-          "effect": "DOFChimes"
+          "routine": "AddScore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Jacks Open (Gottlieb 1977) 1.1.vpx",
-      "version": "1.1",
-      "author": "Goldchicco, Sliderpoint, Pinuck",
-      "events": 21
+      "kind": "vpx_table",
+      "original_filename": "Jacks Open (Gottlieb 1977) 1.1.vpx",
+      "revision": "1.1",
+      "attribution": "Goldchicco, Sliderpoint, Pinuck"
     }
   ]
 }

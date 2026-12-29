@@ -30,13 +30,6 @@
         "$ref": "#/$defs/Coil"
       }
     },
-    "documents": {
-      "description": "Where `parts` and `coils` come from.",
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Document"
-      }
-    },
     "events": {
       "description": "What the script sends, ordered by number.",
       "type": "array",
@@ -44,15 +37,8 @@
         "$ref": "#/$defs/Event"
       }
     },
-    "unresolved": {
-      "description": "Calls whose number is calculated while playing.",
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Unresolved"
-      }
-    },
     "sources": {
-      "description": "The table files this was read from.",
+      "description": "The table files and manuals this was read from.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/Source"
@@ -209,10 +195,14 @@
         "label": {
           "type": "string"
         },
-        "part_number": {
-          "type": [
-            "string",
-            "null"
+        "physical": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Physical"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "objects": {
@@ -228,29 +218,17 @@
         "label"
       ]
     },
-    "Document": {
+    "Physical": {
+      "description": "Same field as in vpinball/pinmame-game-defs.",
       "type": "object",
       "properties": {
-        "title": {
+        "part_number": {
           "type": "string"
-        },
-        "publisher": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "number": {
-          "description": "Its own number, such as `W-1042-143A`.",
-          "type": [
-            "string",
-            "null"
-          ]
         }
       },
       "additionalProperties": false,
       "required": [
-        "title"
+        "part_number"
       ]
     },
     "Event": {
@@ -266,19 +244,15 @@
         "binding": {
           "$ref": "#/$defs/Binding"
         },
+        "roles": {
+          "description": "What the part is on the machine, with the names of\nvpinball/pinmame-game-defs, such as `flipper.lower.left`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "signal": {
           "$ref": "#/$defs/Signal"
-        },
-        "status": {
-          "description": "`draft` until a person has checked the label and the kind.",
-          "$ref": "#/$defs/Status"
-        },
-        "author_text": {
-          "description": "How the table author describes it in the script.",
-          "type": [
-            "string",
-            "null"
-          ]
         },
         "placements": {
           "description": "Where on the playfield it happens.",
@@ -300,8 +274,7 @@
         "label",
         "kind",
         "binding",
-        "signal",
-        "status"
+        "signal"
       ]
     },
     "Binding": {
@@ -337,13 +310,6 @@
           "type": "string",
           "const": "hold"
         }
-      ]
-    },
-    "Status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "checked"
       ]
     },
     "Placement": {
@@ -382,20 +348,6 @@
             "string",
             "null"
           ]
-        },
-        "effect": {
-          "description": "The device the table author chose, such as `DOFChimes`.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "comment": {
-          "description": "The author's comment on that line.",
-          "type": [
-            "string",
-            "null"
-          ]
         }
       },
       "additionalProperties": false,
@@ -403,51 +355,60 @@
         "routine"
       ]
     },
-    "Unresolved": {
+    "Source": {
+      "description": "The fields that vpinball/pinmame-game-defs has for a source.",
       "type": "object",
       "properties": {
-        "routine": {
-          "type": "string"
+        "kind": {
+          "$ref": "#/$defs/SourceKind"
         },
-        "expression": {
-          "type": "string"
+        "original_filename": {
+          "description": "The name of a table file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "description": "The version of a table.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "description": "The title and number of a manual or schematic.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution": {
+          "description": "Who made it.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false,
       "required": [
-        "routine",
-        "expression"
+        "kind"
       ]
     },
-    "Source": {
-      "type": "object",
-      "properties": {
-        "file": {
-          "type": "string"
-        },
-        "version": {
-          "type": [
-            "string",
-            "null"
+    "SourceKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "vpx_table"
           ]
         },
-        "author": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "events": {
-          "description": "How many different events this file sends.",
-          "type": "integer",
-          "format": "uint",
-          "minimum": 0
+        {
+          "description": "Also a schematic.",
+          "type": "string",
+          "const": "manual"
         }
-      },
-      "additionalProperties": false,
-      "required": [
-        "file",
-        "events"
       ]
     }
   }

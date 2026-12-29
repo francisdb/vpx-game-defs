@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "monkeyisland",
   "machine": {
     "name": "Escape From Monkey Island",
@@ -15,9 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,8 +28,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -39,9 +39,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -51,8 +52,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -63,9 +63,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -75,9 +76,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -88,9 +87,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -100,9 +100,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -114,8 +112,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper003",
@@ -137,8 +133,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper001",
@@ -160,8 +154,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper002",
@@ -183,12 +175,9 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker003 TOP",
       "calls": [
         {
-          "routine": "LeChuckKickout2",
-          "effect": "DOFContactors"
+          "routine": "LeChuckKickout2"
         }
       ]
     },
@@ -200,12 +189,9 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker004 RIGHT TOP",
       "calls": [
         {
-          "routine": "vulcanokick",
-          "effect": "DOFContactors"
+          "routine": "vulcanokick"
         }
       ]
     },
@@ -217,12 +203,9 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker002 Left Righr",
       "calls": [
         {
-          "routine": "LRKickout2",
-          "effect": "DOFContactors"
+          "routine": "LRKickout2"
         }
       ]
     },
@@ -234,12 +217,9 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Kicker006 Left Lower",
       "calls": [
         {
-          "routine": "BarKickout2",
-          "effect": "DOFContactors"
+          "routine": "BarKickout2"
         }
       ]
     },
@@ -251,8 +231,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker Spinner001",
       "placements": [
         {
           "object": "Spinner001",
@@ -273,9 +251,10 @@
         "group": "dof.event",
         "device": 116
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker  Center Monkey",
       "calls": [
         {
           "routine": "GameTimer_Timer"
@@ -289,9 +268,10 @@
         "group": "dof.event",
         "device": 117
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker  Left Monkey",
       "calls": [
         {
           "routine": "GameTimer_Timer"
@@ -305,9 +285,10 @@
         "group": "dof.event",
         "device": 118
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Shaker  Right Monkey",
       "calls": [
         {
           "routine": "GameTimer_Timer"
@@ -321,9 +302,10 @@
         "group": "dof.event",
         "device": 119
       },
+      "roles": [
+        "cabinet.shaker"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Shaker  119,0 / 119,1",
       "calls": [
         {
           "routine": "startmonkeymultiheadbalz"
@@ -341,8 +323,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoPlunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -364,7 +344,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger1",
@@ -391,13 +370,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -409,8 +388,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BallRelease",
@@ -420,8 +397,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -433,8 +409,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Monkey3Hit",
       "placements": [
         {
           "object": "Target003",
@@ -456,8 +430,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Credits",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -480,8 +452,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Monkey1Hit",
       "placements": [
         {
           "object": "Target001",
@@ -503,8 +473,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "GiOn / GiOff",
       "calls": [
         {
           "routine": "GiOn"
@@ -522,8 +490,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Monkey2Hit",
       "placements": [
         {
           "object": "Target002",
@@ -545,8 +511,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "monkey Head Kick Out",
       "calls": [
         {
           "routine": "startmonkeymultiheadbalz"
@@ -561,8 +525,6 @@
         "device": 130
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Beacon",
       "placements": [
         {
           "object": "Drain",
@@ -587,8 +549,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bell   chuck",
       "placements": [
         {
           "object": "Gate002",
@@ -610,8 +570,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "tmurray Lower Left",
       "placements": [
         {
           "object": "tmurray",
@@ -633,27 +591,25 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "monkeyisland.vpx",
-      "version": "1.1",
-      "author": "Shoopity & Remdwaas",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "monkeyisland.vpx",
+      "revision": "1.1",
+      "attribution": "Shoopity & Remdwaas"
     },
     {
-      "file": "Monkey Island VR Room.vpx",
-      "version": "1.1",
-      "author": "Shoopity & Remdwaas",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Monkey Island VR Room.vpx",
+      "revision": "1.1",
+      "attribution": "Shoopity & Remdwaas"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Nosferatu",
   "machine": {
     "name": "Nosferatu 1922",
@@ -16,7 +16,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -38,7 +37,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckHighscore"
@@ -52,12 +50,13 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -69,7 +68,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -79,8 +77,7 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -92,7 +89,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -111,11 +107,9 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     },
@@ -127,7 +121,6 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Plunger",
@@ -145,10 +138,10 @@
   ],
   "sources": [
     {
-      "file": "Nosferatu 1922 (dea TEE Original VPX 2023) v1.0.vpx",
-      "version": "1",
-      "author": "dea TEE",
-      "events": 7
+      "kind": "vpx_table",
+      "original_filename": "Nosferatu 1922 (dea TEE Original VPX 2023) v1.0.vpx",
+      "revision": "1",
+      "attribution": "dea TEE"
     }
   ]
 }

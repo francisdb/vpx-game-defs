@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "OXO_1973",
   "machine": {
     "name": "OXO",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -47,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -77,8 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -99,8 +105,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -122,7 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -137,7 +144,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -152,7 +158,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -166,9 +171,7 @@
         "group": "dof.event",
         "device": 124
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain"
+      "signal": "pulse"
     },
     {
       "label": "Ball Release",
@@ -178,8 +181,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BonusLight",
@@ -200,9 +201,10 @@
         "group": "dof.event",
         "device": 127
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "credit light",
       "placements": [
         {
           "object": "RightFlipper",
@@ -237,9 +239,10 @@
         "group": "dof.event",
         "device": 128
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
           "routine": "knock"
@@ -253,9 +256,10 @@
         "group": "dof.event",
         "device": 129
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker and Kicker Strobe"
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Left Kicker",
@@ -265,8 +269,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Kicker",
       "calls": [
         {
           "routine": "scoreMotor_timer"
@@ -281,8 +283,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Kicker",
       "calls": [
         {
           "routine": "scoreMotor_timer"
@@ -297,7 +297,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "match"
@@ -314,9 +313,10 @@
         "group": "dof.event",
         "device": 153
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime1-10s",
       "calls": [
         {
           "routine": "totalUp"
@@ -330,9 +330,10 @@
         "group": "dof.event",
         "device": 154
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime2-100s",
       "calls": [
         {
           "routine": "totalUp"
@@ -346,9 +347,10 @@
         "group": "dof.event",
         "device": 155
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime3-1000s",
       "placements": [
         {
           "object": "RightFlipper",
@@ -374,8 +376,6 @@
         "device": 160
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball In Shooter Lane",
       "placements": [
         {
           "object": "ballhome",
@@ -393,18 +393,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "triggers_hit",
-      "expression": "108 + Index"
-    }
-  ],
   "sources": [
     {
-      "file": "OXO (Williams 1973).vpx",
-      "version": "2.28",
-      "author": "Scottacus",
-      "events": 19
+      "kind": "vpx_table",
+      "original_filename": "OXO (Williams 1973).vpx",
+      "revision": "2.28",
+      "attribution": "Scottacus"
     }
   ]
 }

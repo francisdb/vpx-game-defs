@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "KillerInstinct",
   "machine": {
     "name": "Killer Instinct",
@@ -16,8 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Flipper Left",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -32,8 +30,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Flipper Right",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -47,9 +43,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Left",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -59,8 +56,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -71,9 +67,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Right",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -83,8 +80,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -95,9 +91,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Left Effect",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -118,9 +115,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Slingshot Right Effect",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -142,8 +140,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 3",
       "placements": [
         {
           "object": "Bumper3",
@@ -153,8 +149,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -166,8 +161,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 1",
       "placements": [
         {
           "object": "Bumper1",
@@ -177,8 +170,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -190,8 +182,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 2",
       "placements": [
         {
           "object": "Bumper2",
@@ -201,8 +191,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -214,8 +203,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 12",
       "placements": [
         {
           "object": "Target12",
@@ -237,8 +224,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 5/Target 7",
       "placements": [
         {
           "object": "Target5",
@@ -253,12 +238,10 @@
       ],
       "calls": [
         {
-          "routine": "Target5_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target5_Hit"
         },
         {
-          "routine": "Target7_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target7_Hit"
         }
       ]
     },
@@ -270,8 +253,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 10/Target 8",
       "placements": [
         {
           "object": "Target10",
@@ -286,12 +267,10 @@
       ],
       "calls": [
         {
-          "routine": "Target10_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target10_Hit"
         },
         {
-          "routine": "Target8_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target8_Hit"
         }
       ]
     },
@@ -303,8 +282,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 9",
       "placements": [
         {
           "object": "Target9",
@@ -314,8 +291,7 @@
       ],
       "calls": [
         {
-          "routine": "Target9_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target9_Hit"
         }
       ]
     },
@@ -327,8 +303,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 13",
       "placements": [
         {
           "object": "Target13",
@@ -338,8 +312,7 @@
       ],
       "calls": [
         {
-          "routine": "Target13_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target13_Hit"
         }
       ]
     },
@@ -351,8 +324,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 1",
       "placements": [
         {
           "object": "Target1",
@@ -362,8 +333,7 @@
       ],
       "calls": [
         {
-          "routine": "Target1_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target1_Hit"
         }
       ]
     },
@@ -375,8 +345,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Started/In Play Flag",
       "calls": [
         {
           "routine": "GiOn"
@@ -394,8 +362,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Sabrewulf Exit (Kicker)",
       "placements": [
         {
           "object": "JackalHole",
@@ -405,8 +371,7 @@
       ],
       "calls": [
         {
-          "routine": "JackalHole_timer",
-          "effect": "DOFContactors"
+          "routine": "JackalHole_timer"
         }
       ]
     },
@@ -418,8 +383,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target 2/Target 4",
       "placements": [
         {
           "object": "Target2",
@@ -434,12 +397,10 @@
       ],
       "calls": [
         {
-          "routine": "Target2_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target2_Hit"
         },
         {
-          "routine": "Target4_Hit",
-          "effect": "DOFTargets"
+          "routine": "Target4_Hit"
         }
       ]
     },
@@ -451,8 +412,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Auto Plunger+Sabrewulf Exit+Extraball Effect",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -490,21 +449,19 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         }
       ]
     },
@@ -516,8 +473,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "placements": [
         {
           "object": "BallRelease",
@@ -527,12 +482,10 @@
       ],
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         },
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         }
       ]
     },
@@ -544,8 +497,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 2",
       "placements": [
         {
           "object": "Spinner2",
@@ -567,8 +518,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Coins in/Ready",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -600,8 +549,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Jackpot/SuperCombo/UltraCombo/Winbattle",
       "calls": [
         {
           "routine": "AwardJackpot"
@@ -625,8 +572,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Skillshot",
       "placements": [
         {
           "object": "f10",
@@ -653,8 +598,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 1",
       "placements": [
         {
           "object": "sw1",
@@ -676,8 +619,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 6",
       "placements": [
         {
           "object": "sw6",
@@ -699,8 +640,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 8",
       "placements": [
         {
           "object": "sw8",
@@ -722,8 +661,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 7",
       "placements": [
         {
           "object": "sw7",
@@ -745,8 +682,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 2 Left Outlane",
       "placements": [
         {
           "object": "sw2",
@@ -768,8 +703,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 4 Left Inlane",
       "placements": [
         {
           "object": "sw4",
@@ -791,8 +724,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 3 Right Inlane",
       "placements": [
         {
           "object": "sw3",
@@ -814,8 +745,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Switch 5 Right Outlane",
       "placements": [
         {
           "object": "sw5",
@@ -837,8 +766,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Spinner 1",
       "placements": [
         {
           "object": "Spinner1",
@@ -860,8 +787,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 3 Flasher",
       "placements": [
         {
           "object": "Bumper3",
@@ -883,8 +808,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 1 Flasher",
       "placements": [
         {
           "object": "Bumper1",
@@ -906,8 +829,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Battle Completed",
       "calls": [
         {
           "routine": "WinBattle"
@@ -922,8 +843,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 2 Flasher",
       "placements": [
         {
           "object": "Bumper2",
@@ -945,8 +864,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Autoplunger Kicker",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -968,8 +885,6 @@
         "device": 142
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Ball in Plunger Lane",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -994,8 +909,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Multiball Flag",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -1010,8 +923,6 @@
         "device": 311
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Ramp Done",
       "placements": [
         {
           "object": "LeftRampDone",
@@ -1033,8 +944,6 @@
         "device": 312
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Ramp Done",
       "placements": [
         {
           "object": "RightRampDone",
@@ -1056,8 +965,6 @@
         "device": 323
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract Mode",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -1070,16 +977,16 @@
   ],
   "sources": [
     {
-      "file": "KILLERINSTINCTv1.3.1.vpx",
-      "version": "1.0",
-      "author": "ZandysArcade",
-      "events": 44
+      "kind": "vpx_table",
+      "original_filename": "KILLERINSTINCTv1.3.1.vpx",
+      "revision": "1.0",
+      "attribution": "ZandysArcade"
     },
     {
-      "file": "KILLERINSTINCTv1.2.vpx",
-      "version": "1.0",
-      "author": "ZandysArcade",
-      "events": 44
+      "kind": "vpx_table",
+      "original_filename": "KILLERINSTINCTv1.2.vpx",
+      "revision": "1.0",
+      "attribution": "ZandysArcade"
     }
   ]
 }

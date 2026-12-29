@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "HELLBOY",
   "machine": {
     "name": "Hellboy",
@@ -14,8 +14,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -40,8 +42,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -66,9 +70,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ADD CREDIT",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -82,8 +87,7 @@
           "key": "AddCreditKey"
         },
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -95,8 +99,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "NOT ENOUGH CREDITS",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -112,8 +114,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BALL RELEASE",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -127,9 +127,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "L SLING",
       "placements": [
         {
           "object": "Leftslingshot",
@@ -139,8 +140,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "comment": "DOF Solenoid/MX"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -151,9 +151,10 @@
         "group": "dof.event",
         "device": 107
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "R SLING",
       "placements": [
         {
           "object": "Rightslingshot",
@@ -163,8 +164,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "comment": "DOF Solenoid/MX"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -176,8 +176,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BUMPER",
       "placements": [
         {
           "object": "Bumper001",
@@ -199,8 +197,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BUMPER",
       "placements": [
         {
           "object": "Bumper002",
@@ -222,8 +218,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TRIGGER001",
       "placements": [
         {
           "object": "Trigger001",
@@ -245,8 +239,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TRIGGER002",
       "placements": [
         {
           "object": "Trigger002",
@@ -268,8 +260,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TRIGGER003",
       "placements": [
         {
           "object": "Trigger003",
@@ -291,8 +281,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TRIGGER004",
       "placements": [
         {
           "object": "Trigger004",
@@ -314,8 +302,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "flipper LEFT",
       "calls": [
         {
           "routine": "RotateKnivesLeft"
@@ -330,8 +316,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "flipper RIGHT",
       "calls": [
         {
           "routine": "RotateKnivesRight"
@@ -346,8 +330,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "L  TRIGGER006",
       "placements": [
         {
           "object": "Trigger006",
@@ -369,8 +351,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "I  TRIGGER007",
       "placements": [
         {
           "object": "Trigger007",
@@ -392,8 +372,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Z  TRIGGER008",
       "placements": [
         {
           "object": "Trigger008",
@@ -415,8 +393,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "D LEFT ORBIT",
       "placements": [
         {
           "object": "Trigger005",
@@ -438,7 +414,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -460,8 +435,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "HELLBOY GATE",
       "placements": [
         {
           "object": "Trigger014",
@@ -491,9 +464,10 @@
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "E TRIGGER009",
       "placements": [
         {
           "object": "Trigger009",
@@ -503,16 +477,13 @@
       ],
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "effect": "DOFKnocker"
+          "routine": "AwardExtraBall"
         },
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         },
         {
-          "routine": "CheckHighscore",
-          "effect": "DOFKnocker"
+          "routine": "CheckHighscore"
         },
         {
           "routine": "Trigger009_Hit"
@@ -527,8 +498,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "M TRIGGER013",
       "placements": [
         {
           "object": "Trigger013",
@@ -550,8 +519,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "O TRIGGER011",
       "placements": [
         {
           "object": "Trigger011",
@@ -573,8 +540,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "N RIGHT ORBIT",
       "placements": [
         {
           "object": "Trigger012",
@@ -606,8 +571,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TRIGGER010",
       "placements": [
         {
           "object": "Trigger010",
@@ -635,8 +598,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET001",
       "placements": [
         {
           "object": "Target001",
@@ -664,8 +625,6 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET004",
       "placements": [
         {
           "object": "Target004",
@@ -675,8 +634,7 @@
       ],
       "calls": [
         {
-          "routine": "AwardCombo",
-          "comment": "Combo"
+          "routine": "AwardCombo"
         },
         {
           "routine": "Target004_Hit"
@@ -691,8 +649,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET002",
       "placements": [
         {
           "object": "Target002",
@@ -714,8 +670,6 @@
         "device": 130
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET003",
       "placements": [
         {
           "object": "Target003",
@@ -737,8 +691,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET005",
       "placements": [
         {
           "object": "Target005",
@@ -760,8 +712,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RUBBERBAND007",
       "placements": [
         {
           "object": "Rubberband007",
@@ -783,8 +733,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RUBBERBAND005",
       "placements": [
         {
           "object": "Rubberband005",
@@ -806,8 +754,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET006",
       "placements": [
         {
           "object": "Target006",
@@ -829,8 +775,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TARGET007",
       "placements": [
         {
           "object": "Target007",
@@ -852,8 +796,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SPINNER LEFT",
       "placements": [
         {
           "object": "Spinner001",
@@ -875,8 +817,6 @@
         "device": 137
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "SPINNER RIGHT",
       "placements": [
         {
           "object": "Spinner002",
@@ -898,8 +838,6 @@
         "device": 138
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BALL 1 LOCK",
       "placements": [
         {
           "object": "Kicker001",
@@ -921,8 +859,6 @@
         "device": 139
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BALL 2 LOCK",
       "placements": [
         {
           "object": "Kicker001",
@@ -944,8 +880,6 @@
         "device": 140
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "BALL 3 LOCK",
       "placements": [
         {
           "object": "Kicker001",
@@ -967,8 +901,6 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TOMB1",
       "placements": [
         {
           "object": "tomb1",
@@ -990,8 +922,6 @@
         "device": 142
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TOMB2",
       "placements": [
         {
           "object": "tomb2",
@@ -1013,8 +943,6 @@
         "device": 143
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "TOMB3",
       "placements": [
         {
           "object": "tomb3",
@@ -1036,8 +964,6 @@
         "device": 144
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "ESCAPEHW1",
       "calls": [
         {
           "routine": "StartEscapeHW"
@@ -1055,8 +981,6 @@
         "device": 145
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "ESCAPEHW2",
       "calls": [
         {
           "routine": "StartEscapeHW2"
@@ -1074,8 +998,6 @@
         "device": 146
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "PENNYWISE MB",
       "calls": [
         {
           "routine": "StartPennywiseMB"
@@ -1093,8 +1015,6 @@
         "device": 147
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "GARMY1",
       "placements": [
         {
           "object": "Plunger",
@@ -1125,8 +1045,6 @@
         "device": 148
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "GARMY2",
       "placements": [
         {
           "object": "GoldenArmy2",
@@ -1148,8 +1066,6 @@
         "device": 149
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Hellboy MB",
       "calls": [
         {
           "routine": "StartDraculaMB"
@@ -1167,8 +1083,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MBTENT 1",
       "placements": [
         {
           "object": "MBTENT1",
@@ -1190,8 +1104,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RAMP CENTER ENTER",
       "placements": [
         {
           "object": "ramptrigger01",
@@ -1213,8 +1125,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RAMP CENTER EXIT",
       "placements": [
         {
           "object": "ramptrigger02",
@@ -1236,8 +1146,6 @@
         "device": 153
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "NOT USED",
       "placements": [
         {
           "object": "ramptrigger03",
@@ -1259,8 +1167,6 @@
         "device": 154
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RAMP LEFT ENTER",
       "placements": [
         {
           "object": "ramptrigger04",
@@ -1282,8 +1188,6 @@
         "device": 155
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RAMP LEFT EXIT",
       "placements": [
         {
           "object": "ramptrigger05",
@@ -1305,8 +1209,6 @@
         "device": 156
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RAMP RIGHT EXIT",
       "placements": [
         {
           "object": "ramptrigger06",
@@ -1328,8 +1230,6 @@
         "device": 157
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "RAMP RIGHT ENTER",
       "placements": [
         {
           "object": "ramptrigger07",
@@ -1351,8 +1251,6 @@
         "device": 158
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "NOT USED",
       "placements": [
         {
           "object": "ramptrigger08",
@@ -1374,8 +1272,6 @@
         "device": 159
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "GATE KICKER DOWNWARD",
       "calls": [
         {
           "routine": "kickBallOut"
@@ -1390,8 +1286,6 @@
         "device": 160
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ARCING STROBE",
       "placements": [
         {
           "object": "IronFlash",
@@ -1413,8 +1307,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MBTENT 2",
       "placements": [
         {
           "object": "MBTENT2",
@@ -1436,8 +1328,6 @@
         "device": 162
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MBTENT 3",
       "placements": [
         {
           "object": "MBTENT3",
@@ -1459,8 +1349,6 @@
         "device": 163
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MBTENT 4",
       "placements": [
         {
           "object": "MBTENT4",
@@ -1482,8 +1370,6 @@
         "device": 164
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "MBTENT 5",
       "placements": [
         {
           "object": "MBTENT5",
@@ -1505,8 +1391,6 @@
         "device": 170
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Attract",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -1524,8 +1408,6 @@
         "device": 171
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "ball ready",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -1550,8 +1432,6 @@
         "device": 172
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain",
       "placements": [
         {
           "object": "Drain",
@@ -1573,8 +1453,6 @@
         "device": 173
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball saved",
       "placements": [
         {
           "object": "Drain",
@@ -1596,8 +1474,6 @@
         "device": 174
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "GI On",
       "calls": [
         {
           "routine": "GiOn"
@@ -1621,8 +1497,6 @@
         "device": 175
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "GI RED On",
       "calls": [
         {
           "routine": "GiRedOn"
@@ -1640,8 +1514,6 @@
         "device": 176
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ball launch",
       "placements": [
         {
           "object": "swPlungerRest",
@@ -1663,8 +1535,6 @@
         "device": 180
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "ALL LIZ",
       "calls": [
         {
           "routine": "CheckNuN"
@@ -1678,22 +1548,22 @@
         "group": "dof.event",
         "device": 181
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "START KNOCKER",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "HELLBOYv1.2.vpx",
-      "version": "1.0",
-      "events": 73
+      "kind": "vpx_table",
+      "original_filename": "HELLBOYv1.2.vpx",
+      "revision": "1.0"
     }
   ]
 }

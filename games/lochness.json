@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "lochness",
   "machine": {
     "name": "Loch Ness Monster",
@@ -17,9 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,8 +30,7 @@
       ],
       "calls": [
         {
-          "routine": "SolLFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolLFlipper"
         }
       ]
     },
@@ -41,9 +41,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -53,8 +54,7 @@
       ],
       "calls": [
         {
-          "routine": "SolRFlipper",
-          "effect": "DOFFlippers"
+          "routine": "SolRFlipper"
         }
       ]
     },
@@ -65,9 +65,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left SlingShot Solenoid",
       "placements": [
         {
           "object": "leftslingshot",
@@ -77,8 +78,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -89,9 +89,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left SlingShot Flasher",
       "placements": [
         {
           "object": "leftslingshot",
@@ -112,9 +113,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right SlingShot Solenoid",
       "placements": [
         {
           "object": "rightslingshot",
@@ -124,8 +126,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -136,9 +137,10 @@
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right SlingShot Flasher",
       "placements": [
         {
           "object": "rightslingshot",
@@ -160,8 +162,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 1 Solenoid",
       "placements": [
         {
           "object": "Bumper1",
@@ -181,16 +181,13 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         },
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         },
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         }
       ]
     },
@@ -201,9 +198,7 @@
         "group": "dof.event",
         "device": 108
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 2 Solenoid"
+      "signal": "pulse"
     },
     {
       "label": "Bumper 3 Solenoid",
@@ -212,9 +207,7 @@
         "group": "dof.event",
         "device": 109
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 3 Solenoid"
+      "signal": "pulse"
     },
     {
       "label": "Destroy Left standup",
@@ -223,9 +216,7 @@
         "group": "dof.event",
         "device": 110
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Destroy Left standup"
+      "signal": "pulse"
     },
     {
       "label": "Destroy Right Standup",
@@ -234,9 +225,7 @@
         "group": "dof.event",
         "device": 111
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Destroy Right Standup"
+      "signal": "pulse"
     },
     {
       "label": "Left Spinner Flasher",
@@ -246,8 +235,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Spinner Flasher",
       "placements": [
         {
           "object": "Spinner1",
@@ -268,9 +255,7 @@
         "group": "dof.event",
         "device": 113
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Spinner Flasher"
+      "signal": "pulse"
     },
     {
       "label": "Reactor Stand Up targets",
@@ -280,8 +265,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Reactor Stand Up targets",
       "placements": [
         {
           "object": "Target1",
@@ -301,16 +284,13 @@
       ],
       "calls": [
         {
-          "routine": "Target1_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target1_Hit"
         },
         {
-          "routine": "Target2_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target2_Hit"
         },
         {
-          "routine": "Target3_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target3_Hit"
         }
       ]
     },
@@ -322,8 +302,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Multiball - Consider Dof On and Off when MB ends",
       "placements": [
         {
           "object": "Target4",
@@ -343,16 +321,13 @@
       ],
       "calls": [
         {
-          "routine": "Target4_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target4_Hit"
         },
         {
-          "routine": "Target5_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target5_Hit"
         },
         {
-          "routine": "Target6_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target6_Hit"
         },
         {
           "routine": "StartMultiball"
@@ -367,8 +342,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain",
       "placements": [
         {
           "object": "Drain",
@@ -401,20 +374,16 @@
           "routine": "Drain_Hit"
         },
         {
-          "routine": "Target7_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target7_Hit"
         },
         {
-          "routine": "Target8_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target8_Hit"
         },
         {
-          "routine": "Target9_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target9_Hit"
         },
         {
-          "routine": "Target10_Hit",
-          "effect": "DOFDropTargets"
+          "routine": "Target10_Hit"
         }
       ]
     },
@@ -426,8 +395,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 1 Flasher",
       "placements": [
         {
           "object": "Bumper1",
@@ -449,8 +416,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 2 Flasher",
       "placements": [
         {
           "object": "Bumper2",
@@ -472,8 +437,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper 3 Flasher",
       "placements": [
         {
           "object": "Bumper3",
@@ -495,8 +458,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Trough",
       "placements": [
         {
           "object": "BallRelease",
@@ -506,12 +467,10 @@
       ],
       "calls": [
         {
-          "routine": "CreateNewBall",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBall"
         },
         {
-          "routine": "CreateNewBallAfterBallLock",
-          "effect": "DOFContactors"
+          "routine": "CreateNewBallAfterBallLock"
         }
       ]
     },
@@ -522,9 +481,7 @@
         "group": "dof.event",
         "device": 122
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Scoop Solenoid and Right Scoop Solenoid - Consider separating"
+      "signal": "pulse"
     },
     {
       "label": "Strobe used for Autoplunge , Extra Game, Left Scoop, Right Scoop, Single Jackpot, Double Jackpot",
@@ -534,8 +491,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Strobe used for Autoplunge , Extra Game, Left Scoop, Right Scoop, Single Jackpot, Double Jackpot",
       "placements": [
         {
           "object": "BallRest",
@@ -566,8 +521,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Autoplunge",
       "placements": [
         {
           "object": "BallRest",
@@ -577,8 +530,7 @@
       ],
       "calls": [
         {
-          "routine": "BallRest_Timer",
-          "effect": "DOFContactors"
+          "routine": "BallRest_Timer"
         }
       ]
     },
@@ -589,9 +541,10 @@
         "group": "dof.event",
         "device": 129
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker"
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Triple Jackpot Strobe",
@@ -601,8 +554,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Triple Jackpot Strobe",
       "calls": [
         {
           "routine": "AwardTripleJackpot"
@@ -617,8 +568,6 @@
         "device": 133
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Super Jackpot Strobe",
       "calls": [
         {
           "routine": "AwardSuperJackpot"
@@ -633,8 +582,6 @@
         "device": 136
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop Target Upper Solenoid",
       "placements": [
         {
           "object": "BallLock",
@@ -644,8 +591,7 @@
       ],
       "calls": [
         {
-          "routine": "BallLockEject",
-          "effect": "DOFContactors"
+          "routine": "BallLockEject"
         }
       ]
     },
@@ -656,9 +602,7 @@
         "group": "dof.event",
         "device": 137
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop Target MIddle Solenoid"
+      "signal": "pulse"
     },
     {
       "label": "Drop Target Lower Solenoid",
@@ -667,9 +611,7 @@
         "group": "dof.event",
         "device": 138
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drop Target Lower Solenoid"
+      "signal": "pulse"
     },
     {
       "label": "Credits/Free Play",
@@ -679,8 +621,6 @@
         "device": 140
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Credits/Free Play",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -706,7 +646,6 @@
         "device": 149
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartAttractMode"
@@ -724,7 +663,6 @@
         "device": 150
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "swTop1",
@@ -746,7 +684,6 @@
         "device": 151
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwTop2",
@@ -768,7 +705,6 @@
         "device": 152
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SwTop3",
@@ -790,7 +726,6 @@
         "device": 161
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -805,7 +740,6 @@
         "device": 162
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -820,7 +754,6 @@
         "device": 165
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "UseSAVE"
@@ -835,7 +768,6 @@
         "device": 167
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -850,7 +782,6 @@
         "device": 168
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -865,7 +796,6 @@
         "device": 170
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSAVE"
@@ -880,7 +810,6 @@
         "device": 191
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Target1",
@@ -967,26 +896,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "ChangeGiImmediate",
-      "expression": "UndercabColor"
-    },
-    {
-      "routine": "GiOn",
-      "expression": "UndercabColor"
-    },
-    {
-      "routine": "GiOff",
-      "expression": "UndercabColor"
-    }
-  ],
   "sources": [
     {
-      "file": "LNM(GamePlan 1985).vpx",
-      "version": "1.0",
-      "author": "Shannon",
-      "events": 41
+      "kind": "vpx_table",
+      "original_filename": "LNM(GamePlan 1985).vpx",
+      "revision": "1.0",
+      "attribution": "Shannon"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "demo",
   "machine": {
     "name": "Oktoberfest",
@@ -13,8 +13,11 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -39,20 +42,16 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot1_slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot1_slingshot"
         },
         {
-          "routine": "LeftSlingShot1_slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot1_slingshot"
         },
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "RightSlingShot_Slingshot"
         },
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -64,7 +63,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -74,8 +72,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -87,7 +84,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -97,16 +93,13 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper3_Hit"
         },
         {
-          "routine": "Bumper4_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper4_Hit"
         },
         {
-          "routine": "Bumper5_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper5_Hit"
         }
       ]
     },
@@ -118,7 +111,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -128,8 +120,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -141,7 +132,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -163,7 +153,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -185,7 +174,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -213,7 +201,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "swPlungerRest_Hit"
@@ -228,7 +215,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSpecial"
@@ -246,7 +232,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSkillshot"
@@ -261,7 +246,6 @@
         "device": 126
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -279,11 +263,9 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "DOF - Beacon - OFF"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -295,7 +277,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "CheckTilt"
@@ -309,12 +290,13 @@
         "group": "dof.event",
         "device": 136
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "effect": "DOFKnocker"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -326,7 +308,6 @@
         "device": 140
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardSpecial"
@@ -341,7 +322,6 @@
         "device": 141
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "swPlungerRest_Hit"
@@ -356,7 +336,6 @@
         "device": 144
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -378,7 +357,6 @@
         "device": 302
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -388,8 +366,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "comment": "DOF MX - Bumper 1"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -401,7 +378,6 @@
         "device": 303
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -411,8 +387,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "comment": "DOF MX - Bumper 2"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -424,7 +399,6 @@
         "device": 304
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper3",
@@ -434,16 +408,13 @@
       ],
       "calls": [
         {
-          "routine": "Bumper3_Hit",
-          "comment": "DOF MX - Bumper 3"
+          "routine": "Bumper3_Hit"
         },
         {
-          "routine": "Bumper4_Hit",
-          "comment": "DOF MX - Bumper 3"
+          "routine": "Bumper4_Hit"
         },
         {
-          "routine": "Bumper5_Hit",
-          "comment": "DOF MX - Bumper 3"
+          "routine": "Bumper5_Hit"
         }
       ]
     },
@@ -455,11 +426,9 @@
         "device": 310
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "DOF MX - TILT"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -471,11 +440,9 @@
         "device": 311
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckTilt",
-          "comment": "DOF MX - Tilt Warning"
+          "routine": "CheckTilt"
         }
       ]
     },
@@ -487,7 +454,6 @@
         "device": 313
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -497,8 +463,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftInlane_Hit",
-          "comment": "DOF MX - Left Outer Lane"
+          "routine": "LeftInlane_Hit"
         }
       ]
     },
@@ -510,14 +475,12 @@
         "device": 317
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "swPlungerRest_Hit"
         },
         {
-          "routine": "swPlungerRest_UnHit",
-          "comment": "DOF MX - Ball is ready to Launch - OFF"
+          "routine": "swPlungerRest_UnHit"
         }
       ]
     },
@@ -529,7 +492,6 @@
         "device": 318
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "swPlungerRest_Hit"
@@ -544,15 +506,12 @@
         "device": 323
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
-          "routine": "StartAttractMode",
-          "comment": "DOF MX - Attract Mode ON"
+          "routine": "StartAttractMode"
         },
         {
-          "routine": "StopAttractMode",
-          "comment": "DOF MX - Attract Mode Off"
+          "routine": "StopAttractMode"
         }
       ]
     },
@@ -564,11 +523,9 @@
         "device": 400
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSpecial",
-          "comment": "DOF MX - Special"
+          "routine": "AwardSpecial"
         }
       ]
     },
@@ -580,11 +537,9 @@
         "device": 401
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AwardSkillshot",
-          "comment": "DOF MX - Skillshot"
+          "routine": "AwardSkillshot"
         }
       ]
     },
@@ -596,7 +551,6 @@
         "device": 402
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LightShootAgain",
@@ -606,8 +560,7 @@
       ],
       "calls": [
         {
-          "routine": "AwardExtraBall",
-          "comment": "DOF MX - Extra Ball"
+          "routine": "AwardExtraBall"
         }
       ]
     },
@@ -619,27 +572,25 @@
         "device": 403
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "CheckHighscore",
-          "comment": "DOF MX - Hi Score"
+          "routine": "CheckHighscore"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Oktoberfest .vpx",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Oktoberfest .vpx"
     },
     {
-      "file": "Jeepers Creepers 1.5.vpx",
-      "events": 18
+      "kind": "vpx_table",
+      "original_filename": "Jeepers Creepers 1.5.vpx"
     },
     {
-      "file": "Phantasm 1.105 b .vpx",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Phantasm 1.105 b .vpx"
     }
   ]
 }

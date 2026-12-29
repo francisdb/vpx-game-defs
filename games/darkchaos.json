@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "darkchaos",
   "machine": {
     "name": "Dark Chaos",
@@ -16,7 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "LeftFlipperAction"
@@ -31,7 +30,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "RightFlipperAction"
@@ -46,7 +44,6 @@
         "device": 103
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "LeftSlingshotAction"
@@ -61,7 +58,6 @@
         "device": 104
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RightSlingshotAction"
@@ -76,7 +72,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumper1Action"
@@ -91,7 +86,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumper3Action"
@@ -106,7 +100,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "TopSlingshotAction"
@@ -121,7 +114,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumper2Action"
@@ -136,7 +128,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "ScoopEjectCallback"
@@ -151,7 +142,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "PlungerEjectCallback"
@@ -169,7 +159,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "RaiseDiverterPin"
@@ -184,7 +173,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "DropLockPin"
@@ -198,8 +186,10 @@
         "group": "dof.event",
         "device": 113
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "SolKnocker"
@@ -207,22 +197,12 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "Play",
-      "expression": "m_eventValues(evt).DOFEvent"
-    },
-    {
-      "routine": "GlfShowStepHandler",
-      "expression": "dof_item.DOFEvent"
-    }
-  ],
   "sources": [
     {
-      "file": "Dark Chaos (apophis 2025) 2.0.vpx",
-      "version": "2.0",
-      "author": "apophis, unsavory, flux",
-      "events": 13
+      "kind": "vpx_table",
+      "original_filename": "Dark Chaos (apophis 2025) 2.0.vpx",
+      "revision": "2.0",
+      "attribution": "apophis, unsavory, flux"
     }
   ]
 }

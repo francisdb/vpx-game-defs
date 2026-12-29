@@ -10,11 +10,9 @@ lower case: `bloodmach.json`. The exact rules are in
 | `game_name` | `cGameName` in the script: the name DOF looks for |
 | `machine` | name, maker, year, and `kind`: `original_table` or `physical_pinball`. `vps_id` is its ID in the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/), and `ipdb_id` the number of a real machine in the [Internet Pinball Database](https://www.ipdb.org/) |
 | `parts` | what parts are called and do on the machine, from its manual: `object` (the name in the layout), `label`, and optionally `kind` and `note` |
-| `coils` | the coils that move something: `label`, `part_number`, and the `objects` they move; none for coils in the cabinet |
-| `documents` | the manuals and schematics that `parts` and `coils` come from. Only facts are taken over: no scans |
+| `coils` | the coils that move something: `label`, `physical.part_number`, and the `objects` they move; none for coils in the cabinet |
 | `events` | everything the table sends, ordered by number |
-| `unresolved` | calls with a number that is calculated while playing |
-| `sources` | the table files it was read from |
+| `sources` | what it was read from: `vpx_table` with `original_filename`, `revision` and `attribution`, or `manual` with `locator` (title and number) and `attribution`. Only facts are taken over from manuals: no scans |
 
 All versions of a table share one file. An event that a version does not send
 does no harm.
@@ -26,13 +24,15 @@ does no harm.
 | `label` | what happens, in words a player understands |
 | `kind` | what sort of part or moment it is, see below |
 | `binding` | `group` is always `dof.event`, `device` is the number: 108 is `E108` in DOF |
+| `roles` | what the part is on the machine: `flipper.lower.left`, `flipper.upper.right`, `slingshot.left`, `cabinet.knocker`, `cabinet.chime`, `cabinet.bell` or `cabinet.shaker` |
 | `signal` | `pulse` for a short signal, `hold` when it stays on until the script turns it off |
-| `status` | `draft`, or `checked` once a person has verified it |
-| `author_text` | the description from the list many authors keep in their script |
 | `placements` | the parts it belongs to, and their place |
-| `calls` | the routines that send it, with the key, the device the author chose and the comment |
+| `calls` | the routines that send it, with the key |
 
-`label`, `kind` and `status` are for people to edit. The tool fills in the rest.
+`label`, `kind` and `roles` are for people to edit. The tool fills in the rest.
+
+The [README](../README.md#compared-to-pinmame-game-defs) lists what is the same as in
+pinmame-game-defs and what is added.
 
 ## Kinds
 
@@ -57,8 +57,8 @@ the one or two lights the routine switches.
 bumpers, flippers, targets, kickers, spinners, gates, triggers, lights and
 flashers. Lights and flashers have a `color`. A light with `insert` is under an
 insert in the playfield, and has the color of that insert. White can also mean
-that the script sets the color while playing. `aspect` is the width of the
-playfield divided by its length. Walls and 3D objects are only listed when they
+that the script sets the color while playing. `playfield` is
+the size of the playfield. Walls and 3D objects are only listed when they
 send an event, and triggers only when they do something: many tables use
 invisible triggers to mark a position. Shadows are left out. With several versions of a table, the layout is that of the
 version read last. The exact rules are in

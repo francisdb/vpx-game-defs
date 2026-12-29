@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "Vulcaniv_1980",
   "machine": {
     "name": "Vulcan IV",
@@ -15,8 +15,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -27,13 +29,11 @@
       "calls": [
         {
           "routine": "Vulcan_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Vulcan_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFContactors"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -47,8 +47,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -59,13 +61,11 @@
       "calls": [
         {
           "routine": "Vulcan_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Vulcan_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFContactors"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "turnoff"
@@ -80,7 +80,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -90,8 +89,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper1_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper1_Hit"
         }
       ]
     },
@@ -103,7 +101,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper1",
@@ -125,7 +122,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -135,8 +131,7 @@
       ],
       "calls": [
         {
-          "routine": "Bumper2_Hit",
-          "effect": "DOFContactors"
+          "routine": "Bumper2_Hit"
         }
       ]
     },
@@ -148,7 +143,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Bumper2",
@@ -170,11 +164,9 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "resetWT",
-          "effect": "DOFContactors"
+          "routine": "resetWT"
         }
       ]
     },
@@ -186,7 +178,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "W1a",
@@ -216,24 +207,19 @@
       ],
       "calls": [
         {
-          "routine": "W1a_Hit",
-          "effect": "DOFContactors"
+          "routine": "W1a_Hit"
         },
         {
-          "routine": "W2a_Hit",
-          "effect": "DOFContactors"
+          "routine": "W2a_Hit"
         },
         {
-          "routine": "W3a_Hit",
-          "effect": "DOFContactors"
+          "routine": "W3a_Hit"
         },
         {
-          "routine": "W4a_Hit",
-          "effect": "DOFContactors"
+          "routine": "W4a_Hit"
         },
         {
-          "routine": "W5a_Hit",
-          "effect": "DOFContactors"
+          "routine": "W5a_Hit"
         }
       ]
     },
@@ -245,7 +231,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "G1a",
@@ -270,20 +255,16 @@
       ],
       "calls": [
         {
-          "routine": "G1a_Hit",
-          "effect": "DOFContactors"
+          "routine": "G1a_Hit"
         },
         {
-          "routine": "G2a_Hit",
-          "effect": "DOFContactors"
+          "routine": "G2a_Hit"
         },
         {
-          "routine": "G3a_Hit",
-          "effect": "DOFContactors"
+          "routine": "G3a_Hit"
         },
         {
-          "routine": "G4a_Hit",
-          "effect": "DOFContactors"
+          "routine": "G4a_Hit"
         }
       ]
     },
@@ -295,12 +276,7 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
-        {
-          "routine": "resetDT",
-          "effect": "DOFContactors"
-        },
         {
           "routine": "resetDT"
         }
@@ -314,7 +290,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane1",
@@ -336,7 +311,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane2",
@@ -358,7 +332,6 @@
         "device": 117
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane3",
@@ -380,7 +353,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopLane4",
@@ -402,7 +374,6 @@
         "device": 119
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover1",
@@ -424,7 +395,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover2",
@@ -446,7 +416,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover3",
@@ -468,7 +437,6 @@
         "device": 122
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover4",
@@ -490,7 +458,6 @@
         "device": 123
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Rollover5",
@@ -512,7 +479,6 @@
         "device": 124
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -534,7 +500,6 @@
         "device": 125
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftInlane",
@@ -556,7 +521,6 @@
         "device": 126
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutlane",
@@ -578,7 +542,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightInlane",
@@ -600,15 +563,12 @@
         "device": 128
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "newgame",
-          "effect": "DOFContactors"
+          "routine": "newgame"
         },
         {
-          "routine": "ballreltimer_timer",
-          "effect": "DOFContactors"
+          "routine": "ballreltimer_timer"
         }
       ]
     },
@@ -620,7 +580,6 @@
         "device": 129
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -641,8 +600,10 @@
         "group": "dof.event",
         "device": 130
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -657,20 +618,16 @@
       ],
       "calls": [
         {
-          "routine": "matchnum",
-          "effect": "DOFKnocker"
+          "routine": "matchnum"
         },
         {
-          "routine": "LeftOutlane_Hit",
-          "effect": "DOFKnocker"
+          "routine": "LeftOutlane_Hit"
         },
         {
-          "routine": "RightOutlane_Hit",
-          "effect": "DOFKnocker"
+          "routine": "RightOutlane_Hit"
         },
         {
-          "routine": "checkreplay",
-          "effect": "DOFKnocker"
+          "routine": "checkreplay"
         }
       ]
     },
@@ -682,7 +639,6 @@
         "device": 131
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopHole",
@@ -726,7 +682,6 @@
         "device": 132
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TopHole",
@@ -736,8 +691,7 @@
       ],
       "calls": [
         {
-          "routine": "TopHole_timer",
-          "effect": "DOFContactors"
+          "routine": "TopHole_timer"
         }
       ]
     },
@@ -749,7 +703,6 @@
         "device": 133
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Vulcan_init"
@@ -771,7 +724,6 @@
         "device": 134
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallHome",
@@ -793,7 +745,6 @@
         "device": 135
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SpotTarget",
@@ -803,8 +754,7 @@
       ],
       "calls": [
         {
-          "routine": "SpotTarget_hit",
-          "effect": "DOFContactors"
+          "routine": "SpotTarget_hit"
         }
       ]
     },
@@ -815,8 +765,10 @@
         "group": "dof.event",
         "device": 141
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "SpotTarget",
@@ -826,12 +778,10 @@
       ],
       "calls": [
         {
-          "routine": "SpotTarget_hit",
-          "effect": "DOFChimes"
+          "routine": "SpotTarget_hit"
         },
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -842,12 +792,13 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     },
@@ -858,26 +809,26 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "ScoreBonus_timer",
-          "effect": "DOFChimes"
+          "routine": "ScoreBonus_timer"
         },
         {
-          "routine": "AddPoints",
-          "effect": "DOFChimes"
+          "routine": "AddPoints"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "Vulcan IV (Rowamet 1980 ).vpx",
-      "version": "VP10",
-      "author": "Halen, BorgDog, Eala Dubh Sidhe, MaX",
-      "events": 34
+      "kind": "vpx_table",
+      "original_filename": "Vulcan IV (Rowamet 1980 ).vpx",
+      "revision": "VP10",
+      "attribution": "Halen, BorgDog, Eala Dubh Sidhe, MaX"
     }
   ]
 }

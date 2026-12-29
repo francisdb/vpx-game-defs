@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "FourMBC",
   "machine": {
     "name": "Four Million B.C.",
@@ -17,9 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -48,9 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "placements": [
         {
           "object": "RightFlipper",
@@ -79,9 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left sling",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -102,9 +105,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right sling (these have side fx)",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -126,8 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper1",
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -142,8 +144,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper2",
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -158,8 +158,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper3",
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -173,9 +171,10 @@
         "group": "dof.event",
         "device": 109
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker",
       "calls": [
         {
           "routine": "knock"
@@ -190,7 +189,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LaunchGateLight",
@@ -212,7 +210,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "turnOff"
@@ -227,8 +224,6 @@
         "device": 118
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "left red flash at50 Volcano",
       "calls": [
         {
           "routine": "startGame"
@@ -252,8 +247,6 @@
         "device": 121
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "right dark orange blink at80 Shooter Lane",
       "placements": [
         {
           "object": "ballhome",
@@ -277,9 +270,7 @@
         "group": "dof.event",
         "device": 122
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Kicker"
+      "signal": "pulse"
     },
     {
       "label": "Left Kicker",
@@ -288,9 +279,7 @@
         "group": "dof.event",
         "device": 123
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Kicker"
+      "signal": "pulse"
     },
     {
       "label": "Drain",
@@ -299,9 +288,7 @@
         "group": "dof.event",
         "device": 124
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Drain"
+      "signal": "pulse"
     },
     {
       "label": "Ball Release",
@@ -310,9 +297,7 @@
         "group": "dof.event",
         "device": 125
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release"
+      "signal": "pulse"
     },
     {
       "label": "Left blue at0 (left outlane kickerBall)",
@@ -322,8 +307,6 @@
         "device": 127
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "left blue at0 (left outlane kickerBall)",
       "calls": [
         {
           "routine": "LeftOutLaneKickerTimer_Timer"
@@ -337,9 +320,10 @@
         "group": "dof.event",
         "device": 129
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Knocker and Kicker Strobe"
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Chime 1-10s",
@@ -348,9 +332,10 @@
         "group": "dof.event",
         "device": 141
       },
-      "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime1-10s"
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse"
     },
     {
       "label": "Chime 2-100s",
@@ -359,9 +344,10 @@
         "group": "dof.event",
         "device": 142
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime2-100s",
       "placements": [
         {
           "object": "RightFlipper",
@@ -386,9 +372,10 @@
         "group": "dof.event",
         "device": 143
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Chime3-1000s",
       "calls": [
         {
           "routine": "totalUp"
@@ -403,8 +390,6 @@
         "device": 210
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Stand Up Targets",
       "calls": [
         {
           "routine": "Triggers_Hit"
@@ -422,7 +407,6 @@
         "device": 211
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Triggers_Hit"
@@ -436,9 +420,10 @@
         "group": "dof.event",
         "device": 212
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
-      "author_text": "credit light",
       "placements": [
         {
           "object": "RightFlipper",
@@ -474,7 +459,6 @@
         "device": 214
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Triggers_Hit"
@@ -489,7 +473,6 @@
         "device": 215
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Triggers_Hit"
@@ -504,7 +487,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Triggers_Hit"
@@ -519,7 +501,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Triggers_Hit"
@@ -534,7 +515,6 @@
         "device": 221
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "startGame"
@@ -558,7 +538,6 @@
         "device": 222
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "startGame"
@@ -582,7 +561,6 @@
         "device": 223
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "startGame"
@@ -606,7 +584,6 @@
         "device": 300
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "TarPitAdvanceLight",
@@ -628,7 +605,6 @@
         "device": 301
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "VolcanoRubber_Hit"
@@ -638,10 +614,10 @@
   ],
   "sources": [
     {
-      "file": "Four Million B.C. (Bally 1971).vpx",
-      "version": "2.08",
-      "author": "Scottacus",
-      "events": 33
+      "kind": "vpx_table",
+      "original_filename": "Four Million B.C. (Bally 1971).vpx",
+      "revision": "2.08",
+      "attribution": "Scottacus"
     }
   ]
 }

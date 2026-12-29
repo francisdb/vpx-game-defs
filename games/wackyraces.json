@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "wackyraces",
   "machine": {
     "name": "Wacky Races",
@@ -16,8 +16,6 @@
         "device": 101
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Left Flipper",
       "calls": [
         {
           "routine": "SolLFlipper"
@@ -35,8 +33,6 @@
         "device": 102
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "Right Flipper",
       "calls": [
         {
           "routine": "SolRFlipper"
@@ -53,9 +49,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Left Slingshot",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -65,9 +62,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -78,9 +73,10 @@
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Right Slingshot",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -90,9 +86,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFContactors",
-          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -104,8 +98,6 @@
         "device": 107
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Left",
       "placements": [
         {
           "object": "Bumper001",
@@ -127,8 +119,6 @@
         "device": 108
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Center",
       "placements": [
         {
           "object": "Bumper002",
@@ -150,8 +140,6 @@
         "device": 109
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Bumper Right",
       "placements": [
         {
           "object": "Bumper003",
@@ -173,8 +161,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Ball Release",
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -189,8 +175,6 @@
         "device": 111
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "AutoPlunger",
       "placements": [
         {
           "object": "Trigger1",
@@ -212,8 +196,6 @@
         "device": 112
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUKGH Kicker",
       "placements": [
         {
           "object": "flashplaat2",
@@ -235,8 +217,6 @@
         "device": 113
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUKGH006 Kicker",
       "calls": [
         {
           "routine": "kickout5ton"
@@ -251,8 +231,6 @@
         "device": 114
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUKGH007 Kicker",
       "placements": [
         {
           "object": "VUKGH007",
@@ -262,8 +240,7 @@
       ],
       "calls": [
         {
-          "routine": "kickeroutwackychallange",
-          "effect": "DOFContactors"
+          "routine": "kickeroutwackychallange"
         }
       ]
     },
@@ -275,8 +252,6 @@
         "device": 115
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUKGH005 Kicker",
       "placements": [
         {
           "object": "flashplaat2",
@@ -298,8 +273,6 @@
         "device": 116
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "Target011_hit = Shaker",
       "placements": [
         {
           "object": "Target011",
@@ -321,8 +294,6 @@
         "device": 117
       },
       "signal": "hold",
-      "status": "draft",
-      "author_text": "VUKGH001_Hit = Shaker",
       "placements": [
         {
           "object": "VUKGH001",
@@ -347,8 +318,6 @@
         "device": 118
       },
       "signal": "pulse",
-      "status": "draft",
-      "author_text": "VUKGH004 Kicker",
       "placements": [
         {
           "object": "flashplaat2",
@@ -370,7 +339,6 @@
         "device": 120
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "VUKGH007",
@@ -380,8 +348,7 @@
       ],
       "calls": [
         {
-          "routine": "multiballoutkicker",
-          "effect": "DOFContactors"
+          "routine": "multiballoutkicker"
         }
       ]
     },
@@ -393,7 +360,6 @@
         "device": 121
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AwardExtraBall"
@@ -414,7 +380,6 @@
         "device": 125
       },
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "VUKGH",
@@ -455,7 +420,6 @@
         "device": 127
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "GiOn"
@@ -473,21 +437,19 @@
         "device": 141
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Table1_Init",
-          "effect": "DOFContactors"
+          "routine": "Table1_Init"
         }
       ]
     }
   ],
   "sources": [
     {
-      "file": "wackyraces.vpx",
-      "version": "1.3",
-      "author": "Remdwaas1986/Joe picasso",
-      "events": 21
+      "kind": "vpx_table",
+      "original_filename": "wackyraces.vpx",
+      "revision": "1.3",
+      "attribution": "Remdwaas1986/Joe picasso"
     }
   ]
 }

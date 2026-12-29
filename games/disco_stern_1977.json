@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_name": "disco_Stern_1977",
   "machine": {
     "name": "Disco",
@@ -17,8 +17,10 @@
         "group": "dof.event",
         "device": 101
       },
+      "roles": [
+        "flipper.lower.left"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftFlipper",
@@ -29,13 +31,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "LeftFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Tiltit"
@@ -49,8 +49,10 @@
         "group": "dof.event",
         "device": 102
       },
+      "roles": [
+        "flipper.lower.right"
+      ],
       "signal": "hold",
-      "status": "draft",
       "placements": [
         {
           "object": "RightFlipper",
@@ -61,13 +63,11 @@
       "calls": [
         {
           "routine": "Table1_KeyDown",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
-          "key": "RightFlipperKey",
-          "effect": "DOFFlippers"
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Tiltit"
@@ -81,8 +81,10 @@
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -92,9 +94,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftSlingShot_Slingshot",
-          "effect": "DOFcontactors",
-          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+          "routine": "LeftSlingShot_Slingshot"
         }
       ]
     },
@@ -105,8 +105,10 @@
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -116,9 +118,7 @@
       ],
       "calls": [
         {
-          "routine": "RightSlingShot_Slingshot",
-          "effect": "DOFcontactors",
-          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+          "routine": "RightSlingShot_Slingshot"
         }
       ]
     },
@@ -130,7 +130,6 @@
         "device": 105
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumpers_Hit"
@@ -145,7 +144,6 @@
         "device": 106
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumpers_Hit"
@@ -160,7 +158,6 @@
         "device": 110
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "BallRelease",
@@ -170,8 +167,7 @@
       ],
       "calls": [
         {
-          "routine": "NextBall",
-          "effect": "DOFContactors"
+          "routine": "NextBall"
         }
       ]
     },
@@ -182,8 +178,10 @@
         "group": "dof.event",
         "device": 111
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftUpperSlingShot",
@@ -193,9 +191,7 @@
       ],
       "calls": [
         {
-          "routine": "LeftUpperSlingShot_Slingshot",
-          "effect": "DOFcontactors",
-          "comment": "0,1, AudioPan(LeftUpperSlingShot), 0.05,0,0,1,AudioFade(LeftUpperSlingShot)"
+          "routine": "LeftUpperSlingShot_Slingshot"
         }
       ]
     },
@@ -207,7 +203,6 @@
         "device": 200
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -230,7 +225,6 @@
         "device": 201
       },
       "signal": "hold",
-      "status": "draft",
       "calls": [
         {
           "routine": "Table1_Init"
@@ -250,8 +244,11 @@
         "group": "dof.event",
         "device": 202
       },
+      "roles": [
+        "slingshot.left",
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -291,8 +288,10 @@
         "group": "dof.event",
         "device": 203
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -316,8 +315,10 @@
         "group": "dof.event",
         "device": 204
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -346,8 +347,10 @@
         "group": "dof.event",
         "device": 205
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftSlingShot",
@@ -376,8 +379,10 @@
         "group": "dof.event",
         "device": 206
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightSlingShot",
@@ -399,7 +404,6 @@
         "device": 207
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumpers_Hit"
@@ -414,7 +418,6 @@
         "device": 208
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "Bumpers_Hit"
@@ -429,7 +432,6 @@
         "device": 213
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger012",
@@ -451,7 +453,6 @@
         "device": 215
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Drain",
@@ -473,7 +474,6 @@
         "device": 216
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner001",
@@ -495,7 +495,6 @@
         "device": 217
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Spinner002",
@@ -517,7 +516,6 @@
         "device": 219
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -539,7 +537,6 @@
         "device": 220
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "RightOutlane",
@@ -561,7 +558,6 @@
         "device": 230
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "AddShootAgain"
@@ -582,7 +578,6 @@
         "device": 250
       },
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "Trigger009",
@@ -604,7 +599,6 @@
         "device": 260
       },
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
           "routine": "StartGame"
@@ -621,8 +615,10 @@
         "group": "dof.event",
         "device": 300
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "placements": [
         {
           "object": "LeftOutlane",
@@ -637,28 +633,22 @@
       ],
       "calls": [
         {
-          "routine": "AddShootAgain",
-          "effect": "DOFKnocker"
+          "routine": "AddShootAgain"
         },
         {
-          "routine": "AddReplay",
-          "effect": "DOFKnocker"
+          "routine": "AddReplay"
         },
         {
-          "routine": "aDISCOtriggers_Hit",
-          "effect": "DOFKnocker"
+          "routine": "aDISCOtriggers_Hit"
         },
         {
-          "routine": "LeftOutlane_Hit",
-          "effect": "DOFKnocker"
+          "routine": "LeftOutlane_Hit"
         },
         {
-          "routine": "RightOutlane_Hit",
-          "effect": "DOFKnocker"
+          "routine": "RightOutlane_Hit"
         },
         {
-          "routine": "HighScoreEntryInit",
-          "effect": "DOFKnocker"
+          "routine": "HighScoreEntryInit"
         }
       ]
     },
@@ -669,12 +659,13 @@
         "group": "dof.event",
         "device": 301
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Addpoints",
-          "effect": "DOFChimes"
+          "routine": "Addpoints"
         }
       ]
     },
@@ -685,12 +676,13 @@
         "group": "dof.event",
         "device": 302
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Addpoints",
-          "effect": "DOFChimes"
+          "routine": "Addpoints"
         }
       ]
     },
@@ -701,40 +693,26 @@
         "group": "dof.event",
         "device": 303
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "signal": "pulse",
-      "status": "draft",
       "calls": [
         {
-          "routine": "Addpoints",
-          "effect": "DOFChimes"
+          "routine": "Addpoints"
         },
         {
-          "routine": "aAdvanceTriggers_Hit",
-          "effect": "DOFChimes"
+          "routine": "aAdvanceTriggers_Hit"
         }
       ]
     }
   ],
-  "unresolved": [
-    {
-      "routine": "aDISCOtargets_Hit",
-      "expression": "240+idx"
-    },
-    {
-      "routine": "aDISCOtriggers_Hit",
-      "expression": "270+idx"
-    },
-    {
-      "routine": "aLeftTriggers_Hit",
-      "expression": "280+idx"
-    }
-  ],
   "sources": [
     {
-      "file": "Disco (Stern 1977).vpx",
-      "version": "1.0.0",
-      "author": "JamieP",
-      "events": 30
+      "kind": "vpx_table",
+      "original_filename": "Disco (Stern 1977).vpx",
+      "revision": "1.0.0",
+      "attribution": "JamieP"
     }
   ]
 }
