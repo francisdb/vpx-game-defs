@@ -9,6 +9,202 @@
     "vps_id": "DX92rfG_",
     "ipdb_id": 935
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Lower bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "LeftFlipper1",
+      "label": "Left flipper, closed position"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "RightFlipper1",
+      "label": "Right flipper, closed position"
+    },
+    {
+      "object": "Gate0",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate1",
+      "label": "Tar pit left gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Tar pit right gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Right middle gate"
+    },
+    {
+      "object": "Gate4",
+      "label": "Launch gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "LeftOutLaneKicker",
+      "label": "Left outlane kicker"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target0",
+      "label": "Left target: closes flippers",
+      "note": "100 points"
+    },
+    {
+      "object": "Target1",
+      "label": "Upper left target: opens flippers",
+      "note": "100 points"
+    },
+    {
+      "object": "BallLaunchedTrigger",
+      "label": "Shooter lane exit rollover"
+    },
+    {
+      "object": "BirdEndTrigger",
+      "label": "Bird ramp end rollover"
+    },
+    {
+      "object": "BirdTrigger1",
+      "label": "Bird ramp rollover 1 (left)"
+    },
+    {
+      "object": "BirdTrigger2",
+      "label": "Bird ramp rollover 2"
+    },
+    {
+      "object": "BirdTrigger3",
+      "label": "Bird ramp rollover 3"
+    },
+    {
+      "object": "BirdTrigger4",
+      "label": "Bird ramp rollover 4 (right)"
+    },
+    {
+      "object": "GateTrigger0",
+      "label": "Left rollover button: open gate, kicker off"
+    },
+    {
+      "object": "GateTrigger1",
+      "label": "Center rollover button: close gate, kicker on"
+    },
+    {
+      "object": "GateTrigger2",
+      "label": "Right rollover button: open gate, kicker off"
+    },
+    {
+      "object": "LaunchExit",
+      "label": "Launch gate rollover, outer"
+    },
+    {
+      "object": "LaunchExitInside",
+      "label": "Launch gate rollover, inner"
+    },
+    {
+      "object": "LeftOutLaneTrigger",
+      "label": "Left outlane"
+    },
+    {
+      "object": "RightOutLaneTrigger",
+      "label": "Right outlane"
+    },
+    {
+      "object": "TarPitEnd",
+      "label": "Tar pit exit rollover"
+    },
+    {
+      "object": "TarPitTrigger",
+      "label": "Tar pit entry rollover"
+    },
+    {
+      "object": "ballhome",
+      "label": "Shooter lane, ball at plunger"
+    },
+    {
+      "object": "volcanosaucer",
+      "label": "Volcano saucer"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "BirdLight",
+      "label": "Bird ramp: 1000 points when lit"
+    },
+    {
+      "object": "BirdPlasticLight1",
+      "label": "Bird ramp: 1000 points when lit (right lamp)"
+    },
+    {
+      "object": "LaunchGateLight",
+      "label": "Gate open"
+    },
+    {
+      "object": "LeftKickerLight",
+      "label": "Left outlane: kicker on when lit"
+    },
+    {
+      "object": "TarPitAdvanceLight",
+      "label": "1000 when lit: advances ball in tar pit"
+    },
+    {
+      "object": "TarPitLight",
+      "label": "Tar pit open"
+    },
+    {
+      "object": "Volcano1000Light",
+      "label": "Volcano 1000"
+    },
+    {
+      "object": "Volcano2000Light",
+      "label": "Volcano 2000"
+    },
+    {
+      "object": "Volcano3000Light",
+      "label": "Volcano 3000"
+    },
+    {
+      "object": "Volcano4000Light",
+      "label": "Volcano 4000"
+    },
+    {
+      "object": "Volcano5000Light",
+      "label": "Volcano 5000"
+    },
+    {
+      "object": "VolcanoLight",
+      "label": "Erupts volcano when lit"
+    }
+  ],
   "events": [
     {
       "label": "Left Flipper",
@@ -75,7 +271,7 @@
       ]
     },
     {
-      "label": "Left sling",
+      "label": "Left slingshot",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -99,7 +295,7 @@
       ]
     },
     {
-      "label": "Right sling (these have side fx)",
+      "label": "Right slingshot",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -123,13 +319,20 @@
       ]
     },
     {
-      "label": "Bumper 1",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 105
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3733,
+          "y": 0.2436
+        }
+      ],
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -137,13 +340,20 @@
       ]
     },
     {
-      "label": "Bumper 2",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 106
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5787,
+          "y": 0.2161
+        }
+      ],
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -151,13 +361,20 @@
       ]
     },
     {
-      "label": "Bumper 3",
+      "label": "Lower bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 107
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.5262,
+          "y": 0.3198
+        }
+      ],
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -182,20 +399,13 @@
       ]
     },
     {
-      "label": "Release ball",
+      "label": "Ball release into shooter lane",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 110
       },
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "LaunchGateLight",
-          "x": 0.7072,
-          "y": 0.5632
-        }
-      ],
       "calls": [
         {
           "routine": "releaseBall"
@@ -217,13 +427,20 @@
       ]
     },
     {
-      "label": "Left red flash at50 Volcano",
+      "label": "Volcano saucer holds a ball: red flasher",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 118
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "volcanosaucer",
+          "x": 0.097,
+          "y": 0.5183
+        }
+      ],
       "calls": [
         {
           "routine": "startGame"
@@ -240,7 +457,7 @@
       ]
     },
     {
-      "label": "Right dark orange blink at80 Shooter Lane",
+      "label": "Ball in shooter lane: light effect",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -264,7 +481,7 @@
       ]
     },
     {
-      "label": "Right Kicker",
+      "label": "Right kicker",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -273,7 +490,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Left Kicker",
+      "label": "Left kicker",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -291,7 +508,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Ball Release",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -300,13 +517,20 @@
       "signal": "pulse"
     },
     {
-      "label": "Left blue at0 (left outlane kickerBall)",
+      "label": "Left outlane kicker fires",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 127
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftOutLaneKicker",
+          "x": 0.0562,
+          "y": 0.8547
+        }
+      ],
       "calls": [
         {
           "routine": "LeftOutLaneKickerTimer_Timer"
@@ -314,7 +538,7 @@
       ]
     },
     {
-      "label": "Knocker and Kicker Strobe",
+      "label": "Knocker and kicker: strobe effect",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -338,8 +562,8 @@
       "signal": "pulse"
     },
     {
-      "label": "Chime 2-100s",
-      "kind": "flipper",
+      "label": "Chime: 10 points",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 142
@@ -348,13 +572,6 @@
         "flipper.lower.right"
       ],
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.5951,
-          "y": 0.8274
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -366,7 +583,7 @@
       ]
     },
     {
-      "label": "Chime 3-1000s",
+      "label": "Chime: 100 or 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -383,7 +600,7 @@
       ]
     },
     {
-      "label": "Stand Up Targets",
+      "label": "Stand-up target or left outlane hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -400,7 +617,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Right outlane rollover hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -414,8 +631,8 @@
       ]
     },
     {
-      "label": "Credit light",
-      "kind": "flipper",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 212
@@ -424,13 +641,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.5951,
-          "y": 0.8274
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -452,7 +662,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Bird ramp rollover 1 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -466,7 +676,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Bird ramp rollover 2 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -480,7 +690,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Bird ramp rollover 3 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -494,7 +704,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Bird ramp rollover 4 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -508,7 +718,7 @@
       ]
     },
     {
-      "label": "Start game",
+      "label": "Tar pit: one ball held",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -531,7 +741,7 @@
       ]
     },
     {
-      "label": "Start game",
+      "label": "Tar pit: two balls held",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -554,7 +764,7 @@
       ]
     },
     {
-      "label": "Start game",
+      "label": "Tar pit: three balls held",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -577,20 +787,13 @@
       ]
     },
     {
-      "label": "Tar pit rubber hit",
+      "label": "Tar pit mushroom bumper hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 300
       },
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "TarPitAdvanceLight",
-          "x": 0.5224,
-          "y": 0.4192
-        }
-      ],
       "calls": [
         {
           "routine": "TarPitRubber_Hit"
@@ -598,7 +801,7 @@
       ]
     },
     {
-      "label": "Volcano rubber hit",
+      "label": "Volcano mushroom bumper hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

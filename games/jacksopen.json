@@ -9,6 +9,185 @@
     "vps_id": "aNhj6R4L",
     "ipdb_id": 1281
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Center bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate",
+      "label": "Shooter lane exit gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target1",
+      "label": "Drop target 1",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target2",
+      "label": "Drop target 2",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target3",
+      "label": "Drop target 3",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target4",
+      "label": "Drop target 4",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target5",
+      "label": "Drop target 5",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target6",
+      "label": "Drop target 6",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target7",
+      "label": "Drop target 7",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target8",
+      "label": "Drop target 8",
+      "kind": "drop_target"
+    },
+    {
+      "object": "Target9",
+      "label": "Drop target 9",
+      "kind": "drop_target"
+    },
+    {
+      "object": "SwLIL",
+      "label": "Left inlane"
+    },
+    {
+      "object": "SwLOL",
+      "label": "Left outlane"
+    },
+    {
+      "object": "SwLRO",
+      "label": "Left side lane"
+    },
+    {
+      "object": "SwRIL",
+      "label": "Right inlane"
+    },
+    {
+      "object": "SwROL",
+      "label": "Right outlane"
+    },
+    {
+      "object": "SwRRO",
+      "label": "Right side lane"
+    },
+    {
+      "object": "SwTop1",
+      "label": "Top lane 1 (hearts)"
+    },
+    {
+      "object": "SwTop2",
+      "label": "Top lane 2 (diamonds)"
+    },
+    {
+      "object": "SwTop3",
+      "label": "Top lane 3 (spades)"
+    },
+    {
+      "object": "SwTop4",
+      "label": "Top lane 4 (clubs)"
+    },
+    {
+      "object": "LightLILb",
+      "label": "Left inlane 1000"
+    },
+    {
+      "object": "LightLOLb",
+      "label": "Left outlane 5000"
+    },
+    {
+      "object": "LightLROb",
+      "label": "Left side lane 1000"
+    },
+    {
+      "object": "LightMode1",
+      "label": "Shoot for 2 jacks"
+    },
+    {
+      "object": "LightMode2",
+      "label": "Shoot for 3 queens"
+    },
+    {
+      "object": "LightMode3",
+      "label": "Shoot for 3 queens and 2 kings"
+    },
+    {
+      "object": "LightMode4",
+      "label": "Shoot for royal flush"
+    },
+    {
+      "object": "LightMode5",
+      "label": "All targets down special"
+    },
+    {
+      "object": "LightRILb",
+      "label": "Right inlane 1000"
+    },
+    {
+      "object": "LightROLb",
+      "label": "Right outlane 5000"
+    },
+    {
+      "object": "LightRROb",
+      "label": "Right side lane 1000"
+    },
+    {
+      "object": "LightTRO1",
+      "label": "Top lane hearts 5000"
+    },
+    {
+      "object": "LightTRO2",
+      "label": "Top lane diamonds 5000"
+    },
+    {
+      "object": "LightTRO3",
+      "label": "Top lane spades 5000"
+    },
+    {
+      "object": "LightTRO4",
+      "label": "Top lane clubs 5000"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -69,7 +248,7 @@
       ]
     },
     {
-      "label": "Sw top 2 or bumper 1 hit",
+      "label": "Left bumper, also top lane 2",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -98,7 +277,7 @@
       ]
     },
     {
-      "label": "Sw top 3 or bumper 2 hit",
+      "label": "Center bumper, also top lane 3",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -127,7 +306,7 @@
       ]
     },
     {
-      "label": "Sw top 4 or bumper 3 hit",
+      "label": "Right bumper, also top lane 4",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -156,7 +335,7 @@
       ]
     },
     {
-      "label": "Delay timer timer",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -177,7 +356,7 @@
       ]
     },
     {
-      "label": "Get special",
+      "label": "Special or match: knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -197,7 +376,7 @@
       ]
     },
     {
-      "label": "Target 1, 2 or 3 hit",
+      "label": "Left drop target hit",
       "kind": "drop_target",
       "binding": {
         "group": "dof.event",
@@ -234,7 +413,7 @@
       ]
     },
     {
-      "label": "Target 4, 5 or 6 hit",
+      "label": "Center drop target hit",
       "kind": "drop_target",
       "binding": {
         "group": "dof.event",
@@ -271,7 +450,7 @@
       ]
     },
     {
-      "label": "Target 7, 8 or 9 hit",
+      "label": "Right drop target hit",
       "kind": "drop_target",
       "binding": {
         "group": "dof.event",
@@ -329,13 +508,60 @@
       ]
     },
     {
-      "label": "Delay timer timer",
+      "label": "Drop targets reset",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 130
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.2119,
+          "y": 0.382
+        },
+        {
+          "object": "Target2",
+          "x": 0.2754,
+          "y": 0.3821
+        },
+        {
+          "object": "Target3",
+          "x": 0.3313,
+          "y": 0.3821
+        },
+        {
+          "object": "Target4",
+          "x": 0.3942,
+          "y": 0.3821
+        },
+        {
+          "object": "Target5",
+          "x": 0.4539,
+          "y": 0.3821
+        },
+        {
+          "object": "Target6",
+          "x": 0.5125,
+          "y": 0.3821
+        },
+        {
+          "object": "Target7",
+          "x": 0.5777,
+          "y": 0.3819
+        },
+        {
+          "object": "Target8",
+          "x": 0.6345,
+          "y": 0.3821
+        },
+        {
+          "object": "Target9",
+          "x": 0.6955,
+          "y": 0.3821
+        }
+      ],
       "calls": [
         {
           "routine": "DelayTimer_Timer"
@@ -343,7 +569,7 @@
       ]
     },
     {
-      "label": "Sw lro or lol hit",
+      "label": "Left side lane or left outlane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -414,7 +640,7 @@
       ]
     },
     {
-      "label": "Sw rro or rol hit",
+      "label": "Right side lane or right outlane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",

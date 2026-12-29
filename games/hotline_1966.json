@@ -9,6 +9,198 @@
     "vps_id": "hgaAsEyx",
     "ipdb_id": 1245
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Lower left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Upper left bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Lower center bumper"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Upper right bumper"
+    },
+    {
+      "object": "Bumper5",
+      "label": "Lower right bumper"
+    },
+    {
+      "object": "Bumper6",
+      "label": "Top bumper"
+    },
+    {
+      "object": "leftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "rightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate1",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Right gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "nb",
+      "label": "Ball release"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "lout1",
+      "label": "Left outlane"
+    },
+    {
+      "object": "lout2",
+      "label": "Left inlane"
+    },
+    {
+      "object": "rout1",
+      "label": "Right outlane"
+    },
+    {
+      "object": "rout2",
+      "label": "Right inlane"
+    },
+    {
+      "object": "ull",
+      "label": "Top left lane A"
+    },
+    {
+      "object": "url",
+      "label": "Top right lane B"
+    },
+    {
+      "object": "lsling",
+      "label": "Left slingshot",
+      "kind": "slingshot"
+    },
+    {
+      "object": "rsling",
+      "label": "Right slingshot",
+      "kind": "slingshot"
+    },
+    {
+      "object": "al",
+      "label": "A light"
+    },
+    {
+      "object": "bl",
+      "label": "B light"
+    },
+    {
+      "object": "bl1",
+      "label": "Grid light row 1, left"
+    },
+    {
+      "object": "bl10",
+      "label": "Grid light row 3, right"
+    },
+    {
+      "object": "bl11",
+      "label": "Grid light row 3, far right"
+    },
+    {
+      "object": "bl12",
+      "label": "Grid light row 4, left"
+    },
+    {
+      "object": "bl13",
+      "label": "Grid light row 4, center"
+    },
+    {
+      "object": "bl14",
+      "label": "Grid light row 4, right"
+    },
+    {
+      "object": "bl15",
+      "label": "Grid light row 5, left"
+    },
+    {
+      "object": "bl16",
+      "label": "Grid light row 5, center"
+    },
+    {
+      "object": "bl17",
+      "label": "Grid light row 5, right"
+    },
+    {
+      "object": "bl2",
+      "label": "Grid light row 1, center"
+    },
+    {
+      "object": "bl3",
+      "label": "Grid light row 1, right"
+    },
+    {
+      "object": "bl4",
+      "label": "Grid light row 2, left"
+    },
+    {
+      "object": "bl5",
+      "label": "Grid light row 2, center"
+    },
+    {
+      "object": "bl6",
+      "label": "Grid light row 2, right"
+    },
+    {
+      "object": "bl7",
+      "label": "Grid light row 3, far left"
+    },
+    {
+      "object": "bl8",
+      "label": "Grid light row 3, left"
+    },
+    {
+      "object": "bl9",
+      "label": "Grid light row 3, center"
+    },
+    {
+      "object": "gol",
+      "label": "Gate open"
+    },
+    {
+      "object": "lol",
+      "label": "Left inlane: next letter when lit"
+    },
+    {
+      "object": "losp",
+      "label": "Left outlane: special when lit"
+    },
+    {
+      "object": "rol",
+      "label": "Right inlane: next letter when lit"
+    },
+    {
+      "object": "rosp",
+      "label": "Right outlane: special when lit"
+    },
+    {
+      "object": "sp",
+      "label": "Next letter scores special"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -67,7 +259,7 @@
       ]
     },
     {
-      "label": "Lsling slingshot",
+      "label": "Left slingshot",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -88,7 +280,7 @@
       ]
     },
     {
-      "label": "Rsling slingshot",
+      "label": "Right slingshot",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -109,7 +301,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Upper left or lower right bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -118,14 +310,14 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "bumperlight5a",
-          "x": 0.6548,
-          "y": 0.4272
+          "object": "Bumper2",
+          "x": 0.3383,
+          "y": 0.331
         },
         {
-          "object": "bumperlight6",
-          "x": 0.4454,
-          "y": 0.2025
+          "object": "Bumper5",
+          "x": 0.652,
+          "y": 0.4171
         }
       ],
       "calls": [
@@ -135,7 +327,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Lower left or upper right bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -144,9 +336,14 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "bumperlight4a",
-          "x": 0.5545,
-          "y": 0.3367
+          "object": "Bumper1",
+          "x": 0.2425,
+          "y": 0.416
+        },
+        {
+          "object": "Bumper4",
+          "x": 0.5528,
+          "y": 0.3312
         }
       ],
       "calls": [
@@ -156,7 +353,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Lower left or upper right bumper: second pulse",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -165,9 +362,14 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "bumperlight1a",
-          "x": 0.2382,
-          "y": 0.4263
+          "object": "Bumper1",
+          "x": 0.2425,
+          "y": 0.416
+        },
+        {
+          "object": "Bumper4",
+          "x": 0.5528,
+          "y": 0.3312
         }
       ],
       "calls": [
@@ -177,7 +379,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Upper left or lower right bumper: second pulse",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -186,9 +388,14 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "bumperlight2a",
-          "x": 0.3405,
-          "y": 0.3392
+          "object": "Bumper2",
+          "x": 0.3383,
+          "y": 0.331
+        },
+        {
+          "object": "Bumper5",
+          "x": 0.652,
+          "y": 0.4171
         }
       ],
       "calls": [
@@ -198,13 +405,20 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Lower center bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 111
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.4449,
+          "y": 0.4156
+        }
+      ],
       "calls": [
         {
           "routine": ""
@@ -212,7 +426,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -221,9 +435,9 @@
       "signal": "pulse",
       "placements": [
         {
-          "object": "Drain",
-          "x": 0.4507,
-          "y": 0.9584
+          "object": "nb",
+          "x": 0.8453,
+          "y": 0.8755
         }
       ],
       "calls": [
@@ -236,7 +450,7 @@
       ]
     },
     {
-      "label": "Outside a routine",
+      "label": "Special or replay awarded",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

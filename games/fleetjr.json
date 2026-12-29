@@ -9,9 +9,177 @@
     "vps_id": "2GTQfKUQFn",
     "ipdb_id": 880
   },
+  "parts": [
+    {
+      "object": "springflipleft",
+      "label": "Left spring",
+      "kind": "bumper"
+    },
+    {
+      "object": "springflipright",
+      "label": "Right spring",
+      "kind": "bumper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Ball release gate"
+    },
+    {
+      "object": "BottomGateLeft",
+      "label": "Bottom left gate"
+    },
+    {
+      "object": "BottomGateRight",
+      "label": "Bottom right gate"
+    },
+    {
+      "object": "gate_lb",
+      "label": "Left lower gate"
+    },
+    {
+      "object": "gate_lt",
+      "label": "Left upper gate"
+    },
+    {
+      "object": "gate_rb",
+      "label": "Right lower gate"
+    },
+    {
+      "object": "gate_rt",
+      "label": "Right upper gate"
+    },
+    {
+      "object": "gate_shooterlane",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "cannon_lb_plunger",
+      "label": "Lower left cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "cannon_lm_plunger",
+      "label": "Middle left cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "cannon_lt_plunger",
+      "label": "Upper left cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "cannon_rb_plunger",
+      "label": "Lower right cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "cannon_repeater_plunger",
+      "label": "Repeater cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "cannon_rm_plunger",
+      "label": "Middle right cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "cannon_rt_plunger",
+      "label": "Upper right cannon",
+      "kind": "launch"
+    },
+    {
+      "object": "ActionTrigger",
+      "label": "Action hole",
+      "note": "Fires the cannons and rings the bell"
+    },
+    {
+      "object": "BottomTriggerLeft",
+      "label": "Bottom left out switch"
+    },
+    {
+      "object": "BottomTriggerRight",
+      "label": "Bottom right out switch"
+    },
+    {
+      "object": "cannon_lb_trigger",
+      "label": "Lower left cannon hole: 500 points"
+    },
+    {
+      "object": "cannon_lm_trigger",
+      "label": "Middle left cannon hole: 1000 points"
+    },
+    {
+      "object": "cannon_lt_trigger",
+      "label": "Upper left cannon hole: 1500 points"
+    },
+    {
+      "object": "cannon_rb_trigger",
+      "label": "Lower right cannon hole: 500 points"
+    },
+    {
+      "object": "cannon_repeater_trigger",
+      "label": "Repeater hole: 500 points"
+    },
+    {
+      "object": "cannon_rm_trigger",
+      "label": "Middle right cannon hole: 1000 points"
+    },
+    {
+      "object": "cannon_rt_trigger",
+      "label": "Upper right cannon hole: 1500 points"
+    },
+    {
+      "object": "trigger100_000",
+      "label": "100 hole, left"
+    },
+    {
+      "object": "trigger100_001",
+      "label": "100 hole, right"
+    },
+    {
+      "object": "trigger200_000",
+      "label": "200 hole, lower left"
+    },
+    {
+      "object": "trigger200_001",
+      "label": "200 hole, lower right"
+    },
+    {
+      "object": "trigger200_002",
+      "label": "200 hole, upper left"
+    },
+    {
+      "object": "trigger200_003",
+      "label": "200 hole, upper right"
+    },
+    {
+      "object": "trigger3000_000",
+      "label": "Shell hole"
+    },
+    {
+      "object": "trigger300_000",
+      "label": "300 hole, left"
+    },
+    {
+      "object": "trigger300_001",
+      "label": "300 hole, right"
+    }
+  ],
   "events": [
     {
-      "label": "Action timer timer",
+      "label": "Cannons fire",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -25,13 +193,20 @@
       ]
     },
     {
-      "label": "Trigger 3000 hit",
+      "label": "Shell hole hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 112
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "trigger3000_000",
+          "x": 0.4646,
+          "y": 0.592
+        }
+      ],
       "calls": [
         {
           "routine": "trigger3000_hit"

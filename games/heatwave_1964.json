@@ -9,6 +9,159 @@
     "vps_id": "G8o1Kyxq",
     "ipdb_id": 1148
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Lower left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Upper left bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Top bumper"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Upper right bumper"
+    },
+    {
+      "object": "Bumper5",
+      "label": "Lower right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate0",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "BallsInPlay",
+      "label": "Shooter lane exit"
+    },
+    {
+      "object": "Drain6",
+      "label": "Drain"
+    },
+    {
+      "object": "LeftOutLane",
+      "label": "Left outlane",
+      "note": "100 points, target value when lit"
+    },
+    {
+      "object": "RightOutLane",
+      "label": "Right outlane",
+      "note": "100 points, target value when lit"
+    },
+    {
+      "object": "Triggerg1",
+      "label": "Top rollover button 1",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "Triggerg2",
+      "label": "Top rollover button 2",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "Triggerg3",
+      "label": "Top rollover button 3",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "Triggerg4",
+      "label": "Top rollover button 4",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "Triggerg5",
+      "label": "Top rollover button 5",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "Triggerg6",
+      "label": "Left middle rollover button",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "Triggerg7",
+      "label": "Right middle rollover button",
+      "note": "Temperature advance; 10 points when lit"
+    },
+    {
+      "object": "ballhome",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "LeftTarget1",
+      "label": "Left moving target: temperature advance"
+    },
+    {
+      "object": "MainTarget",
+      "label": "Center up target",
+      "kind": "drop_target",
+      "note": "Scores the temperature value; special at 25"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "RightTarget1",
+      "label": "Right moving target: temperature advance"
+    },
+    {
+      "object": "Kicker10Left",
+      "label": "Left slingshot: 10 points when lit"
+    },
+    {
+      "object": "Kicker10Right",
+      "label": "Right slingshot: 10 points when lit"
+    },
+    {
+      "object": "LightA",
+      "label": "Target A light"
+    },
+    {
+      "object": "LightB",
+      "label": "Target B light"
+    },
+    {
+      "object": "SpecialL",
+      "label": "Left outlane: special when lit"
+    },
+    {
+      "object": "SpecialR",
+      "label": "Right outlane: special when lit"
+    },
+    {
+      "object": "lOutlane",
+      "label": "Left outlane: target value when lit"
+    },
+    {
+      "object": "rOutlane",
+      "label": "Right outlane: target value when lit"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -67,7 +220,7 @@
       ]
     },
     {
-      "label": "Bumpers hit",
+      "label": "Lower left bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -81,7 +234,7 @@
       ]
     },
     {
-      "label": "Bumpers hit",
+      "label": "Upper left bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -95,7 +248,7 @@
       ]
     },
     {
-      "label": "Bumpers hit",
+      "label": "Top bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -109,7 +262,7 @@
       ]
     },
     {
-      "label": "Bumpers hit",
+      "label": "Upper right bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -123,13 +276,20 @@
       ]
     },
     {
-      "label": "Launch Ball",
-      "kind": "moment",
+      "label": "Lower right bumper",
+      "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 109
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper5",
+          "x": 0.6386,
+          "y": 0.3866
+        }
+      ],
       "calls": [
         {
           "routine": "bumpers_hit"
@@ -137,7 +297,7 @@
       ]
     },
     {
-      "label": "Turn off",
+      "label": "Game over or tilt: left flipper off",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -151,7 +311,7 @@
       ]
     },
     {
-      "label": "Turn off",
+      "label": "Game over or tilt: right flipper off",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -183,8 +343,8 @@
       "signal": "pulse"
     },
     {
-      "label": "Credit light",
-      "kind": "flipper",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 127
@@ -193,13 +353,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.6986,
-          "y": 0.7943
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_init"
@@ -282,7 +435,7 @@
       ]
     },
     {
-      "label": "Special",
+      "label": "Special awarded",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -339,8 +492,8 @@
       ]
     },
     {
-      "label": "Chime 3-1000s",
-      "kind": "flipper",
+      "label": "Chime: 1000 points",
+      "kind": "chime",
       "binding": {
         "group": "dof.event",
         "device": 155
@@ -349,13 +502,6 @@
         "flipper.lower.right"
       ],
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.6986,
-          "y": 0.7943
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -388,7 +534,7 @@
       ]
     },
     {
-      "label": "Ball launched trigger hit",
+      "label": "Ball launched",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -402,7 +548,7 @@
       ]
     },
     {
-      "label": "Scoremotor 5 timer",
+      "label": "Score motor adds a credit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -500,7 +646,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Left Flipper",
+      "label": "Left flipper released",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
@@ -525,7 +671,7 @@
       ]
     },
     {
-      "label": "Right Flipper",
+      "label": "Right flipper released",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",

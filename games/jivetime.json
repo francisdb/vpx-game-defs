@@ -9,6 +9,181 @@
     "vps_id": "aFC3atNn",
     "ipdb_id": 1298
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Center bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Upper left bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Lower right bumper"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Upper right bumper"
+    },
+    {
+      "object": "Bumper5",
+      "label": "Lower left bumper"
+    },
+    {
+      "object": "DiverterFlipper",
+      "label": "West gate",
+      "kind": "mechanism"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "MiddleKicker",
+      "label": "Middle spin hole"
+    },
+    {
+      "object": "TopKicker",
+      "label": "Top spin hole"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "ABTarget1",
+      "label": "Upper left advance bonus target"
+    },
+    {
+      "object": "ABTarget2",
+      "label": "Upper right advance bonus target"
+    },
+    {
+      "object": "ABTarget3",
+      "label": "Center left advance bonus target"
+    },
+    {
+      "object": "ABTarget4",
+      "label": "Center right advance bonus target"
+    },
+    {
+      "object": "DownPostTarget",
+      "label": "Down posts target"
+    },
+    {
+      "object": "GreenOnTarget",
+      "label": "Green bumpers on target"
+    },
+    {
+      "object": "UpLampPost",
+      "label": "Up lamp post target"
+    },
+    {
+      "object": "UpMiniPost",
+      "label": "Up mini post target"
+    },
+    {
+      "object": "YellowOnTarget",
+      "label": "Yellow bumpers on target"
+    },
+    {
+      "object": "DownPostButton",
+      "label": "Down posts button"
+    },
+    {
+      "object": "LeftOutLane",
+      "label": "Left outlane"
+    },
+    {
+      "object": "RightOutLane",
+      "label": "Right outlane"
+    },
+    {
+      "object": "ShooterLane",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "TopButton",
+      "label": "Top button"
+    },
+    {
+      "object": "WestGateButton2",
+      "label": "West gate button"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "L1000",
+      "label": "Bonus 1000"
+    },
+    {
+      "object": "L10000",
+      "label": "Bonus 10000"
+    },
+    {
+      "object": "L2000",
+      "label": "Bonus 2000"
+    },
+    {
+      "object": "L3000",
+      "label": "Bonus 3000"
+    },
+    {
+      "object": "L4000",
+      "label": "Bonus 4000"
+    },
+    {
+      "object": "L5000",
+      "label": "Bonus 5000"
+    },
+    {
+      "object": "L6000",
+      "label": "Bonus 6000"
+    },
+    {
+      "object": "L7000",
+      "label": "Bonus 7000"
+    },
+    {
+      "object": "L8000",
+      "label": "Bonus 8000"
+    },
+    {
+      "object": "L9000",
+      "label": "Bonus 9000"
+    },
+    {
+      "object": "SpecialLight",
+      "label": "Spin hole special"
+    },
+    {
+      "object": "WestGateLight",
+      "label": "West gate special"
+    },
+    {
+      "object": "lp2",
+      "label": "Lamp post light"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -135,7 +310,7 @@
       ]
     },
     {
-      "label": "Bumper 2 or 3 hit",
+      "label": "Upper left or lower right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -164,7 +339,7 @@
       ]
     },
     {
-      "label": "Bumper 4 or 5 hit",
+      "label": "Upper right or lower left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -214,7 +389,7 @@
       ]
     },
     {
-      "label": "Bumper 4 or 5 hit (second event)",
+      "label": "Upper right or lower left bumper: second event",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -243,7 +418,7 @@
       ]
     },
     {
-      "label": "Bumper 2 or 3 hit (second event)",
+      "label": "Upper left or lower right bumper: second event",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -272,13 +447,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Green bumpers on target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 110
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "GreenOnTarget",
+          "x": 0.2528,
+          "y": 0.1424
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -286,13 +468,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Upper left advance bonus target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 111
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "ABTarget1",
+          "x": 0.1534,
+          "y": 0.1847
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -300,13 +489,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Yellow bumpers on target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 112
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "YellowOnTarget",
+          "x": 0.6602,
+          "y": 0.145
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -314,13 +510,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Upper right advance bonus target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 113
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "ABTarget2",
+          "x": 0.7639,
+          "y": 0.1857
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -328,13 +531,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Lamp post comes up",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 114
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "UpLampPost",
+          "x": 0.0848,
+          "y": 0.4283
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -342,13 +552,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Center left advance bonus target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 115
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "ABTarget3",
+          "x": 0.3475,
+          "y": 0.4439
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -356,13 +573,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Center right advance bonus target hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 116
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "ABTarget4",
+          "x": 0.5676,
+          "y": 0.4434
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -370,13 +594,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Mini post comes up",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 117
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "UpMiniPost",
+          "x": 0.8282,
+          "y": 0.4267
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -384,13 +615,20 @@
       ]
     },
     {
-      "label": "Sthit action",
+      "label": "Posts go down",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 118
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "DownPostTarget",
+          "x": 0.8282,
+          "y": 0.533
+        }
+      ],
       "calls": [
         {
           "routine": "STHitAction"
@@ -398,7 +636,7 @@
       ]
     },
     {
-      "label": "Top kicker timer",
+      "label": "Top spin hole kickout",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -419,7 +657,7 @@
       ]
     },
     {
-      "label": "Top kicker timer (second event)",
+      "label": "Top spin hole kickout: second effect",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -440,7 +678,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Drain: effect",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -461,13 +699,20 @@
       ]
     },
     {
-      "label": "Open west gate",
+      "label": "West gate opens",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 122
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "DiverterFlipper",
+          "x": 0.1102,
+          "y": 0.6115
+        }
+      ],
       "calls": [
         {
           "routine": "OpenWestGate"
@@ -478,7 +723,7 @@
       ]
     },
     {
-      "label": "Table 1 exit",
+      "label": "Table exit: outputs off",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -498,7 +743,7 @@
       ]
     },
     {
-      "label": "Knocker solenoid",
+      "label": "Knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -535,7 +780,7 @@
       ]
     },
     {
-      "label": "Shooter lane unhit",
+      "label": "Ball leaves shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -556,13 +801,20 @@
       ]
     },
     {
-      "label": "Move mini post timer",
+      "label": "Mini post goes down",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 127
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "UpMiniPost",
+          "x": 0.8282,
+          "y": 0.4267
+        }
+      ],
       "calls": [
         {
           "routine": "MoveMiniPost_timer"
@@ -570,7 +822,7 @@
       ]
     },
     {
-      "label": "Move center post timer",
+      "label": "Lamp post goes down",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -578,11 +830,6 @@
       },
       "signal": "pulse",
       "placements": [
-        {
-          "object": "lp1",
-          "x": 0.4559,
-          "y": 0.8589
-        },
         {
           "object": "lp2",
           "x": 0.4559,
@@ -701,7 +948,7 @@
       ]
     },
     {
-      "label": "Game tilted",
+      "label": "Tilt",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -715,7 +962,7 @@
       ]
     },
     {
-      "label": "Add credit",
+      "label": "Credit added",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -729,7 +976,7 @@
       ]
     },
     {
-      "label": "Drain timer",
+      "label": "Drain kicks ball to shooter lane",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -750,7 +997,7 @@
       ]
     },
     {
-      "label": "Play 10bell",
+      "label": "Bell: 10 points",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -764,7 +1011,7 @@
       ]
     },
     {
-      "label": "Play 100bell",
+      "label": "Bell: 100 points",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

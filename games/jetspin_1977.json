@@ -9,6 +9,160 @@
     "vps_id": "vjVKOoTG",
     "ipdb_id": 1290
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Upper bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Lower bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker1",
+      "label": "Right saucer",
+      "note": "Scores the center roto target value"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "TargetCenter1",
+      "label": "Upper left target",
+      "note": "3000 and add 3 bonus, or special"
+    },
+    {
+      "object": "TargetCenter2",
+      "label": "Right target",
+      "note": "Right roto target value"
+    },
+    {
+      "object": "TargetCenter3",
+      "label": "Left target",
+      "note": "Left roto target value"
+    },
+    {
+      "object": "CloseGateTrigger",
+      "label": "Shooter lane exit"
+    },
+    {
+      "object": "TriggerLeftInlane",
+      "label": "Left inlane"
+    },
+    {
+      "object": "TriggerLeftOutlane",
+      "label": "Left outlane"
+    },
+    {
+      "object": "TriggerRightInlane",
+      "label": "Right inlane"
+    },
+    {
+      "object": "TriggerRightOutlane",
+      "label": "Right outlane"
+    },
+    {
+      "object": "TriggerTopA",
+      "label": "Top lane A"
+    },
+    {
+      "object": "TriggerTopB",
+      "label": "Top lane B"
+    },
+    {
+      "object": "TriggerTopC",
+      "label": "Top lane C"
+    },
+    {
+      "object": "vt22",
+      "label": "Vari-target, full push"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingShot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "RotoNumCenter",
+      "label": "Center roto target"
+    },
+    {
+      "object": "RotoNumLeft",
+      "label": "Left roto target"
+    },
+    {
+      "object": "RotoNumRight",
+      "label": "Right roto target"
+    },
+    {
+      "object": "CenterRotoHitLight",
+      "label": "Center roto target hit"
+    },
+    {
+      "object": "CenterRotoSpecialLight",
+      "label": "Star target special"
+    },
+    {
+      "object": "LeftRotoHitLight",
+      "label": "Left roto target hit"
+    },
+    {
+      "object": "LeftTargetExtraBallLight",
+      "label": "Left target extra ball"
+    },
+    {
+      "object": "LeftTargetSpecialLight",
+      "label": "Upper left target special"
+    },
+    {
+      "object": "RightRotoHitLight",
+      "label": "Right roto target hit"
+    },
+    {
+      "object": "RightTargetExtraBallLight",
+      "label": "Right target extra ball"
+    },
+    {
+      "object": "SamePlayerShootsAgain",
+      "label": "Same player shoots again"
+    },
+    {
+      "object": "UpperALight",
+      "label": "Top lane A lit"
+    },
+    {
+      "object": "UpperBLight",
+      "label": "Top lane B lit"
+    },
+    {
+      "object": "UpperCLight",
+      "label": "Top lane C lit"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -306,13 +460,20 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 114
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.866,
+          "y": 0.8377
+        }
+      ],
       "calls": [
         {
           "routine": "ResetBalls"
@@ -341,7 +502,7 @@
       ]
     },
     {
-      "label": "Close gate trigger hit",
+      "label": "Ball leaves shooter lane",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -362,7 +523,7 @@
       ]
     },
     {
-      "label": "Roto num left, right or center hit",
+      "label": "Roto target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -399,7 +560,7 @@
       ]
     },
     {
-      "label": "Target center 1 or 3 hit",
+      "label": "Left target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -428,7 +589,7 @@
       ]
     },
     {
-      "label": "Target center 2 hit",
+      "label": "Right target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -449,7 +610,7 @@
       ]
     },
     {
-      "label": "Kicker 1 timer",
+      "label": "Saucer kickout",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -470,7 +631,7 @@
       ]
     },
     {
-      "label": "Kicker 1 timer (second event)",
+      "label": "Saucer kickout: second effect",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -494,7 +655,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Special: knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -535,13 +696,30 @@
       ]
     },
     {
-      "label": "Roto spin",
+      "label": "Roto targets spin",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 124
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "RotoNumLeft",
+          "x": 0.191,
+          "y": 0.1924
+        },
+        {
+          "object": "RotoNumCenter",
+          "x": 0.2614,
+          "y": 0.1798
+        },
+        {
+          "object": "RotoNumRight",
+          "x": 0.3283,
+          "y": 0.1667
+        }
+      ],
       "calls": [
         {
           "routine": "RotoSpin"
@@ -549,7 +727,7 @@
       ]
     },
     {
-      "label": "Vt 22 hit",
+      "label": "Vari-target full push",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -570,13 +748,20 @@
       ]
     },
     {
-      "label": "Left vt hit",
+      "label": "Vari-target step",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 126
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "vt22",
+          "x": 0.8248,
+          "y": 0.3932
+        }
+      ],
       "calls": [
         {
           "routine": "LeftVT_Hit"
@@ -584,7 +769,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: 10 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -601,7 +786,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -618,7 +803,7 @@
       ]
     },
     {
-      "label": "Play chime",
+      "label": "Chime: 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",

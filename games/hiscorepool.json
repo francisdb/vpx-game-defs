@@ -9,6 +9,116 @@
     "vps_id": "PSTkk55Q",
     "ipdb_id": 1161
   },
+  "parts": [
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Ball target, center"
+    },
+    {
+      "object": "Trigger10",
+      "label": "Ball target, middle far right"
+    },
+    {
+      "object": "Trigger11",
+      "label": "Ball target, lower left"
+    },
+    {
+      "object": "Trigger12",
+      "label": "Ball target, lower right"
+    },
+    {
+      "object": "Trigger13",
+      "label": "Ball target, back left"
+    },
+    {
+      "object": "Trigger14",
+      "label": "Ball target, back right"
+    },
+    {
+      "object": "Trigger15",
+      "label": "Ball target, back center"
+    },
+    {
+      "object": "Trigger2",
+      "label": "Ball target, far right"
+    },
+    {
+      "object": "Trigger3",
+      "label": "Ball target, far left"
+    },
+    {
+      "object": "Trigger4",
+      "label": "Ball target, upper left"
+    },
+    {
+      "object": "Trigger5",
+      "label": "Ball target, upper right"
+    },
+    {
+      "object": "Trigger6",
+      "label": "Ball target, lower inner left"
+    },
+    {
+      "object": "Trigger7",
+      "label": "Ball target, lower inner right"
+    },
+    {
+      "object": "Trigger8",
+      "label": "Ball target, upper center"
+    },
+    {
+      "object": "Trigger9",
+      "label": "Ball target, middle far left"
+    },
+    {
+      "object": "TriggerLeft",
+      "label": "Left arrow rollover"
+    },
+    {
+      "object": "TriggerRight",
+      "label": "Right arrow rollover"
+    },
+    {
+      "object": "LightLeft",
+      "label": "Left rollover: 1000 when lit"
+    },
+    {
+      "object": "LightLeft1",
+      "label": "Left side rubber: 1000 when lit"
+    },
+    {
+      "object": "LightRight",
+      "label": "Right rollover: 1000 when lit"
+    },
+    {
+      "object": "LightRight1",
+      "label": "Right side rubber: 1000 when lit"
+    },
+    {
+      "object": "LightStar",
+      "label": "Star bonus"
+    },
+    {
+      "object": "LightTriangle",
+      "label": "Rack completed: shoot same ball again"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -100,7 +210,7 @@
       ]
     },
     {
-      "label": "Check balls",
+      "label": "Knocker: ball target or star bonus",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -117,7 +227,7 @@
       ]
     },
     {
-      "label": "Start game key",
+      "label": "Ball launch disc motor",
       "kind": "gear",
       "binding": {
         "group": "dof.event",
@@ -138,7 +248,7 @@
       ]
     },
     {
-      "label": "Plunger key",
+      "label": "Ball release",
       "kind": "launch",
       "binding": {
         "group": "dof.event",
@@ -153,7 +263,7 @@
       ]
     },
     {
-      "label": "Plunger key",
+      "label": "Ball release: light effect",
       "kind": "launch",
       "binding": {
         "group": "dof.event",
@@ -168,7 +278,7 @@
       ]
     },
     {
-      "label": "Check balls",
+      "label": "Rack completed: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -182,7 +292,7 @@
       ]
     },
     {
-      "label": "Trigger left, trigger right, rubber 1 or rubber 2 hit",
+      "label": "Chime: rollover or rubber hit",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -223,7 +333,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, center",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -244,7 +354,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, far right",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -265,7 +375,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, far left",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -286,7 +396,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, upper left",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -307,7 +417,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, upper right",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -328,7 +438,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, lower inner left",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -349,7 +459,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, lower inner right",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -370,7 +480,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, upper center",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -391,7 +501,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, middle far left",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -412,7 +522,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, middle far right",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -433,7 +543,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, lower left",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -454,7 +564,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, lower right",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -475,7 +585,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, back left",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -496,7 +606,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, back right",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -517,7 +627,7 @@
       ]
     },
     {
-      "label": "Triggers hit",
+      "label": "Ball target hit, back center",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -538,7 +648,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, center: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -559,7 +669,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, far right: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -580,7 +690,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, far left: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -601,7 +711,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, upper left: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -622,7 +732,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, upper right: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -643,7 +753,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, lower inner left: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -664,7 +774,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, lower inner right: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -685,7 +795,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, upper center: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -706,7 +816,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, middle far left: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -727,7 +837,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, middle far right: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -748,7 +858,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, lower left: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -769,7 +879,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, lower right: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -790,7 +900,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, back left: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -811,7 +921,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, back right: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -832,7 +942,7 @@
       ]
     },
     {
-      "label": "Triggers hit (second event)",
+      "label": "Ball target, back center: effect with knocker off",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
