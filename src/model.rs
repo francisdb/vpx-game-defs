@@ -13,6 +13,15 @@ pub struct Game {
     /// The name DOF matches on: `cGameName` in the script.
     pub game_name: String,
     pub machine: Machine,
+    /// What parts are called and do on the machine, from its manual.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<PartInfo>,
+    /// The coils of a real machine that move something: no relays.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub coils: Vec<Coil>,
+    /// Where `parts` and `coils` come from.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub documents: Vec<Document>,
     /// What the script sends, ordered by number.
     pub events: Vec<Event>,
     /// Calls whose number is calculated while playing.
@@ -48,6 +57,44 @@ pub enum MachineKind {
     PhysicalPinball,
     /// Only exists as a virtual table.
     OriginalTable,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PartInfo {
+    /// The name of the part in the layout.
+    pub object: String,
+    /// What it is called on the machine.
+    pub label: String,
+    /// What it is, when the table uses another kind of part for it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<EventKind>,
+    /// What it does or scores.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Coil {
+    pub label: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub part_number: Option<String>,
+    /// The parts it moves, by their name in the layout. Empty for a coil in the
+    /// cabinet.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub objects: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Document {
+    pub title: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub publisher: Option<String>,
+    /// Its own number, such as `W-1042-143A`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub number: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]

@@ -72,9 +72,13 @@ function itemsOf(game, layout) {
   const items = new Map();
   const add = p => {
     const kind = p.kind === 'light' && p.insert ? 'insert' : p.kind in KINDS ? p.kind : 'other';
-    items.set(p.name, { name: p.name, kind, place: p, color: p.color, events: [] });
+    items.set(p.name, { name: p.name, kind, place: p, color: p.color, events: [], coils: [] });
   };
   layout.parts.forEach(add);
+  for (const p of game.parts ?? []) {
+    const item = items.get(p.object);
+    if (item) Object.assign(item, { name: p.label, note: p.note, object: p.object }, p.kind && { kind: p.kind });
+  }
   for (const e of game.events) {
     for (const p of e.placements ?? []) {
       if (!items.has(p.object)) add({ ...p, name: p.object, kind: 'other' });
@@ -87,7 +91,14 @@ function itemsOf(game, layout) {
     const kind = e.kind[0].toUpperCase() + e.kind.slice(1);
     // Scripts also use the gear for other motors, so that name says little.
     const name = e.kind === 'gear' || e.label.toLowerCase().includes(e.kind) ? e.label : `${kind}: ${e.label}`;
-    items.set(`E${e.binding.device}`, { name, kind: 'cabinet', events: [e] });
+    items.set(`E${e.binding.device}`, { name, kind: 'cabinet', events: [e], coils: [] });
+  }
+  for (const coil of game.coils ?? []) {
+    for (const object of coil.objects ?? []) items.get(object)?.coils.push(coil);
+    if (coil.objects?.length) continue;
+    const item = [...items.values()].find(i => i.name === coil.label);
+    if (item) item.coils.push(coil);
+    else items.set(`coil ${coil.label}`, { name: coil.label, kind: 'cabinet', events: [], coils: [coil] });
   }
   const order = Object.keys(KINDS);
   return [...items.values()].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)
@@ -146,6 +157,9 @@ async function showGame(id) {
   function details(item) {
     const calls = [...new Set(item.events.flatMap(e => e.calls ?? []).map(c => c.key ? `${c.routine} (${c.key})` : c.routine).filter(Boolean))];
     return el('div', { class: 'more' },
+      item.note ? el('p', {}, item.note) : null,
+      ...item.coils.filter(c => c.part_number).map(c => el('p', {}, `Coil: ${c.label}, `, el('code', {}, c.part_number))),
+      item.object ? el('p', {}, 'Name in the table: ', el('code', {}, item.object)) : null,
       item.color && LIGHTS.includes(item.kind) ? el('p', {}, 'Color ', el('code', {}, item.color)) : null,
       item.place && el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
       calls.length ? el('p', {}, 'In the script: ', el('code', {}, calls.join(', '))) : null,
@@ -155,7 +169,7 @@ async function showGame(id) {
 
   function select(item, scroll) {
     selected = item;
-    history.replaceState(null, '', location.pathname + location.search + (item ? `#${encodeURIComponent(item.name)}` : ''));
+    history.replaceState(null, '', location.pathname + location.search + (item ? `#${encodeURIComponent(item.object ?? item.name)}` : ''));
     draw();
     if (scroll) list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
   }
@@ -178,7 +192,7 @@ async function showGame(id) {
   function matches(item) {
     const text = search.value.trim().toLowerCase(), kind = kinds.value;
     return (!kind || (kind === 'lights' ? LIGHTS.includes(item.kind) : item.kind === kind))
-      && (!text || [item.name, singular(item.kind), ...item.events.flatMap(e => [e.label, `E${e.binding.device}`])].join(' ').toLowerCase().includes(text));
+      && (!text || [item.name, item.object ?? '', item.note ?? '', singular(item.kind), ...item.events.flatMap(e => [e.label, `E${e.binding.device}`])].join(' ').toLowerCase().includes(text));
   }
   function draw() {
     const found = items.filter(matches);
@@ -216,8 +230,9 @@ async function showGame(id) {
   function explain(item, event) {
     tip.hidden = !item;
     if (!item) return;
-    tip.replaceChildren(swatch(item), el('b', {}, item.name), el('div', { class: 'dim' }, singular(item.kind)),
-      ...item.events.slice(0, 6).map(e => el('div', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`)));
+    tip.replaceChildren(...[swatch(item), el('b', {}, item.name), el('div', { class: 'dim' }, singular(item.kind)),
+      item.note ? el('div', {}, item.note) : null,
+      ...item.events.slice(0, 6).map(e => el('div', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`))].filter(Boolean));
     const area = field.getBoundingClientRect();
     const left = event.clientX - area.left, top = event.clientY - area.top;
     tip.style.left = `${Math.max(0, Math.min(left + 14, area.width - tip.offsetWidth))}px`;
@@ -235,11 +250,11 @@ async function showGame(id) {
   const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet.`, ...links(game.machine)),
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from the table file${game.documents ? ` and the ${game.documents.map(d => d.title.toLowerCase()).join(' and ')}` : ''}, not checked by a person yet.`, ...links(game.machine)),
     el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {
-    selected = items.find(i => i.name === wanted)
+    selected = items.find(i => i.name === wanted || i.object === wanted)
       ?? items.find(i => i.events.some(e => `E${e.binding.device}` === wanted)) ?? null;
   }
   draw();

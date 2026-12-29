@@ -16,6 +16,27 @@
     "machine": {
       "$ref": "#/$defs/Machine"
     },
+    "parts": {
+      "description": "What parts are called and do on the machine, from its manual.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PartInfo"
+      }
+    },
+    "coils": {
+      "description": "The coils of a real machine that move something: no relays.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Coil"
+      }
+    },
+    "documents": {
+      "description": "Where `parts` and `coils` come from.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Document"
+      }
+    },
     "events": {
       "description": "What the script sends, ordered by number.",
       "type": "array",
@@ -108,6 +129,130 @@
         }
       ]
     },
+    "PartInfo": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "description": "The name of the part in the layout.",
+          "type": "string"
+        },
+        "label": {
+          "description": "What it is called on the machine.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What it is, when the table uses another kind of part for it.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EventKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "description": "What it does or scores.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "label"
+      ]
+    },
+    "EventKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "flipper",
+            "slingshot",
+            "bumper",
+            "target",
+            "drop_target",
+            "spinner",
+            "kicker",
+            "trigger",
+            "gate",
+            "ball_release",
+            "launch",
+            "knocker",
+            "chime",
+            "bell",
+            "gear",
+            "shaker",
+            "button",
+            "lamp",
+            "flasher"
+          ]
+        },
+        {
+          "description": "A coil or motor that fits none of the others.",
+          "type": "string",
+          "const": "mechanism"
+        },
+        {
+          "description": "Something in the game, such as a jackpot.",
+          "type": "string",
+          "const": "moment"
+        }
+      ]
+    },
+    "Coil": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "part_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objects": {
+          "description": "The parts it moves, by their name in the layout. Empty for a coil in the\ncabinet.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ]
+    },
+    "Document": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "number": {
+          "description": "Its own number, such as `W-1042-143A`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
+    },
     "Event": {
       "type": "object",
       "properties": {
@@ -157,44 +302,6 @@
         "binding",
         "signal",
         "status"
-      ]
-    },
-    "EventKind": {
-      "oneOf": [
-        {
-          "type": "string",
-          "enum": [
-            "flipper",
-            "slingshot",
-            "bumper",
-            "target",
-            "drop_target",
-            "spinner",
-            "kicker",
-            "trigger",
-            "gate",
-            "ball_release",
-            "launch",
-            "knocker",
-            "chime",
-            "bell",
-            "gear",
-            "shaker",
-            "button",
-            "lamp",
-            "flasher"
-          ]
-        },
-        {
-          "description": "A coil or motor that fits none of the others.",
-          "type": "string",
-          "const": "mechanism"
-        },
-        {
-          "description": "Something in the game, such as a jackpot.",
-          "type": "string",
-          "const": "moment"
-        }
       ]
     },
     "Binding": {

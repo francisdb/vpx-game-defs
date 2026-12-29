@@ -9,6 +9,9 @@ lower case: `bloodmach.json`. The exact rules are in
 | `schema_version` | version of this format |
 | `game_name` | `cGameName` in the script: the name DOF looks for |
 | `machine` | name, maker, year, and `kind`: `original_table` or `physical_pinball`. `vps_id` is its ID in the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/), and `ipdb_id` the number of a real machine in the [Internet Pinball Database](https://www.ipdb.org/) |
+| `parts` | what parts are called and do on the machine, from its manual: `object` (the name in the layout), `label`, and optionally `kind` and `note` |
+| `coils` | the coils that move something: `label`, `part_number`, and the `objects` they move; none for coils in the cabinet |
+| `documents` | the manuals and schematics that `parts` and `coils` come from. Only facts are taken over: no scans |
 | `events` | everything the table sends, ordered by number |
 | `unresolved` | calls with a number that is calculated while playing |
 | `sources` | the table files it was read from |
