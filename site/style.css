@@ -26,30 +26,32 @@ input { width: 100%; }
 .games b { font-weight: 600; }
 
 .game { display: grid; grid-template-columns: minmax(280px, 440px) minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; align-items: start; }
-.field { position: sticky; top: 1rem; }
-.field svg { display: block; width: 100%; max-height: calc(100vh - 7rem); background: var(--field); border-radius: 8px; }
+.field { position: relative; }
+.field svg { display: block; width: 100%; max-height: calc(100vh - 9.5rem); background: var(--field); border-radius: 8px; touch-action: manipulation; }
 .filters { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
-.key { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .85rem; color: var(--dim); margin: .5rem 0 0; }
-.key i { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .35em; }
-.key i.sq { border-radius: 2px; }
+.item { cursor: pointer; stroke: #000; stroke-width: 1; }
+.item.light, .item.flasher { opacity: .8; stroke: #94a3b8; }
+.item.off { fill: #4b5563; opacity: .4; }
+.item.on { stroke: #fff; stroke-width: 6; opacity: 1; }
 
-.mark { cursor: pointer; stroke: #000; stroke-width: 1; }
-.mark.on { stroke: #fff; stroke-width: 5; }
-.mark.off { fill: #4b5563; opacity: .6; }
-.light { opacity: .75; }
-.filtered .light { fill: #4b5563; opacity: .45; }
-
-.events { list-style: none; margin: .8rem 0; padding: 0; }
-.events button { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .6rem; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: .5rem .4rem; cursor: pointer; }
-.events button:hover { background: var(--panel); }
-.events .on > button { background: var(--panel); box-shadow: inset 3px 0 var(--accent); }
-.num { font-variant-numeric: tabular-nums; font-weight: 600; }
-.more { padding: .5rem .4rem .8rem 4.6rem; border-bottom: 1px solid var(--line); background: var(--panel); font-size: .9rem; overflow-wrap: anywhere; }
+/* The list scrolls next to the map, so both stay in view. */
+.list { margin-top: .6rem; max-height: calc(100vh - 13rem); overflow-y: auto; }
+.list h2 { position: sticky; top: 0; margin: 0; padding: .5rem .4rem .3rem; font-size: 1rem; background: var(--bg); }
+.list ul { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.list button { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: baseline; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); padding: .4rem; cursor: pointer; overflow-wrap: anywhere; }
+.list button:hover { background: var(--panel); }
+.list .on > button { background: var(--panel); box-shadow: inset 3px 0 var(--accent); }
+.more { padding: .2rem .4rem .7rem 1.9rem; background: var(--panel); box-shadow: inset 3px 0 var(--accent); font-size: .9rem; overflow-wrap: anywhere; }
 .more p { margin: .15rem 0; }
+.dof { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; }
+.list button .dof { max-width: 9rem; }
 code { font: .92em ui-monospace, monospace; }
+.swatch { display: inline-block; width: .8em; height: .8em; margin-right: .4em; border: 1px solid #8888; border-radius: 50%; }
+.swatch.square { border-radius: 3px; }
+.tip { position: absolute; z-index: 1; max-width: 16rem; padding: .4rem .6rem; font-size: .85rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 3px 12px #0005; pointer-events: none; overflow-wrap: anywhere; }
+.tip[hidden] { display: none; }
 @media (max-width: 760px) {
   .game { grid-template-columns: minmax(0, 1fr); }
-  .field { position: static; }
   .field svg { max-height: 65vh; }
-  .more { padding-left: .4rem; }
+  .list { max-height: none; }
 }

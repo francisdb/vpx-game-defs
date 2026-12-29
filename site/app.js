@@ -1,16 +1,20 @@
 const REPO = 'https://github.com/francisdb/vpx-game-defs';
-const COLORS = {
-  flipper: '#ffffff', slingshot: '#22d3ee', bumper: '#ef4444', target: '#facc15',
-  drop_target: '#facc15', spinner: '#e879f9', kicker: '#60a5fa', trigger: '#86efac',
-  gate: '#94a3b8', ball_release: '#60a5fa', launch: '#60a5fa', flasher: '#fb923c',
+/** Kinds in the order of the list, with their plural and color. */
+const KINDS = {
+  flipper: ['Flippers', '#ffffff'], slingshot: ['Slingshots', '#22d3ee'],
+  bumper: ['Bumpers', '#ef4444'], target: ['Targets', '#facc15'],
+  drop_target: ['Drop targets', '#eab308'], spinner: ['Spinners', '#e879f9'],
+  kicker: ['Kickers', '#60a5fa'], plunger: ['Plungers', '#a3a3a3'],
+  trigger: ['Triggers', '#86efac'], gate: ['Gates', '#94a3b8'],
+  other: ['Other parts', '#a8a29e'], insert: ['Inserts', null],
+  light: ['Other lights', null], flasher: ['Flashers', null],
 };
-const OTHER = '#22d3ee';
+const LIGHTS = ['insert', 'light', 'flasher'];
 const main = document.getElementById('main');
 
 /** Makes an element. Text is always set as text, never as HTML. */
 function el(tag, attributes = {}, ...children) {
-  const svg = ['svg', 'circle', 'rect', 'title', 'g'].includes(tag);
-  const node = svg
+  const node = ['svg', 'circle', 'rect'].includes(tag)
     ? document.createElementNS('http://www.w3.org/2000/svg', tag)
     : document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) {
@@ -27,133 +31,200 @@ async function json(path) {
   return response.json();
 }
 
-const words = kind => kind.replaceAll('_', ' ');
 const about = m => [
   m.kind === 'original_table' ? 'Original table' : m.manufacturer, m.year,
 ].filter(Boolean).join(', ');
+const singular = kind => ({ light: 'light', other: 'part' })[kind] ?? kind.replaceAll('_', ' ');
 
 async function showGames() {
   const games = await json('index.json');
   const list = el('ul', { class: 'games' });
-  const search = el('input', { type: 'search', placeholder: 'Search a game', 'aria-label': 'Search a game', oninput: draw });
+  const search = el('input', { type: 'search', placeholder: 'Search a table', 'aria-label': 'Search a table', oninput: draw });
   function draw() {
     const text = search.value.trim().toLowerCase();
     const found = games.filter(g => `${g.machine.name} ${g.machine.manufacturer ?? ''} ${g.machine.year ?? ''} ${g.id}`.toLowerCase().includes(text));
     list.replaceChildren(...found.map(g => el('li', {}, el('a', { href: `?game=${encodeURIComponent(g.id)}` },
       el('span', {}, el('b', {}, g.machine.name), ' ', el('span', { class: 'dim' }, about(g.machine))),
-      el('span', { class: 'dim' }, `${g.events} events, ${g.checked ? `${g.checked} checked` : 'draft'}`)))));
-    if (!found.length) list.replaceChildren(el('li', { class: 'dim' }, 'No game found.'));
+      el('span', { class: 'dim' }, `${g.parts} parts, ${g.lights} lights`)))));
+    if (!found.length) list.replaceChildren(el('li', { class: 'dim' }, 'No table found.'));
   }
   main.replaceChildren(
-    el('h1', {}, 'What tables report to DOF'),
-    el('p', {}, 'What each DOF number means, and where on the playfield it happens.'),
+    el('h1', {}, 'What is where on the table'),
+    el('p', {}, 'The playfield of virtual pinball tables: every bumper, target, switch and light, the colors of the inserts, and what happens there.'),
     el('p', {}, 'Only for tables that do not use PinMAME. If a table needs a ROM, look in the ',
       el('a', { href: 'https://games.visualpinball.org/' }, 'PinMAME Machine Reference'), ' (',
       el('a', { href: 'https://github.com/vpinball/pinmame-game-defs' }, 'pinmame-game-defs'), ').'),
     search, list,
-    el('p', { class: 'dim' }, 'Is a game missing? ', el('a', { href: `${REPO}#adding-a-game` }, 'Add it'), '.'));
+    el('p', { class: 'dim' }, 'Is a table missing? ', el('a', { href: `${REPO}#adding-a-game` }, 'Add it'), '.'));
   draw();
 }
 
+/** Every device of the table, with what happens there. */
+function itemsOf(game, layout) {
+  const items = new Map();
+  const add = p => {
+    const kind = p.kind === 'light' && p.insert ? 'insert' : p.kind in KINDS ? p.kind : 'other';
+    items.set(p.name, { name: p.name, kind, place: p, color: p.color, events: [] });
+  };
+  layout.parts.forEach(add);
+  for (const e of game.events) {
+    for (const p of e.placements ?? []) {
+      if (!items.has(p.object)) add({ ...p, name: p.object, kind: 'other' });
+      const item = items.get(p.object);
+      item.events.push(e);
+      if (item.kind === 'other' && e.kind in KINDS) item.kind = e.kind;
+    }
+  }
+  const order = Object.keys(KINDS);
+  return [...items.values()].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)
+    || a.name.localeCompare(b.name, 'en', { numeric: true }));
+}
+
 async function showGame(id) {
-  if (!/^[\p{L}\p{N}._-]+$/u.test(id)) throw new Error('Unknown game');
+  if (!/^[\p{L}\p{N}._-]+$/u.test(id)) throw new Error('Unknown table');
   const [game, layout] = await Promise.all([json(`games/${id}.json`), json(`layouts/${id}.json`)]);
   document.title = `${game.machine.name} - VPX game definitions`;
   const W = 1000, H = W / layout.aspect;
-  const selected = new Set();
-  let place = null;
+  const items = itemsOf(game, layout);
+  let selected = null;
 
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H.toFixed(0)}`, role: 'group', 'aria-label': 'Playfield' });
-  for (const p of layout.parts.filter(p => p.kind === 'light')) {
-    const x = p.x * W, y = p.y * H;
-    svg.append(p.insert
-      ? el('rect', { class: 'light', x: x - 11, y: y - 11, width: 22, height: 22, rx: 6, fill: p.color }, el('title', {}, p.name))
-      : el('circle', { class: 'light', cx: x, cy: y, r: 4, fill: '#77705f' }));
-  }
-  // Events at the same part share one mark.
-  const marks = new Map();
-  for (const e of game.events) for (const p of e.placements ?? []) {
-    if (!marks.has(p.object)) marks.set(p.object, { p, events: [] });
-    marks.get(p.object).events.push(e);
-  }
-  for (const [name, m] of marks) {
-    const kind = m.events[0].kind;
-    const text = m.events.map(e => `E${e.binding.device} ${e.label}`).join('\n');
-    const choose = () => {
-      selected.clear();
-      m.events.forEach(e => selected.add(e.binding.device));
-      place = name; search.value = ''; kinds.value = ''; draw(true);
-    };
-    m.node = el('circle', {
-      class: 'mark', cx: m.p.x * W, cy: m.p.y * H, r: kind === 'bumper' ? 34 : 15,
-      fill: COLORS[kind] ?? OTHER, tabindex: 0, role: 'button', 'aria-label': text,
-      onclick: choose, onkeydown: k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); choose(); } },
-    }, el('title', {}, text));
-    svg.append(m.node);
+  // The map. Lights come first, so that parts are drawn over them.
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H.toFixed(0)}`, role: 'img', 'aria-label': `Playfield of ${game.machine.name}` });
+  const layer = i => (LIGHTS.includes(i.kind) ? 0 : 1);
+  for (const item of [...items].sort((a, b) => layer(a) - layer(b))) {
+    const x = item.place.x * W, y = item.place.y * H;
+    item.r = { bumper: 34, trigger: 8, gate: 8, light: 6, flasher: 7 }[item.kind] ?? 14;
+    const fill = KINDS[item.kind][1] ?? item.color ?? '#a8a29e';
+    item.node = item.kind === 'insert'
+      ? el('rect', { x: x - 12, y: y - 12, width: 24, height: 24, rx: 6, fill })
+      : el('circle', { cx: x, cy: y, r: item.r, fill });
+    item.node.classList.add('item', item.kind);
+    svg.append(item.node);
   }
 
-  const search = el('input', { type: 'search', placeholder: 'Search an event or a number', 'aria-label': 'Search an event', oninput: () => draw() });
-  const kinds = el('select', { 'aria-label': 'Kind', onchange: () => draw() }, el('option', { value: '' }, 'All kinds'),
-    ...[...new Set(game.events.map(e => e.kind))].sort().map(k => el('option', { value: k }, words(k))));
-  const list = el('ul', { class: 'events' });
+  const search = el('input', { type: 'search', placeholder: 'Search a device', 'aria-label': 'Search a device', oninput: () => draw() });
+  const present = Object.keys(KINDS).filter(k => items.some(i => i.kind === k));
+  const count = k => items.filter(i => i.kind === k).length;
+  const kinds = el('select', { 'aria-label': 'Kind', onchange: () => draw() },
+    el('option', { value: '' }, 'Everything'),
+    el('option', { value: 'lights' }, 'All lights'),
+    ...present.map(k => el('option', { value: k }, `${KINDS[k][0]} (${count(k)})`)));
+  const list = el('div', { class: 'list' });
+  const tip = el('div', { class: 'tip', role: 'status', hidden: true });
+  const field = el('div', { class: 'field' }, svg, tip);
 
-  function details(e) {
-    const calls = [...new Set((e.calls ?? []).map(c => c.key ? `${c.routine}, ${c.key}` : c.routine).filter(Boolean))];
+  const swatch = item => {
+    const color = LIGHTS.includes(item.kind) ? item.color : KINDS[item.kind][1];
+    return el('i', { class: `swatch ${item.kind === 'insert' ? 'square' : ''}`, style: color ? `background:${color}` : 'visibility:hidden' });
+  };
+  const labels = item => [...new Set(item.events.map(e => e.label))];
+  /** What happens at a part says more than its name, unless they are the same. */
+  const extra = item => {
+    const plain = t => t.toLowerCase().replace(/[^a-z0-9]|hit|unhit|timer/g, '');
+    const text = labels(item).filter(l => plain(l) !== plain(item.name)).join(', ');
+    return text ? el('span', { class: 'dim' }, ` ${text}`) : null;
+  };
+
+  const dof = item => item.events.map(e => `E${e.binding.device}`).join(' ');
+
+  function details(item) {
+    const calls = [...new Set(item.events.flatMap(e => e.calls ?? []).map(c => c.key ? `${c.routine} (${c.key})` : c.routine).filter(Boolean))];
     return el('div', { class: 'more' },
-      el('p', {}, e.signal === 'hold' ? 'Stays on until the script turns it off.' : 'A short signal.'),
-      e.author_text && e.author_text.toLowerCase() !== e.label.toLowerCase() ? el('p', {}, `The author calls it: ${e.author_text}`) : null,
-      e.placements?.length ? el('p', {}, `Parts: ${e.placements.map(p => p.object).join(', ')}`) : el('p', {}, 'No place on the playfield known.'),
-      calls.length ? el('p', {}, 'Sent by ', el('code', {}, calls.join('; '))) : null,
-      el('p', {}, el('a', { href: `${REPO}/edit/main/games/${id}.json` }, 'Improve this on GitHub')));
-  }
-  function draw(scroll = false) {
-    const text = search.value.trim().toLowerCase();
-    const found = game.events.filter(e => (!kinds.value || e.kind === kinds.value)
-      && (!text || `e${e.binding.device} ${e.label} ${words(e.kind)}`.toLowerCase().includes(text)));
-    list.replaceChildren(...found.map(e => {
-      const n = e.binding.device, on = selected.has(n);
-      return el('li', { class: on ? 'on' : '', id: `E${n}` },
-        el('button', { type: 'button', 'aria-expanded': on, onclick: () => {
-          const only = on && selected.size === 1;
-          selected.clear(); place = null;
-          if (!only) selected.add(n);
-          history.replaceState(null, '', only ? location.pathname + location.search : `#E${n}`);
-          draw(); document.querySelector(`#E${n} button`)?.focus({ preventScroll: true });
-        } }, el('span', { class: 'num' }, `E${n}`), el('span', {}, e.label), el('span', { class: 'dim' }, words(e.kind))),
-        on ? details(e) : null);
-    }));
-    if (!found.length) list.replaceChildren(el('li', { class: 'dim' }, 'No event found.'));
-    // Only what matches the filter keeps its color on the playfield.
-    const matching = new Set(found);
-    svg.classList.toggle('filtered', found.length < game.events.length);
-    for (const [name, m] of marks) {
-      const match = m.events.find(e => matching.has(e));
-      m.node.classList.toggle('off', !match);
-      m.node.setAttribute('fill', COLORS[(match ?? m.events[0]).kind] ?? OTHER);
-      m.node.classList.toggle('on', place ? name === place : m.events.some(e => selected.has(e.binding.device)));
-    }
-    if (scroll) list.querySelector('.on')?.scrollIntoView({ block: 'center' });
+      item.color && LIGHTS.includes(item.kind) ? el('p', {}, 'Color ', el('code', {}, item.color)) : null,
+      el('p', {}, `Place: ${Math.round(item.place.x * 100)}% from the left, ${Math.round(item.place.y * 100)}% from the back`),
+      calls.length ? el('p', {}, 'In the script: ', el('code', {}, calls.join(', '))) : null,
+      ...item.events.map(e => el('p', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`)),
+      item.events.length ? el('p', {}, el('a', { href: `${REPO}/edit/main/games/${id}.json` }, 'Improve this on GitHub')) : null);
   }
 
-  const placed = game.events.filter(e => e.placements?.length).length;
-  const checked = game.events.filter(e => e.status === 'checked').length;
-  const key = [['bumper'], ['target'], ['trigger'], ['kicker'], ['spinner'], ['flasher']]
-    .filter(([k]) => game.events.some(e => e.kind === k && e.placements?.length))
-    .map(([k]) => el('span', {}, el('i', { style: `background:${COLORS[k]}` }), words(k)));
-  if (layout.parts.some(p => p.insert)) key.push(el('span', {}, el('i', { class: 'sq', style: 'background:#a855f7' }), 'insert, in its own color'));
+  function select(item, scroll) {
+    selected = item;
+    history.replaceState(null, '', location.pathname + location.search + (item ? `#${encodeURIComponent(item.name)}` : ''));
+    draw();
+    if (scroll) list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+  }
+  function row(item) {
+    const on = item === selected;
+    return el('li', { class: on ? 'on' : '' },
+      el('button', { type: 'button', 'aria-expanded': on, onclick: () => {
+        select(on ? null : item);
+        item.button?.focus({ preventScroll: true });
+      } }, swatch(item), el('span', {}, item.name, extra(item)),
+        item.events.length ? el('span', { class: 'dof', title: 'DOF number' }, dof(item)) : null),
+      on ? details(item) : null);
+  }
+  function matches(item) {
+    const text = search.value.trim().toLowerCase(), kind = kinds.value;
+    return (!kind || (kind === 'lights' ? LIGHTS.includes(item.kind) : item.kind === kind))
+      && (!text || [item.name, singular(item.kind), ...item.events.flatMap(e => [e.label, `E${e.binding.device}`])].join(' ').toLowerCase().includes(text));
+  }
+  function draw() {
+    const found = items.filter(matches);
+    const kept = new Set(found);
+    list.replaceChildren(...present.map(k => [k, found.filter(i => i.kind === k)]).filter(([, group]) => group.length).map(([k, group]) => {
+      const rows = group.map(item => {
+        const li = row(item);
+        item.button = li.querySelector('button');
+        return li;
+      });
+      return el('section', {}, el('h2', {}, KINDS[k][0], el('span', { class: 'dim' }, ` ${group.length}`)), el('ul', {}, ...rows));
+    }));
+    if (!found.length) list.replaceChildren(el('p', { class: 'dim' }, 'Nothing found.'));
+    for (const item of items) {
+      item.node.classList.toggle('off', !kept.has(item));
+      item.node.classList.toggle('on', item === selected);
+    }
+    if (selected?.node) svg.append(selected.node);
+  }
+
+  // Small parts are hard to hit, so the nearest one near the pointer counts.
+  function nearest(event, reach) {
+    const box = svg.getBoundingClientRect();
+    const scale = Math.min(box.width / W, box.height / H);
+    const x = (event.clientX - box.left - (box.width - W * scale) / 2) / scale;
+    const y = (event.clientY - box.top - (box.height - H * scale) / 2) / scale;
+    let best = null, least = reach / scale;
+    for (const item of items.filter(matches)) {
+      // A small light on a big bumper must stay reachable.
+      const distance = Math.hypot(item.place.x * W - x, item.place.y * H - y) - item.r / 2;
+      if (distance < least) { least = distance; best = item; }
+    }
+    return best;
+  }
+  function explain(item, event) {
+    tip.hidden = !item;
+    if (!item) return;
+    tip.replaceChildren(swatch(item), el('b', {}, item.name), el('div', { class: 'dim' }, singular(item.kind)),
+      ...item.events.slice(0, 6).map(e => el('div', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`)));
+    const area = field.getBoundingClientRect();
+    const left = event.clientX - area.left, top = event.clientY - area.top;
+    tip.style.left = `${Math.max(0, Math.min(left + 14, area.width - tip.offsetWidth))}px`;
+    tip.style.top = `${top + 18 + tip.offsetHeight > area.height ? Math.max(0, top - tip.offsetHeight - 12) : top + 18}px`;
+  }
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') explain(nearest(e, 8), e); });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tip.hidden = true; });
+  svg.addEventListener('click', e => {
+    const item = nearest(e, e.pointerType === 'mouse' ? 8 : 18);
+    // On a small screen the list is below the map: do not jump away from it.
+    select(item, !matchMedia('(max-width: 760px)').matches);
+    explain(item, e);
+  });
+
+  const lights = items.filter(i => LIGHTS.includes(i.kind)).length;
   main.replaceChildren(
     el('h1', {}, game.machine.name),
-    el('div', { class: 'dim' }, `${about(game.machine)}. DOF name `, el('code', {}, game.game_name),
-      `. ${game.events.length} events, ${placed} with a place, ${checked ? `${checked} checked` : 'none checked by a person yet'}.`),
-    el('div', { class: 'game' },
-      el('div', { class: 'field' }, svg, el('p', { class: 'key' }, ...key)),
-      el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
-  const wanted = Number(/^#E(\d+)$/.exec(location.hash)?.[1]);
-  if (wanted) selected.add(wanted);
-  draw(Boolean(wanted));
+    el('div', { class: 'dim' }, `${about(game.machine)}. ${items.length - lights} parts and ${lights} lights. Read from the table file, not checked by a person yet.`),
+    el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  if (wanted) {
+    selected = items.find(i => i.name === wanted)
+      ?? items.find(i => i.events.some(e => `E${e.binding.device}` === wanted)) ?? null;
+  }
+  draw();
+  if (selected) list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
 }
 
 const id = new URLSearchParams(location.search).get('game');
 (id ? showGame(id) : showGames()).catch(error => main.replaceChildren(
   el('h1', {}, 'This page could not be loaded'), el('p', {}, String(error.message)),
-  el('p', {}, el('a', { href: './' }, 'All games'))));
+  el('p', {}, el('a', { href: './' }, 'All tables'))));

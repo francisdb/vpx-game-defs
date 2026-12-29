@@ -34,8 +34,10 @@ enum Command {
     },
     /// Print the list of games for the website.
     Index {
-        #[arg(default_value = "games")]
+        #[arg(long, default_value = "games")]
         games: PathBuf,
+        #[arg(long, default_value = "layouts")]
+        layouts: PathBuf,
     },
     /// Print the JSON schema of a game file, or of a layout.
     Schema {
@@ -52,7 +54,7 @@ fn main() -> ExitCode {
             layouts,
         } => extract(&tables, &games, &layouts),
         Command::Check { games } => check(&games),
-        Command::Index { games } => index(&games),
+        Command::Index { games, layouts } => index(&games, &layouts),
         Command::Schema { layout } => {
             print!(
                 "{}",
@@ -97,7 +99,7 @@ fn file_name(game_name: &str) -> String {
     format!("{safe}.json")
 }
 
-fn load(path: &Path) -> Result<Game> {
+fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))
 }
@@ -193,21 +195,26 @@ fn game_files(games: &Path) -> Result<Vec<PathBuf>> {
 struct Entry {
     id: String,
     machine: model::Machine,
-    events: usize,
-    checked: usize,
-    placed: usize,
+    parts: usize,
+    lights: usize,
+    inserts: usize,
 }
 
-fn index(games: &Path) -> Result<()> {
+fn index(games: &Path, layouts: &Path) -> Result<()> {
     let mut entries = Vec::new();
     for path in game_files(games)? {
-        let game = load(&path)?;
-        let count = |f: fn(&model::Event) -> bool| game.events.iter().filter(|e| f(e)).count();
+        let game: Game = load(&path)?;
+        let id = file_name(&game.game_name);
+        let layout: Layout = load(&layouts.join(&id))?;
+        let lights = layout
+            .parts
+            .iter()
+            .filter(|p| p.kind == model::PartKind::Light);
         entries.push(Entry {
-            id: file_name(&game.game_name).replace(".json", ""),
-            events: game.events.len(),
-            checked: count(|e| e.status == model::Status::Checked),
-            placed: count(|e| !e.placements.is_empty()),
+            id: id.replace(".json", ""),
+            parts: layout.parts.len() - lights.clone().count(),
+            inserts: lights.clone().filter(|p| p.insert).count(),
+            lights: lights.count(),
             machine: game.machine,
         });
     }
@@ -258,7 +265,7 @@ mod tests {
     #[test]
     fn every_game_has_a_layout() {
         for entry in std::fs::read_dir("games").unwrap() {
-            let game = load(&entry.unwrap().path()).unwrap();
+            let game: Game = load(&entry.unwrap().path()).unwrap();
             let path = Path::new("layouts").join(file_name(&game.game_name));
             let layout: Layout =
                 serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
