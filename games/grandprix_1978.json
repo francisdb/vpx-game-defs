@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "game_name": "GrandPrix_1978",
+  "machine": {
+    "name": "Grand Prix",
+    "manufacturer": "LTD do Brasil",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "f9NtgKVh5c"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2772,
+          "y": 0.8057
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6348,
+          "y": 0.805
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2318,
+          "y": 0.6738
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6834,
+          "y": 0.6753
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2257,
+          "y": 0.2577
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7059,
+          "y": 0.2566
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4735,
+          "y": 0.9756
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 4 unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger4",
+          "x": 0.9384,
+          "y": 0.873
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger4_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger left outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.0643,
+          "y": 0.6896
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerLeftOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger left inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerLeftInlane",
+          "x": 0.1344,
+          "y": 0.6814
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerLeftInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger right inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerRightInlane",
+          "x": 0.7787,
+          "y": 0.6837
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerRightInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger right outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.8447,
+          "y": 0.6901
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerRightOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger top a hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerTopA",
+          "x": 0.2933,
+          "y": 0.1668
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerTopA_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger top b hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerTopB",
+          "x": 0.4053,
+          "y": 0.1675
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerTopB_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger top center hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "CenterSpecialLight",
+          "x": 0.5906,
+          "y": 0.2345
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerTopCenter_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger top c or d hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerTopC",
+          "x": 0.5147,
+          "y": 0.168
+        },
+        {
+          "object": "TriggerTopD",
+          "x": 0.6271,
+          "y": 0.1679
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerTopC_Hit"
+        },
+        {
+          "routine": "TriggerTopD_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger lower left rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerLowerLeftRollover",
+          "x": 0.0583,
+          "y": 0.3715
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerLowerLeftRollover_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger lower right rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerLowerRightRollover",
+          "x": 0.8423,
+          "y": 0.3713
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerLowerRightRollover_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Lower target left hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LowerTargetLeft",
+          "x": 0.3578,
+          "y": 0.3815
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LowerTargetLeft_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Lower target right hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LowerTargetRight",
+          "x": 0.5784,
+          "y": 0.3816
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LowerTargetRight_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Lower target left timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LowerTargetLeft",
+          "x": 0.3578,
+          "y": 0.3815
+        },
+        {
+          "object": "LowerTargetRight",
+          "x": 0.5784,
+          "y": 0.3816
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LowerTargetLeft_Timer"
+        },
+        {
+          "routine": "LowerTargetRight_Timer"
+        },
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.4684,
+          "y": 0.4265
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Roto spin",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RotoSpin"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Grand Prix (LTD do Brasil 1977).vpx",
+      "version": "1.0",
+      "author": "Loserman and Halen",
+      "events": 28
+    }
+  ]
+}

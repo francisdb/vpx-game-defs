@@ -1,0 +1,1734 @@
+{
+  "schema_version": 1,
+  "game_name": "starwarsbh",
+  "machine": {
+    "name": "Star Wars Bounty Hunter",
+    "year": 2021,
+    "kind": "original_table",
+    "vps_id": "YflY_c7T"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "LeftFlipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2846,
+          "y": 0.8477
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "comment": ": 'Debug.print \"DOF 101, 1\"  'apophis"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "RightFlipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6317,
+          "y": 0.8477
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "comment": ": 'Debug.print \"DOF 102, 1\"  'apophis"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Leftslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Leftslingshot",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2224,
+          "y": 0.7324
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Rightslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rightslingshot",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6929,
+          "y": 0.7334
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper left ( blue )",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper left ( blue )",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3734,
+          "y": 0.1302
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper center ( red )",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper center ( red )",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5307,
+          "y": 0.1928
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper right ( yellow )",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper right ( yellow )",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6545,
+          "y": 0.1322
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "trippleknocker_Timer",
+          "comment": "Debug.print \"DOF 111, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Shaker  ( fighters moving )",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Shaker  ( fighters moving )",
+      "placements": [
+        {
+          "object": "shiptrigger",
+          "x": 0.8909,
+          "y": 0.6133
+        },
+        {
+          "object": "ShipTrigger2",
+          "x": 0.0597,
+          "y": 0.5859
+        }
+      ],
+      "calls": [
+        {
+          "routine": "finalrestart_Timer"
+        },
+        {
+          "routine": "shiptrigger_Hit"
+        },
+        {
+          "routine": "ShipTrigger_Timer"
+        },
+        {
+          "routine": "shiptrigger2_Hit"
+        },
+        {
+          "routine": "ShipTrigger2_Timer"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Gear Motor ( tie turning )",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Gear Motor ( tie turning )",
+      "calls": [
+        {
+          "routine": "turningtiefighter_Timer",
+          "comment": "Debug.print \"DOF 113, 1\"  'apophis"
+        },
+        {
+          "routine": "turningtiefighter_Timer",
+          "comment": "Debug.print \"DOF 113, 0\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Red Flasher",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Red Flasher",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        },
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightrampscore_Hit"
+        },
+        {
+          "routine": "leftrampscore_Hit"
+        },
+        {
+          "routine": "ManualLightSequencer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Green Flasher",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Green Flasher",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        },
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightrampscore_Hit"
+        },
+        {
+          "routine": "leftrampscore_Hit"
+        },
+        {
+          "routine": "ManualLightSequencer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Blue Flasher",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Blue Flasher",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        },
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightrampscore_Hit"
+        },
+        {
+          "routine": "leftrampscore_Hit"
+        },
+        {
+          "routine": "ManualLightSequencer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "White Flashers  many",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "White Flashers  many",
+      "calls": [
+        {
+          "routine": "ManualLightSequencer_Timer"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Fan ( boss active)",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "fan ( boss active)",
+      "placements": [
+        {
+          "object": "Wall025",
+          "x": 0.4589,
+          "y": 0.4893
+        },
+        {
+          "object": "rightlane",
+          "x": 0.9076,
+          "y": 0.3179
+        },
+        {
+          "object": "closegate",
+          "x": 0.1837,
+          "y": 0.0365
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Wall025_Hit"
+        },
+        {
+          "routine": "EvasiveOne_Timer"
+        },
+        {
+          "routine": "bossdelayblinker_Timer"
+        },
+        {
+          "routine": "checkfortree"
+        },
+        {
+          "routine": "rightlane_Hit"
+        },
+        {
+          "routine": "finalrestart_Timer"
+        },
+        {
+          "routine": "Drainwaiting_timer"
+        },
+        {
+          "routine": "SwapPlayerTimer_Timer"
+        },
+        {
+          "routine": "closegate_Hit"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        },
+        {
+          "routine": "DisplayUpdate_Timer",
+          "comment": "Debug.print \"DOF 118, 0\" 'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Strobes",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "strobes",
+      "calls": [
+        {
+          "routine": "ManualLightSequencer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Red undercab",
+      "calls": [
+        {
+          "routine": "RedBorders"
+        },
+        {
+          "routine": "GreenBorders"
+        },
+        {
+          "routine": "BlueBorders"
+        },
+        {
+          "routine": "YellowBorders"
+        },
+        {
+          "routine": "OrangeBorders"
+        }
+      ]
+    },
+    {
+      "label": "Yellow undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Yellow undercab",
+      "calls": [
+        {
+          "routine": "RedBorders"
+        },
+        {
+          "routine": "GreenBorders"
+        },
+        {
+          "routine": "BlueBorders"
+        },
+        {
+          "routine": "YellowBorders"
+        },
+        {
+          "routine": "OrangeBorders"
+        }
+      ]
+    },
+    {
+      "label": "Green undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Green undercab",
+      "calls": [
+        {
+          "routine": "RedBorders"
+        },
+        {
+          "routine": "GreenBorders"
+        },
+        {
+          "routine": "BlueBorders"
+        },
+        {
+          "routine": "YellowBorders"
+        },
+        {
+          "routine": "OrangeBorders"
+        }
+      ]
+    },
+    {
+      "label": "Blue undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Blue undercab",
+      "calls": [
+        {
+          "routine": "RedBorders"
+        },
+        {
+          "routine": "GreenBorders"
+        },
+        {
+          "routine": "BlueBorders"
+        },
+        {
+          "routine": "YellowBorders"
+        },
+        {
+          "routine": "OrangeBorders"
+        }
+      ]
+    },
+    {
+      "label": "Bell ( yellow DT hit )",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bell ( yellow DT hit )",
+      "placements": [
+        {
+          "object": "dt001",
+          "x": 0.7724,
+          "y": 0.093
+        },
+        {
+          "object": "dt002",
+          "x": 0.7908,
+          "y": 0.1125
+        },
+        {
+          "object": "dt003",
+          "x": 0.8069,
+          "y": 0.1323
+        },
+        {
+          "object": "dt004",
+          "x": 0.7986,
+          "y": 0.1564
+        },
+        {
+          "object": "dt005",
+          "x": 0.7599,
+          "y": 0.1729
+        },
+        {
+          "object": "dt006",
+          "x": 0.7194,
+          "y": 0.1899
+        },
+        {
+          "object": "dt007",
+          "x": 0.6759,
+          "y": 0.2074
+        },
+        {
+          "object": "dt008",
+          "x": 0.6306,
+          "y": 0.2235
+        },
+        {
+          "object": "dt009",
+          "x": 0.7316,
+          "y": 0.0746
+        },
+        {
+          "object": "dt010",
+          "x": 0.6741,
+          "y": 0.0675
+        }
+      ],
+      "calls": [
+        {
+          "routine": "dt001_Hit"
+        },
+        {
+          "routine": "dt002_Hit"
+        },
+        {
+          "routine": "dt003_Hit"
+        },
+        {
+          "routine": "dt004_Hit"
+        },
+        {
+          "routine": "dt005_Hit"
+        },
+        {
+          "routine": "dt006_Hit"
+        },
+        {
+          "routine": "dt007_Hit"
+        },
+        {
+          "routine": "dt008_Hit"
+        },
+        {
+          "routine": "dt009_Hit"
+        },
+        {
+          "routine": "dt010_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Startgame",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "startgame",
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "Startgamekey",
+          "comment": ": debug.print \"DOF 129, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Moving boss hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "moving boss hit",
+      "calls": [
+        {
+          "routine": "EvasiveOne_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Moving boss down",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "moving boss down",
+      "calls": [
+        {
+          "routine": "EvasiveOne_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Smal redhit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "smal redhit",
+      "placements": [
+        {
+          "object": "TargetBounty1",
+          "x": 0.1569,
+          "y": 0.5302
+        },
+        {
+          "object": "TargetBounty2",
+          "x": 0.1396,
+          "y": 0.2402
+        },
+        {
+          "object": "TargetBounty3",
+          "x": 0.2792,
+          "y": 0.2262
+        },
+        {
+          "object": "TargetBounty4",
+          "x": 0.5848,
+          "y": 0.2505
+        },
+        {
+          "object": "TargetBounty5",
+          "x": 0.6419,
+          "y": 0.3626
+        },
+        {
+          "object": "TargetBounty6",
+          "x": 0.7844,
+          "y": 0.398
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetBounty1_Hit"
+        },
+        {
+          "routine": "TargetBounty2_Hit"
+        },
+        {
+          "routine": "TargetBounty3_Hit"
+        },
+        {
+          "routine": "TargetBounty4_Hit"
+        },
+        {
+          "routine": "TargetBounty5_Hit"
+        },
+        {
+          "routine": "TargetBounty6_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Blue DT hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "blue DT hit",
+      "placements": [
+        {
+          "object": "WallDT7",
+          "x": 0.6956,
+          "y": 0.4851
+        },
+        {
+          "object": "WallDT6",
+          "x": 0.532,
+          "y": 0.3894
+        },
+        {
+          "object": "WallDT5",
+          "x": 0.364,
+          "y": 0.3626
+        },
+        {
+          "object": "WallDT4",
+          "x": 0.2295,
+          "y": 0.4424
+        },
+        {
+          "object": "WallDT3",
+          "x": 0.1777,
+          "y": 0.5709
+        }
+      ],
+      "calls": [
+        {
+          "routine": "WallDT7_Hit"
+        },
+        {
+          "routine": "WallDT6_Hit"
+        },
+        {
+          "routine": "WallDT5_Hit"
+        },
+        {
+          "routine": "WallDT4_Hit"
+        },
+        {
+          "routine": "WallDT3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top middle droptarget x2",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top middle droptarget x2",
+      "placements": [
+        {
+          "object": "WallDT1",
+          "x": 0.347,
+          "y": 0.2476
+        },
+        {
+          "object": "WallDT2",
+          "x": 0.3907,
+          "y": 0.244
+        }
+      ],
+      "calls": [
+        {
+          "routine": "WallDT1_hit",
+          "comment": "Debug.print \"DOF 134, 2\"  'apophis"
+        },
+        {
+          "routine": "WallDT2_hit",
+          "comment": "Debug.print \"DOF 134, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Blueflasher mid left",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "blueflasher mid left",
+      "placements": [
+        {
+          "object": "leftrampenter",
+          "x": 0.2003,
+          "y": 0.2097
+        },
+        {
+          "object": "skillshottrigger",
+          "x": 0.7737,
+          "y": 0.235
+        },
+        {
+          "object": "Leftslingshot",
+          "x": 0.2224,
+          "y": 0.7324
+        },
+        {
+          "object": "Rightslingshot",
+          "x": 0.6929,
+          "y": 0.7334
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rewardskillshot",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "leftrampenter_Hit",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "skillshottrigger_Hit",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "ManualLightSequencer_Timer",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "Finalflashers_Timer",
+          "comment": "Debug.print \"DOF 135, 2\" ' blue left  'apophis"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Redflasher mid left",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Redflasher mid left",
+      "placements": [
+        {
+          "object": "sw51",
+          "x": 0.0517,
+          "y": 0.4472
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ManualLightSequencer_Timer",
+          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+        },
+        {
+          "routine": "Sw51BLinker_Timer",
+          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+        },
+        {
+          "routine": "sw51_Hit",
+          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+        },
+        {
+          "routine": "EmptyLock_Timer",
+          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+        },
+        {
+          "routine": "sw51_Timer",
+          "comment": "Debug.print \"DOF 136, 2\" ' yel right  'apophis"
+        },
+        {
+          "routine": "Finalflashers_Timer",
+          "comment": "Debug.print \"DOF 136, 2\" 'red left"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Yellowflasher mid right",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Yellowflasher mid right",
+      "placements": [
+        {
+          "object": "rightrampenter",
+          "x": 0.7547,
+          "y": 0.3378
+        },
+        {
+          "object": "skillshottrigger",
+          "x": 0.7737,
+          "y": 0.235
+        },
+        {
+          "object": "RLaser011",
+          "x": 0.4934,
+          "y": 0.4276
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rewardskillshot",
+          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+        },
+        {
+          "routine": "rightrampenter_Hit",
+          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+        },
+        {
+          "routine": "skillshottrigger_Hit",
+          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+        },
+        {
+          "routine": "ManualLightSequencer_Timer",
+          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+        },
+        {
+          "routine": "RLaser011_Timer",
+          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+        },
+        {
+          "routine": "Finalflashers_Timer",
+          "comment": "Debug.print \"DOF 137, 2\" 'red left"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker blast Left",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker blast Left",
+      "placements": [
+        {
+          "object": "sw002",
+          "x": 0.0518,
+          "y": 0.4469
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ManualLightSequencer_Timer",
+          "comment": "Debug.print \"DOF 138, 2\"  'apophis"
+        },
+        {
+          "routine": "Sw51BLinker_Timer",
+          "comment": "Debug.print \"DOF 138, 2\"  'apophis"
+        },
+        {
+          "routine": "sw002_hit",
+          "comment": "Debug.print \"DOF 138, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Kicker blast Right",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker blast Right",
+      "placements": [
+        {
+          "object": "LiSecret2",
+          "x": 0.8481,
+          "y": 0.4872
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ManualLightSequencer_Timer",
+          "comment": "Debug.print \"DOF 139, 2\"  'apophis"
+        },
+        {
+          "routine": "LiSecret2_Timer",
+          "comment": "Debug.print \"DOF 139, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Kicker blast Top",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker blast Top",
+      "placements": [
+        {
+          "object": "Lockholeblast001",
+          "x": 0.3331,
+          "y": 0.1963
+        }
+      ],
+      "calls": [
+        {
+          "routine": "timer7_Timer",
+          "comment": "Debug.print \"DOF 140, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Big boss Hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "big boss Hit",
+      "placements": [
+        {
+          "object": "Wall025",
+          "x": 0.4589,
+          "y": 0.4893
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Wall025_Hit",
+          "comment": "Debug.print \"DOF 141, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Big boss Down",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "big boss Down",
+      "placements": [
+        {
+          "object": "Wall025",
+          "x": 0.4589,
+          "y": 0.4893
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Wall025_Hit",
+          "comment": "Debug.print \"DOF 142, 2\"  'apophis"
+        },
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Finalboss Rampscore",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "finalboss Rampscore",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        },
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightrampscore_Hit",
+          "comment": "Debug.print \"DOF 143, 2\"  'apophis"
+        },
+        {
+          "routine": "leftrampscore_Hit",
+          "comment": "Debug.print \"DOF 143, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Kickback fire",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kickback fire",
+      "placements": [
+        {
+          "object": "leftoutlane",
+          "x": 0.0582,
+          "y": 0.7852
+        },
+        {
+          "object": "Plunger1",
+          "x": 0.0533,
+          "y": 0.8785
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftoutlane_Hit",
+          "comment": "Debug.print \"DOF 144, 2\"  'apophis"
+        },
+        {
+          "routine": "plunger1_Timer",
+          "comment": "Debug.print \"DOF 144, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Ballrelease kicks out new ball - new",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ballrelease kicks out new ball - new",
+      "calls": [
+        {
+          "routine": "displayletters"
+        },
+        {
+          "routine": "finalrestart_Timer"
+        },
+        {
+          "routine": "kickerhold_Timer"
+        },
+        {
+          "routine": "GameOverTimer_Timer"
+        },
+        {
+          "routine": "nextBallPlz"
+        },
+        {
+          "routine": "LockedBallWait_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Big RED",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Big RED",
+      "calls": [
+        {
+          "routine": "ButtonController"
+        }
+      ]
+    },
+    {
+      "label": "Plungerlane STARWARS starts",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "plungerlane STARWARS starts",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        },
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        },
+        {
+          "object": "swPlunger",
+          "x": 0.9488,
+          "y": 0.8693
+        },
+        {
+          "object": "sw51",
+          "x": 0.0517,
+          "y": 0.4472
+        }
+      ],
+      "calls": [
+        {
+          "routine": "displayletters",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "rightrampscore_Hit",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "leftrampscore_Hit",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "LightSeq002_Timer",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "plungerlane_PlayDone",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "SWPlunger_Hit",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "SWPlunger_UnHit",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        },
+        {
+          "routine": "sw51_Hit",
+          "comment": "Debug.print \"DOF 202, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Left ramp",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "LeftRamp",
+      "placements": [
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftrampscore_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right ramp",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RightRamp",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightrampscore_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Jackpot",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Jackpot",
+      "placements": [
+        {
+          "object": "rightrampscore",
+          "x": 0.9688,
+          "y": 0.1799
+        },
+        {
+          "object": "leftrampscore",
+          "x": 0.0562,
+          "y": 0.0996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightrampscore_Hit"
+        },
+        {
+          "routine": "leftrampscore_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball in front of plunger",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball in front of plunger",
+      "placements": [
+        {
+          "object": "swPlunger",
+          "x": 0.9488,
+          "y": 0.8693
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SWPlunger_Hit"
+        },
+        {
+          "routine": "SWPlunger_UnHit",
+          "comment": "ball launched"
+        }
+      ]
+    },
+    {
+      "label": "Balllaunced",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Balllaunced",
+      "placements": [
+        {
+          "object": "swPlunger",
+          "x": 0.9488,
+          "y": 0.8693
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SWPlunger_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Multiball active",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Multiball active",
+      "placements": [
+        {
+          "object": "sw51",
+          "x": 0.0517,
+          "y": 0.4472
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drainwaiting_timer",
+          "comment": "multiball end"
+        },
+        {
+          "routine": "sw51_Hit",
+          "comment": "multiball start"
+        }
+      ]
+    },
+    {
+      "label": "Nocredits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 212
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "nocredits",
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "Startgamekey",
+          "comment": "debug.print \"DOF 212, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Add credits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 213
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "add credits",
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "AddCreditKey",
+          "comment": ":debug.print \"DOF 213, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 214
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain_hit",
+      "calls": [
+        {
+          "routine": "Drainwaiting_timer",
+          "comment": "drain hit"
+        }
+      ]
+    },
+    {
+      "label": "Extraball awarded",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 215
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "extraball awarded",
+      "placements": [
+        {
+          "object": "sw7",
+          "x": 0.3344,
+          "y": 0.1857
+        },
+        {
+          "object": "rightoutlane",
+          "x": 0.8614,
+          "y": 0.7649
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw7_Hit"
+        },
+        {
+          "routine": "rightoutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Awarded skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 217
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "awarded skillshot",
+      "calls": [
+        {
+          "routine": "rewardskillshot",
+          "comment": "Debug.print \"DOF 217, 2\"  'apophis"
+        }
+      ]
+    },
+    {
+      "label": "Left Spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 218
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Spinner",
+      "placements": [
+        {
+          "object": "Spinner001",
+          "x": 0.0782,
+          "y": 0.2423
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner001_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Ballsaved",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 219
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ballsaved",
+      "calls": [
+        {
+          "routine": "DisplayUpdate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Quickmultiballstart",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 220
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "quickmultiballstart",
+      "calls": [
+        {
+          "routine": "displayletters"
+        }
+      ]
+    },
+    {
+      "label": "Right spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 221
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right spinner",
+      "placements": [
+        {
+          "object": "Spinner002",
+          "x": 0.8467,
+          "y": 0.3975
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner002_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Doublescoring",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 224
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "doublescoring",
+      "calls": [
+        {
+          "routine": "checkhunters"
+        }
+      ]
+    },
+    {
+      "label": "Tripplescoring",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 225
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "tripplescoring",
+      "calls": [
+        {
+          "routine": "checkhunters"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "StarWars BountyHunter 3.02.vpx",
+      "version": "1.00",
+      "author": "Tartzani",
+      "events": 57
+    }
+  ]
+}

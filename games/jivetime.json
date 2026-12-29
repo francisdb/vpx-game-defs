@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "game_name": "jivetime",
+  "machine": {
+    "name": "Jive Time",
+    "manufacturer": "Williams",
+    "year": 1970,
+    "kind": "physical_pinball",
+    "vps_id": "aFC3atNn",
+    "ipdb_id": 1298
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2863,
+          "y": 0.8252
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "SubtractBall"
+        },
+        {
+          "routine": "GameTilted"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6252,
+          "y": 0.8252
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "SubtractBall"
+        },
+        {
+          "routine": "GameTilted"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2039,
+          "y": 0.7499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7057,
+          "y": 0.7497
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 or 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3158,
+          "y": 0.2443
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6496,
+          "y": 0.3324
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 4 or 5 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper4",
+          "x": 0.5965,
+          "y": 0.245
+        },
+        {
+          "object": "Bumper5",
+          "x": 0.2628,
+          "y": 0.3327
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper4_Hit"
+        },
+        {
+          "routine": "Bumper5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4568,
+          "y": 0.312
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 4 or 5 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper4",
+          "x": 0.5965,
+          "y": 0.245
+        },
+        {
+          "object": "Bumper5",
+          "x": 0.2628,
+          "y": 0.3327
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper4_Hit"
+        },
+        {
+          "routine": "Bumper5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 or 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3158,
+          "y": 0.2443
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6496,
+          "y": 0.3324
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Sthit action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STHitAction"
+        }
+      ]
+    },
+    {
+      "label": "Top kicker timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopKicker",
+          "x": 0.4568,
+          "y": 0.1493
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TopKicker_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Top kicker timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopKicker",
+          "x": 0.4568,
+          "y": 0.1493
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TopKicker_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5477,
+          "y": 0.9423
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Open west gate",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "OpenWestGate"
+        },
+        {
+          "routine": "CloseWestGate"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "SpinnerTimer_Timer"
+        },
+        {
+          "routine": "RunSpinner"
+        }
+      ]
+    },
+    {
+      "label": "Knocker solenoid",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "KnockerSolenoid"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "AddCredit"
+        }
+      ]
+    },
+    {
+      "label": "Shooter lane unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ShooterLane",
+          "x": 0.9399,
+          "y": 0.8819
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ShooterLane_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Move mini post timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "MoveMiniPost_timer"
+        }
+      ]
+    },
+    {
+      "label": "Move center post timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "MoveCenterPost_timer"
+        }
+      ]
+    },
+    {
+      "label": "Top button hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopButton",
+          "x": 0.4567,
+          "y": 0.0813
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TopButton_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Down post button hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DownPostButton",
+          "x": 0.2114,
+          "y": 0.5982
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DownPostButton_Hit"
+        }
+      ]
+    },
+    {
+      "label": "West gate button 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "WestGateButton2",
+          "x": 0.0651,
+          "y": 0.567
+        }
+      ],
+      "calls": [
+        {
+          "routine": "WestGateButton2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left out lane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutLane",
+          "x": 0.0637,
+          "y": 0.7396
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutLane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right out lane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightOutLane",
+          "x": 0.8449,
+          "y": 0.7372
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightOutLane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Game tilted",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GameTilted"
+        }
+      ]
+    },
+    {
+      "label": "Add credit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddCredit"
+        }
+      ]
+    },
+    {
+      "label": "Drain timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5477,
+          "y": 0.9423
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Play 10bell",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Play10Bell"
+        }
+      ]
+    },
+    {
+      "label": "Play 100bell",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Play100Bell"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jive Time (Williams 1970) 2.0.vpx",
+      "version": "1.0",
+      "author": "rothbauerw",
+      "events": 38
+    }
+  ]
+}

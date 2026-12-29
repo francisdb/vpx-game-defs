@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "game_name": "JackInTheBox_1973",
+  "machine": {
+    "name": "Jack In The Box",
+    "manufacturer": "Gottlieb",
+    "year": 1973,
+    "kind": "physical_pinball",
+    "vps_id": "L8IoaAQU",
+    "ipdb_id": 1277
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2754,
+          "y": 0.8118
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "TiltIt"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6264,
+          "y": 0.812
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "TiltIt"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2211,
+          "y": 0.671
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6823,
+          "y": 0.6707
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.9446,
+          "y": 0.9497
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetBalls",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4674,
+          "y": 0.9695
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        },
+        {
+          "routine": "loadhs"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3961,
+          "y": 0.2249
+        },
+        {
+          "object": "Kicker2",
+          "x": 0.5074,
+          "y": 0.2249
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Kicker2_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3961,
+          "y": 0.2249
+        },
+        {
+          "object": "Kicker2",
+          "x": 0.5074,
+          "y": 0.2249
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer"
+        },
+        {
+          "routine": "Kicker2_Timer"
+        },
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Reset drops",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DropTarget5",
+          "x": 0.4211,
+          "y": 0.2724
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetDrops",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Newgame",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "newgame"
+        },
+        {
+          "routine": "nextball"
+        },
+        {
+          "routine": "TiltIt"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 or 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2211,
+          "y": 0.671
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.6823,
+          "y": 0.6707
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 211
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 212
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 220
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3961,
+          "y": 0.2249
+        },
+        {
+          "object": "Kicker2",
+          "x": 0.5074,
+          "y": 0.2249
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer"
+        },
+        {
+          "routine": "Kicker2_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 221
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2211,
+          "y": 0.671
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 222
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6823,
+          "y": 0.6707
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 001 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 260
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger001",
+          "x": 0.7899,
+          "y": 0.0771
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger001_Hit"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "TriggerCollection_Hit",
+      "expression": "108 + idx"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jack In The Box (Gottlieb 1973).vpx",
+      "version": "1.0",
+      "events": 26
+    }
+  ]
+}

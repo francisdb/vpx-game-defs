@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "game_name": "AliceInWonderland",
+  "machine": {
+    "name": "Alice in Wonderland",
+    "manufacturer": "Gottlieb",
+    "year": 1948,
+    "kind": "physical_pinball",
+    "vps_id": "9kjJEqftU6",
+    "ipdb_id": 47
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2123,
+          "y": 0.7328
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.7423,
+          "y": 0.7314
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.9741,
+          "y": 0.8329
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardAddaBall",
+          "effect": "DOFknocker"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "coinslot",
+          "x": 0.1771,
+          "y": 0.9847
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Alice in Wonderland (Gottlieb 1948) JP_VPX8.vpx",
+      "version": "1.0.1",
+      "author": "jpsalas, Mister Transistor",
+      "events": 6
+    }
+  ]
+}

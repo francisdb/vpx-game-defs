@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "game_name": "jokerpoker_1978",
+  "machine": {
+    "name": "Joker Poker EM",
+    "manufacturer": "Gottlieb",
+    "year": 1978,
+    "kind": "physical_pinball",
+    "vps_id": "rr9uEEis-h",
+    "ipdb_id": 5078
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2763,
+          "y": 0.7975
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6313,
+          "y": 0.7975
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.221,
+          "y": 0.6618
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.221,
+          "y": 0.6618
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2286,
+          "y": 0.3247
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "resetDT_timer"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2286,
+          "y": 0.3247
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6506,
+          "y": 0.2517
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "resetDT_timer"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6506,
+          "y": 0.2517
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Matchnum",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGspecial",
+          "x": 0.8524,
+          "y": 0.3453
+        }
+      ],
+      "calls": [
+        {
+          "routine": "matchnum",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "TGspecial_hit",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Matchnum",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGspecial",
+          "x": 0.8524,
+          "y": 0.3453
+        }
+      ],
+      "calls": [
+        {
+          "routine": "matchnum"
+        },
+        {
+          "routine": "TGspecial_hit"
+        },
+        {
+          "routine": "AddPoints"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_init"
+        },
+        {
+          "routine": "lightdelay_timer"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        },
+        {
+          "routine": "DelayedStart"
+        }
+      ]
+    },
+    {
+      "label": "Dtaction",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DTAction"
+        }
+      ]
+    },
+    {
+      "label": "Textraball hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Textraball",
+          "x": 0.8036,
+          "y": 0.1711
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Textraball_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Dtaction",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DTAction"
+        }
+      ]
+    },
+    {
+      "label": "Dtaction",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DTAction"
+        }
+      ]
+    },
+    {
+      "label": "Dtaction",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DTAction"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop a hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopA",
+          "x": 0.5407,
+          "y": 0.1387
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopA_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop b hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopB",
+          "x": 0.6211,
+          "y": 0.1391
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopB_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop c hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopC",
+          "x": 0.7025,
+          "y": 0.1393
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopC_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgleft a hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGleftA",
+          "x": 0.0538,
+          "y": 0.687
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGleftA_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgleft b hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGleftB",
+          "x": 0.1203,
+          "y": 0.6807
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGleftB_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgright b hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGrightB",
+          "x": 0.7848,
+          "y": 0.683
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGrightB_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgright c hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGrightC",
+          "x": 0.8533,
+          "y": 0.6892
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGrightC_hit"
+        }
+      ]
+    },
+    {
+      "label": "Newgame",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "newgame"
+        },
+        {
+          "routine": "ballreltimer_timer"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5024,
+          "y": 0.9101
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ballhome unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.944,
+          "y": 0.8558
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Tgspecial hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGspecial",
+          "x": 0.8524,
+          "y": 0.3453
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGspecial_hit"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Reset dt timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "resetDT_timer"
+        }
+      ]
+    },
+    {
+      "label": "Reset dt timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "resetDT_timer"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Joker Poker EM (Gottlieb 1978) 1.6.vpx",
+      "version": "1.6",
+      "author": "HiRez00 & Apophis",
+      "events": 32
+    },
+    {
+      "file": "Strip Joker Poker (Gottlieb 1978) 1.5.vpx",
+      "version": "1.5",
+      "author": "HiRez00",
+      "events": 32
+    }
+  ]
+}

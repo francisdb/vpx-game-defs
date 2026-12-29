@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "game_name": "Fantastic",
+  "machine": {
+    "name": "Fan-Tas-Tic",
+    "manufacturer": "Williams",
+    "year": 1972,
+    "kind": "physical_pinball",
+    "vps_id": "R5b9h7ZsjZ",
+    "ipdb_id": 820
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.1975,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6988,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8743,
+          "y": 0.8258
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.4519,
+          "y": 0.7894
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 004 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper004",
+          "x": 0.5999,
+          "y": 0.2818
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper004_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 002 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.3161,
+          "y": 0.2818
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 003 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper003",
+          "x": 0.4601,
+          "y": 0.2152
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper003_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Target 001 or 4 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target001",
+          "x": 0.2456,
+          "y": 0.1697
+        },
+        {
+          "object": "Target002",
+          "x": 0.6576,
+          "y": 0.1686
+        },
+        {
+          "object": "Target003",
+          "x": 0.4537,
+          "y": 0.39
+        },
+        {
+          "object": "Target004",
+          "x": 0.3568,
+          "y": 0.395
+        },
+        {
+          "object": "Target005",
+          "x": 0.5519,
+          "y": 0.3948
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target001_hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "Target002_hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "Target003_hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "Target004_hit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "Target005_hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Verification match",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Verification_Match",
+          "effect": "DOFknocker"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add credit key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "UpdateCredits"
+        },
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4603,
+          "y": 0.9792
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        },
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 212
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.4519,
+          "y": 0.7894
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 002, 003 or 004 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 213
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.3161,
+          "y": 0.2818
+        },
+        {
+          "object": "Bumper003",
+          "x": 0.4601,
+          "y": 0.2152
+        },
+        {
+          "object": "Bumper004",
+          "x": 0.5999,
+          "y": 0.2818
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit"
+        },
+        {
+          "routine": "Bumper003_Hit"
+        },
+        {
+          "routine": "Bumper004_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "End of game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 260
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "EndOfGame"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 300
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Fan-Tas-Tic (Williams 1972) VPX8.vpx",
+      "version": "1.0.2",
+      "author": "jpsalas, Halen",
+      "events": 19
+    }
+  ]
+}

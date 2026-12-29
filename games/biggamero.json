@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "game_name": "BigGameRO",
+  "machine": {
+    "name": "Big Game",
+    "manufacturer": "Rock-Ola",
+    "year": 1935,
+    "kind": "physical_pinball",
+    "vps_id": "_p_23-6X0L",
+    "ipdb_id": 248
+  },
+  "events": [
+    {
+      "label": "Ball release timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.9542,
+          "y": 0.8167
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BallRelease_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Big game ro init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "BigGameRO_Init"
+        },
+        {
+          "routine": "StartGame"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Big Game (Rock-Ola 1935) 0.22.vpx",
+      "author": "Warbler33/CactusDude",
+      "events": 2
+    }
+  ]
+}

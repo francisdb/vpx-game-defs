@@ -1,0 +1,731 @@
+{
+  "schema_version": 1,
+  "game_name": "timetunnel_1971",
+  "machine": {
+    "name": "Time Tunnel",
+    "manufacturer": "Bally",
+    "year": 1971,
+    "kind": "physical_pinball",
+    "vps_id": "kcXn5YD9",
+    "ipdb_id": 2566
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2877,
+          "y": 0.8189
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "NextBall"
+        },
+        {
+          "routine": "GameTilted"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6459,
+          "y": 0.8189
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "NextBall"
+        },
+        {
+          "routine": "GameTilted"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.218,
+          "y": 0.7449
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7157,
+          "y": 0.7435
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Drain timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5604,
+          "y": 0.9419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3303,
+          "y": 0.2727
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5971,
+          "y": 0.2734
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "T 100 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "T100",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "calls": [
+        {
+          "routine": "T100_Hit"
+        }
+      ]
+    },
+    {
+      "label": "T 100stl hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "T100STL",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "calls": [
+        {
+          "routine": "T100STL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "T 100str hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "T100STR",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "calls": [
+        {
+          "routine": "T100STR_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tcenter hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TCenter",
+          "x": 0.0004,
+          "y": 0.0
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TCenter_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Teb hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TEB",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TEB_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Open top gate",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LGOa",
+          "x": 0.7481,
+          "y": 0.2709
+        }
+      ],
+      "calls": [
+        {
+          "routine": "OpenTopGate"
+        }
+      ]
+    },
+    {
+      "label": "Open bottom gate",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LGOb",
+          "x": 0.7555,
+          "y": 0.4589
+        }
+      ],
+      "calls": [
+        {
+          "routine": "OpenBottomGate"
+        }
+      ]
+    },
+    {
+      "label": "Kicker l timer",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "kickerl",
+          "x": 0.3266,
+          "y": 0.1615
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickerL_timer"
+        }
+      ]
+    },
+    {
+      "label": "Kickerr timer",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "kickerr",
+          "x": 0.5997,
+          "y": 0.1613
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickerr_timer"
+        }
+      ]
+    },
+    {
+      "label": "Kickerll timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "kickerLL",
+          "x": 0.0522,
+          "y": 0.5313
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickerll_timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "StopTunnel"
+        },
+        {
+          "routine": "StartTunnel"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "AddCredit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5604,
+          "y": 0.9419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Play 10bell",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Play10Bell"
+        }
+      ]
+    },
+    {
+      "label": "Play 100bell",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Play100Bell"
+        }
+      ]
+    },
+    {
+      "label": "Play 1000bell",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Play1000Bell"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "TunnelTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "TunnelTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "TunnelTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "TunnelTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "TunnelTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "LightsOnOff_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 156
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "LightsOnOff_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 157
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "LightsRandom_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 158
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "LightsRandom_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 159
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "LightsRandom_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 exit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Exit"
+        },
+        {
+          "routine": "LightsRandom_Timer"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Time Tunnel (Bally 1971).vpx",
+      "version": "2.0",
+      "author": "bord",
+      "events": 34
+    }
+  ]
+}

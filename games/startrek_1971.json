@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "game_name": "startrek_1971",
+  "machine": {
+    "name": "Star Trek",
+    "manufacturer": "Gottlieb",
+    "year": 1971,
+    "kind": "physical_pinball",
+    "vps_id": "423FZHZj",
+    "ipdb_id": 2354
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3032,
+          "y": 0.8057
+        }
+      ],
+      "calls": [
+        {
+          "routine": "StarTrek_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "StarTrek_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6037,
+          "y": 0.8065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "StarTrek_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "StarTrek_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2355,
+          "y": 0.6745
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2355,
+          "y": 0.6745
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6733,
+          "y": 0.676
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6733,
+          "y": 0.676
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4544,
+          "y": 0.365
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4544,
+          "y": 0.365
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2985,
+          "y": 0.2808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2985,
+          "y": 0.2808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6129,
+          "y": 0.2811
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6129,
+          "y": 0.2811
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar s 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarS1",
+          "x": 0.2983,
+          "y": 0.1703
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarS1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar t 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarT1",
+          "x": 0.4043,
+          "y": 0.1685
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarT1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar a 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarA1",
+          "x": 0.5097,
+          "y": 0.1677
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarA1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar r 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarR1",
+          "x": 0.6152,
+          "y": 0.1713
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarR1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tlstar hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TLstar",
+          "x": 0.0565,
+          "y": 0.362
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TLstar_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ttrek t 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TTrekT2",
+          "x": 0.0567,
+          "y": 0.4974
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TTrekT2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trstar hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TRstar",
+          "x": 0.8544,
+          "y": 0.3637
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TRstar_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ttrek k 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TTrekK2",
+          "x": 0.8547,
+          "y": 0.4982
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TTrekK2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar s 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarS2",
+          "x": 0.0546,
+          "y": 0.672
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarS2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar t 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarT2",
+          "x": 0.1141,
+          "y": 0.6659
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarT2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar r 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarR2",
+          "x": 0.8563,
+          "y": 0.6729
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarR2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tstar a 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TStarA2",
+          "x": 0.7954,
+          "y": 0.6677
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TStarA2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ttrek t 1 or ttrek r 1 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TTrekT1",
+          "x": 0.117,
+          "y": 0.2297
+        },
+        {
+          "object": "TTrekR1",
+          "x": 0.2001,
+          "y": 0.1999
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TTrekT1_Hit"
+        },
+        {
+          "routine": "TTrekR1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ttrek e 1 or ttrek k 1 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TTrekE1",
+          "x": 0.7126,
+          "y": 0.2015
+        },
+        {
+          "object": "TTrekK1",
+          "x": 0.7944,
+          "y": 0.2315
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TTrekE1_Hit"
+        },
+        {
+          "routine": "TTrekK1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tlwow hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TLwow",
+          "x": 0.1542,
+          "y": 0.3753
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TLwow_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trwow hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TRwow",
+          "x": 0.7577,
+          "y": 0.3771
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TRwow_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ttrek r 2 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TTrekR2",
+          "x": 0.1537,
+          "y": 0.5099
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TTrekR2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ttrek e 2 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TTrekE2",
+          "x": 0.7578,
+          "y": 0.5123
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TTrekE2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Newgame",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "newgame",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "ballreltimer_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4998,
+          "y": 0.9085
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Addballs",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "addballs",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Addballs",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "addballs"
+        }
+      ]
+    },
+    {
+      "label": "Star trek init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StarTrek_init"
+        },
+        {
+          "routine": "StarTrek_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Ballhome unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9441,
+          "y": 0.8571
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Star Trek (Gottlieb 1971) 1.1.vpx",
+      "version": "1.1",
+      "author": "BorgDog, Hauntfreaks, Cliffy",
+      "events": 39
+    },
+    {
+      "file": "Star Trek (Gottlieb 1971).vpx",
+      "events": 39
+    }
+  ]
+}

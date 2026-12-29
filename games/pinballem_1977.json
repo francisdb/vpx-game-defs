@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "game_name": "PinballEM_1977",
+  "machine": {
+    "name": "Pinball EM",
+    "manufacturer": "Stern",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "seQQiabY",
+    "ipdb_id": 1792
+  },
+  "events": [
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 231
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 232
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 234
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 235
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 236
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Pinball EM (Stern 1977).vpx",
+      "version": "1.0",
+      "author": "Tom",
+      "events": 7
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "game_name": "Jumping_Jack_1973",
+  "machine": {
+    "name": "Jumping Jack",
+    "manufacturer": "Gottlieb",
+    "year": 1973,
+    "kind": "physical_pinball",
+    "vps_id": "uOxcrYHe",
+    "ipdb_id": 1329
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2754,
+          "y": 0.8118
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6264,
+          "y": 0.812
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2261,
+          "y": 0.6731
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6823,
+          "y": 0.671
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets collection hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropTargetsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bonus10x",
+          "x": 0.4554,
+          "y": 0.4496
+        },
+        {
+          "object": "Targets10x",
+          "x": 0.4542,
+          "y": 0.5324
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4674,
+          "y": 0.9695
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        },
+        {
+          "routine": "loadhs"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3996,
+          "y": 0.2329
+        },
+        {
+          "object": "Kicker2",
+          "x": 0.5079,
+          "y": 0.2331
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Kicker2_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3996,
+          "y": 0.2329
+        },
+        {
+          "object": "Kicker2",
+          "x": 0.5079,
+          "y": 0.2331
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Timer"
+        },
+        {
+          "routine": "Kicker2_Timer"
+        },
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Reset drops",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bonus10x",
+          "x": 0.4554,
+          "y": 0.4496
+        },
+        {
+          "object": "Targets10x",
+          "x": 0.4542,
+          "y": 0.5324
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetDrops",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "TriggerCollection_Hit",
+      "expression": "108 + idx"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jumping Jack (Gottlieb 1973) v2.02.vpx",
+      "version": "2.01",
+      "events": 17
+    }
+  ]
+}

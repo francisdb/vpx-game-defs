@@ -1,0 +1,2098 @@
+{
+  "schema_version": 1,
+  "game_name": "b66_orig",
+  "machine": {
+    "name": "Batman 66",
+    "manufacturer": "Stern",
+    "year": 2016,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2847,
+          "y": 0.8411
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndOfBall2"
+        },
+        {
+          "routine": "RandomSoundFlipperUpLeft",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "RandomSoundFlipperDownLeft",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6238,
+          "y": 0.8411
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndOfBall2"
+        },
+        {
+          "routine": "RandomSoundFlipperUpRight",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "RandomSoundFlipperDownRight",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Random sound slingshot left",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RandomSoundSlingshotLeft",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Random sound slingshot right",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RandomSoundSlingshotRight",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.9454,
+          "y": 0.972
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Plunger_Init",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.8394,
+          "y": 0.179
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit"
+        },
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 002 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.7312,
+          "y": 0.267
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit"
+        },
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 003 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper003",
+          "x": 0.6264,
+          "y": 0.1798
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper003_Hit"
+        },
+        {
+          "routine": "Bumper003_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker peng kick",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerPeng",
+          "x": 0.7923,
+          "y": 0.3214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerPengKick"
+        },
+        {
+          "routine": "KickerPengKick",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 001kick",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "flshBatSignal",
+          "x": 0.8056,
+          "y": 0.0013
+        },
+        {
+          "object": "Kicker001",
+          "x": 0.7881,
+          "y": 0.0219
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker001Kick"
+        },
+        {
+          "routine": "Kicker001Kick",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Strobe",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LockBarKey",
+          "comment": "strobe"
+        },
+        {
+          "routine": "AutoPlungeDelayed",
+          "comment": "strobe"
+        }
+      ]
+    },
+    {
+      "label": "Flasherflash 5 timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Flasherflash5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Flasherflash 5 timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Flasherflash5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Flasherflash 5 timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Flasherflash5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Autoplunger",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LockBarKey",
+          "comment": "autoplunger"
+        },
+        {
+          "routine": "AutoPlungeDelayed",
+          "comment": "autoplunger"
+        }
+      ]
+    },
+    {
+      "label": "Play you matched",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayYouMatched",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Beacon Off",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RPFA_Target05Pos4",
+          "x": 0.2066,
+          "y": 0.1756
+        },
+        {
+          "object": "RPFA_Target06Pos4",
+          "x": 0.4655,
+          "y": 0.1667
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SceneMVEnd",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "Table1_Init",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "Game_Init",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "EndOfGame",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "EndVillainMB",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "EnableBatTurn",
+          "comment": "Beacon On"
+        },
+        {
+          "routine": "EnableBatTurn",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "EndBatTurn",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "ProgressVMB",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "ProgressVMB",
+          "comment": "Beacon On"
+        },
+        {
+          "routine": "ProgressBatTurn",
+          "comment": "Beacon On"
+        },
+        {
+          "routine": "ProgressBatTurn",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "ProgressGas",
+          "comment": "Beacon On"
+        },
+        {
+          "routine": "ProgressGas",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "ProgressHoly",
+          "comment": "Beacon On"
+        },
+        {
+          "routine": "ProgressHoly",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "StartPFMultiplier",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "StopPFMTimer",
+          "comment": "Beacon Off"
+        },
+        {
+          "routine": "RPFA_Target05Pos4_Hit",
+          "comment": "Beacon On"
+        },
+        {
+          "routine": "RPFA_Target06Pos4_Hit",
+          "comment": "Beacon On"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9427,
+          "y": 0.8754
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Play you matched",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayYouMatched"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Fure Button Flashing",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SternButtonFlash",
+          "comment": "Fure Button Flashing"
+        },
+        {
+          "routine": "SternButtonFlash",
+          "comment": "Fire Button Off"
+        },
+        {
+          "routine": "tmrSternButtonFlash_Timer",
+          "comment": "Fire Button"
+        }
+      ]
+    },
+    {
+      "label": "Sw left outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swLeftOutlane",
+          "x": 0.0548,
+          "y": 0.7557
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLeftOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw left inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swLeftInlane",
+          "x": 0.1317,
+          "y": 0.7368
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLeftInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw right inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swRightInlane",
+          "x": 0.777,
+          "y": 0.7365
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swRightInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw right outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 148
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swRightOutlane",
+          "x": 0.8541,
+          "y": 0.7555
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swRightOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bat turn progress",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "BatTurnProgress",
+          "comment": "shaker, fan, mx"
+        }
+      ]
+    },
+    {
+      "label": "Scene mvend",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SceneMVEnd"
+        }
+      ]
+    },
+    {
+      "label": "Crane hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "lCrane0",
+          "x": 0.8513,
+          "y": 0.5074
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CraneHit_Hit",
+          "comment": "crane hit"
+        }
+      ]
+    },
+    {
+      "label": "Tmr turntable timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrTurntable_Timer"
+        },
+        {
+          "routine": "UpdatePFA_timer"
+        },
+        {
+          "routine": "UpdateCrane_timer",
+          "comment": "Gear motor off"
+        },
+        {
+          "routine": "UpdateCraneMech",
+          "comment": "Gear motor ON"
+        }
+      ]
+    },
+    {
+      "label": "BatPhone",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "lBatPhone",
+          "x": 0.3675,
+          "y": 0.1913
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lBatPhone_Timer",
+          "comment": "BatPhone"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 001 spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 156
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Spinner001",
+          "x": 0.6262,
+          "y": 0.2934
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner001_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Villain Complete",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 157
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SceneMinorEnd",
+          "comment": "Villain Complete"
+        }
+      ]
+    },
+    {
+      "label": "Villain Fail",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 158
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SceneMinorEnd",
+          "comment": "Villain Fail"
+        }
+      ]
+    },
+    {
+      "label": "Shaker 1 sec",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 159
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LockBarKey",
+          "comment": "shaker 1 sec"
+        }
+      ]
+    },
+    {
+      "label": "Gadget Hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GadgetProgress",
+          "comment": "Gadget Hit"
+        }
+      ]
+    },
+    {
+      "label": "Gadget Complete",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GadgetProgress",
+          "comment": "Gadget Complete"
+        }
+      ]
+    },
+    {
+      "label": "Tvprogress",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "TVProgress"
+        }
+      ]
+    },
+    {
+      "label": "Gordon Hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tgGordon",
+          "x": 0.6852,
+          "y": 0.3291
+        },
+        {
+          "object": "tgtPow",
+          "x": 0.6337,
+          "y": 0.2164
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tgGordon_Hit",
+          "comment": "Gordon Hit"
+        },
+        {
+          "routine": "tgtPow_Hit",
+          "comment": "Pow Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bat Analyzer Hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RPFA_Target06Pos4",
+          "x": 0.4655,
+          "y": 0.1667
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RPFA_Target06Pos4_Hit",
+          "comment": "Bat Analyzer Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bat Computer Hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RPFA_Target05Pos4",
+          "x": 0.2066,
+          "y": 0.1756
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RPFA_Target05Pos4_Hit",
+          "comment": "Bat Computer Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bat Phone Hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 207
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressRiddlerS1",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressRiddlerS2",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressCatWomanS1",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressCatWomanS2",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressJokerS1",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressJokerS2",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressPengS1",
+          "comment": "Bat Phone Hit"
+        },
+        {
+          "routine": "ProgressPengS2",
+          "comment": "Bat Phone Hit"
+        }
+      ]
+    },
+    {
+      "label": "BatCave Hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RPFA_Target07Pos4",
+          "x": 0.31,
+          "y": 0.0908
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RPFA_Target07Pos4_Hit",
+          "comment": "BatCave Hit"
+        }
+      ]
+    },
+    {
+      "label": "Joker Hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressJokerS1",
+          "comment": "Joker Hit"
+        },
+        {
+          "routine": "ProgressJokerS2",
+          "comment": "Joker Hit"
+        },
+        {
+          "routine": "ProgressPengS1",
+          "comment": "Joker Hit"
+        },
+        {
+          "routine": "ProgressPengS2",
+          "comment": "Joker Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 302
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "BumperScore"
+        }
+      ]
+    },
+    {
+      "label": "Bumper score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 303
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "BumperScore"
+        }
+      ]
+    },
+    {
+      "label": "Bumper score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 304
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "BumperScore"
+        }
+      ]
+    },
+    {
+      "label": "TILT",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 310
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "TILT"
+        }
+      ]
+    },
+    {
+      "label": "Tilt Warning",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 311
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "Tilt Warning"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 312
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5381,
+          "y": 0.9539
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "Drain"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 400
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 401
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 402
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 403
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 404
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 405
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 406
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Dof batman song timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 407
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_Batman_Song_Timer"
+        },
+        {
+          "routine": "DOF_Batman_Song_Credits_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start Game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 408
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "pDMDStartGame",
+          "comment": "Start Game"
+        }
+      ]
+    },
+    {
+      "label": "Bonus End",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 500
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrBonus_Timer",
+          "comment": "Bonus End"
+        }
+      ]
+    },
+    {
+      "label": "Bonus - Cyan",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 501
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Bonus - Cyan"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Bonus Start - Cyan"
+        }
+      ]
+    },
+    {
+      "label": "BatPhone - Red",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 502
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "BatPhone - Red"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "BatPhone - Red"
+        }
+      ]
+    },
+    {
+      "label": "Combos - Orange",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 503
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Combos - Orange"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Combos - Orange"
+        }
+      ]
+    },
+    {
+      "label": "Gadgets - Yellow",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 504
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Gadgets - Yellow"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Gadgets - Yellow"
+        }
+      ]
+    },
+    {
+      "label": "Joker - Pink",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 505
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Joker - Pink"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Joker - Pink"
+        }
+      ]
+    },
+    {
+      "label": "Catwoman - White",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 506
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Catwoman - White"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Catwoman - White"
+        }
+      ]
+    },
+    {
+      "label": "Riddler - Green",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 507
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Riddler - Green"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Riddler - Green"
+        }
+      ]
+    },
+    {
+      "label": "Penguin - Purple",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 508
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Penguin - Purple"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Penguin - Purple"
+        }
+      ]
+    },
+    {
+      "label": "Bonus End",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 509
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Bonus End"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Bonus End - Blue"
+        }
+      ]
+    },
+    {
+      "label": "Black",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 510
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Black"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Black"
+        }
+      ]
+    },
+    {
+      "label": "Bonus - Cyan",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 511
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Bonus - Cyan"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Default - Cyan"
+        }
+      ]
+    },
+    {
+      "label": "BatPhone - Red",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 512
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "BatPhone - Red"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "BatPhone - Red"
+        }
+      ]
+    },
+    {
+      "label": "Combos - Orange",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 513
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Combos - Orange"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Combos - Orange"
+        }
+      ]
+    },
+    {
+      "label": "Gadgets - Yellow",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 514
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Gadgets - Yellow"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Gadgets - Yellow"
+        }
+      ]
+    },
+    {
+      "label": "Joker - Pink",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 515
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Joker - Pink"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Joker - Pink"
+        }
+      ]
+    },
+    {
+      "label": "Catwoman - White",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 516
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Catwoman - White"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Catwoman - White"
+        }
+      ]
+    },
+    {
+      "label": "Riddler - Green",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 517
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Riddler - Green"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Riddler - Green"
+        }
+      ]
+    },
+    {
+      "label": "Penguin - Purple",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 518
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Penguin - Purple"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Penguin - Purple"
+        }
+      ]
+    },
+    {
+      "label": "Bonus End",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 519
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DOF_UnderCab",
+          "comment": "Bonus End"
+        },
+        {
+          "routine": "DOF_UnderCab_Off",
+          "comment": "Misc - Blue"
+        }
+      ]
+    },
+    {
+      "label": "EEEYOW",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 601
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVESC",
+          "comment": "EEEYOW"
+        }
+      ]
+    },
+    {
+      "label": "KRUNCH",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 602
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVESC",
+          "comment": "KRUNCH"
+        }
+      ]
+    },
+    {
+      "label": "POWIE",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 603
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVESC",
+          "comment": "POWIE"
+        }
+      ]
+    },
+    {
+      "label": "THWACK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 604
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVESC",
+          "comment": "THWACK"
+        }
+      ]
+    },
+    {
+      "label": "CRUNCH",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 611
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "CRUNCH"
+        }
+      ]
+    },
+    {
+      "label": "JACKPOT",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 612
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "JACKPOT"
+        }
+      ]
+    },
+    {
+      "label": "OUCH",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 613
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "OUCH"
+        }
+      ]
+    },
+    {
+      "label": "SOCK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 614
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "SOCK"
+        }
+      ]
+    },
+    {
+      "label": "THWACK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 615
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "THWACK"
+        }
+      ]
+    },
+    {
+      "label": "ZOK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 616
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "ZOK"
+        }
+      ]
+    },
+    {
+      "label": "CRASH",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 617
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "CRASH"
+        }
+      ]
+    },
+    {
+      "label": "KAPOW",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 618
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "KAPOW"
+        }
+      ]
+    },
+    {
+      "label": "KLONK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 619
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "KLONK"
+        }
+      ]
+    },
+    {
+      "label": "POWIE",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 620
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "POWIE"
+        }
+      ]
+    },
+    {
+      "label": "POW",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 621
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ProgressVMB",
+          "comment": "POW"
+        }
+      ]
+    },
+    {
+      "label": "Super Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 622
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SceneMVEnd",
+          "comment": "Super Jackpot"
+        },
+        {
+          "routine": "StartVillainEscape2",
+          "comment": "SUPER JACKPOT"
+        },
+        {
+          "routine": "ProgressVMB",
+          "comment": "SUPER JACKPOT"
+        }
+      ]
+    },
+    {
+      "label": "Riddler - Left Orbit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 625
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swLeftOrbit",
+          "x": 0.0994,
+          "y": 0.0741
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swLeftOrbit_Hit",
+          "comment": "Riddler - Left Orbit"
+        }
+      ]
+    },
+    {
+      "label": "Riddler Right Orbit",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 626
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Gate004",
+          "x": 0.8768,
+          "y": 0.08
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Gate004_Hit",
+          "comment": "Riddler Right Orbit"
+        }
+      ]
+    },
+    {
+      "label": "Left Ramp",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 627
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swCat1",
+          "x": 0.5165,
+          "y": 0.073
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swCat1_Hit",
+          "comment": "Left Ramp"
+        }
+      ]
+    },
+    {
+      "label": "Right Ramp",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 628
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swCat2",
+          "x": 0.6835,
+          "y": 0.1541
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swCat2_Hit",
+          "comment": "Right Ramp"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Batman66_1.2.32.vpx",
+      "version": "1.1.0",
+      "author": "Mr H & Daphishbowl",
+      "events": 98
+    },
+    {
+      "file": "Batman66_1.1.0.vpx",
+      "version": "1.1.0",
+      "author": "Mr H & Daphishbowl",
+      "events": 98
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "game_name": "powerrangers",
+  "machine": {
+    "name": "Mighty Morphin Power Rangers",
+    "year": 2024,
+    "kind": "original_table",
+    "vps_id": "9L3tkzCYrc"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2294,
+          "y": 0.7285
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6804,
+          "y": 0.7288
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5446,
+          "y": 0.183
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7031,
+          "y": 0.2285
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.5262,
+          "y": 0.2992
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Target 009 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target009",
+          "x": 0.5219,
+          "y": 0.3707
+        },
+        {
+          "object": "Target010",
+          "x": 0.5753,
+          "y": 0.3819
+        },
+        {
+          "object": "Target011",
+          "x": 0.6295,
+          "y": 0.3936
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target009_Dropped",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target010_Dropped",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target011_Dropped",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Kick ball out",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "CommandCenter",
+          "x": 0.3085,
+          "y": 0.2239
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickBallOut",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Target 012 hit",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target012",
+          "x": 0.6389,
+          "y": 0.3301
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target012_Hit",
+          "effect": "DOFShaker"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Reset drop targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target010",
+          "x": 0.5753,
+          "y": 0.3819
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetDropTargets",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9525,
+          "y": 0.9003
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest or trigger 001 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9525,
+          "y": 0.9003
+        },
+        {
+          "object": "Trigger001",
+          "x": 0.0584,
+          "y": 0.7419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "CheckHighscore"
+        },
+        {
+          "routine": "Trigger001_Hit"
+        },
+        {
+          "routine": "kickBallOut"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger001",
+          "x": 0.0584,
+          "y": 0.7419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "CheckHighscore",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "Trigger001_Hit",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 002 spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Spinner002",
+          "x": 0.4028,
+          "y": 0.1258
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner002_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Loadhs"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Award jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardJackpot"
+        },
+        {
+          "routine": "AwardRitaJackpot"
+        },
+        {
+          "routine": "AwardSuperRitaJackpot"
+        },
+        {
+          "routine": "AwardSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        },
+        {
+          "routine": "AwardSuperSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Check mega",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "CommandCenter",
+          "x": 0.3085,
+          "y": 0.2239
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CheckMega"
+        },
+        {
+          "routine": "CommandCenter_Hit"
+        },
+        {
+          "routine": "WinBattle"
+        }
+      ]
+    },
+    {
+      "label": "Kick ball out",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "kickBallOut"
+        }
+      ]
+    },
+    {
+      "label": "Play sfx",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlaySfx"
+        },
+        {
+          "routine": "PlayHit"
+        },
+        {
+          "routine": "CheckBlasters"
+        }
+      ]
+    },
+    {
+      "label": "Target 012 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target012",
+          "x": 0.6389,
+          "y": 0.3301
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target012_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Check yellow",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Flasher014",
+          "x": 0.5034,
+          "y": 0.1136
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CheckYellow"
+        }
+      ]
+    },
+    {
+      "label": "Check blue",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckBlue"
+        }
+      ]
+    },
+    {
+      "label": "Check black",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Flasher013",
+          "x": 0.4524,
+          "y": 0.115
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CheckBlack"
+        }
+      ]
+    },
+    {
+      "label": "Check pink",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckPink"
+        }
+      ]
+    },
+    {
+      "label": "Check power crystal hits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckPowerCrystalHits"
+        }
+      ]
+    },
+    {
+      "label": "Collect power crystal",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CollectPowerCrystal"
+        }
+      ]
+    },
+    {
+      "label": "Start moon",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartMoon"
+        },
+        {
+          "routine": "StopRita"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "White Fire button",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "UpdateLights",
+          "comment": "White Fire button"
+        },
+        {
+          "routine": "UpdateLights",
+          "comment": "Red Fire button"
+        },
+        {
+          "routine": "UpdateLights",
+          "comment": "Fire button off"
+        },
+        {
+          "routine": "CheckMORPH"
+        }
+      ]
+    },
+    {
+      "label": "White Fire button",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "UpdateLights",
+          "comment": "White Fire button"
+        },
+        {
+          "routine": "UpdateLights",
+          "comment": "Red Fire button"
+        },
+        {
+          "routine": "UpdateLights",
+          "comment": "Fire button off"
+        },
+        {
+          "routine": "CheckMORPH"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Mighty Morphin Power Rangers (Original 2024) v1.2.vpx",
+      "version": "1.2",
+      "author": "JSKroll / JPSalas",
+      "events": 34
+    }
+  ]
+}

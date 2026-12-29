@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "game_name": "CBBaseball",
+  "machine": {
+    "name": "Charlie Brown Baseball",
+    "year": 2026,
+    "kind": "original_table",
+    "vps_id": "8m388EijHd"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2729,
+          "y": 0.7593
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6265,
+          "y": 0.7592
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left target",
+      "placements": [
+        {
+          "object": "Target001",
+          "x": 0.1411,
+          "y": 0.4286
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target001_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Center target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "center target",
+      "placements": [
+        {
+          "object": "Target007",
+          "x": 0.4462,
+          "y": 0.347
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target007_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Right target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right target",
+      "placements": [
+        {
+          "object": "Target002",
+          "x": 0.7613,
+          "y": 0.4315
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target002_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Bumper center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper center",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.4462,
+          "y": 0.3055
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Top left target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top left target",
+      "placements": [
+        {
+          "object": "Target004",
+          "x": 0.6687,
+          "y": 0.2204
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target004_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Top center target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top center target",
+      "placements": [
+        {
+          "object": "Target005",
+          "x": 0.7194,
+          "y": 0.2338
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target005_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Top right target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top right target",
+      "placements": [
+        {
+          "object": "Target006",
+          "x": 0.7693,
+          "y": 0.2476
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target006_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Captive ball target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Captive ball target",
+      "placements": [
+        {
+          "object": "Target003",
+          "x": 0.2032,
+          "y": 0.1579
+        }
+      ],
+      "calls": [
+        {
+          "routine": "target003_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Verification match",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Verification_Match",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardAddaBall",
+          "effect": "DOFknocker"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "drain",
+          "x": 0.682,
+          "y": 0.8479
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add credits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddCredits"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "NewHighScore"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "NewHighScore"
+        }
+      ]
+    },
+    {
+      "label": "End of game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 250
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "EndOfGame"
+        }
+      ]
+    },
+    {
+      "label": "New high score",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 300
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "NewHighScore",
+          "effect": "DOFknocker"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Charlie Brown Baseball (original 2026).vpx",
+      "version": "1.0.0",
+      "author": "jpsalas",
+      "events": 16
+    }
+  ]
+}

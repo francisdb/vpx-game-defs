@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "game_name": "horrorburg",
+  "machine": {
+    "name": "Horrorburg",
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2863,
+          "y": 0.8422
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6225,
+          "y": 0.8422
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2305,
+          "y": 0.725
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6777,
+          "y": 0.7251
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2305,
+          "y": 0.725
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "comment": "DOF Solenoid/MX"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6777,
+          "y": 0.7251
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "comment": "DOF Solenoid/MX"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.5524,
+          "y": 0.1936
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 002 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.6741,
+          "y": 0.2759
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kick ball out",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker001",
+          "x": 0.3528,
+          "y": 0.1185
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickBallOut",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Update dt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "UpdateDT",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Update dt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "UpdateDT",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Update dt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "UpdateDT",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 002 spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Spinner002",
+          "x": 0.8204,
+          "y": 0.3625
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner002_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 001 spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Spinner001",
+          "x": 0.2156,
+          "y": 0.1648
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner001_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9461,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "CheckHighscore",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8827,
+          "y": 0.8416
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Loadhs"
+        }
+      ]
+    },
+    {
+      "label": "Award jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardJackpot"
+        },
+        {
+          "routine": "AwardSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        },
+        {
+          "routine": "AwardSuperSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Combo",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardCombo",
+          "comment": "Combo"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Plunger key",
+      "kind": "launch",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.946,
+          "y": 0.9792
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "PlungerKey"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Horrorburg JP_VPX8.vpx",
+      "version": "1.0.3",
+      "author": "jpsalas",
+      "events": 24
+    },
+    {
+      "file": "Dragonball Z.vpx",
+      "version": "1.0.3",
+      "author": "jpsalas",
+      "events": 24
+    }
+  ]
+}

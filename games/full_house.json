@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "game_name": "Full House",
+  "machine": {
+    "name": "Full House",
+    "manufacturer": "Williams",
+    "year": 1966,
+    "kind": "physical_pinball",
+    "vps_id": "y6Uil3oaXW",
+    "ipdb_id": 961
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3137,
+          "y": 0.8291
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5843,
+          "y": 0.8291
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Bumperleft hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumperleft",
+          "x": 0.2549,
+          "y": 0.3247
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumperleft_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumperctr hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumperctr",
+          "x": 0.4505,
+          "y": 0.3073
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumperctr_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumperright hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumperright",
+          "x": 0.6458,
+          "y": 0.3247
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumperright_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add credit key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Addreplay"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Full House (Williams 1966).vpx",
+      "version": "1",
+      "events": 6
+    }
+  ]
+}

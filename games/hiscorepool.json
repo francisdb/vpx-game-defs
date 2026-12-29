@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "game_name": "hiscorepool",
+  "machine": {
+    "name": "Hi-Score Pool",
+    "manufacturer": "Chicago Coin",
+    "year": 1971,
+    "kind": "physical_pinball",
+    "vps_id": "PSTkk55Q",
+    "ipdb_id": 1161
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2637,
+          "y": 0.7402
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.7363,
+          "y": 0.7396
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Check balls",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckBalls",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "StartGameKey",
+          "effect": "DOFGear"
+        },
+        {
+          "routine": "DiscTimer_Timer"
+        },
+        {
+          "routine": "DiscTimer_Timer",
+          "effect": "DOFGear"
+        },
+        {
+          "routine": "GameOver"
+        }
+      ]
+    },
+    {
+      "label": "Plunger key",
+      "kind": "launch",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "PlungerKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Plunger key",
+      "kind": "launch",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "PlungerKey"
+        }
+      ]
+    },
+    {
+      "label": "Check balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckBalls"
+        }
+      ]
+    },
+    {
+      "label": "Trigger left, trigger right, rubber 1 or rubber 2 hit",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerLeft",
+          "x": 0.3044,
+          "y": 0.6214
+        },
+        {
+          "object": "TriggerRight",
+          "x": 0.6906,
+          "y": 0.6209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndScoresTimer_Timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "TriggerLeft_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "TriggerRight_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "Rubber1_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "Rubber2_Hit",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "Triggers_hit",
+      "expression": "200+idx"
+    },
+    {
+      "routine": "Triggers_hit",
+      "expression": "300+idx"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Hi-Score Pool (Chicago Coin 1971).vpx",
+      "version": "1.21",
+      "author": "STAT, stefanaustria, BorgDog",
+      "events": 9
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "game_name": "PirateGold_1969",
+  "machine": {
+    "name": "Pirate Gold",
+    "manufacturer": "Chicago Coin",
+    "year": 1969,
+    "kind": "physical_pinball",
+    "vps_id": "70PfsUOl",
+    "ipdb_id": 1804
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.335,
+          "y": 0.8048
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5716,
+          "y": 0.8065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "rightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "rightFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Left Sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Sling",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2369,
+          "y": 0.7208
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right Sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Sling",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6839,
+          "y": 0.7248
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1",
+      "calls": [
+        {
+          "routine": "bumpers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper2",
+      "calls": [
+        {
+          "routine": "bumpers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3",
+      "calls": [
+        {
+          "routine": "bumpers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Turn off",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Turn off",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Saucer kick timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "saucerKick_timer"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain"
+    },
+    {
+      "label": "Ball Release",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "calls": [
+        {
+          "routine": "releaseBall_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Knocker & Strobe",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker & Strobe",
+      "calls": [
+        {
+          "routine": "knock"
+        }
+      ]
+    },
+    {
+      "label": "Chime 1-1s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-1s",
+      "calls": [
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 2-10s",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-10s",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5716,
+          "y": 0.8065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "rightFlipperKey"
+        },
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-100s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-100s",
+      "calls": [
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Ball In Shooter Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 165
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball In Shooter Lane",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9455,
+          "y": 0.8547
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballHome_hit"
+        },
+        {
+          "routine": "ballHome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Credit light",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 199
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "credit light",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5716,
+          "y": 0.8065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "rightFlipperKey"
+        },
+        {
+          "routine": "AddCoin"
+        },
+        {
+          "routine": "StartUp"
+        },
+        {
+          "routine": "bootTable_Timer"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "increaseCredits"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "Trigger_Hit",
+      "expression": "130 + Index"
+    },
+    {
+      "routine": "rollOver_Hit",
+      "expression": "150 + Index"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Pirate Gold (Chicago Coin 1969).vpx",
+      "version": "2.05",
+      "author": "Scottacus",
+      "events": 18
+    }
+  ]
+}

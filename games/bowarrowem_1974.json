@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "game_name": "bowarrowEM_1974",
+  "machine": {
+    "name": "Bow And Arrow EM",
+    "manufacturer": "Bally",
+    "year": 1975,
+    "kind": "physical_pinball",
+    "vps_id": "weHeB3SI",
+    "ipdb_id": 362
+  },
+  "events": [
+    {
+      "label": "Sw 10 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw10",
+          "x": 0.1698,
+          "y": 0.1899
+        },
+        {
+          "object": "sw2",
+          "x": 0.4558,
+          "y": 0.1225
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw10_Timer"
+        },
+        {
+          "routine": "sw2_Timer"
+        },
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4487,
+          "y": 0.9839
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 1 unhit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw10",
+          "x": 0.1698,
+          "y": 0.1899
+        },
+        {
+          "object": "sw2",
+          "x": 0.4558,
+          "y": 0.1225
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Unhit"
+        },
+        {
+          "routine": "sw10_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw2_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Bow And Arrow EM (Bally 1975)_Teisen_MOD.vpx",
+      "version": "1.0 EM Version",
+      "author": "Goldchicco, JP Salas, Loserman76",
+      "events": 8
+    },
+    {
+      "file": "Bow And Arrow EM (Bally 1975).vpx",
+      "version": "1.0 EM Version",
+      "author": "Goldchicco, JP Salas, Loserman76",
+      "events": 8
+    }
+  ]
+}

@@ -1,0 +1,1392 @@
+{
+  "schema_version": 1,
+  "game_name": "exorcist",
+  "machine": {
+    "name": "The Exorcist",
+    "year": 2023,
+    "kind": "original_table",
+    "vps_id": "AWDh3wLw49"
+  },
+  "events": [
+    {
+      "label": "L flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "L FLIPPER",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3695,
+          "y": 0.8764
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "R flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "R FLIPPER",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6507,
+          "y": 0.8764
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BUMPER 1",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.481,
+          "y": 0.2788
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_hit",
+          "comment": "DOF Solenoid + MX"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BUMPER 2",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.6405,
+          "y": 0.2747
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_hit",
+          "comment": "DOF Solenoid + MX"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BUMPER 3",
+      "placements": [
+        {
+          "object": "Bumper003",
+          "x": 0.5706,
+          "y": 0.3499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper003_hit",
+          "comment": "DOF Solenoid + MX"
+        }
+      ]
+    },
+    {
+      "label": "Left sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "LEFT SLING",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.326,
+          "y": 0.7691
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "comment": "DOF Solenoid/MX"
+        }
+      ]
+    },
+    {
+      "label": "Right sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RIGHT SLING",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6963,
+          "y": 0.77
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "comment": "DOF Solenoid/MX"
+        }
+      ]
+    },
+    {
+      "label": "Add credit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ADD CREDIT",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "CREDIT MX"
+        }
+      ]
+    },
+    {
+      "label": "Tilt  warning",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "TILT  WARNING",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "TILT WARNING"
+        }
+      ]
+    },
+    {
+      "label": "Tilted",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "TILTED",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "TILT"
+        }
+      ]
+    },
+    {
+      "label": "Puke kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "PUKE KICKER",
+      "placements": [
+        {
+          "object": "vuk2",
+          "x": 0.3182,
+          "y": 0.1333
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickeroutexochallange",
+          "effect": "DOFContactors",
+          "comment": "PUKE KICKER MX"
+        }
+      ]
+    },
+    {
+      "label": "Attract",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "ATTRACT",
+      "calls": [
+        {
+          "routine": "StartAttractMode",
+          "comment": "ATTRACT MX"
+        },
+        {
+          "routine": "StopAttractMode",
+          "comment": "ATTRACT MX"
+        }
+      ]
+    },
+    {
+      "label": "E evil",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "E EVIL",
+      "placements": [
+        {
+          "object": "TR001",
+          "x": 0.5273,
+          "y": 0.1615
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR001_hit",
+          "comment": "E TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "Resett 5678",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target006",
+          "x": 0.0749,
+          "y": 0.5044
+        }
+      ],
+      "calls": [
+        {
+          "routine": "resett5678",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "I evil",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "I EVIL",
+      "placements": [
+        {
+          "object": "TR003",
+          "x": 0.6776,
+          "y": 0.1835
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR003_hit",
+          "comment": "I TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "L evil",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "L EVIL",
+      "placements": [
+        {
+          "object": "TR004",
+          "x": 0.7494,
+          "y": 0.1974
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR004_hit",
+          "comment": "L TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "D demon",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "D DEMON",
+      "placements": [
+        {
+          "object": "TR009",
+          "x": 0.0647,
+          "y": 0.7371
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR009_hit",
+          "comment": "DEMON D TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "Strobe",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "STROBE",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9422,
+          "y": 0.915
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        },
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "CheckHighscore"
+        },
+        {
+          "routine": "kickeroutexochallange"
+        }
+      ]
+    },
+    {
+      "label": "Nocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "NOCKER",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "CheckHighscore",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Trough eject",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "TROUGH EJECT",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8856,
+          "y": 0.8908
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "N demon",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "N DEMON",
+      "placements": [
+        {
+          "object": "TR008",
+          "x": 0.8665,
+          "y": 0.7654
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR008_hit",
+          "comment": "DEMON N TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "Xx used",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "XX USED",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "Loadhs"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "H holy",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "H HOLY",
+      "placements": [
+        {
+          "object": "Target004",
+          "x": 0.8094,
+          "y": 0.5442
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target004_hit",
+          "comment": "HOLY H TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "O holy",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "O HOLY",
+      "placements": [
+        {
+          "object": "Target003",
+          "x": 0.8211,
+          "y": 0.5683
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target003_hit",
+          "comment": "HOLY O TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "L holy",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "L HOLY",
+      "placements": [
+        {
+          "object": "Target002",
+          "x": 0.8327,
+          "y": 0.594
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target002_hit",
+          "comment": "HOLY L TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "Y holy",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Y HOLY",
+      "placements": [
+        {
+          "object": "Target001",
+          "x": 0.8467,
+          "y": 0.618
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target001_hit",
+          "comment": "HOLY Y TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "All holy",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ALL HOLY",
+      "calls": [
+        {
+          "routine": "checkT1234",
+          "comment": "HOLY COMPLETE MX"
+        }
+      ]
+    },
+    {
+      "label": "P pray",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "P PRAY",
+      "placements": [
+        {
+          "object": "Target008",
+          "x": 0.1098,
+          "y": 0.4439
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target008_hit",
+          "comment": "PRAY P TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "R pray",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "R PRAY",
+      "placements": [
+        {
+          "object": "Target007",
+          "x": 0.093,
+          "y": 0.4741
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target007_hit",
+          "comment": "PRAY R TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "A pray",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "A PRAY",
+      "placements": [
+        {
+          "object": "Target006",
+          "x": 0.0749,
+          "y": 0.5044
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target006_hit",
+          "comment": "PRAY A TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "Y pray",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Y PRAY",
+      "placements": [
+        {
+          "object": "Target005",
+          "x": 0.0581,
+          "y": 0.5352
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target005_hit",
+          "comment": "PRAY Y TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "All pray",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ALL PRAY",
+      "calls": [
+        {
+          "routine": "checkT5678",
+          "comment": "PRAY COMPLETE MX"
+        }
+      ]
+    },
+    {
+      "label": "Spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "SPINNER",
+      "placements": [
+        {
+          "object": "Spinner001",
+          "x": 0.8108,
+          "y": 0.4713
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner001_Spin",
+          "comment": "SPINNER MX"
+        }
+      ]
+    },
+    {
+      "label": "Xx used",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "XX USED",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "DRAIN HIT",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5238,
+          "y": 0.9731
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "DRAIN MX"
+        }
+      ]
+    },
+    {
+      "label": "Ball ready",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "BALL READY",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9422,
+          "y": 0.915
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit",
+          "comment": "BALL READY MX"
+        },
+        {
+          "routine": "Trigger1_UnHit",
+          "comment": "BALL READY MX"
+        }
+      ]
+    },
+    {
+      "label": "Ball launch",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 148
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BALL LAUNCH",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9422,
+          "y": 0.915
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit",
+          "comment": "LAUNCH MX"
+        },
+        {
+          "routine": "Trigger1_UnHit",
+          "comment": "LAUNCH MX"
+        }
+      ]
+    },
+    {
+      "label": "V evil",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "V EVIL",
+      "placements": [
+        {
+          "object": "TR002",
+          "x": 0.6018,
+          "y": 0.1708
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR002_hit",
+          "comment": "V TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "E demon",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "E DEMON",
+      "placements": [
+        {
+          "object": "TR005",
+          "x": 0.1507,
+          "y": 0.8124
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR005_hit",
+          "comment": "DEMON E TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "M demon",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "M DEMON",
+      "placements": [
+        {
+          "object": "TR006",
+          "x": 0.2258,
+          "y": 0.7448
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR006_hit",
+          "comment": "DEMON M TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "O demon",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "O DEMON",
+      "placements": [
+        {
+          "object": "TR007",
+          "x": 0.786,
+          "y": 0.7399
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TR007_hit",
+          "comment": "DEMON O TARGET MX"
+        }
+      ]
+    },
+    {
+      "label": "All evil",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ALL EVIL",
+      "calls": [
+        {
+          "routine": "CheckEvil",
+          "comment": "EVIL COMPLETE MX"
+        }
+      ]
+    },
+    {
+      "label": "All demon",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 156
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ALL DEMON",
+      "calls": [
+        {
+          "routine": "CheckDemon",
+          "comment": "DEMON COMPLETE MX"
+        }
+      ]
+    },
+    {
+      "label": "Right kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RIGHT KICKER",
+      "calls": [
+        {
+          "routine": "kickoutkick001",
+          "comment": "RIGHT KICKER MX"
+        }
+      ]
+    },
+    {
+      "label": "Bible mx",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 161
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BIBLE MX",
+      "placements": [
+        {
+          "object": "tSlice001",
+          "x": 0.0836,
+          "y": 0.2424
+        },
+        {
+          "object": "tSlice002",
+          "x": 0.1831,
+          "y": 0.2525
+        },
+        {
+          "object": "tSlice003",
+          "x": 0.6849,
+          "y": 0.1434
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tSlice001_Hit",
+          "comment": "BIBLE IMAGE MX"
+        },
+        {
+          "routine": "tSlice002_Hit",
+          "comment": "BIBLE IMAGE MX"
+        },
+        {
+          "routine": "tSlice003_Hit",
+          "comment": "BIBLE IMAGE MX"
+        }
+      ]
+    },
+    {
+      "label": "Ouija planchette mx",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 162
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "OUIJA PLANCHETTE MX",
+      "placements": [
+        {
+          "object": "tPresent001",
+          "x": 0.9285,
+          "y": 0.321
+        },
+        {
+          "object": "tPresent002",
+          "x": 0.4431,
+          "y": 0.2599
+        },
+        {
+          "object": "tPresent003",
+          "x": 0.8413,
+          "y": 0.296
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tPresent001_Hit",
+          "comment": "OUIJA IMAGE MX"
+        },
+        {
+          "routine": "tPresent002_Hit",
+          "comment": "OUIJA IMAGE MX"
+        },
+        {
+          "routine": "tPresent003_Hit",
+          "comment": "OUIJA IMAGE MX"
+        }
+      ]
+    },
+    {
+      "label": "Ritual mx",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 163
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RITUAL MX",
+      "placements": [
+        {
+          "object": "tCanz001",
+          "x": 0.6195,
+          "y": 0.4181
+        },
+        {
+          "object": "tCanz002",
+          "x": 0.3115,
+          "y": 0.197
+        },
+        {
+          "object": "tCanz003",
+          "x": 0.7849,
+          "y": 0.7549
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tCanz001_Hit",
+          "comment": "PRAYER HANDS IMAGE MX"
+        },
+        {
+          "routine": "tCanz002_Hit",
+          "comment": "PRAYER HANDS IMAGE MX"
+        },
+        {
+          "routine": "tCanz003_Hit",
+          "comment": "PRAYER HANDS IMAGE MX"
+        }
+      ]
+    },
+    {
+      "label": "Cross mx",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 164
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "CROSS MX",
+      "placements": [
+        {
+          "object": "tMilkshake001",
+          "x": 0.3467,
+          "y": 0.2303
+        },
+        {
+          "object": "tMilkshake002",
+          "x": 0.7358,
+          "y": 0.087
+        },
+        {
+          "object": "tMilkshake003",
+          "x": 0.5013,
+          "y": 0.0546
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tMilkshake001_Hit",
+          "comment": "CROSS IMAGE MX"
+        },
+        {
+          "routine": "tMilkshake002_Hit",
+          "comment": "CROSS IMAGE MX"
+        },
+        {
+          "routine": "tMilkshake003_Hit",
+          "comment": "CROSS IMAGE MX"
+        }
+      ]
+    },
+    {
+      "label": "Holy water mx",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 165
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "HOLY WATER MX",
+      "placements": [
+        {
+          "object": "TPizza001",
+          "x": 0.0782,
+          "y": 0.7641
+        },
+        {
+          "object": "TPizza002",
+          "x": 0.4249,
+          "y": 0.1887
+        },
+        {
+          "object": "TPizza003",
+          "x": 0.1317,
+          "y": 0.7179
+        },
+        {
+          "object": "elock001",
+          "x": 0.0638,
+          "y": 0.6808
+        },
+        {
+          "object": "flock001",
+          "x": 0.4822,
+          "y": 0.0482
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tPizza001_Hit",
+          "comment": "HOLY WATER IMAGE MX"
+        },
+        {
+          "routine": "tPizza002_Hit",
+          "comment": "HOLY WATER IMAGE MX"
+        },
+        {
+          "routine": "tPizza003_Hit",
+          "comment": "HOLY WATER IMAGE MX"
+        },
+        {
+          "routine": "elock001_hit",
+          "comment": "JACKPOT MX"
+        },
+        {
+          "routine": "flock001_hit",
+          "comment": "JACKPOT MX"
+        }
+      ]
+    },
+    {
+      "label": "Jackpot image",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 166
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "JACKPOT IMAGE"
+    },
+    {
+      "label": "Puke multiball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 167
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "PUKE MULTIBALL",
+      "calls": [
+        {
+          "routine": "startmultibally",
+          "comment": "PUKE MB MX"
+        }
+      ]
+    },
+    {
+      "label": "Shaker",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 168
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "SHAKER"
+    },
+    {
+      "label": "Shaker long",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 169
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "SHAKER LONG",
+      "placements": [
+        {
+          "object": "vuk2",
+          "x": 0.3182,
+          "y": 0.1333
+        }
+      ],
+      "calls": [
+        {
+          "routine": "vuk2_Hit",
+          "comment": "SHAKER LONG DOF"
+        },
+        {
+          "routine": "startmultibally",
+          "comment": "SHAKER LONG DOF"
+        },
+        {
+          "routine": "bedshaky_timer",
+          "comment": "SHAKER LONG DOF"
+        },
+        {
+          "routine": "soundexor_timer",
+          "comment": "SHAKER LONG DOF"
+        },
+        {
+          "routine": "soundexor2_timer",
+          "comment": "SHAKER LONG DOF"
+        }
+      ]
+    },
+    {
+      "label": "Bed kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 170
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BED KICKER",
+      "calls": [
+        {
+          "routine": "kickoutvuk2",
+          "comment": "KICKER MX"
+        }
+      ]
+    },
+    {
+      "label": "Redemption mx",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 171
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "REDEMPTION MX",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5238,
+          "y": 0.9731
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "REDEMPTION MX"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "The Exorcist (Original 2023).vpx",
+      "version": "1",
+      "author": "Remdwaas, Joe Picasso",
+      "events": 56
+    }
+  ]
+}

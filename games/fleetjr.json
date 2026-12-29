@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "game_name": "FleetJr",
+  "machine": {
+    "name": "Fleet Jr",
+    "manufacturer": "Bally",
+    "year": 1934,
+    "kind": "physical_pinball",
+    "vps_id": "2GTQfKUQFn",
+    "ipdb_id": 880
+  },
+  "events": [
+    {
+      "label": "Action timer timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ActionTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 3000 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "trigger3000_hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Fleet Jr (Bally 1934).vpx",
+      "version": "1.1",
+      "author": "bth",
+      "events": 2
+    }
+  ]
+}

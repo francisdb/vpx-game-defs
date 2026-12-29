@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "game_name": "King Tut",
+  "machine": {
+    "name": "King Tut",
+    "manufacturer": "Bally",
+    "year": 1969,
+    "kind": "physical_pinball",
+    "vps_id": "CUdkOxqh68",
+    "ipdb_id": 1378
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2817,
+          "y": 0.8162
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6403,
+          "y": 0.8165
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left Sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Sling",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2252,
+          "y": 0.7282
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_SlingShot"
+        }
+      ]
+    },
+    {
+      "label": "Right Sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Sling",
+      "placements": [
+        {
+          "object": "rightSlingShot",
+          "x": 0.7071,
+          "y": 0.7218
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_SlingShot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1",
+      "placements": [
+        {
+          "object": "Bumpergreenleft",
+          "x": 0.2983,
+          "y": 0.341
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumpergreenleft_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper2",
+      "placements": [
+        {
+          "object": "Bumpergreenright",
+          "x": 0.6223,
+          "y": 0.3407
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumpergreenright_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3",
+      "placements": [
+        {
+          "object": "Bumperredtop",
+          "x": 0.4607,
+          "y": 0.2671
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumperredtop_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 4",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 4",
+      "placements": [
+        {
+          "object": "Bumperredbottom",
+          "x": 0.4621,
+          "y": 0.4113
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumperredbottom_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker",
+      "placements": [
+        {
+          "object": "Kicker",
+          "x": 0.0551,
+          "y": 0.8076
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4428,
+          "y": 0.9685
+        }
+      ],
+      "calls": [
+        {
+          "routine": "drain_timer"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Addreplay"
+        }
+      ]
+    },
+    {
+      "label": "Gate",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "gate",
+      "placements": [
+        {
+          "object": "gateon",
+          "x": 0.8144,
+          "y": 0.6168
+        }
+      ],
+      "calls": [
+        {
+          "routine": "closeg_timer"
+        }
+      ]
+    },
+    {
+      "label": "Chime 10 & 100",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime 10 & 100",
+      "calls": [
+        {
+          "routine": "AddScore"
+        }
+      ]
+    },
+    {
+      "label": "Mushrubber 1 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 170
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "mushrubber1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mushrubber 2 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 171
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "kickon",
+          "x": 0.1096,
+          "y": 0.6189
+        }
+      ],
+      "calls": [
+        {
+          "routine": "mushrubber2_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "King Tut (Bally 1969).vpx",
+      "version": "1.0",
+      "author": "drink_cristal",
+      "events": 15
+    }
+  ]
+}

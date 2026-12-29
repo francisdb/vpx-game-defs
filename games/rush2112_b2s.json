@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "game_name": "RUSH2112_B2S",
+  "machine": {
+    "name": "Van Halen",
+    "year": 2020,
+    "kind": "original_table",
+    "vps_id": "srd1GcLL"
+  },
+  "events": [
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3673,
+          "y": 0.2185
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5548,
+          "y": 0.2023
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.4931,
+          "y": 0.2822
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2508,
+          "y": 0.7696
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingshot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshot",
+          "x": 0.6475,
+          "y": 0.7736
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutlane",
+          "x": 0.0863,
+          "y": 0.8239
+        },
+        {
+          "object": "LeftFlipper",
+          "x": 0.278,
+          "y": 0.886
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutlane_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "WMStartTimer_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6226,
+          "y": 0.886
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "TimerPlungerFire_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "WMStartTimer_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Timer award knocker timer",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Timer_AwardKnocker_Timer",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Timer_AutoBallEject_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 5 hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker5",
+          "x": 0.0344,
+          "y": 0.4534
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker5_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "SubwayExit_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Rstand 1, 2 or 3 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RStand1",
+          "x": 0.3794,
+          "y": 0.3236
+        },
+        {
+          "object": "RStand2",
+          "x": 0.433,
+          "y": 0.3308
+        },
+        {
+          "object": "RStand3",
+          "x": 0.4883,
+          "y": 0.3382
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RStand1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "RStand2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "RStand3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Van Halen 1.2.vpx",
+      "version": "1.2",
+      "events": 11
+    }
+  ]
+}

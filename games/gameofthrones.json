@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "game_name": "gameofthrones",
+  "machine": {
+    "name": "Game of Thrones LE",
+    "manufacturer": "Stern",
+    "year": 2015,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2875,
+          "y": 0.8454
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        },
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6237,
+          "y": 0.8454
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        },
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left slingshot",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2299,
+          "y": 0.7249
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right slingshot",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6813,
+          "y": 0.7253
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Center Bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Center Bumper",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6399,
+          "y": 0.1282
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "RIGHT Bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RIGHT Bumper",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.85,
+          "y": 0.1229
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left bumper",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.7574,
+          "y": 0.1982
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rear Elevator VUK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rear Elevator VUK",
+      "calls": [
+        {
+          "routine": "ElevatorKick"
+        }
+      ]
+    },
+    {
+      "label": "Iron Throne VUK",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Iron Throne VUK",
+      "calls": [
+        {
+          "routine": "IronThroneKickout"
+        }
+      ]
+    },
+    {
+      "label": "Dragon Kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Dragon Kicker",
+      "placements": [
+        {
+          "object": "Kicker37",
+          "x": 0.2948,
+          "y": 0.2005
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LockBarKey"
+        },
+        {
+          "routine": "Kicker37_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Reset drop Targets",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reset drop Targets",
+      "calls": [
+        {
+          "routine": "IncreaseUPFLevel"
+        },
+        {
+          "routine": "ResetDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Auto fire",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "AutoFire",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9525,
+          "y": 0.9003
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker",
+      "calls": [
+        {
+          "routine": "CheckHighscore"
+        },
+        {
+          "routine": "PlayYouMatched"
+        },
+        {
+          "routine": "DoAwardReplay"
+        }
+      ]
+    },
+    {
+      "label": "Ballrelease",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ballrelease",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "MoveSword"
+        },
+        {
+          "routine": "LockPost"
+        }
+      ]
+    },
+    {
+      "label": "Start button",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start button",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "Loadhs",
+          "effect": "DOFOn"
+        },
+        {
+          "routine": "Loadhs"
+        },
+        {
+          "routine": "CheckHighscore"
+        },
+        {
+          "routine": "PlayYouMatched"
+        }
+      ]
+    },
+    {
+      "label": "Action button white",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Action button white"
+    },
+    {
+      "label": "Action button yellow",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Action button yellow"
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 001 spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 330
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Spinner001",
+          "x": 0.201,
+          "y": 0.4293
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner001_Spin"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "SetLockbarLight",
+      "expression": "140+b"
+    },
+    {
+      "routine": "li230_Timer",
+      "expression": "i"
+    },
+    {
+      "routine": "li230_Timer",
+      "expression": "140+li230States(tmp"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Game of Thrones LE (Stern 2015) VPW v1.0.2.vpx",
+      "version": "0.1",
+      "author": "skillman",
+      "events": 19
+    }
+  ]
+}

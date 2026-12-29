@@ -136,7 +136,7 @@ fn extract(tables: &[PathBuf], games: &Path, layouts: &Path) -> Result<()> {
         let sent = game.events.len();
         let game = if target.exists() {
             let mut known = load(&target)?;
-            table::merge(&mut known, game);
+            table::merge(&mut known, game, &layout);
             known
         } else {
             game
@@ -162,11 +162,17 @@ fn link_vps(database: &Path, games: &Path) -> Result<()> {
     let known: Vec<vps::Entry> = load(database)?;
     for path in game_files(games)? {
         let mut game: Game = load(&path)?;
+        let before = game.machine.clone();
+        vps::correct_kind(&mut game.machine, &known);
         let Some(entry) = vps::find(&game.machine, &known) else {
             println!("{}: no single match, add vps_id by hand", game.machine.name);
+            if game.machine != before {
+                save(&path, &game)?;
+            }
             continue;
         };
-        if vps::link(&mut game.machine, entry) {
+        vps::link(&mut game.machine, entry);
+        if game.machine != before {
             println!("{}: {} ({})", game.machine.name, entry.id, entry.name);
             save(&path, &game)?;
         }

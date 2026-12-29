@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "game_name": "SpaceMission_1976",
+  "machine": {
+    "name": "SpaceMission",
+    "manufacturer": "Williams",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "Umc-DPeO",
+    "ipdb_id": 2253
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2784,
+          "y": 0.785
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6238,
+          "y": 0.7856
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5564,
+          "y": 0.3076
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.3483,
+          "y": 0.3073
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3483,
+          "y": 0.3073
+        },
+        {
+          "object": "Bumper1",
+          "x": 0.5564,
+          "y": 0.3076
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 001 timer",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker001",
+          "x": 0.0785,
+          "y": 0.4726
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker001_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Kicker001_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 002 timer",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker002",
+          "x": 0.8227,
+          "y": 0.4737
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kicker002_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "kicker002_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Left spinner spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSpinner",
+          "x": 0.1376,
+          "y": 0.3697
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSpinner_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Close gate trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "CloseGateTrigger",
+          "x": 0.9413,
+          "y": 0.7496
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CloseGateTrigger_hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 001 timer",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker001",
+          "x": 0.0785,
+          "y": 0.4726
+        },
+        {
+          "object": "Kicker002",
+          "x": 0.8227,
+          "y": 0.4737
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker001_Timer"
+        },
+        {
+          "routine": "kicker002_Timer"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddExtraBall"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "AddExtraBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddExtraBall"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4647,
+          "y": 0.9536
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        },
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "AllTargets_Hit",
+      "expression": "107+idx"
+    },
+    {
+      "routine": "TriggerCollection_Hit",
+      "expression": "116+idx"
+    },
+    {
+      "routine": "AllTargets_Hit",
+      "expression": "kDOF_TargetsBase + idx"
+    },
+    {
+      "routine": "TriggerCollection_Hit",
+      "expression": "kDOF_TriggerBase + idx"
+    }
+  ],
+  "sources": [
+    {
+      "file": "110719374_SpaceMission(Williams1976).vpx",
+      "version": "1.0",
+      "events": 16
+    },
+    {
+      "file": "Space Mission (Williams 1976) 1.1.vpx",
+      "version": "1.0",
+      "events": 15
+    }
+  ]
+}

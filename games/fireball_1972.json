@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "game_name": "Fireball_1972",
+  "machine": {
+    "name": "Fireball",
+    "manufacturer": "Bally",
+    "year": 1971,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3201,
+          "y": 0.8274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Fireball_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.607,
+          "y": 0.8273
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Fireball_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.4306,
+          "y": 0.3253
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3939,
+          "y": 0.2263
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5922,
+          "y": 0.2619
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7064,
+          "y": 0.7477
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2351,
+          "y": 0.7448
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Target 1 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.0877,
+          "y": 0.1733
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "New ball sound timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "NewBallSound_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 4 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker4",
+          "x": 0.0494,
+          "y": 0.8193
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker4_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Odin kick timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "OdinKick_timer"
+        }
+      ]
+    },
+    {
+      "label": "Wotan kick timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "WotanKick_timer"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushL",
+          "x": 0.0951,
+          "y": 0.511
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TrigMushL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush c hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushC",
+          "x": 0.4384,
+          "y": 0.3813
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TrigMushC_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushR",
+          "x": 0.7542,
+          "y": 0.5113
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TrigMushR_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 9 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger9",
+          "x": 0.0459,
+          "y": 0.7995
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger9_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 10 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger10",
+          "x": 0.8832,
+          "y": 0.7712
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger10_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Call zip dof timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CallZipDOF_timer"
+        }
+      ]
+    },
+    {
+      "label": "Outside a routine",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Light43",
+          "x": 0.6653,
+          "y": 0.0204
+        },
+        {
+          "object": "Light44",
+          "x": 0.8341,
+          "y": 0.0841
+        }
+      ],
+      "calls": [
+        {
+          "routine": ""
+        }
+      ]
+    },
+    {
+      "label": "Trigger 43 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger43",
+          "x": 0.9464,
+          "y": 0.7382
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger43_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore"
+        },
+        {
+          "routine": "CheckMatch"
+        },
+        {
+          "routine": "MatchTimer2_timer"
+        },
+        {
+          "routine": "MatchTimer3_timer"
+        },
+        {
+          "routine": "MatchTimer4_timer"
+        },
+        {
+          "routine": "Fireball_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Fireball_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Fireball VPX v1.1 - pinball58.vpx",
+      "events": 24
+    }
+  ]
+}

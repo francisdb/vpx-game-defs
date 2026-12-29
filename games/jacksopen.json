@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "game_name": "jacksopen",
+  "machine": {
+    "name": "Jacks Open",
+    "manufacturer": "Gottlieb",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "aNhj6R4L",
+    "ipdb_id": 1281
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2707,
+          "y": 0.8187
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6338,
+          "y": 0.8192
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 2 or bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwTop2",
+          "x": 0.4007,
+          "y": 0.1472
+        },
+        {
+          "object": "Bumper1",
+          "x": 0.2438,
+          "y": 0.2519
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwTop2_Hit"
+        },
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 3 or bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwTop3",
+          "x": 0.5056,
+          "y": 0.1466
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.4533,
+          "y": 0.2815
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwTop3_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 4 or bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwTop4",
+          "x": 0.6122,
+          "y": 0.1466
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6669,
+          "y": 0.2519
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwTop4_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Delay timer timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.9455,
+          "y": 0.9561
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DelayTimer_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Get special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GetSpecial",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "DelayTimer_Timer",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Target 1, 2 or 3 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.2119,
+          "y": 0.382
+        },
+        {
+          "object": "Target2",
+          "x": 0.2754,
+          "y": 0.3821
+        },
+        {
+          "object": "Target3",
+          "x": 0.3313,
+          "y": 0.3821
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target2_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target3_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Target 4, 5 or 6 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target4",
+          "x": 0.3942,
+          "y": 0.3821
+        },
+        {
+          "object": "Target5",
+          "x": 0.4539,
+          "y": 0.3821
+        },
+        {
+          "object": "Target6",
+          "x": 0.5125,
+          "y": 0.3821
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target4_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target5_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target6_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Target 7, 8 or 9 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target7",
+          "x": 0.5777,
+          "y": 0.3819
+        },
+        {
+          "object": "Target8",
+          "x": 0.6345,
+          "y": 0.3821
+        },
+        {
+          "object": "Target9",
+          "x": 0.6955,
+          "y": 0.3821
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target7_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target8_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target9_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwTop1",
+          "x": 0.2943,
+          "y": 0.1466
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwTop1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Delay timer timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DelayTimer_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sw lro or lol hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwLRO",
+          "x": 0.0566,
+          "y": 0.4891
+        },
+        {
+          "object": "SwLOL",
+          "x": 0.0557,
+          "y": 0.7042
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwLRO_Hit"
+        },
+        {
+          "routine": "SwLOL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw lil hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwLIL",
+          "x": 0.1188,
+          "y": 0.6946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwLIL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw ril hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwRIL",
+          "x": 0.7876,
+          "y": 0.6948
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwRIL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw rro or rol hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwRRO",
+          "x": 0.8495,
+          "y": 0.4884
+        },
+        {
+          "object": "SwROL",
+          "x": 0.8527,
+          "y": 0.7044
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SwRRO_Hit"
+        },
+        {
+          "routine": "SwROL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "End of ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "EndOfBall"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Initialize"
+        },
+        {
+          "routine": "GetSpecial"
+        },
+        {
+          "routine": "AddCredit"
+        },
+        {
+          "routine": "DelayTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Delay timer timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DelayTimer_Timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Delay timer timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DelayTimer_Timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jacks Open (Gottlieb 1977) 1.1.vpx",
+      "version": "1.1",
+      "author": "Goldchicco, Sliderpoint, Pinuck",
+      "events": 21
+    }
+  ]
+}

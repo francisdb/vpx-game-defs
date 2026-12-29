@@ -1,0 +1,2667 @@
+{
+  "schema_version": 1,
+  "game_name": "Jaws",
+  "machine": {
+    "name": "Jaws",
+    "year": 2021,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "DOF - Left Flipper - ON",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2885,
+          "y": 0.831
+        },
+        {
+          "object": "kickbacktrigger",
+          "x": 0.0542,
+          "y": 0.7859
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "LeftFlipperKey",
+          "comment": "DOF - Left Flipper - ON"
+        },
+        {
+          "routine": "FuturePinball_KeyUp",
+          "key": "LeftFlipperKey",
+          "comment": "DOF - Left Flipper - OFF"
+        },
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF - Left Flipper - OFF"
+        },
+        {
+          "routine": "EndOfGame",
+          "comment": "DOF - Left Flipper - OFF"
+        },
+        {
+          "routine": "Kickbacktrigger_hit",
+          "comment": "DOF - Left Flipper - Kickback"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6096,
+          "y": 0.831
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "RightFlipperKey",
+          "comment": "DOF - Right Flipper - ON"
+        },
+        {
+          "routine": "FuturePinball_KeyUp",
+          "key": "RightFlipperKey",
+          "comment": "DOF - Right Flipper - OFF"
+        },
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF - Right Flipper - OFF"
+        },
+        {
+          "routine": "EndOfGame",
+          "comment": "DOF - Right Flipper - OFF"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2252,
+          "y": 0.7008
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingshot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PlungerKicker",
+          "x": 0.8792,
+          "y": 0.8511
+        },
+        {
+          "object": "RightSlingShot",
+          "x": 0.6782,
+          "y": 0.7014
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "comment": "DOF - RightSling - New Ball"
+        },
+        {
+          "routine": "PlungerKicker_Hit",
+          "comment": "DOF - RightSling - New Ball"
+        },
+        {
+          "routine": "RightSlingshot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Back Left - SharkDrop - ON",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "dropshark3",
+          "x": 0.2134,
+          "y": 0.468
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Back Left - SharkDrop - ON"
+        },
+        {
+          "routine": "DropShark3_Hit",
+          "comment": "DOF - Back Left"
+        },
+        {
+          "routine": "Banktimer_timer",
+          "comment": "DOF - Back Left - Shark - ON"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Back Left - Shark - ON"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Back Center - Shark - ON",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "dropshark5",
+          "x": 0.382,
+          "y": 0.3465
+        },
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Back Center - Shark - ON"
+        },
+        {
+          "routine": "DropShark5_Hit",
+          "comment": "DOF - Back Center"
+        },
+        {
+          "routine": "Banktimer_timer",
+          "comment": "DOF - Back Center - Shark - ON"
+        },
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Back Center"
+        },
+        {
+          "routine": "kicker1pulseA_Timer",
+          "comment": "DOF - Back Center"
+        },
+        {
+          "routine": "kicker1pulseB_Timer",
+          "comment": "DOF - Back Center"
+        },
+        {
+          "routine": "kicker1pulseC_Timer",
+          "comment": "DOF - Back Center"
+        },
+        {
+          "routine": "BallToRamp_Timer",
+          "comment": "DOF - Back Center"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Back Right",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "dropshark2",
+          "x": 0.6416,
+          "y": 0.4772
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ball1out_Timer",
+          "comment": "DOF - Back Right"
+        },
+        {
+          "routine": "ball2out_Timer",
+          "comment": "DOF - Back Right"
+        },
+        {
+          "routine": "ball3out_Timer",
+          "comment": "DOF - Back Right"
+        },
+        {
+          "routine": "ball4out_Timer",
+          "comment": "DOF - Back Right"
+        },
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Back Right - Sharkdrop"
+        },
+        {
+          "routine": "DropShark2_Hit",
+          "comment": "DOF - Back Right"
+        },
+        {
+          "routine": "Banktimer_timer",
+          "comment": "DOF - Back Right - Sharkdrop"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Middle Left - Sharkdrop",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "dropshark1",
+          "x": 0.2355,
+          "y": 0.5457
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Middle Left - Sharkdrop"
+        },
+        {
+          "routine": "BarrelOut_Timer",
+          "comment": "DOF - Middle Left - Barrel"
+        },
+        {
+          "routine": "DropShark1_Hit",
+          "comment": "DOF - Middle Left"
+        },
+        {
+          "routine": "Banktimer_timer",
+          "comment": "DOF - Middle Left - Sharkdrop"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Middle Center - Sharkdrop",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "dropshark4",
+          "x": 0.5062,
+          "y": 0.3518
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Middle Center - Sharkdrop"
+        },
+        {
+          "routine": "DropShark4_Hit",
+          "comment": "DOF - Middle Center"
+        },
+        {
+          "routine": "Banktimer_timer",
+          "comment": "DOF - Middle Center"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Middle Right - Sharkdrop",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "dropshark6",
+          "x": 0.7096,
+          "y": 0.507
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Middle Right - Sharkdrop"
+        },
+        {
+          "routine": "DropShark6_Hit",
+          "comment": "DOF - Middle Right"
+        },
+        {
+          "routine": "Banktimer_timer",
+          "comment": "DOF - Middle Right - Sharkdrop"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Coin - ON",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "DOF - Coin - ON"
+        },
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - Coin - ON"
+        },
+        {
+          "routine": "ResetForNewGame",
+          "comment": "DOF - Coin - ON"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Coin - Flash",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - Coin - Flash"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Start - Flash",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "DOF - Start - Flash"
+        },
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - Start - Flash"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Start - ON",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - Start - ON"
+        },
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - Start - OFF"
+        },
+        {
+          "routine": "ResetForNewGame",
+          "comment": "DOF - Start - ON"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Launch Ball Button - Flashing",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PlungerLaneTrigger",
+          "x": 0.9436,
+          "y": 0.8734
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlungerLaneTrigger_Hit",
+          "comment": "DOF - Launch Ball Button - Flashing"
+        },
+        {
+          "routine": "PlungerLaneTrigger_UnHit",
+          "comment": "DOF - Launch Ball Button - OFF"
+        }
+      ]
+    },
+    {
+      "label": "DOF - RGB UnderCab - Blue",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5105,
+          "y": 0.9526
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetForNewPlayerBall",
+          "comment": "DOF - RGB UnderCab - Blue"
+        },
+        {
+          "routine": "CreateNewBall",
+          "comment": "DOF RGB Undercab Blue"
+        },
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - RGB UnderCab - Blue"
+        },
+        {
+          "routine": "DOF_Undercab_RGB_Off",
+          "comment": "RGB UnderCab Blue"
+        }
+      ]
+    },
+    {
+      "label": "DOF - RGB UnderCab - Yellow",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "barrelmultiballstart_Timer",
+          "comment": "DOF - RGB UnderCab - Yellow"
+        },
+        {
+          "routine": "DOF_Undercab_RGB_Off",
+          "comment": "RGB UnderCab Yellow"
+        }
+      ]
+    },
+    {
+      "label": "DOF - RGB UnderCab - Cyan",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 207
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - RGB UnderCab - Cyan"
+        },
+        {
+          "routine": "DOF_Undercab_RGB_Off",
+          "comment": "RGB UnderCab Cyan"
+        }
+      ]
+    },
+    {
+      "label": "DOF - RGB UnderCab - White",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - RGB UnderCab - White"
+        },
+        {
+          "routine": "DOF_Undercab_RGB_Off",
+          "comment": "RGB UnderCab White"
+        }
+      ]
+    },
+    {
+      "label": "DOF - RGB - Red - Toggle",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - RGB - Red - Toggle"
+        },
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF - Nudge - RGB - Red - Toggle - TILT Warning"
+        },
+        {
+          "routine": "FuturePinball_TiltWarning",
+          "comment": "DOF - Nudge - RGB - Red - Toggle - TILT Warning"
+        }
+      ]
+    },
+    {
+      "label": "DOF - RGB Undercab - RED - Tilted",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF - RGB Undercab - RED - Tilted"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Beacon - OFF",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 212
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5105,
+          "y": 0.9526
+        },
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndOfGame",
+          "comment": "DOF - Beacon - OFF"
+        },
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - Beacon - OFF"
+        },
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Beacon ON - Shark Ready"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Beacon Pulse - Shark",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 213
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "rampstopper",
+          "x": 0.1591,
+          "y": 0.1757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Beacon Pulse - Shark"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Beacon Pulse - Shark"
+        },
+        {
+          "routine": "RampStopper_Hit",
+          "comment": "DOF - Beacon Pulse - Shark"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Strobe Pulse",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 214
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "Orbittrigger",
+          "x": 0.5107,
+          "y": 0.0278
+        },
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "DOF - Strobe Pulse"
+        },
+        {
+          "routine": "BarrelOut_Timer",
+          "comment": "DOF - Strobe Pulse"
+        },
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Strobe Pulse"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Strobe Pulse"
+        },
+        {
+          "routine": "OrbitTrigger_Hit",
+          "comment": "DOF - Strobe Pulse"
+        },
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Strobe Pulse"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Shaker Short",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 215
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "Orbittrigger",
+          "x": 0.5107,
+          "y": 0.0278
+        },
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "FuturePinball_TiltWarning",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "TotalFlash_Timer",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "OrbitTrigger_Hit",
+          "comment": "DOF - Shaker Short"
+        },
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Shaker Short"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Shaker Long",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 216
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "rampstopper",
+          "x": 0.1591,
+          "y": 0.1757
+        },
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Shaker Long"
+        },
+        {
+          "routine": "RampStopper_Hit",
+          "comment": "DOF - Shaker Long"
+        },
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Shaker Long"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Gear Motor - Short",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 217
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetForNewGame",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch2_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch3_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch4_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch5_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch6_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch7_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch8_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch9_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch10_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "Lunch11_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        },
+        {
+          "routine": "close_Timer",
+          "comment": "DOF - Gear Motor - Short"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Gear Motor - Long",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 218
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Lunch1_Timer",
+          "comment": "DOF - Gear Motor - Long"
+        },
+        {
+          "routine": "open_Timer",
+          "comment": "DOF - Gear Motor - Long"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Gear Motor - Medium",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 219
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "rampstopper",
+          "x": 0.1591,
+          "y": 0.1757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RampStopper_Hit",
+          "comment": "DOF - Gear Motor - Medium"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Blower Fan",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 220
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Blower Fan"
+        },
+        {
+          "routine": "kicker1pulseA_Timer",
+          "comment": "DOF - Blower Fan"
+        },
+        {
+          "routine": "kicker1pulseB_Timer",
+          "comment": "DOF - Blower Fan"
+        },
+        {
+          "routine": "kicker1pulseC_Timer",
+          "comment": "DOF - Blower Fan"
+        },
+        {
+          "routine": "BallToRamp_Timer",
+          "comment": "DOF - Blower Fan"
+        }
+      ]
+    },
+    {
+      "label": "DOF Orbit OL",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DOF_Orbit_OL",
+          "x": 0.1326,
+          "y": 0.0706
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DOF_Orbit_OL_hit",
+          "comment": "DOF Orbit OL"
+        }
+      ]
+    },
+    {
+      "label": "DOF Orbit IL",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 231
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DOF_Orbit_IL",
+          "x": 0.2871,
+          "y": 0.0346
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DOF_Orbit_IL_hit",
+          "comment": "DOF Orbit IL"
+        }
+      ]
+    },
+    {
+      "label": "DOF Orbit C",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 232
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DOF_Orbit_C",
+          "x": 0.458,
+          "y": 0.0281
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DOF_Orbit_C_hit",
+          "comment": "DOF Orbit C"
+        }
+      ]
+    },
+    {
+      "label": "DOF Orbit IR",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 233
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DOF_Orbit_IR",
+          "x": 0.701,
+          "y": 0.0385
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DOF_Orbit_IR_hit",
+          "comment": "DOF Orbit IR"
+        }
+      ]
+    },
+    {
+      "label": "DOF Orbit OR",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 234
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DOF_Orbit_OR",
+          "x": 0.8338,
+          "y": 0.0703
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DOF_Orbit_OR_hit",
+          "comment": "DOF Orbit OR"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Jackpot - Dun Dun",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 235
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "Orbittrigger",
+          "x": 0.5107,
+          "y": 0.0278
+        },
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TotalFlash_Timer",
+          "comment": "DOF - Jackpot - Dun Dun"
+        },
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Jackpot - Dun Dun"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Jackpot - Dun Dun"
+        },
+        {
+          "routine": "OrbitTrigger_Hit",
+          "comment": "DOF - Jackpot - Dun Dun"
+        },
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Jackpot - Dun Dun"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 236
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2252,
+          "y": 0.7008
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingshot_Slingshot",
+          "comment": "DOF - Left Slingshot Flasher"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 237
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6782,
+          "y": 0.7014
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshot_Slingshot",
+          "comment": "DOF - Right Slingshot Flasher"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Left Inlane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 238
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftInLaneTrigger",
+          "x": 0.1227,
+          "y": 0.715
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftInLaneTrigger_Hit",
+          "comment": "DOF - Left Inlane"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Right Inlane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 239
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightInLaneTrigger",
+          "x": 0.785,
+          "y": 0.7152
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightInLaneTrigger_Hit",
+          "comment": "DOF - Right Inlane"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Left Outlane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 240
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutLaneTrigger",
+          "x": 0.0536,
+          "y": 0.7402
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutLaneTrigger_hit",
+          "comment": "DOF - Left Outlane"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Right Outlane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 241
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightOutLaneTrigger",
+          "x": 0.8469,
+          "y": 0.7404
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightOutLaneTrigger_hit",
+          "comment": "DOF - Right Outlane"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 242
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Shark Rail Flasher animation - Left to Right"
+        },
+        {
+          "routine": "kicker1pulseA_Timer",
+          "comment": "DOF - Shark Rail Flasher animation - Left to Right"
+        },
+        {
+          "routine": "kicker1pulseB_Timer",
+          "comment": "DOF - Shark Rail Flasher animation - Left to Right"
+        },
+        {
+          "routine": "kicker1pulseC_Timer",
+          "comment": "DOF - Shark Rail Flasher animation - Left to Right"
+        },
+        {
+          "routine": "BallToRamp_Timer",
+          "comment": "DOF - Shark Rail Flasher animation - Left to Right"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 243
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5105,
+          "y": 0.9526
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - Drain - Flashers Animation - Center to Outer"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Blue Flasher - Inner Left",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 244
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Btarget1",
+          "x": 0.0715,
+          "y": 0.6004
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BarrelOutPre_Timer",
+          "comment": "DOF - Blue Flasher - Inner Left"
+        },
+        {
+          "routine": "BTarget1_Hit",
+          "comment": "DOF - Blue Flasher - Inner Left"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Red Shark Flasher - Inner Left",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 245
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "rampstopper",
+          "x": 0.1591,
+          "y": 0.1757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF - Red Shark Flasher - Inner Left"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Red Shark Flasher - Inner Left"
+        },
+        {
+          "routine": "RampStopper_Hit",
+          "comment": "DOF - Red Shark Flasher - Inner Left"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Yellow Flasher - Inner Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 246
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper5",
+          "x": 0.329,
+          "y": 0.1652
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper5_hit",
+          "comment": "DOF - Yellow Flasher - Inner Left"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Yellow Flasher - Center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 247
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper6",
+          "x": 0.382,
+          "y": 0.2403
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper6_hit",
+          "comment": "DOF - Yellow Flasher - Center"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Yellow Flasher - Inner Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 248
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper4",
+          "x": 0.5176,
+          "y": 0.1917
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper4_hit",
+          "comment": "DOF - Yellow Flasher - Inner Right"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Animated Yellow Flasher for Orca",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 249
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Animated Yellow Flasher for Orca"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Animated Yellow Flasher for Orca",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 250
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Animated Yellow Flasher for Orca"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Animated Yellow Flasher for Orca",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 251
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF - Animated Yellow Flasher for Orca"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Harpoon Targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 252
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target6",
+          "x": 0.7264,
+          "y": 0.2739
+        },
+        {
+          "object": "Target7",
+          "x": 0.3299,
+          "y": 0.3339
+        },
+        {
+          "object": "Target8",
+          "x": 0.1949,
+          "y": 0.3526
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target6_hit",
+          "comment": "DOF - Harpoon Targets"
+        },
+        {
+          "routine": "Target7_hit",
+          "comment": "DOF - Harpoon Targets"
+        },
+        {
+          "routine": "Target8_hit",
+          "comment": "DOF - Harpoon Targets"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Center Targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 253
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "activator1",
+          "x": 0.4277,
+          "y": 0.3046
+        },
+        {
+          "object": "activator2",
+          "x": 0.4804,
+          "y": 0.2977
+        },
+        {
+          "object": "activator3",
+          "x": 0.5346,
+          "y": 0.2904
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Activator1_hit",
+          "comment": "DOF - Center Targets"
+        },
+        {
+          "routine": "Activator2_hit",
+          "comment": "DOF - Center Targets"
+        },
+        {
+          "routine": "Activator3_hit",
+          "comment": "DOF - Center Targets"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Lock Open",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 254
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckLock",
+          "comment": "DOF - Lock Open"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Top Right Flasher",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 255
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ball1out_Timer",
+          "comment": "DOF - Top Right Flasher"
+        },
+        {
+          "routine": "ball2out_Timer",
+          "comment": "DOF - Top Right Flasher"
+        },
+        {
+          "routine": "ball3out_Timer",
+          "comment": "DOF - Top Right Flasher"
+        },
+        {
+          "routine": "ball4out_Timer",
+          "comment": "DOF - Top Right Flasher"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Right Flasher Red",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 256
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Btarget4",
+          "x": 0.823,
+          "y": 0.607
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BarrelOut_Timer",
+          "comment": "DOF - Right Flasher Red"
+        },
+        {
+          "routine": "Btarget4_hit",
+          "comment": "DOF - Right Flasher Red"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Right White Flasher",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 257
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Btarget2",
+          "x": 0.777,
+          "y": 0.549
+        },
+        {
+          "object": "Btarget3",
+          "x": 0.777,
+          "y": 0.5739
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Btarget2_hit",
+          "comment": "DOF - Right White Flasher"
+        },
+        {
+          "routine": "Btarget3_hit",
+          "comment": "DOF - Right White Flasher"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Barrel Start MB Flasher Animation",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 260
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF - Barrel Start MB Flasher Animation"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF - Barrel Start MB Flasher Animation"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Kickback",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 302
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "kickbacktrigger",
+          "x": 0.0542,
+          "y": 0.7859
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kickbacktrigger_hit",
+          "comment": "DOF MX - Kickback"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - No Pay No Play",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 303
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF MX - No Pay No Play"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Attract On",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 306
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FuturePinball_init",
+          "comment": "DOF MX - Attract On"
+        },
+        {
+          "routine": "FuturePinball_KeyDown",
+          "key": "StartGameKey",
+          "comment": "DOF MX - Attract Off"
+        },
+        {
+          "routine": "ResetForNewGame",
+          "comment": "DOF MX - Attract Off"
+        },
+        {
+          "routine": "SetAllLightsForAttractMode",
+          "comment": "DOF MX - Attract On"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Barrel Yellow",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 311
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF MX - Barrel Yellow"
+        },
+        {
+          "routine": "BarrelOutPre_Timer",
+          "comment": "DOF MX - Barrel Yellow"
+        },
+        {
+          "routine": "BarrelOut_Timer",
+          "comment": "DOF MX - Barrel Yellow"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Left Ramp Orca",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 312
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "MagnetTimer_Timer",
+          "comment": "DOF MX - Left Ramp Orca"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Jackpot",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 313
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "Orbittrigger",
+          "x": 0.5107,
+          "y": 0.0278
+        },
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF MX - Jackpot"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF MX - Jackpot"
+        },
+        {
+          "routine": "OrbitTrigger_Hit",
+          "comment": "DOF MX - Jackpot"
+        },
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF MX - Jackpot"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Ball Locked Shark Mouth",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 314
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF MX - Ball Locked Shark Mouth"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Barrel MB Start",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 315
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "DOF MX - Barrel MB Start"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Jackpot Side Flashes",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 316
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.3213,
+          "y": 0.1117
+        },
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        },
+        {
+          "object": "Orbittrigger",
+          "x": 0.5107,
+          "y": 0.0278
+        },
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker1_Hit",
+          "comment": "DOF MX - Jackpot Side Flashes"
+        },
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF MX - Jackpot Side Flashes"
+        },
+        {
+          "routine": "OrbitTrigger_Hit",
+          "comment": "DOF MX - Jackpot Side Flashes"
+        },
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF MX - Jackpot Side Flashes"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Orca MB Start",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 317
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF MX - Orca MB Start"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Bruce MB Start",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 318
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerShark",
+          "x": 0.0665,
+          "y": 0.03
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerShark_hit",
+          "comment": "DOF MX - Bruce MB Start"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Animated Sequence for Orca",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 320
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "DOF MX - Animated Sequence for Orca"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Dun Dun",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 321
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "TotalFlash_Timer",
+          "comment": "DOF MX - Dun Dun"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Ball Saved",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 400
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5105,
+          "y": 0.9526
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "PUP: Ball Saved"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Clear",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 401
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - Clear"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Go Further Out",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 402
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - Go Further Out"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Hurry it up",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 403
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - Hurry it up"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - 3 Barrels Stay Down",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 404
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - 3 Barrels Stay Down"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Slow Ahead",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 405
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - Slow Ahead"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - A Whaaaat?",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 406
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - A Whaaaat?"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Chasing Us",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 407
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - Chasing Us"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Come On",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 408
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Barrelkicker",
+          "x": 0.0655,
+          "y": 0.4144
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Barrelkicker_Hit",
+          "comment": "PUP: Barrel - Come On"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Tie it up",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 410
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "PUP: Barrel - Tie it up"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Tie it on",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 411
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "PUP: Barrel - Tie it on"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Don't wait",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 412
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "PUP: Barrel - Don't wait"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Playing",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 413
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "PUP: Barrel - Playing"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Steady",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 414
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "PUP: Barrel - Steady"
+        }
+      ]
+    },
+    {
+      "label": "PUP: Barrel - Start Engine",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 415
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "magnettrigger",
+          "x": 0.4979,
+          "y": 0.0289
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Magnettrigger_Hit",
+          "comment": "PUP: Barrel - Start Engine"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Start - Chief",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 416
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetForNewGame",
+          "comment": "DOF - Start - Chief"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Start - Bowlegged Women",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 417
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetForNewGame",
+          "comment": "DOF - Start - Bowlegged Women"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Game Over",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 418
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DelayGameEnd_Timer",
+          "comment": "DOF - Game Over"
+        }
+      ]
+    },
+    {
+      "label": "DOF - PuP BarrelMB Stop",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 420
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5105,
+          "y": 0.9526
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - PuP BarrelMB Stop"
+        }
+      ]
+    },
+    {
+      "label": "DOF - PuP SharkMB Stop",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 422
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5105,
+          "y": 0.9526
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - PuP SharkMB Stop"
+        },
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - PuP OrcaMB Stop"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jaws v1.6.vpx",
+      "version": "1.0",
+      "author": "Balutito MOD",
+      "events": 92
+    }
+  ]
+}

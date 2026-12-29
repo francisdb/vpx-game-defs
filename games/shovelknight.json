@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "game_name": "shovelknight",
+  "machine": {
+    "name": "Shovel Knight",
+    "year": 2017,
+    "kind": "original_table",
+    "vps_id": "WtD_Zmcp"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2656,
+          "y": 0.8534
+        },
+        {
+          "object": "RightFlipper",
+          "x": 0.6037,
+          "y": 0.8534
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6037,
+          "y": 0.8534
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2202,
+          "y": 0.7458
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshot",
+          "x": 0.6475,
+          "y": 0.7458
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2202,
+          "y": 0.7458
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshot",
+          "x": 0.6475,
+          "y": 0.7458
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6845,
+          "y": 0.4312
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7766,
+          "y": 0.3414
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 or 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7766,
+          "y": 0.3414
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6845,
+          "y": 0.4312
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.9133,
+          "y": 0.4191
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.9133,
+          "y": 0.4191
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Shovel target hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "StandupH1",
+          "x": 0.1196,
+          "y": 0.5139
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ShovelTargetHit"
+        },
+        {
+          "routine": "PlayDropResetSound"
+        },
+        {
+          "routine": "ShovelTargetHit",
+          "effect": "DOFTargets"
+        },
+        {
+          "routine": "PlayDropResetSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker auto plunge timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerAutoPlunge",
+          "x": 0.9461,
+          "y": 0.8987
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerAutoPlunge_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker auto plunge timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerAutoPlunge",
+          "x": 0.9461,
+          "y": 0.8987
+        },
+        {
+          "object": "KickerShop",
+          "x": 0.831,
+          "y": 0.1382
+        },
+        {
+          "object": "KickerVUK",
+          "x": 0.6651,
+          "y": 0.2861
+        },
+        {
+          "object": "KickerLRamp",
+          "x": 0.1804,
+          "y": 0.1239
+        },
+        {
+          "object": "KickerSaucerR",
+          "x": 0.6437,
+          "y": 0.5039
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerAutoPlunge_Timer"
+        },
+        {
+          "routine": "KickerShop_UnHit"
+        },
+        {
+          "routine": "KickerVUK_Timer"
+        },
+        {
+          "routine": "KickerLRamp_UnHit"
+        },
+        {
+          "routine": "KickerSaucerR_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Drain, kicker lramp or kicker rramp hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4478,
+          "y": 0.9619
+        },
+        {
+          "object": "KickerLRamp",
+          "x": 0.1804,
+          "y": 0.1239
+        },
+        {
+          "object": "KickerRRamp",
+          "x": 0.3371,
+          "y": 0.0708
+        },
+        {
+          "object": "BallRelease",
+          "x": 0.8798,
+          "y": 0.8648
+        }
+      ],
+      "calls": [
+        {
+          "routine": "InitBall"
+        },
+        {
+          "routine": "AutoPlungePull"
+        },
+        {
+          "routine": "Drain_Hit"
+        },
+        {
+          "routine": "KickerLRamp_Hit"
+        },
+        {
+          "routine": "KickerRRamp_Hit"
+        },
+        {
+          "routine": "InitBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "AutoPlungePull",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Drain_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker lramp un hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerLRamp",
+          "x": 0.1804,
+          "y": 0.1239
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerLRamp_UnHit"
+        },
+        {
+          "routine": "KickerLRamp_UnHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker rramp un hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerRRamp",
+          "x": 0.3371,
+          "y": 0.0708
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerRRamp_UnHit"
+        },
+        {
+          "routine": "KickerRRamp_UnHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker shop un hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerShop",
+          "x": 0.831,
+          "y": 0.1382
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerShop_UnHit"
+        },
+        {
+          "routine": "KickerShop_UnHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker vuk timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerVUK",
+          "x": 0.6651,
+          "y": 0.2861
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerVUK_Timer"
+        },
+        {
+          "routine": "TimerCombo_Timer"
+        },
+        {
+          "routine": "KickerVUK_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "TimerCombo_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker saucer r un hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerSaucerR",
+          "x": 0.6437,
+          "y": 0.5039
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerSaucerR_UnHit"
+        },
+        {
+          "routine": "KickerSaucerR_UnHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "shovelknight-v120.vpx",
+      "version": "1.2.0",
+      "author": "Wizball",
+      "events": 20
+    },
+    {
+      "file": "ShovelKnight_CabVersion_RusstyTMod1_0.vpx",
+      "version": "1.0.3",
+      "author": "Wizball",
+      "events": 20
+    }
+  ]
+}

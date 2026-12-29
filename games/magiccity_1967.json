@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "game_name": "MagicCity_1967",
+  "machine": {
+    "name": "Magic City",
+    "manufacturer": "Williams",
+    "year": 1967,
+    "kind": "physical_pinball",
+    "vps_id": "Mge4CiQq",
+    "ipdb_id": 1514
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2091,
+          "y": 0.7251
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.7073,
+          "y": 0.7247
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.1648,
+          "y": 0.6421
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.1648,
+          "y": 0.6421
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7322,
+          "y": 0.6441
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7322,
+          "y": 0.6441
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 207
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.467,
+          "y": 0.9559
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1, 3 or 4 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.457,
+          "y": 0.3366
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6543,
+          "y": 0.3097
+        },
+        {
+          "object": "Bumper4",
+          "x": 0.4577,
+          "y": 0.7402
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper4_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1, 3 or 4 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.457,
+          "y": 0.3366
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6543,
+          "y": 0.3097
+        },
+        {
+          "object": "Bumper4",
+          "x": 0.4577,
+          "y": 0.7402
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        },
+        {
+          "routine": "Bumper4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2507,
+          "y": 0.3098
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 211
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2507,
+          "y": 0.3098
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Staction",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 216
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Staction",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 217
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Trigger left outlane or trigger left outlane 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 228
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.0568,
+          "y": 0.6253
+        },
+        {
+          "object": "TriggerLeftOutlane2",
+          "x": 0.0557,
+          "y": 0.7042
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerLeftOutlane_Hit"
+        },
+        {
+          "routine": "TriggerLeftOutlane2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger right outlane or 4 other parts hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 229
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.8554,
+          "y": 0.6254
+        },
+        {
+          "object": "TriggerRightOutlane2",
+          "x": 0.8568,
+          "y": 0.7044
+        },
+        {
+          "object": "TriggerLeftCenterOutlane",
+          "x": 0.2674,
+          "y": 0.8044
+        },
+        {
+          "object": "TriggerCenterOutlane",
+          "x": 0.4539,
+          "y": 0.834
+        },
+        {
+          "object": "TriggerRightCenterOutlane",
+          "x": 0.6428,
+          "y": 0.8037
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerRightOutlane_Hit"
+        },
+        {
+          "routine": "TriggerRightOutlane2_Hit"
+        },
+        {
+          "routine": "TriggerLeftCenterOutlane_Hit"
+        },
+        {
+          "routine": "TriggerCenterOutlane_Hit"
+        },
+        {
+          "routine": "TriggerRightCenterOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 231
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 232
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 233
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Rubberwall switches, bumper 2, bumper 3 or bumper 4 hit",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 234
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7322,
+          "y": 0.6441
+        },
+        {
+          "object": "LeftSlingShot",
+          "x": 0.1648,
+          "y": 0.6421
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.2507,
+          "y": 0.3098
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.6543,
+          "y": 0.3097
+        },
+        {
+          "object": "Bumper4",
+          "x": 0.4577,
+          "y": 0.7402
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "RubberwallSwitches_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "Bumper4_Hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 235
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 236
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Close gate trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 238
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "CloseGateTrigger",
+          "x": 0.9391,
+          "y": 0.7856
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CloseGateTrigger_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Magic City (Williams 1967).vpx",
+      "version": "1.0a",
+      "events": 23
+    }
+  ]
+}

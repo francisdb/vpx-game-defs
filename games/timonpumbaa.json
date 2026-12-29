@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "game_name": "TimonPumbaa",
+  "machine": {
+    "name": "Timon and Pumbaa's Jungle Pinball",
+    "year": 2021,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3964,
+          "y": 0.2276
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6072,
+          "y": 0.2274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.5004,
+          "y": 0.3163
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.941,
+          "y": 0.8808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.941,
+          "y": 0.8808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "lightextraball"
+        }
+      ]
+    },
+    {
+      "label": "Add credit key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "AwardSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "DOF - Beacon - OFF",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5227,
+          "y": 0.9719
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF - Beacon - OFF"
+        },
+        {
+          "routine": "CreateNewBall",
+          "comment": "Beacon ON"
+        },
+        {
+          "routine": "Drain_Hit",
+          "comment": "DOF - Beacon - OFF"
+        }
+      ]
+    },
+    {
+      "label": "Check tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.941,
+          "y": 0.8808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Lane 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane1",
+          "x": 0.0653,
+          "y": 0.7181
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane1_hit"
+        }
+      ]
+    },
+    {
+      "label": "DOF-RGB-IL",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane2",
+          "x": 0.1394,
+          "y": 0.7196
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane2_hit",
+          "comment": "DOF-RGB-IL"
+        }
+      ]
+    },
+    {
+      "label": "DOF-RGB-IR",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane3",
+          "x": 0.7701,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane3_hit",
+          "comment": "DOF-RGB-IR"
+        }
+      ]
+    },
+    {
+      "label": "DOF-RGB-OR",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 148
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane4",
+          "x": 0.8424,
+          "y": 0.7192
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane4_hit",
+          "comment": "DOF-RGB-OR"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 302
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3964,
+          "y": 0.2276
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "comment": "DOF MX - Bumper 1"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 303
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6072,
+          "y": 0.2274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "comment": "DOF MX - Bumper 2"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 304
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.5004,
+          "y": 0.3163
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "comment": "DOF MX - Bumper 3"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - TILT",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 310
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF MX - TILT"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Tilt Warning",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 311
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "DOF MX - Tilt Warning"
+        }
+      ]
+    },
+    {
+      "label": "Balldrained",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 312
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Balldrained"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Left Outer Lan",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 313
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane1",
+          "x": 0.0653,
+          "y": 0.7181
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane1_hit",
+          "comment": "DOF MX - Left Outer Lan"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Right Outer Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 314
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane4",
+          "x": 0.8424,
+          "y": 0.7192
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane4_hit",
+          "comment": "DOF MX - Right Outer Lane"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Left Inner Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 315
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane2",
+          "x": 0.1394,
+          "y": 0.7196
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane2_hit",
+          "comment": "DOF MX - Left Inner Lane"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Right Inner Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 316
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Lane3",
+          "x": 0.7701,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lane3_hit",
+          "comment": "DOF MX - Right Inner Lane"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 317
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.941,
+          "y": 0.8808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "DOF MX - Ball is ready to Launch - OFF"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 318
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.941,
+          "y": 0.8808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Attract Mode ON",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 323
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartAttractMode",
+          "comment": "DOF MX - Attract Mode ON"
+        },
+        {
+          "routine": "StopAttractMode",
+          "comment": "DOF MX - Attract Mode Off"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 400
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "comment": "DOF MX - Special"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 401
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot",
+          "comment": "DOF MX - Skillshot"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Extra Ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 402
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "comment": "DOF MX - Extra Ball"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Hi Score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 403
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckHighscore",
+          "comment": "DOF MX - Hi Score"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "TimonPumbaa.vpx",
+      "version": "1.0.0",
+      "author": "Devious626",
+      "events": 32
+    }
+  ]
+}

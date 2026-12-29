@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "game_name": "starwrs",
+  "machine": {
+    "name": "Star Wars",
+    "year": 2025,
+    "kind": "original_table",
+    "vps_id": "8FLutyq5py"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2917,
+          "y": 0.8347
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlayLeftFlipSound",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "timer065_timer",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6242,
+          "y": 0.8349
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlayRightFlipSound",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Timer066_timer",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "calls": [
+        {
+          "routine": "PlaySlingLeft2Sound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "calls": [
+        {
+          "routine": "PlaySlingRightSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sub LeftSlingShot002_slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "sub LeftSlingShot002_slingshot",
+      "calls": [
+        {
+          "routine": "PlaySlingLeftSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Left",
+      "calls": [
+        {
+          "routine": "PlayBumpersTopSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Right",
+      "calls": [
+        {
+          "routine": "PlayBumpersBottomSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Center",
+      "calls": [
+        {
+          "routine": "PlayBumpersMiddleSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drop target reset",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drop_target_reset",
+      "calls": [
+        {
+          "routine": "PlayDropTargetResetSound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drop target reset",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drop_target_reset",
+      "calls": [
+        {
+          "routine": "PlayDropTargetReset2Sound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 053",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker053",
+      "calls": [
+        {
+          "routine": "BallJumpTimer053_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 003",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker003"
+    },
+    {
+      "label": "Kicker 017",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker017",
+      "calls": [
+        {
+          "routine": "BallJumpTimer017_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 020",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker020",
+      "calls": [
+        {
+          "routine": "BallJumpTimer020_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 028",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker028",
+      "placements": [
+        {
+          "object": "Kicker028",
+          "x": 0.6981,
+          "y": 0.0239
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker028_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right sling shot 005 hit",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RightSlingShot005_Hit",
+      "calls": [
+        {
+          "routine": "PlaySlingRight2Sound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sub LeftSlingShot001_Hit",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub LeftSlingShot001_Hit",
+      "calls": [
+        {
+          "routine": "PlaySlingRight3Sound",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "BallRelease",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8833,
+          "y": 0.8531
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballrelease_timer"
+        },
+        {
+          "routine": "ballrelease2_timer"
+        },
+        {
+          "routine": "fastrelease_timer"
+        },
+        {
+          "routine": "MultiBallRelease_timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 007",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker007",
+      "calls": [
+        {
+          "routine": "BallSaveTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 030",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker030",
+      "calls": [
+        {
+          "routine": "kicker030_timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 035",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker035",
+      "calls": [
+        {
+          "routine": "timer012_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 009",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker009",
+      "placements": [
+        {
+          "object": "Kicker009",
+          "x": 0.0555,
+          "y": 0.7912
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker009_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 035",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker035",
+      "calls": [
+        {
+          "routine": "Timer019_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 035",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker035",
+      "calls": [
+        {
+          "routine": "Timer020_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 010",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker010",
+      "placements": [
+        {
+          "object": "Kicker010",
+          "x": 0.8607,
+          "y": 0.7989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker010_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 001",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker001",
+      "placements": [
+        {
+          "object": "Kicker001",
+          "x": 0.9013,
+          "y": 0.0444
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kicker001_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Star Wars (Burger 2025).vpx",
+      "version": "1.0",
+      "author": "burgereater289",
+      "events": 26
+    }
+  ]
+}

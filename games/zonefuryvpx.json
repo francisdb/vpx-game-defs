@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "game_name": "ZoneFuryVPX",
+  "machine": {
+    "name": "Zone Fury",
+    "year": 2023,
+    "kind": "original_table",
+    "vps_id": "Li_tiWCDR4"
+  },
+  "events": [
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6255,
+          "y": 0.83
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ZoneFury_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2225,
+          "y": 0.7085
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6864,
+          "y": 0.7103
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4014,
+          "y": 0.2483
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors",
+          "comment": "DOF 107 = Left Bumper"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.504,
+          "y": 0.3207
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors",
+          "comment": "DOF 108 = Center Bumper"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6112,
+          "y": 0.2481
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors",
+          "comment": "DOF 109 = Right Bumper"
+        }
+      ]
+    },
+    {
+      "label": "Reset egxdrop targets",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetEGXDropTargets",
+          "effect": "DOFcontactors"
+        },
+        {
+          "routine": "ResetGotekiDropTargets",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Reset lock drop targets",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetLockDropTargets",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Spiranha spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SPiranha",
+          "x": 0.0838,
+          "y": 0.4294
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SPiranha_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Sw 1 or 9 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw1",
+          "x": 0.5736,
+          "y": 0.475
+        },
+        {
+          "object": "sw2",
+          "x": 0.6067,
+          "y": 0.4853
+        },
+        {
+          "object": "sw3",
+          "x": 0.6408,
+          "y": 0.4954
+        },
+        {
+          "object": "sw14",
+          "x": 0.7921,
+          "y": 0.5397
+        },
+        {
+          "object": "sw15",
+          "x": 0.8266,
+          "y": 0.5507
+        },
+        {
+          "object": "sw16",
+          "x": 0.8613,
+          "y": 0.5614
+        },
+        {
+          "object": "sw17",
+          "x": 0.3131,
+          "y": 0.4623
+        },
+        {
+          "object": "sw18",
+          "x": 0.3457,
+          "y": 0.4429
+        },
+        {
+          "object": "sw19",
+          "x": 0.3775,
+          "y": 0.4243
+        },
+        {
+          "object": "sw20",
+          "x": 0.4083,
+          "y": 0.4059
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw3_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw14_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw15_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw16_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw17_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw18_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw19_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "sw20_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add credit timer timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddCreditTimer_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Autoplunger timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "AutoPlunger",
+          "x": 0.9723,
+          "y": 0.9482
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Autoplunger_Timer",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Go next ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GoNextBall",
+          "effect": "DOFContactors",
+          "comment": "DOF 127 = ball release?"
+        },
+        {
+          "routine": "BallReleaseMultiball_Timer",
+          "effect": "DOFContactors",
+          "comment": "DOF 127 = ball release?"
+        },
+        {
+          "routine": "BallReleaseSaved_Timer",
+          "effect": "DOFContactors",
+          "comment": "DOF 127 = ball release"
+        }
+      ]
+    },
+    {
+      "label": "Outside a routine",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "",
+          "comment": "DOF 128 = Drain hit\r\tDrain.DestroyBall"
+        }
+      ]
+    },
+    {
+      "label": "Piranha lock 1 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PiranhaLock1",
+          "x": 0.1559,
+          "y": 0.3342
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PiranhaLock1_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "MBReleaseTimer_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "ZoneFuryVPX.vpx",
+      "version": "1.3.0",
+      "author": "Neo",
+      "events": 15
+    }
+  ]
+}

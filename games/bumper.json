@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "game_name": "bumper",
+  "machine": {
+    "name": "Bumper",
+    "manufacturer": "Bill Port",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "W7ZGo_9t",
+    "ipdb_id": 6194
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2849,
+          "y": 0.8286
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6422,
+          "y": 0.8286
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "placements": [
+        {
+          "object": "LeftSlingshot",
+          "x": 0.2353,
+          "y": 0.7129
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "placements": [
+        {
+          "object": "RightSlingshot",
+          "x": 0.6865,
+          "y": 0.7133
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Left",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3917,
+          "y": 0.2463
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Center",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.4827,
+          "y": 0.3448
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Right",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5982,
+          "y": 0.2458
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.869,
+          "y": 0.8475
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Target3  (Bell)",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Target3  (Bell)",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker",
+      "calls": [
+        {
+          "routine": "Verification_Match",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Bumper (Bill Port - 1977) v4.vpx",
+      "version": "4.0.1",
+      "author": "jpsalas, akiles50000, Loserman76",
+      "events": 13
+    }
+  ]
+}

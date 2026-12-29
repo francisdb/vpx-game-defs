@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "game_name": "pathand1975",
+  "machine": {
+    "name": "Pat Hand",
+    "manufacturer": "Williams",
+    "year": 1975,
+    "kind": "physical_pinball",
+    "vps_id": "sRKscm_Phy",
+    "ipdb_id": 1767
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2723,
+          "y": 0.8176
+        },
+        {
+          "object": "LeftFlipper2",
+          "x": 0.1069,
+          "y": 0.4424
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6271,
+          "y": 0.8176
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshot",
+          "x": 0.671,
+          "y": 0.6839
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.2098,
+          "y": 0.6059
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 002 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.2097,
+          "y": 0.7035
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Target 1 or 4 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.3041,
+          "y": 0.1847
+        },
+        {
+          "object": "Target2",
+          "x": 0.3801,
+          "y": 0.1848
+        },
+        {
+          "object": "Target3",
+          "x": 0.4578,
+          "y": 0.1853
+        },
+        {
+          "object": "Target4",
+          "x": 0.5337,
+          "y": 0.1851
+        },
+        {
+          "object": "Target5",
+          "x": 0.6086,
+          "y": 0.1851
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_hit"
+        },
+        {
+          "routine": "Target2_hit"
+        },
+        {
+          "routine": "Target3_hit"
+        },
+        {
+          "routine": "Target4_hit"
+        },
+        {
+          "routine": "Target5_hit"
+        }
+      ]
+    },
+    {
+      "label": "Target joker 1, 2, 3 or 4 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TargetJoker1",
+          "x": 0.7864,
+          "y": 0.2884
+        },
+        {
+          "object": "TargetJoker2",
+          "x": 0.8035,
+          "y": 0.338
+        },
+        {
+          "object": "TargetJoker3",
+          "x": 0.8217,
+          "y": 0.3873
+        },
+        {
+          "object": "TargetJoker4",
+          "x": 0.8396,
+          "y": 0.4347
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetJoker1_hit"
+        },
+        {
+          "routine": "TargetJoker2_hit"
+        },
+        {
+          "routine": "TargetJoker3_hit"
+        },
+        {
+          "routine": "TargetJoker4_hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 001 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger001",
+          "x": 0.7797,
+          "y": 0.6669
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger001_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 002 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger002",
+          "x": 0.8499,
+          "y": 0.6739
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger002_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add bonus",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddBonus"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 250
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4621,
+          "y": 0.9521
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 301
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 302
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 303
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Pat Hand (Williams 1975) 1.5.1.vpx",
+      "version": "1.5.1",
+      "author": "Klodo81, EMUnderdogs",
+      "events": 15
+    },
+    {
+      "file": "Pat Hand (Williams 1975)V1.4.vpx",
+      "version": "1.4",
+      "author": "Klodo81",
+      "events": 15
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "game_name": "A-Go-Go",
+  "machine": {
+    "name": "A-Go-Go",
+    "manufacturer": "Williams",
+    "year": 1966,
+    "kind": "physical_pinball",
+    "vps_id": "c7uc2c2l",
+    "ipdb_id": 27
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "table1_KeyDown",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "table1_KeyDown",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Wal slingshot lower left slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "walSlingshotLowerLeft",
+          "x": 0.0894,
+          "y": 0.5091
+        },
+        {
+          "object": "walSlingshotLowerRight",
+          "x": 0.8239,
+          "y": 0.5099
+        }
+      ],
+      "calls": [
+        {
+          "routine": "walSlingshotLowerLeft_Slingshot"
+        },
+        {
+          "routine": "walSlingshotLowerRight_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Game over",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GameOver"
+        },
+        {
+          "routine": "TiltedMode"
+        }
+      ]
+    },
+    {
+      "label": "Start game",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "kicLaunch",
+          "x": 0.8607,
+          "y": 0.8556
+        }
+      ],
+      "calls": [
+        {
+          "routine": "StartGame"
+        },
+        {
+          "routine": "NextBall"
+        },
+        {
+          "routine": "kicLaunch_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tim chime box timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "timChimeBox_Timer",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Tim chime box timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "timChimeBox_Timer",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "A-Go-Go (Williams 1966).vpx",
+      "version": "1.2",
+      "author": "PinPlayer",
+      "events": 7
+    }
+  ]
+}

@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "game_name": "soa",
+  "machine": {
+    "name": "Sons Of Anarchy",
+    "year": 2019,
+    "kind": "original_table",
+    "vps_id": "EKW1u8qI"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingshotRubber",
+          "x": 0.2217,
+          "y": 0.699
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingshotRubber_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshotRubber",
+          "x": 0.6828,
+          "y": 0.6989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshotRubber_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7474,
+          "y": 0.1789
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5494,
+          "y": 0.1943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6702,
+          "y": 0.2696
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1solenoid pulse",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Kicker1SolenoidPulse",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Left out lane trigger hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutLaneTrigger",
+          "x": 0.0509,
+          "y": 0.8094
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutLaneTrigger_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left in lane trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftInLaneTrigger",
+          "x": 0.1232,
+          "y": 0.7126
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftInLaneTrigger_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right in lane trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightInLaneTrigger",
+          "x": 0.7847,
+          "y": 0.7089
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightInLaneTrigger_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right out lane trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightOutLaneTrigger",
+          "x": 0.8472,
+          "y": 0.7346
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightOutLaneTrigger_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest un hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9449,
+          "y": 0.8773
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "Kicker1SolenoidPulse"
+        },
+        {
+          "routine": "Kicker2SolenoidPulse"
+        },
+        {
+          "routine": "Kicker3SolenoidPulse"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 2solenoid pulse",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Kicker2SolenoidPulse",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 3solenoid pulse",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Kicker3SolenoidPulse",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 4solenoid pulse",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Kicker4SolenoidPulse",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "S 1, 2 or 3 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "S1",
+          "x": 0.0618,
+          "y": 0.1965
+        },
+        {
+          "object": "S2",
+          "x": 0.0617,
+          "y": 0.1559
+        },
+        {
+          "object": "S3",
+          "x": 0.0607,
+          "y": 0.1158
+        }
+      ],
+      "calls": [
+        {
+          "routine": "S1_Hit"
+        },
+        {
+          "routine": "S2_Hit"
+        },
+        {
+          "routine": "S3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "C 1, 2 or 3 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "C1",
+          "x": 0.3669,
+          "y": 0.2226
+        },
+        {
+          "object": "C2",
+          "x": 0.3649,
+          "y": 0.186
+        },
+        {
+          "object": "C3",
+          "x": 0.3659,
+          "y": 0.1506
+        }
+      ],
+      "calls": [
+        {
+          "routine": "C1_Hit"
+        },
+        {
+          "routine": "C2_Hit"
+        },
+        {
+          "routine": "C3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset side targets",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetSideTargets"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshotRubber",
+          "x": 0.6828,
+          "y": 0.6989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "RightSlingshotRubber_Slingshot"
+        },
+        {
+          "routine": "ResetCaptiveTargets"
+        }
+      ]
+    },
+    {
+      "label": "Slug 1 or 4 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Slug1",
+          "x": 0.1756,
+          "y": 0.4807
+        },
+        {
+          "object": "Slug2",
+          "x": 0.185,
+          "y": 0.4548
+        },
+        {
+          "object": "Slug3",
+          "x": 0.1952,
+          "y": 0.4299
+        },
+        {
+          "object": "Slug4",
+          "x": 0.2045,
+          "y": 0.4034
+        },
+        {
+          "object": "Slug5",
+          "x": 0.2139,
+          "y": 0.3778
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Slug1_Hit"
+        },
+        {
+          "routine": "Slug2_Hit"
+        },
+        {
+          "routine": "Slug3_Hit"
+        },
+        {
+          "routine": "Slug4_Hit"
+        },
+        {
+          "routine": "Slug5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset slugtargets",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetSLUGTargets"
+        }
+      ]
+    },
+    {
+      "label": "Kickback timer timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickbackLight",
+          "x": 0.0533,
+          "y": 0.729
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickbackTimer_timer"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest un hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9449,
+          "y": 0.8773
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Powlane 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "POWLane1",
+          "x": 0.6031,
+          "y": 0.0985
+        }
+      ],
+      "calls": [
+        {
+          "routine": "POWLane1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "POWLane2",
+          "x": 0.7065,
+          "y": 0.0962
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "POWLane2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "POWLane3",
+          "x": 0.8058,
+          "y": 0.1008
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "POWLane3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5011,
+          "y": 0.9509
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Slug 6, 7, 8 or 9 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Slug6",
+          "x": 0.572,
+          "y": 0.3142
+        },
+        {
+          "object": "Slug7",
+          "x": 0.6159,
+          "y": 0.3295
+        },
+        {
+          "object": "Slug8",
+          "x": 0.6615,
+          "y": 0.3451
+        },
+        {
+          "object": "Slug9",
+          "x": 0.707,
+          "y": 0.361
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Slug6_Hit"
+        },
+        {
+          "routine": "Slug7_Hit"
+        },
+        {
+          "routine": "Slug8_Hit"
+        },
+        {
+          "routine": "Slug9_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award super jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "W 1 or 5 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "W1",
+          "x": 0.4018,
+          "y": 0.5057
+        },
+        {
+          "object": "W2",
+          "x": 0.4797,
+          "y": 0.4908
+        },
+        {
+          "object": "W3",
+          "x": 0.5063,
+          "y": 0.5315
+        },
+        {
+          "object": "W4",
+          "x": 0.5857,
+          "y": 0.5162
+        },
+        {
+          "object": "W5",
+          "x": 0.611,
+          "y": 0.5574
+        },
+        {
+          "object": "W6",
+          "x": 0.6904,
+          "y": 0.5419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "W1_Hit"
+        },
+        {
+          "routine": "W2_Hit"
+        },
+        {
+          "routine": "W3_Hit"
+        },
+        {
+          "routine": "W4_Hit"
+        },
+        {
+          "routine": "W5_Hit"
+        },
+        {
+          "routine": "W6_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 1 spin",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Spinner1",
+          "x": 0.2251,
+          "y": 0.1632
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner1_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingshotRubber",
+          "x": 0.2217,
+          "y": 0.699
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "LeftSlingshotRubber_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshotRubber",
+          "x": 0.6828,
+          "y": 0.6989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshotRubber_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7474,
+          "y": 0.1789
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6702,
+          "y": 0.2696
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5494,
+          "y": 0.1943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Sons Of Anarchy (Original 2019).vpx",
+      "version": "1.0",
+      "author": "Mod by Aldiode",
+      "events": 41
+    }
+  ]
+}

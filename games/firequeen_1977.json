@@ -1,0 +1,946 @@
+{
+  "schema_version": 1,
+  "game_name": "firequeen_1977",
+  "machine": {
+    "name": "Fire Queen",
+    "manufacturer": "Gottlieb",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "n5Cybri-",
+    "ipdb_id": 851
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.279,
+          "y": 0.7946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FireQueen_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "FireQueen_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6308,
+          "y": 0.7946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FireQueen_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "FireQueen_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6308,
+          "y": 0.7946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FireQueen_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.279,
+          "y": 0.7946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FireQueen_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 or 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5327,
+          "y": 0.2803
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.6856,
+          "y": 0.3565
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5327,
+          "y": 0.2803
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 or 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5327,
+          "y": 0.2803
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.6856,
+          "y": 0.3565
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6856,
+          "y": 0.3565
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "White",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "W1a",
+          "x": 0.2434,
+          "y": 0.3244
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DTreset_timer",
+          "effect": "DOFContactors",
+          "comment": "white"
+        }
+      ]
+    },
+    {
+      "label": "W 1a dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "W1a",
+          "x": 0.2434,
+          "y": 0.3244
+        },
+        {
+          "object": "W2a",
+          "x": 0.2676,
+          "y": 0.2979
+        },
+        {
+          "object": "W3a",
+          "x": 0.2918,
+          "y": 0.2712
+        },
+        {
+          "object": "W4a",
+          "x": 0.3163,
+          "y": 0.2439
+        },
+        {
+          "object": "W5a",
+          "x": 0.3394,
+          "y": 0.2182
+        }
+      ],
+      "calls": [
+        {
+          "routine": "W1a_dropped"
+        },
+        {
+          "routine": "W2a_dropped"
+        },
+        {
+          "routine": "W3a_dropped"
+        },
+        {
+          "routine": "W4a_dropped"
+        },
+        {
+          "routine": "W5a_dropped"
+        }
+      ]
+    },
+    {
+      "label": "G 1a dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "G1a",
+          "x": 0.4314,
+          "y": 0.3785
+        },
+        {
+          "object": "G2a",
+          "x": 0.4694,
+          "y": 0.4011
+        },
+        {
+          "object": "G3a",
+          "x": 0.5062,
+          "y": 0.4228
+        },
+        {
+          "object": "G4a",
+          "x": 0.5457,
+          "y": 0.4455
+        }
+      ],
+      "calls": [
+        {
+          "routine": "G1a_dropped"
+        },
+        {
+          "routine": "G2a_dropped"
+        },
+        {
+          "routine": "G3a_dropped"
+        },
+        {
+          "routine": "G4a_dropped"
+        }
+      ]
+    },
+    {
+      "label": "Green",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "G4a",
+          "x": 0.5457,
+          "y": 0.4455
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DTreset_timer",
+          "effect": "DOFContactors",
+          "comment": "green"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane1",
+          "x": 0.4903,
+          "y": 0.1579
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane2",
+          "x": 0.5743,
+          "y": 0.1579
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 3 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane3",
+          "x": 0.655,
+          "y": 0.1579
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 4 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane4",
+          "x": 0.7376,
+          "y": 0.1576
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover1",
+          "x": 0.1406,
+          "y": 0.4985
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover2",
+          "x": 0.1107,
+          "y": 0.4206
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 3 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover3",
+          "x": 0.1144,
+          "y": 0.3405
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 4 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover4",
+          "x": 0.1534,
+          "y": 0.2627
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 5 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover5",
+          "x": 0.2255,
+          "y": 0.1901
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutlane",
+          "x": 0.0543,
+          "y": 0.7014
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftInlane",
+          "x": 0.1211,
+          "y": 0.6766
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightOutlane",
+          "x": 0.8527,
+          "y": 0.7001
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightInlane",
+          "x": 0.7861,
+          "y": 0.678
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trough timer timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5003,
+          "y": 0.9076
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TroughTimer_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5003,
+          "y": 0.9076
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane or right outlane hit",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutlane",
+          "x": 0.0543,
+          "y": 0.7014
+        },
+        {
+          "object": "RightOutlane",
+          "x": 0.8527,
+          "y": 0.7001
+        }
+      ],
+      "calls": [
+        {
+          "routine": "HStimer_timer",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "matchnum",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "LeftOutlane_Hit",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "RightOutlane_Hit",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "checkreplay",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane or right outlane hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopHole",
+          "x": 0.8301,
+          "y": 0.2041
+        },
+        {
+          "object": "LeftOutlane",
+          "x": 0.0543,
+          "y": 0.7014
+        },
+        {
+          "object": "RightOutlane",
+          "x": 0.8527,
+          "y": 0.7001
+        }
+      ],
+      "calls": [
+        {
+          "routine": "HStimer_timer"
+        },
+        {
+          "routine": "matchnum"
+        },
+        {
+          "routine": "TopHole_timer"
+        },
+        {
+          "routine": "LeftOutlane_Hit"
+        },
+        {
+          "routine": "RightOutlane_Hit"
+        },
+        {
+          "routine": "checkreplay"
+        }
+      ]
+    },
+    {
+      "label": "Top hole timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopHole",
+          "x": 0.8301,
+          "y": 0.2041
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TopHole_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Set backglass timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "setBackglass_timer"
+        },
+        {
+          "routine": "FireQueen_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Ballhome unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallHome",
+          "x": 0.9446,
+          "y": 0.8609
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Spot target hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SpotTarget",
+          "x": 0.8281,
+          "y": 0.4391
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpotTarget_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Fire Queen (Gottlieb 1977).vpx",
+      "events": 36
+    }
+  ]
+}

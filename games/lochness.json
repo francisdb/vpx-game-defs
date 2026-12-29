@@ -1,0 +1,992 @@
+{
+  "schema_version": 1,
+  "game_name": "lochness",
+  "machine": {
+    "name": "Loch Ness Monster",
+    "manufacturer": "Game Plan",
+    "year": 1985,
+    "kind": "physical_pinball",
+    "vps_id": "E9tN3N9f",
+    "ipdb_id": 1465
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2772,
+          "y": 0.8361
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6246,
+          "y": 0.836
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left SlingShot Solenoid",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left SlingShot Solenoid",
+      "placements": [
+        {
+          "object": "leftslingshot",
+          "x": 0.2277,
+          "y": 0.7108
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left SlingShot Flasher",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left SlingShot Flasher",
+      "placements": [
+        {
+          "object": "leftslingshot",
+          "x": 0.2277,
+          "y": 0.7108
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right SlingShot Solenoid",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right SlingShot Solenoid",
+      "placements": [
+        {
+          "object": "rightslingshot",
+          "x": 0.6817,
+          "y": 0.7086
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right SlingShot Flasher",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right SlingShot Flasher",
+      "placements": [
+        {
+          "object": "rightslingshot",
+          "x": 0.6817,
+          "y": 0.7086
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 Solenoid",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 1 Solenoid",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6048,
+          "y": 0.3436
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.6973,
+          "y": 0.2487
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.5015,
+          "y": 0.2477
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 Solenoid",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 2 Solenoid"
+    },
+    {
+      "label": "Bumper 3 Solenoid",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 3 Solenoid"
+    },
+    {
+      "label": "Destroy Left standup",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Destroy Left standup"
+    },
+    {
+      "label": "Destroy Right Standup",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Destroy Right Standup"
+    },
+    {
+      "label": "Left Spinner Flasher",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Spinner Flasher",
+      "placements": [
+        {
+          "object": "Spinner1",
+          "x": 0.2168,
+          "y": 0.3419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner1_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Right Spinner Flasher",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Spinner Flasher"
+    },
+    {
+      "label": "Reactor Stand Up targets",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Reactor Stand Up targets",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.1037,
+          "y": 0.5491
+        },
+        {
+          "object": "Target2",
+          "x": 0.1087,
+          "y": 0.5272
+        },
+        {
+          "object": "Target3",
+          "x": 0.1143,
+          "y": 0.5021
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target2_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target3_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Multiball - Consider Dof On and Off when MB ends",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Multiball - Consider Dof On and Off when MB ends",
+      "placements": [
+        {
+          "object": "Target4",
+          "x": 0.3935,
+          "y": 0.4423
+        },
+        {
+          "object": "Target5",
+          "x": 0.4268,
+          "y": 0.4242
+        },
+        {
+          "object": "Target6",
+          "x": 0.4623,
+          "y": 0.405
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target4_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target5_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target6_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "StartMultiball"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4745,
+          "y": 0.959
+        },
+        {
+          "object": "Target7",
+          "x": 0.7613,
+          "y": 0.467
+        },
+        {
+          "object": "Target8",
+          "x": 0.7781,
+          "y": 0.4967
+        },
+        {
+          "object": "Target9",
+          "x": 0.7949,
+          "y": 0.5247
+        },
+        {
+          "object": "Target10",
+          "x": 0.8099,
+          "y": 0.5485
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        },
+        {
+          "routine": "Target7_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target8_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target9_Hit",
+          "effect": "DOFDropTargets"
+        },
+        {
+          "routine": "Target10_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 Flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 1 Flasher",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6048,
+          "y": 0.3436
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 Flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 2 Flasher",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6973,
+          "y": 0.2487
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 Flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 3 Flasher",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.5015,
+          "y": 0.2477
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball Trough",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Trough",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8976,
+          "y": 0.8612
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "CreateNewBallAfterBallLock",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left Scoop Solenoid and Right Scoop Solenoid - Consider separating",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Scoop Solenoid and Right Scoop Solenoid - Consider separating"
+    },
+    {
+      "label": "Strobe used for Autoplunge , Extra Game, Left Scoop, Right Scoop, Single Jackpot, Double Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Strobe used for Autoplunge , Extra Game, Left Scoop, Right Scoop, Single Jackpot, Double Jackpot",
+      "placements": [
+        {
+          "object": "BallRest",
+          "x": 0.9381,
+          "y": 0.9059
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BallRest_Timer"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "AwardJackpot"
+        },
+        {
+          "routine": "AwardDoubleJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Autoplunge",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Autoplunge",
+      "placements": [
+        {
+          "object": "BallRest",
+          "x": 0.9381,
+          "y": 0.9059
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BallRest_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker"
+    },
+    {
+      "label": "Triple Jackpot Strobe",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Triple Jackpot Strobe",
+      "calls": [
+        {
+          "routine": "AwardTripleJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Super Jackpot Strobe",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Super Jackpot Strobe",
+      "calls": [
+        {
+          "routine": "AwardSuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target Upper Solenoid",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target Upper Solenoid",
+      "placements": [
+        {
+          "object": "BallLock",
+          "x": 0.056,
+          "y": 0.1686
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BallLockEject",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target MIddle Solenoid",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target MIddle Solenoid"
+    },
+    {
+      "label": "Drop Target Lower Solenoid",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target Lower Solenoid"
+    },
+    {
+      "label": "Credits/Free Play",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Credits/Free Play",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Start attract mode",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 149
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "StartAttractMode"
+        },
+        {
+          "routine": "StopAttractMode"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swTop1",
+          "x": 0.4553,
+          "y": 0.1297
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swTop1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwTop2",
+          "x": 0.5594,
+          "y": 0.1301
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swTop2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw top 3 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SwTop3",
+          "x": 0.6618,
+          "y": 0.1286
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swTop3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Check tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 161
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt"
+        }
+      ]
+    },
+    {
+      "label": "Check tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 162
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckTilt"
+        }
+      ]
+    },
+    {
+      "label": "Use save",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 165
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "UseSAVE"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 167
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 168
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Award save",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 170
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSAVE"
+        }
+      ]
+    },
+    {
+      "label": "Target 1 or 9 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 191
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.1037,
+          "y": 0.5491
+        },
+        {
+          "object": "Target2",
+          "x": 0.1087,
+          "y": 0.5272
+        },
+        {
+          "object": "Target3",
+          "x": 0.1143,
+          "y": 0.5021
+        },
+        {
+          "object": "Target4",
+          "x": 0.3935,
+          "y": 0.4423
+        },
+        {
+          "object": "Target5",
+          "x": 0.4268,
+          "y": 0.4242
+        },
+        {
+          "object": "Target6",
+          "x": 0.4623,
+          "y": 0.405
+        },
+        {
+          "object": "Target7",
+          "x": 0.7613,
+          "y": 0.467
+        },
+        {
+          "object": "Target8",
+          "x": 0.7781,
+          "y": 0.4967
+        },
+        {
+          "object": "Target9",
+          "x": 0.7949,
+          "y": 0.5247
+        },
+        {
+          "object": "Target10",
+          "x": 0.8099,
+          "y": 0.5485
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_Hit"
+        },
+        {
+          "routine": "Target2_Hit"
+        },
+        {
+          "routine": "Target3_Hit"
+        },
+        {
+          "routine": "Target4_Hit"
+        },
+        {
+          "routine": "Target5_Hit"
+        },
+        {
+          "routine": "Target6_Hit"
+        },
+        {
+          "routine": "Target7_Hit"
+        },
+        {
+          "routine": "Target8_Hit"
+        },
+        {
+          "routine": "Target9_Hit"
+        },
+        {
+          "routine": "Target10_Hit"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "ChangeGiImmediate",
+      "expression": "UndercabColor"
+    },
+    {
+      "routine": "GiOn",
+      "expression": "UndercabColor"
+    },
+    {
+      "routine": "GiOff",
+      "expression": "UndercabColor"
+    }
+  ],
+  "sources": [
+    {
+      "file": "LNM(GamePlan 1985).vpx",
+      "version": "1.0",
+      "author": "Shannon",
+      "events": 41
+    }
+  ]
+}

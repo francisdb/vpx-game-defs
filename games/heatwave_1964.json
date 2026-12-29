@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "game_name": "HeatWave_1964",
+  "machine": {
+    "name": "Heat Wave",
+    "manufacturer": "Williams",
+    "year": 1964,
+    "kind": "physical_pinball",
+    "vps_id": "G8o1Kyxq",
+    "ipdb_id": 1148
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2132,
+          "y": 0.7946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6986,
+          "y": 0.7943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "rightFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Bumpers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumpers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumpers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumpers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Launch Ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Launch Ball",
+      "calls": [
+        {
+          "routine": "bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Turn off",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Turn off",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain"
+    },
+    {
+      "label": "Ball Release",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release"
+    },
+    {
+      "label": "Credit light",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "credit light",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6986,
+          "y": 0.7943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "startGameKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "rightFlipperKey"
+        },
+        {
+          "routine": "bootTable_Timer"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "ballLaunchedTrigger_hit"
+        },
+        {
+          "routine": "scoremotor5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "special",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "totalUp",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "match",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "checkHighScores",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Knocker and Kicker Strobe",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker and Kicker Strobe"
+    },
+    {
+      "label": "Initial entry",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "initialEntry",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "special"
+        },
+        {
+          "routine": "match"
+        }
+      ]
+    },
+    {
+      "label": "Chime 1-10s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-10s",
+      "calls": [
+        {
+          "routine": "addScore"
+        },
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 2-100s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-100s",
+      "calls": [
+        {
+          "routine": "addScore"
+        },
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-1000s",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-1000s",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6986,
+          "y": 0.7943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "rightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Ball In Shooter Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball In Shooter Lane",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9457,
+          "y": 0.8431
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballHome_hit"
+        },
+        {
+          "routine": "ballHome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Ball launched trigger hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 161
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ballLaunchedTrigger_hit"
+        }
+      ]
+    },
+    {
+      "label": "Scoremotor 5 timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 199
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "scoremotor5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Left sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left sling",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.1736,
+          "y": 0.7142
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right sling",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7334,
+          "y": 0.7122
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1"
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper2"
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 207
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3"
+    },
+    {
+      "label": "Bumper 4",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper4"
+    },
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 220
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2132,
+          "y": 0.7946
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "leftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 221
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6986,
+          "y": 0.7943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyUp",
+          "key": "rightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Middle Target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Middle Target"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Heat Wave (Williams 1964).vpx",
+      "version": "1.0",
+      "author": "bord/scottacus",
+      "events": 31
+    }
+  ]
+}

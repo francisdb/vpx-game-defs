@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "game_name": "aerosmith",
+  "machine": {
+    "name": "Aerosmith",
+    "year": 2021,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "End of ball 2",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3243,
+          "y": 0.8224
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "End of ball 2",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6583,
+          "y": 0.8224
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.95,
+          "y": 0.8855
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "tmrBallSearch_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr ball search timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrBallSearch_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Sw plunger rest hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.95,
+          "y": 0.8855
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        },
+        {
+          "routine": "GiAllOn"
+        }
+      ]
+    },
+    {
+      "label": "Sw 61, 52 or 53 hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw61",
+          "x": 0.693,
+          "y": 0.3125
+        },
+        {
+          "object": "ScoopEject",
+          "x": 0.1627,
+          "y": 0.4615
+        },
+        {
+          "object": "sw52",
+          "x": 0.0597,
+          "y": 0.1512
+        },
+        {
+          "object": "sw53",
+          "x": 0.0601,
+          "y": 0.1835
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw61_hit"
+        },
+        {
+          "routine": "ScoopEject_Timer"
+        },
+        {
+          "routine": "sw52_hit"
+        },
+        {
+          "routine": "sw53_hit"
+        }
+      ]
+    },
+    {
+      "label": "Check wizard mode progress",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckWizardModeProgress"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Smart button flash",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SmartButtonFlash"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PinCab_DMD",
+          "x": 0.5,
+          "y": 0.0007
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        }
+      ]
+    },
+    {
+      "label": "Tmr light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr smart button light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrSmartButtonLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 400
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "comment": "DOF MX - Special"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Aerosmith (Original 2021) 1.02 with VR.vpx",
+      "version": "1.00a",
+      "author": "Allknowing2012",
+      "events": 19
+    }
+  ]
+}

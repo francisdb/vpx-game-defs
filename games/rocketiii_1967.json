@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "game_name": "RocketIII_1967",
+  "machine": {
+    "name": "Rocket III",
+    "manufacturer": "Bally",
+    "year": 1967,
+    "kind": "physical_pinball",
+    "vps_id": "OaEvSaiW",
+    "ipdb_id": 1989
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3136,
+          "y": 0.836
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5986,
+          "y": 0.8348
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2202,
+          "y": 0.757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6955,
+          "y": 0.757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.1695,
+          "y": 0.4612
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3872,
+          "y": 0.3795
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6249,
+          "y": 0.3779
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 4 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper4",
+          "x": 0.807,
+          "y": 0.459
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 21, 24, 27 or 30 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush21",
+          "x": 0.1055,
+          "y": 0.5303
+        },
+        {
+          "object": "Mush24",
+          "x": 0.4016,
+          "y": 0.436
+        },
+        {
+          "object": "Mush27",
+          "x": 0.6075,
+          "y": 0.435
+        },
+        {
+          "object": "Mush30",
+          "x": 0.8108,
+          "y": 0.5298
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush21_hit"
+        },
+        {
+          "routine": "Mush24_hit"
+        },
+        {
+          "routine": "Mush27_hit"
+        },
+        {
+          "routine": "Mush30_hit"
+        },
+        {
+          "routine": "ResetBallDrops"
+        },
+        {
+          "routine": "nextball"
+        },
+        {
+          "routine": "TiltIt"
+        }
+      ]
+    },
+    {
+      "label": "Reset balls",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4735,
+          "y": 0.9756
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 0 unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger0",
+          "x": 0.9384,
+          "y": 0.873
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger0_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Add special",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Openg timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "openg_timer"
+        },
+        {
+          "routine": "closeg_timer"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Play chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlayChime",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Mush 1 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush1",
+          "x": 0.1776,
+          "y": 0.2308
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush1_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 6 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush6",
+          "x": 0.2577,
+          "y": 0.1913
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush6_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 9 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush9",
+          "x": 0.3354,
+          "y": 0.1515
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush9_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 12 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush12",
+          "x": 0.5943,
+          "y": 0.1504
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush12_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 15 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush15",
+          "x": 0.6734,
+          "y": 0.1905
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush15_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 18 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush18",
+          "x": 0.7525,
+          "y": 0.2293
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush18_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 21 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush21",
+          "x": 0.1055,
+          "y": 0.5303
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush21_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 24 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 207
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush24",
+          "x": 0.4016,
+          "y": 0.436
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush24_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 27 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush27",
+          "x": 0.6075,
+          "y": 0.435
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush27_hit"
+        }
+      ]
+    },
+    {
+      "label": "Mush 30 hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Mush30",
+          "x": 0.8108,
+          "y": 0.5298
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Mush30_hit"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "TriggerCollection_Hit",
+      "expression": "210 + idx"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Rocket III (Bally 1967).vpx",
+      "version": "1.0",
+      "events": 28
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "game_name": "OBWAT",
+  "machine": {
+    "name": "O Brother Where Art Thou",
+    "year": 2021,
+    "kind": "original_table",
+    "vps_id": "aNxxG8TI"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.279,
+          "y": 0.8152
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6207,
+          "y": 0.8149
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2253,
+          "y": 0.6923
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6812,
+          "y": 0.6918
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2253,
+          "y": 0.6923
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6812,
+          "y": 0.6918
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Dw 001, 002, 003 or 004 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DW001",
+          "x": 0.5224,
+          "y": 0.2887
+        },
+        {
+          "object": "DW002",
+          "x": 0.5715,
+          "y": 0.2961
+        },
+        {
+          "object": "DW003",
+          "x": 0.6204,
+          "y": 0.3032
+        },
+        {
+          "object": "DW004",
+          "x": 0.6687,
+          "y": 0.3108
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DW001_Hit"
+        },
+        {
+          "routine": "DW002_Hit"
+        },
+        {
+          "routine": "DW003_Hit"
+        },
+        {
+          "routine": "DW004_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Start game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "startGame"
+        },
+        {
+          "routine": "checkContinue"
+        }
+      ]
+    },
+    {
+      "label": "Top Kicker",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 425
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top Kicker",
+      "placements": [
+        {
+          "object": "SamePlayerShootsAgain",
+          "x": 0.4526,
+          "y": 0.8353
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ReleaseBall"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 426
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain"
+    },
+    {
+      "label": "Cedit Light",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 427
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Cedit Light",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6207,
+          "y": 0.8149
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "addCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "startGameKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "bootTable_Timer"
+        },
+        {
+          "routine": "scoremotor5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 428
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "special",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "totalUp",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "match",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Knocker and Kicker Strobe",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 429
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker and Kicker Strobe",
+      "calls": [
+        {
+          "routine": "skedaddleKicker_Timer"
+        },
+        {
+          "routine": "special"
+        },
+        {
+          "routine": "totalUp"
+        },
+        {
+          "routine": "match"
+        }
+      ]
+    },
+    {
+      "label": "Spinner 1",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 430
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner1"
+    },
+    {
+      "label": "Spinner 2",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 431
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner2"
+    },
+    {
+      "label": "Kicker timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 432
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker4",
+          "x": 0.6812,
+          "y": 0.2457
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kicker_timer"
+        },
+        {
+          "routine": "skedaddleKicker_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Play exit sound",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 433
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "playExitSound"
+        }
+      ]
+    },
+    {
+      "label": "Chime 1-10s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 441
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-10s",
+      "calls": [
+        {
+          "routine": "initialEntry",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime 2-100s",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 442
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-100s",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6207,
+          "y": 0.8149
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "addScore"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-1000s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 443
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-1000s",
+      "calls": [
+        {
+          "routine": "addScore"
+        },
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Ball In Shooter Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 450
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball In Shooter Lane",
+      "placements": [
+        {
+          "object": "ballHome",
+          "x": 0.9395,
+          "y": 0.8683
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballHome_hit"
+        },
+        {
+          "routine": "ballHome_unhit"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "bumpers_Hit",
+      "expression": "105 + Index"
+    },
+    {
+      "routine": "bumpers_Hit",
+      "expression": "110 + Index"
+    },
+    {
+      "routine": "standUps_Hit",
+      "expression": "114 + Index"
+    },
+    {
+      "routine": "rollOvers_Hit",
+      "expression": "125 + Index"
+    },
+    {
+      "routine": "spinners_Spin",
+      "expression": "430 + Index"
+    }
+  ],
+  "sources": [
+    {
+      "file": "O Brother Where Art Thou (Zoss 2021)1_6.vpx",
+      "version": "1.5",
+      "author": "Onevox & Scottacus",
+      "events": 21
+    }
+  ]
+}

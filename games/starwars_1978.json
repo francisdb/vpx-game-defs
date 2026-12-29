@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "game_name": "StarWars_1978",
+  "machine": {
+    "name": "Star Wars Redux",
+    "year": 2019,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "Turnoff",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "UpperFlipper",
+          "x": 0.6528,
+          "y": 0.415
+        },
+        {
+          "object": "LeftFlipper",
+          "x": 0.2805,
+          "y": 0.8045
+        },
+        {
+          "object": "RightFlipper",
+          "x": 0.6272,
+          "y": 0.8045
+        }
+      ],
+      "calls": [
+        {
+          "routine": "StarWarsRedux_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "StarWarsRedux_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2181,
+          "y": 0.6736
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6562,
+          "y": 0.2861
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6562,
+          "y": 0.2861
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7487,
+          "y": 0.3965
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7487,
+          "y": 0.3965
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset dt",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DT1",
+          "x": 0.1579,
+          "y": 0.3904
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetDT",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopL",
+          "x": 0.6745,
+          "y": 0.1822
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopL_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop c hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopC",
+          "x": 0.7651,
+          "y": 0.1797
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopC_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopR",
+          "x": 0.8519,
+          "y": 0.1807
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopR_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgdroid hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGdroid",
+          "x": 0.8525,
+          "y": 0.4563
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGdroid_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgout l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGoutL",
+          "x": 0.053,
+          "y": 0.7024
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGoutL_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgin l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGinL",
+          "x": 0.1234,
+          "y": 0.6882
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGinL_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgout r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGoutR",
+          "x": 0.8541,
+          "y": 0.7083
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGoutR_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgin r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGinR",
+          "x": 0.7874,
+          "y": 0.695
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGinR_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop l, tgtop c, tgtop r or tgdroid hit",
+      "kind": "bell",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopL",
+          "x": 0.6745,
+          "y": 0.1822
+        },
+        {
+          "object": "TGtopC",
+          "x": 0.7651,
+          "y": 0.1797
+        },
+        {
+          "object": "TGtopR",
+          "x": 0.8519,
+          "y": 0.1807
+        },
+        {
+          "object": "TGdroid",
+          "x": 0.8525,
+          "y": 0.4563
+        }
+      ],
+      "calls": [
+        {
+          "routine": "awardextraball",
+          "effect": "DOFBell"
+        },
+        {
+          "routine": "TGtopL_hit",
+          "effect": "DOFBell"
+        },
+        {
+          "routine": "TGtopC_hit",
+          "effect": "DOFBell"
+        },
+        {
+          "routine": "TGtopR_hit",
+          "effect": "DOFBell"
+        },
+        {
+          "routine": "TGdroid_hit",
+          "effect": "DOFBell"
+        },
+        {
+          "routine": "Jackpot",
+          "effect": "DOFBell"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4888,
+          "y": 0.9136
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Startball timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain1",
+          "x": 0.8075,
+          "y": 0.8561
+        }
+      ],
+      "calls": [
+        {
+          "routine": "startball_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ballhome unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9466,
+          "y": 0.8611
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Lightdelay timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "lightdelay_timer"
+        },
+        {
+          "routine": "StarWarsRedux_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Knocktwotimes timer",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "knocktwotimes_timer",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "awardextraball",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "matchnum",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Matchnum",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DShole",
+          "x": 0.5128,
+          "y": 0.0551
+        },
+        {
+          "object": "DroidHole",
+          "x": 0.6933,
+          "y": 0.4615
+        }
+      ],
+      "calls": [
+        {
+          "routine": "matchnum"
+        },
+        {
+          "routine": "DShole_timer"
+        },
+        {
+          "routine": "DroidHole_timer"
+        }
+      ]
+    },
+    {
+      "label": "Resetbash timer",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "resetbash_timer",
+          "effect": "DOFGear"
+        },
+        {
+          "routine": "openbash_timer",
+          "effect": "DOFGear"
+        },
+        {
+          "routine": "BashOpen_timer"
+        },
+        {
+          "routine": "BashClose_timer"
+        }
+      ]
+    },
+    {
+      "label": "Death star timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DeathStar",
+          "x": 0.4823,
+          "y": 0.12
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DeathStar_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "ChimeInit_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "ChimeInit1_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Death star timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DeathStar",
+          "x": 0.4823,
+          "y": 0.12
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DeathStar_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "ChimeInit_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "ChimeInit1_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Death star timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "DeathStar",
+          "x": 0.4823,
+          "y": 0.12
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DeathStar_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "ChimeInit_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "ChimeInit1_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Star Wars Redux (BorGlieb 2019)_vpw_005.vpx",
+      "version": "2",
+      "author": "BorgDog",
+      "events": 27
+    }
+  ]
+}

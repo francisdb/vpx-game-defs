@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "game_name": "JPMephisto",
+  "machine": {
+    "name": "JP's Mephisto",
+    "manufacturer": "Cirsa",
+    "year": 1987,
+    "kind": "physical_pinball",
+    "vps_id": "xdbQS4R-",
+    "ipdb_id": 4077
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2876,
+          "y": 0.8392
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6365,
+          "y": 0.8392
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1, 2 or 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3818,
+          "y": 0.2413
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.3995,
+          "y": 0.3403
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.5981,
+          "y": 0.2862
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "CheckHighscore",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8752,
+          "y": 0.8539
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Loadhs"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Award jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Award skillshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 005 or 11 other parts hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger005",
+          "x": 0.9444,
+          "y": 0.2831
+        },
+        {
+          "object": "Trigger001",
+          "x": 0.7894,
+          "y": 0.7037
+        },
+        {
+          "object": "Trigger002",
+          "x": 0.855,
+          "y": 0.7041
+        },
+        {
+          "object": "Trigger003",
+          "x": 0.1336,
+          "y": 0.7062
+        },
+        {
+          "object": "Trigger004",
+          "x": 0.0616,
+          "y": 0.7062
+        },
+        {
+          "object": "Trigger006",
+          "x": 0.8537,
+          "y": 0.1551
+        },
+        {
+          "object": "Trigger007",
+          "x": 0.6918,
+          "y": 0.1063
+        },
+        {
+          "object": "Trigger008",
+          "x": 0.5735,
+          "y": 0.0987
+        },
+        {
+          "object": "Trigger009",
+          "x": 0.3899,
+          "y": 0.0996
+        },
+        {
+          "object": "Trigger010",
+          "x": 0.3198,
+          "y": 0.0996
+        },
+        {
+          "object": "Trigger011",
+          "x": 0.2038,
+          "y": 0.1005
+        },
+        {
+          "object": "Trigger012",
+          "x": 0.1138,
+          "y": 0.2294
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger005_Hit"
+        },
+        {
+          "routine": "Trigger001_Hit"
+        },
+        {
+          "routine": "Trigger002_Hit"
+        },
+        {
+          "routine": "Trigger003_Hit"
+        },
+        {
+          "routine": "Trigger004_Hit"
+        },
+        {
+          "routine": "Trigger006_Hit"
+        },
+        {
+          "routine": "Trigger007_Hit"
+        },
+        {
+          "routine": "Trigger008_Hit"
+        },
+        {
+          "routine": "Trigger009_Hit"
+        },
+        {
+          "routine": "Trigger010_Hit"
+        },
+        {
+          "routine": "Trigger011_Hit"
+        },
+        {
+          "routine": "Trigger012_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1, 2 or 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3818,
+          "y": 0.2413
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.3995,
+          "y": 0.3403
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.5981,
+          "y": 0.2862
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "JP's Mephisto (Cirsa 1987) v4.3.vpx",
+      "version": "4.3",
+      "author": "jpsalas",
+      "events": 12
+    }
+  ]
+}

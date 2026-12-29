@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "game_name": "watchmen",
+  "machine": {
+    "name": "Watchmen",
+    "year": 2019,
+    "kind": "original_table",
+    "vps_id": "RsM-zAio"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2738,
+          "y": 0.7243
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7111,
+          "y": 0.7261
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.187,
+          "y": 0.1599
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4026,
+          "y": 0.1485
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.3082,
+          "y": 0.2342
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop 5 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop5",
+          "x": 0.1022,
+          "y": 0.5722
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop5_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 4 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop4",
+          "x": 0.1091,
+          "y": 0.5488
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop4_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 3 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop3",
+          "x": 0.1157,
+          "y": 0.5253
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop3_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 2 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop2",
+          "x": 0.1225,
+          "y": 0.5019
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop2_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 1 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop1",
+          "x": 0.1293,
+          "y": 0.4783
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop1_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 1 timer",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop1",
+          "x": 0.1293,
+          "y": 0.4783
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop1_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker auto plunge hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerAutoPlunge",
+          "x": 0.9464,
+          "y": 0.8909
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerAutoPlunge_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker auto plunge hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerAutoPlunge",
+          "x": 0.9464,
+          "y": 0.8909
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerAutoPlunge_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Init ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8833,
+          "y": 0.8531
+        }
+      ],
+      "calls": [
+        {
+          "routine": "InitBall"
+        },
+        {
+          "routine": "AutoPlungePull"
+        },
+        {
+          "routine": "ModeKarnak_End",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker center scoop timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerCenterScoop",
+          "x": 0.594,
+          "y": 0.306
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerCenterScoop_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker manhattan timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerManhattan",
+          "x": 0.8745,
+          "y": 0.5263
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerManhattan_Timer"
+        },
+        {
+          "routine": "DropResetL_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Drop 6 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop6",
+          "x": 0.8288,
+          "y": 0.536
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop6_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 7 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop7",
+          "x": 0.8452,
+          "y": 0.5559
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop7_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Drop 8 dropped",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drop8",
+          "x": 0.8616,
+          "y": 0.5757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drop8_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Target skull 1 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TargetSkull1",
+          "x": 0.5921,
+          "y": 0.1535
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetSkull1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Target skull 2 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TargetSkull2",
+          "x": 0.6992,
+          "y": 0.0865
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetSkull2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Target skull 3 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TargetSkull3",
+          "x": 0.8258,
+          "y": 0.0865
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetSkull3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Target skull 4 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TargetSkull4",
+          "x": 0.9374,
+          "y": 0.127
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetSkull4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Target skull 5 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TargetSkull5",
+          "x": 0.9546,
+          "y": 0.1552
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetSkull5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.187,
+          "y": 0.1599
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.3082,
+          "y": 0.2342
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4026,
+          "y": 0.1485
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "FlashOnce",
+      "expression": "nDOFNumber"
+    }
+  ],
+  "sources": [
+    {
+      "file": "watchmen_v124.vpx",
+      "version": "1.2.4",
+      "author": "Wizball (art by Scottyvic and Vogliadicane)",
+      "events": 29
+    }
+  ]
+}

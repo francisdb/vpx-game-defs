@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "game_name": "jungleprincess_1977",
+  "machine": {
+    "name": "Jungle Princess",
+    "manufacturer": "Gottlieb",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "sHyAt2jR",
+    "ipdb_id": 1339
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2791,
+          "y": 0.795
+        }
+      ],
+      "calls": [
+        {
+          "routine": "JunglePrincess_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "JunglePrincess_KeyUp",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6352,
+          "y": 0.7956
+        }
+      ],
+      "calls": [
+        {
+          "routine": "JunglePrincess_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "JunglePrincess_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1"
+    },
+    {
+      "label": "Bumper1 flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1 flasher",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3305,
+          "y": 0.2474
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper2"
+    },
+    {
+      "label": "Bumper2 Flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper2 Flasher",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.4589,
+          "y": 0.3419
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3"
+    },
+    {
+      "label": "Bumper3 flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3 flasher",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.586,
+          "y": 0.2482
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets left",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop targets left"
+    },
+    {
+      "label": "Drop target reset left",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drop target reset left",
+      "calls": [
+        {
+          "routine": "resetDT_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drop targets right",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drop targets right"
+    },
+    {
+      "label": "Drop target reset right",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drop target reset right",
+      "calls": [
+        {
+          "routine": "resetDT_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Rollover top A (left)",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rollover top A (left)",
+      "placements": [
+        {
+          "object": "TGtopA",
+          "x": 0.3548,
+          "y": 0.1516
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopA_hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover top B (mid)",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rollover top B (mid)",
+      "placements": [
+        {
+          "object": "TGtopB",
+          "x": 0.4613,
+          "y": 0.1545
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopB_hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover top C (right)",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rollover top C (right)",
+      "placements": [
+        {
+          "object": "TGtopC",
+          "x": 0.5643,
+          "y": 0.1524
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopC_hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover left side",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rollover left side",
+      "placements": [
+        {
+          "object": "TGleft5k",
+          "x": 0.0562,
+          "y": 0.4261
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGleft5k_hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover right side",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rollover right side",
+      "placements": [
+        {
+          "object": "TGright5k",
+          "x": 0.8592,
+          "y": 0.4261
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGright5k_hit"
+        }
+      ]
+    },
+    {
+      "label": "Lout Rollover",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Lout Rollover",
+      "placements": [
+        {
+          "object": "TGextraballL",
+          "x": 0.0588,
+          "y": 0.6879
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGextraballL_hit"
+        }
+      ]
+    },
+    {
+      "label": "Lin Rollover",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Lin Rollover",
+      "placements": [
+        {
+          "object": "TGbotA",
+          "x": 0.1255,
+          "y": 0.6876
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGbotA_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgextraball r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGextraballR",
+          "x": 0.8561,
+          "y": 0.6869
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGextraballR_hit"
+        }
+      ]
+    },
+    {
+      "label": "Rout rollover",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rout rollover",
+      "placements": [
+        {
+          "object": "TGbotC",
+          "x": 0.7894,
+          "y": 0.686
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGbotC_hit"
+        }
+      ]
+    },
+    {
+      "label": "Upper left kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Upper left kicker"
+    },
+    {
+      "label": "Upper right kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Upper right kicker"
+    },
+    {
+      "label": "Drain",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4979,
+          "y": 0.9084
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release"
+    },
+    {
+      "label": "Shooter Lane/launch ball",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shooter Lane/launch ball",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9432,
+          "y": 0.8544
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Credit light",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "credit light",
+      "calls": [
+        {
+          "routine": "JunglePrincess_init"
+        },
+        {
+          "routine": "JunglePrincess_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker",
+      "calls": [
+        {
+          "routine": "checkreplays",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Knocker/kicker Flasher",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker/kicker Flasher",
+      "placements": [
+        {
+          "object": "KtopL",
+          "x": 0.1297,
+          "y": 0.2017
+        },
+        {
+          "object": "KtopR",
+          "x": 0.7777,
+          "y": 0.2025
+        }
+      ],
+      "calls": [
+        {
+          "routine": "matchnum"
+        },
+        {
+          "routine": "KtopL_timer"
+        },
+        {
+          "routine": "KtopR_timer"
+        },
+        {
+          "routine": "checkreplays"
+        }
+      ]
+    },
+    {
+      "label": "Chime 1-10s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-10s",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime 2-100s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-100s",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-1000s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-1000s",
+      "calls": [
+        {
+          "routine": "scorebonus_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jungle Princess (Gottlieb 1977) FrankEnstein 2.0.0.vpx",
+      "version": "2.0",
+      "author": "FrankEnstein",
+      "events": 32
+    }
+  ]
+}

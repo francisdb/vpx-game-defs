@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "game_name": "FlipFlop",
+  "machine": {
+    "name": "Flip Flop",
+    "manufacturer": "Bally",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "7RR2JvtLBi",
+    "ipdb_id": 889
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2791,
+          "y": 0.8279
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6231,
+          "y": 0.8276
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.24,
+          "y": 0.6987
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6552,
+          "y": 0.6991
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Left",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.2089,
+          "y": 0.575
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Right",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.7024,
+          "y": 0.575
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Beacon - when all 4 Cards are Flipped",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Beacon - when all 4 Cards are Flipped",
+      "calls": [
+        {
+          "routine": "ResetFlips"
+        },
+        {
+          "routine": "CheckFlips"
+        }
+      ]
+    },
+    {
+      "label": "Kicker Left",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker Left",
+      "placements": [
+        {
+          "object": "kicker1",
+          "x": 0.0768,
+          "y": 0.3458
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kicker1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker Right",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker Right",
+      "placements": [
+        {
+          "object": "kicker2",
+          "x": 0.8404,
+          "y": 0.3443
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kicker2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8827,
+          "y": 0.8541
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bell - Rings 3 thimes when all card are Flipped",
+      "kind": "bell",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bell - Rings 3 thimes when all card are Flipped",
+      "calls": [
+        {
+          "routine": "CheckFlips"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "Verification_Match",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFknocker"
+        },
+        {
+          "routine": "AwardAddaBall",
+          "effect": "DOFknocker"
+        }
+      ]
+    },
+    {
+      "label": "Credits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Credits",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddCredits"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain_Hit",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5289,
+          "y": 0.975
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip001",
+          "x": 0.37,
+          "y": 0.2214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flip1",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip001",
+          "x": 0.37,
+          "y": 0.2214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flop1",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip002",
+          "x": 0.4348,
+          "y": 0.2214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flip2",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip002",
+          "x": 0.4348,
+          "y": 0.2214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flop2",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip003",
+          "x": 0.4991,
+          "y": 0.2216
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flip3",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip003",
+          "x": 0.4991,
+          "y": 0.2216
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flop3",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip004",
+          "x": 0.5637,
+          "y": 0.2216
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flip4",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Card Flop",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Card Flop",
+      "placements": [
+        {
+          "object": "flip004",
+          "x": 0.5637,
+          "y": 0.2216
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Flop4",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Flip Flop (Bally 1976) v55_VPX8.vpx",
+      "version": "5.5.1",
+      "author": "jpsalas, Halen",
+      "events": 25
+    }
+  ]
+}

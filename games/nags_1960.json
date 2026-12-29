@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "game_name": "nags_1960",
+  "machine": {
+    "name": "Nags",
+    "manufacturer": "Williams",
+    "year": 1960,
+    "kind": "physical_pinball",
+    "vps_id": "SWT0OKYOwK",
+    "ipdb_id": 1654
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 401
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3185,
+          "y": 0.774
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 402
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5783,
+          "y": 0.7758
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Bumpers",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 420
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumpers",
+      "calls": [
+        {
+          "routine": "OnBallBallCollision"
+        }
+      ]
+    },
+    {
+      "label": "Start button",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 427
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "StartButton",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5783,
+          "y": 0.7758
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "addCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "startGameKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "bootTable_Timer"
+        },
+        {
+          "routine": "increaseCredits"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 428
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "knock"
+        }
+      ]
+    },
+    {
+      "label": "Knocker and Kicker Strobe",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 429
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker and Kicker Strobe"
+    },
+    {
+      "label": "Chime/Bell 10 pts",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 441
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime/Bell 10 pts",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5783,
+          "y": 0.7758
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime/Bell Race Over",
+      "kind": "bell",
+      "binding": {
+        "group": "dof.event",
+        "device": 442
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime/Bell Race Over",
+      "calls": [
+        {
+          "routine": "checkWinner"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "triggers_hit",
+      "expression": "405+index"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Nags (Williams 1960)v.038.vpx",
+      "version": ".038",
+      "author": "Scottacus",
+      "events": 8
+    }
+  ]
+}

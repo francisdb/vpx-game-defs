@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "game_name": "rush_le",
+  "machine": {
+    "name": "Rush LE Tribute",
+    "year": 2025,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "Check highscore",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9542,
+          "y": 0.9196
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        },
+        {
+          "routine": "AwardExtraBall"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8846,
+          "y": 0.8919
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "FarCryLock1",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "FarCryLock2",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "FarCryLock3",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Gi off",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Flasher001",
+          "x": 0.5542,
+          "y": 0.4837
+        },
+        {
+          "object": "Flasher002",
+          "x": 0.5608,
+          "y": 0.4667
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Stern Rush LE v1.0.vpx",
+      "version": "1.0",
+      "author": "DrHotWing",
+      "events": 5
+    }
+  ]
+}

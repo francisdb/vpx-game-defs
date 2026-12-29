@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "game_name": "runninghorse",
+  "machine": {
+    "name": "Running Horse",
+    "manufacturer": "Inder",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "UzXkoGKR_o",
+    "ipdb_id": 4414
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2897,
+          "y": 0.8162
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6257,
+          "y": 0.8162
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2413,
+          "y": 0.6953
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.6777,
+          "y": 0.6959
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Left",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.2738,
+          "y": 0.264
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Center",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.4631,
+          "y": 0.2204
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Right",
+      "placements": [
+        {
+          "object": "Bumper003",
+          "x": 0.6496,
+          "y": 0.2647
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper003_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8752,
+          "y": 0.8544
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Left Hole",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker  Left Hole",
+      "placements": [
+        {
+          "object": "LeftHole",
+          "x": 0.3789,
+          "y": 0.3834
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ExitLeftHole",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Center Hole",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker  Center Hole",
+      "placements": [
+        {
+          "object": "LeftHole",
+          "x": 0.3789,
+          "y": 0.3834
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ExitCenterHole",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Right Hole",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker  Right Hole",
+      "placements": [
+        {
+          "object": "RightHole",
+          "x": 0.5418,
+          "y": 0.3836
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ExitRightHole",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Bonus",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker  Bonus",
+      "placements": [
+        {
+          "object": "BonusKicker",
+          "x": 0.1021,
+          "y": 0.3599
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BonusKickOut",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Bell",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bell",
+      "placements": [
+        {
+          "object": "BonusKicker",
+          "x": 0.1021,
+          "y": 0.3599
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BonusKicker_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Running Horse (Inder 1976) v55_VPX8.vpx",
+      "version": "5.5.1",
+      "author": "jpsalas, akiles50000, pedator",
+      "events": 17
+    }
+  ]
+}

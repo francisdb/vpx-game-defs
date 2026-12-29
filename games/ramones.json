@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "game_name": "Ramones",
+  "machine": {
+    "name": "Ramones",
+    "year": 2021,
+    "kind": "original_table",
+    "vps_id": "6l9kf06A"
+  },
+  "events": [
+    {
+      "label": "Target 1 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target1",
+          "x": 0.0918,
+          "y": 0.1758
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "New ball sound timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "NewBallSound_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 4 timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker4",
+          "x": 0.0494,
+          "y": 0.8193
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker4_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Odin kick timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "OdinKick_timer"
+        }
+      ]
+    },
+    {
+      "label": "Wotan kick timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "WotanKick_timer"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushL",
+          "x": 0.0951,
+          "y": 0.511
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TrigMushL_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush c hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushC",
+          "x": 0.364,
+          "y": 0.3998
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TrigMushC_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushR",
+          "x": 0.7542,
+          "y": 0.5113
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TrigMushR_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 9 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger9",
+          "x": 0.0467,
+          "y": 0.7997
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger9_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 10 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger10",
+          "x": 0.883,
+          "y": 0.7712
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger10_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trig mush l, c or r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TrigMushL",
+          "x": 0.0951,
+          "y": 0.511
+        },
+        {
+          "object": "TrigMushC",
+          "x": 0.364,
+          "y": 0.3998
+        },
+        {
+          "object": "TrigMushR",
+          "x": 0.7542,
+          "y": 0.5113
+        }
+      ],
+      "calls": [
+        {
+          "routine": "NewBall_timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "FlipOff",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "TrigMushL_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "TrigMushC_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "TrigMushR_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4388,
+          "y": 0.9661
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 43 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger43",
+          "x": 0.9464,
+          "y": 0.7382
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger43_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore"
+        },
+        {
+          "routine": "CheckMatch"
+        },
+        {
+          "routine": "Ramones_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Ramones_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Ramones (HauntFreaks 2021).vpx",
+      "version": "1.0",
+      "author": "See Script",
+      "events": 16
+    }
+  ]
+}

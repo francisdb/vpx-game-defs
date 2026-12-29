@@ -1,0 +1,1415 @@
+{
+  "schema_version": 1,
+  "game_name": "scarface",
+  "machine": {
+    "name": "Scarface - Balls and Power",
+    "year": 2020,
+    "kind": "original_table",
+    "vps_id": "EqRLN5tN"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "LeftFlipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.294,
+          "y": 0.8363
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        },
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "RightFlipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.627,
+          "y": 0.8363
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        },
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Leftslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Leftslingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2263,
+          "y": 0.7143
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Rightslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rightslingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6992,
+          "y": 0.7147
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper left",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.097,
+          "y": 0.0623
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper center",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.1857,
+          "y": 0.1334
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper right",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3044,
+          "y": 0.0858
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball release",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball release",
+      "placements": [
+        {
+          "object": "Ballrelease",
+          "x": 0.8875,
+          "y": 0.8515
+        }
+      ],
+      "calls": [
+        {
+          "routine": "NewBall"
+        },
+        {
+          "routine": "NewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Middle yellow target left",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "middle yellow target left",
+      "placements": [
+        {
+          "object": "ct1",
+          "x": 0.4126,
+          "y": 0.3145
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ct1_Hit"
+        },
+        {
+          "routine": "ct1_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Middle yellow target center",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "middle yellow target center",
+      "placements": [
+        {
+          "object": "ct2",
+          "x": 0.4751,
+          "y": 0.3145
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ct2_Hit"
+        },
+        {
+          "routine": "ct2_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Middle yellow target right",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "middle yellow target right",
+      "placements": [
+        {
+          "object": "ct3",
+          "x": 0.5376,
+          "y": 0.3145
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ct3_Hit"
+        },
+        {
+          "routine": "ct3_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Middle yellow targets drop reset",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "middle yellow targets drop reset",
+      "placements": [
+        {
+          "object": "DeskIn",
+          "x": 0.4779,
+          "y": 0.2906
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DropAll"
+        },
+        {
+          "routine": "ForceDropAll"
+        },
+        {
+          "routine": "StartEvent2"
+        },
+        {
+          "routine": "StartEvent3"
+        },
+        {
+          "routine": "StartEvent4"
+        },
+        {
+          "routine": "StartEvent6"
+        },
+        {
+          "routine": "RaiseDTs"
+        },
+        {
+          "routine": "ResetDroptargets",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "B of Bank target",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "B of Bank target",
+      "placements": [
+        {
+          "object": "lt1",
+          "x": 0.0935,
+          "y": 0.5798
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lt1_Hit"
+        },
+        {
+          "routine": "lt1_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "A of Bank target",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "A of Bank target",
+      "placements": [
+        {
+          "object": "lt2",
+          "x": 0.1012,
+          "y": 0.558
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lt2_Hit"
+        },
+        {
+          "routine": "lt2_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "N of Bank target",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "N of Bank target",
+      "placements": [
+        {
+          "object": "lt3",
+          "x": 0.1094,
+          "y": 0.5349
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lt3_Hit"
+        },
+        {
+          "routine": "lt3_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "K of Bank target",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "K of Bank target",
+      "placements": [
+        {
+          "object": "lt4",
+          "x": 0.1174,
+          "y": 0.512
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lt4_Hit"
+        },
+        {
+          "routine": "lt4_Hit",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Central bank hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Central bank hit",
+      "placements": [
+        {
+          "object": "door",
+          "x": 0.4752,
+          "y": 0.309
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RaiseBankTargets"
+        },
+        {
+          "routine": "Door_Hit"
+        }
+      ]
+    },
+    {
+      "label": "World is yours VUK",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "World is yours VUK",
+      "placements": [
+        {
+          "object": "vukout",
+          "x": 0.656,
+          "y": 0.0324
+        }
+      ],
+      "calls": [
+        {
+          "routine": "VukEject",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Car eject",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Car eject",
+      "placements": [
+        {
+          "object": "CarHole",
+          "x": 0.88,
+          "y": 0.5531
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CarHoleExit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left Ramp done",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Ramp done",
+      "placements": [
+        {
+          "object": "LeftRampDone",
+          "x": 0.042,
+          "y": 0.0802
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftRampDone_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Center door open",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Center door open",
+      "calls": [
+        {
+          "routine": "EndEE"
+        }
+      ]
+    },
+    {
+      "label": "Platform rotating",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Platform rotating",
+      "calls": [
+        {
+          "routine": "TurnTableON"
+        },
+        {
+          "routine": "Rotation_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Autoplunger",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Autoplunger",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.9539,
+          "y": 0.9511
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AutoPlungerFire"
+        },
+        {
+          "routine": "AutoPlungerFire",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Plunger lane exit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Plunger lane exit",
+      "placements": [
+        {
+          "object": "plungerlaneout",
+          "x": 0.955,
+          "y": 0.3287
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlungerLaneExit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Plunger lane diverter",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Plunger lane diverter",
+      "placements": [
+        {
+          "object": "LaneGateT",
+          "x": 0.9556,
+          "y": 0.5821
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LaneGateT_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Car hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Car hit",
+      "placements": [
+        {
+          "object": "rt1",
+          "x": 0.8213,
+          "y": 0.5405
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rt1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Shooter lane switch",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shooter lane switch"
+    },
+    {
+      "label": "Left outer lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left outer lane",
+      "placements": [
+        {
+          "object": "lat1",
+          "x": 0.0539,
+          "y": 0.7134
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat1_Hit"
+        },
+        {
+          "routine": "lat1_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Left inner lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left inner lane",
+      "placements": [
+        {
+          "object": "lat2",
+          "x": 0.1338,
+          "y": 0.7135
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat2_Hit"
+        },
+        {
+          "routine": "lat2_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Right inner lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right inner lane",
+      "placements": [
+        {
+          "object": "lat3",
+          "x": 0.7868,
+          "y": 0.7138
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat3_Hit"
+        },
+        {
+          "routine": "lat3_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Right outer lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right outer lane",
+      "placements": [
+        {
+          "object": "lat4",
+          "x": 0.8725,
+          "y": 0.7139
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat4_Hit"
+        },
+        {
+          "routine": "lat4_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Start button light",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start button light",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "GiveSpecial"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "GameOver"
+        },
+        {
+          "routine": "EndEE"
+        },
+        {
+          "routine": "GameTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Right ramp done",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right ramp done",
+      "placements": [
+        {
+          "object": "RightRampDone",
+          "x": 0.955,
+          "y": 0.2221
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightRampDone_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "pupDMDExtrabllMessage",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "GiveSpecial",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "GameOver",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "GameTimer_Timer",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "GiveExtraBall",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Lockpost",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Lockpost",
+      "placements": [
+        {
+          "object": "RHelp3",
+          "x": 0.8546,
+          "y": 0.0712
+        },
+        {
+          "object": "TurnHelp",
+          "x": 0.8604,
+          "y": 0.1166
+        },
+        {
+          "object": "TurnHelp3",
+          "x": 0.826,
+          "y": 0.1148
+        },
+        {
+          "object": "TurnHelp4",
+          "x": 0.883,
+          "y": 0.1132
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RHelp3_Hit"
+        },
+        {
+          "routine": "TurnHelp_Hit"
+        },
+        {
+          "routine": "TurnHelp3_Hit"
+        },
+        {
+          "routine": "TurnHelp4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Backdoorpost",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Backdoorpost",
+      "placements": [
+        {
+          "object": "backdoor",
+          "x": 0.4813,
+          "y": 0.1395
+        }
+      ],
+      "calls": [
+        {
+          "routine": "EndSideEvent"
+        },
+        {
+          "routine": "PrepareSideEvent"
+        },
+        {
+          "routine": "BackDoor_Hit"
+        },
+        {
+          "routine": "StartTWIY"
+        },
+        {
+          "routine": "StartEvent11"
+        },
+        {
+          "routine": "NextPartEvent11"
+        },
+        {
+          "routine": "EndSideMode"
+        },
+        {
+          "routine": "PrepareSideMode"
+        }
+      ]
+    },
+    {
+      "label": "Win event",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Win event",
+      "calls": [
+        {
+          "routine": "WinEvent1"
+        },
+        {
+          "routine": "WinEvent2"
+        },
+        {
+          "routine": "WinEvent3"
+        },
+        {
+          "routine": "WinEvent4"
+        },
+        {
+          "routine": "WinEvent5"
+        },
+        {
+          "routine": "WinEvent6"
+        },
+        {
+          "routine": "WinEvent7"
+        },
+        {
+          "routine": "WinEvent9"
+        },
+        {
+          "routine": "WinEvent10"
+        },
+        {
+          "routine": "WinEvent11"
+        },
+        {
+          "routine": "EndEE"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Rollover middle left",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "rollover middle left",
+      "placements": [
+        {
+          "object": "lat6",
+          "x": 0.2772,
+          "y": 0.1996
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat6_Hit"
+        },
+        {
+          "routine": "lat6_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover middle right",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "rollover middle right",
+      "placements": [
+        {
+          "object": "lat7",
+          "x": 0.6732,
+          "y": 0.2024
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat7_Hit"
+        },
+        {
+          "routine": "lat7_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover left",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "rollover left",
+      "placements": [
+        {
+          "object": "lat5",
+          "x": 0.0981,
+          "y": 0.1411
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat5_Hit"
+        },
+        {
+          "routine": "lat5_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover right",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "rollover right",
+      "placements": [
+        {
+          "object": "lat8",
+          "x": 0.9076,
+          "y": 0.1402
+        }
+      ],
+      "calls": [
+        {
+          "routine": "lat8_Hit"
+        },
+        {
+          "routine": "lat8_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Rotation lights from platform 1 - missing",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "rotation lights from platform 1 - missing",
+      "placements": [
+        {
+          "object": "rott3",
+          "x": 0.7275,
+          "y": 0.0705
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rott3_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Rotation lights from platform 2 - missing",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "rotation lights from platform 2 - missing",
+      "placements": [
+        {
+          "object": "rott4",
+          "x": 0.765,
+          "y": 0.0283
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rott4_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Rotation lights from platform 3 - missing",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 207
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "rotation lights from platform 3 - missing",
+      "placements": [
+        {
+          "object": "rott5",
+          "x": 0.8556,
+          "y": 0.0115
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rott5_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Rotation lights from platform 4 - missing",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "rotation lights from platform 4 - missing",
+      "placements": [
+        {
+          "object": "rott6",
+          "x": 0.9455,
+          "y": 0.0294
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rott6_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Rotation lights from platform 5 - missing",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "rotation lights from platform 5 - missing",
+      "placements": [
+        {
+          "object": "rott7",
+          "x": 0.983,
+          "y": 0.0711
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rott7_Hit",
+          "effect": "DOFTargets"
+        }
+      ]
+    },
+    {
+      "label": "Flash when skillshot made",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "flash when skillshot made",
+      "placements": [
+        {
+          "object": "CarHole",
+          "x": 0.88,
+          "y": 0.5531
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GameOver"
+        },
+        {
+          "routine": "CarHole_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "WinEvent11"
+        }
+      ]
+    },
+    {
+      "label": "Bumper flash",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 214
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper flash",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.097,
+          "y": 0.0623
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.3044,
+          "y": 0.0858
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.1857,
+          "y": 0.1334
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Init kill ramp",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 216
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "InitKillRamp"
+        }
+      ]
+    },
+    {
+      "label": "Left lane light -- missing",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 219
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left lane light -- missing"
+    },
+    {
+      "label": "Easter egg beacon",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 222
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Easter egg beacon",
+      "calls": [
+        {
+          "routine": "StartEasterEgg"
+        },
+        {
+          "routine": "EndEE"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "Bump2",
+      "expression": "i"
+    },
+    {
+      "routine": "Bump",
+      "expression": "i"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Scarface-Original-2025-1.0.4.vpx",
+      "version": "1.0.4",
+      "author": "MerlinRTP, HassanChop,JPSalas",
+      "events": 52
+    },
+    {
+      "file": "Scarface - Balls and Power 1.2.vpx",
+      "version": "1.2",
+      "author": "jpsalas, hassanchop,32assassin, Goldchicco",
+      "events": 52
+    }
+  ]
+}

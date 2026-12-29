@@ -39,6 +39,13 @@ static LISTED: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^\s*'[\s'*]*(?:DOF\s*)?E?(\d{3})\s*(?:[-=:.)>]+\s*|\s+)(?:(?:0/1|\d)\s+)?([a-z].{2,})$")
         .unwrap()
 });
+/// The next number in a line of the list.
+static NEXT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r",\s*E?(\d{3})\s+").unwrap());
+/// How lines of a change log start.
+static CHANGE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:fixed|added|changed|removed|updated|converted|adjusted|replaced)\b")
+        .unwrap()
+});
 static KEY: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\b(?:if|case)\b.*?\b(\w*key)\b").unwrap());
 static KEY_ROUTINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)key(?:down|up)$").unwrap());
@@ -50,9 +57,16 @@ static GAME_NAME: LazyLock<Regex> =
 
 /// Whether the table runs a ROM in PinMAME.
 pub fn uses_pinmame(script: &str) -> bool {
-    script
-        .lines()
-        .any(|line| PINMAME.is_match(split_comment(line).0))
+    let has = |pattern: &Regex| {
+        script
+            .lines()
+            .any(|line| pattern.is_match(split_comment(line).0))
+    };
+    // Tables without a ROM keep one of the two, as an unused helper.
+    static CONTROLLER: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r#"(?i)CreateObject\("VPinMAME\.Controller"\)"#).unwrap());
+    static INIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^\s*vpmInit\s+Me\b").unwrap());
+    has(&PINMAME) || (has(&CONTROLLER) && has(&INIT))
 }
 
 /// The name the table gives to DOF.
@@ -79,19 +93,35 @@ pub fn listed_events(script: &str, sent: &HashSet<u32>) -> BTreeMap<u32, String>
             blocks.push(BTreeMap::new());
         }
         gap = 0;
-        let text = c[2].split('\'').next().unwrap_or("").trim();
-        if let Ok(number) = c[1].parse()
-            && !text.is_empty()
-            && !text.to_lowercase().contains("unused")
-            && let Some(block) = blocks.last_mut()
-        {
-            block.entry(number).or_insert_with(|| text.to_string());
+        let Some(block) = blocks.last_mut() else {
+            continue;
+        };
+        // One line can hold several: "Drain, 125 Ball Release".
+        let text = c[2].split('\'').next().unwrap_or("");
+        let mut number = c[1].parse();
+        let mut start = 0;
+        let mut add = |number: Result<u32, _>, text: &str| {
+            let text = text.trim().trim_end_matches(',');
+            if let Ok(number) = number
+                && !text.is_empty()
+                && !text.to_lowercase().contains("unused")
+            {
+                block.entry(number).or_insert_with(|| text.to_string());
+            }
+        };
+        for next in NEXT.captures_iter(text) {
+            let all = next.get(0).expect("group 0 always matches");
+            add(number, &text[start..all.start()]);
+            number = next[1].parse();
+            start = all.end();
         }
+        add(number, &text[start..]);
     }
     let mut listed = BTreeMap::new();
     for block in blocks {
         let known = block.keys().filter(|n| sent.contains(n)).count();
-        if block.len() >= 8 && known * 2 > block.len() {
+        let changes = block.values().filter(|t| CHANGE.is_match(t)).count();
+        if block.len() >= 8 && known * 2 > block.len() && changes < 3 {
             for (number, text) in block {
                 listed.entry(number).or_insert(text);
             }
@@ -347,6 +377,25 @@ mod tests {
 
     fn numbers(script: &str) -> Vec<Result<u32, String>> {
         find_calls(script).into_iter().map(|f| f.event).collect()
+    }
+
+    #[test]
+    fn list_with_several_events_on_a_line() {
+        let script = "'101 Left Flipper, 102 Right Flipper\n'103 Left sling, 104 Right sling\n\
+            '105 Bumper1, 106 bumper2, 107 Bumper3\n'108 Drain, 109 Ball Release,\n";
+        let sent: HashSet<u32> = (101..=109).collect();
+        let listed = listed_events(script, &sent);
+        assert_eq!(listed.len(), 9);
+        assert_eq!(listed[&106], "bumper2");
+        assert_eq!(listed[&109], "Ball Release");
+    }
+
+    #[test]
+    fn change_log_is_no_list() {
+        let script: String = (101..=110)
+            .map(|n| format!("'{n} - Fixed the thing\n"))
+            .collect();
+        assert!(listed_events(&script, &(101..=110).collect()).is_empty());
     }
 
     #[test]

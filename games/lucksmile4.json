@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "game_name": "lucksmile4",
+  "machine": {
+    "name": "Luck Smile",
+    "manufacturer": "Inder",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "rmRgdvWw",
+    "ipdb_id": 3886
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2804,
+          "y": 0.8311
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6257,
+          "y": 0.8311
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2354,
+          "y": 0.7157
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.7064,
+          "y": 0.748
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Left",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.3392,
+          "y": 0.2378
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Right",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.5649,
+          "y": 0.2378
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8718,
+          "y": 0.855
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Left Hole",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker  Left Hole",
+      "placements": [
+        {
+          "object": "LeftHole",
+          "x": 0.3749,
+          "y": 0.3811
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ExitLeftHole",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Center Hole",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker  Center Hole",
+      "placements": [
+        {
+          "object": "LeftHole",
+          "x": 0.3749,
+          "y": 0.3811
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ExitCenterHole",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Right Hole",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker  Right Hole",
+      "placements": [
+        {
+          "object": "RightHole",
+          "x": 0.5331,
+          "y": 0.3811
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ExitRightHole",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker  Bonus",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker  Bonus",
+      "placements": [
+        {
+          "object": "BonusKicker",
+          "x": 0.8232,
+          "y": 0.2748
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BonusKickOut",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "placements": [
+        {
+          "object": "BonusKicker",
+          "x": 0.8232,
+          "y": 0.2748
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "BonusKicker_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Chimes",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chimes",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Bell",
+      "kind": "bell",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bell"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Luck Smile (Inder 1976) 4p v55_VPX8.vpx",
+      "version": "5.5.0",
+      "author": "jpsalas, Akiles50000, pachecas, kiwi, Loserman76",
+      "events": 16
+    }
+  ]
+}

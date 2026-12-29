@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "game_name": "PiratesLife2.0",
+  "machine": {
+    "name": "Pirates Life",
+    "year": 2024,
+    "kind": "original_table"
+  },
+  "events": [
+    {
+      "label": "Flipper Left",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Flipper Left",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Flipper Right",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Flipper Right",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Slingshot Left",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Slingshot Left",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2354,
+          "y": 0.7315
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Slingshot Right",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Slingshot Right",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6861,
+          "y": 0.7277
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back center (Top)",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back center (Top)",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5329,
+          "y": 0.1852
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back Right",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.7451,
+          "y": 0.2367
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back Right (Outer)",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back Right (Outer)",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.8991,
+          "y": 0.1745
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back Left",
+      "placements": [
+        {
+          "object": "Bumper4",
+          "x": 0.4492,
+          "y": 0.1249
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back center (Bottom)",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back center (Bottom)",
+      "placements": [
+        {
+          "object": "Bumper5",
+          "x": 0.5459,
+          "y": 0.2357
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Put Ball in Plunger Line ()",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Put Ball in Plunger Line ()",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target Reset",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target Reset"
+    },
+    {
+      "label": "Auto Fire",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Auto Fire",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.9449,
+          "y": 0.9561
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AutoPlungerDelay",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "UpThePlank (Kicker)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "UpThePlank (Kicker)",
+      "placements": [
+        {
+          "object": "KickerWTP",
+          "x": 0.5457,
+          "y": 0.0181
+        }
+      ],
+      "calls": [
+        {
+          "routine": "UpThePlank",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right kick back",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RightKickBack",
+      "placements": [
+        {
+          "object": "Kicker12",
+          "x": 0.8696,
+          "y": 0.8506
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightKickBack",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sub TriggerShipHit_Hit (Kicker)",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub TriggerShipHit_Hit (Kicker)",
+      "placements": [
+        {
+          "object": "TriggerShipHit",
+          "x": 0.297,
+          "y": 0.0961
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerShipHit_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sub UpKicker (Right)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub UpKicker (Right)",
+      "placements": [
+        {
+          "object": "KickerTarget",
+          "x": 0.9469,
+          "y": 0.2163
+        }
+      ],
+      "calls": [
+        {
+          "routine": "UpKicker",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left kick back",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "LeftKickBack",
+      "placements": [
+        {
+          "object": "Kicker11",
+          "x": 0.0415,
+          "y": 0.8574
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftKickBack",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Shaker (With Nebula)",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker (With Nebula)",
+      "calls": [
+        {
+          "routine": "spinning_timer",
+          "comment": "Shaker on for wild seas'"
+        }
+      ]
+    },
+    {
+      "label": "Shaker (TreasureImageSpin_Timer)",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker (TreasureImageSpin_Timer)",
+      "calls": [
+        {
+          "routine": "spinning2_timer",
+          "comment": "WildSeas Shaker on'"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "See script",
+      "calls": [
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "AwardSuperJackpot"
+        },
+        {
+          "routine": "AwardSuperJackpot2"
+        },
+        {
+          "routine": "CheckHighscore",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "ModesCompleteSuperBonus"
+        },
+        {
+          "routine": "ShipsCompleteSuperBonus"
+        }
+      ]
+    },
+    {
+      "label": "Beacon (TreasureImageSpin_Timer)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Beacon (TreasureImageSpin_Timer)",
+      "calls": [
+        {
+          "routine": "spinning2_timer",
+          "comment": "Beacon WildSeasSpinner on"
+        },
+        {
+          "routine": "spinning_timer",
+          "comment": "Beacon on -for WildSeasSpinner"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "See script",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "AutoPlungerDelay"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Loadhs"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Fan (With Nebula)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Fan (With Nebula)",
+      "calls": [
+        {
+          "routine": "spinning2_timer",
+          "comment": "Fan on"
+        },
+        {
+          "routine": "spinning_timer",
+          "comment": "Fan on- for main nebula /Mermaid spinner)"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "See script",
+      "calls": [
+        {
+          "routine": "ParrotAnimTimer_Timer"
+        },
+        {
+          "routine": "Shark1AnimTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker canon load ukrelease",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "KickerCanonLoadUKRelease",
+      "placements": [
+        {
+          "object": "KickerCanonLoadUK",
+          "x": 0.0546,
+          "y": 0.6207
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerCanonLoadUKRelease",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "See script",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Sub CanonL1Fire",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub CanonL1Fire",
+      "calls": [
+        {
+          "routine": "CanonL1Fire"
+        }
+      ]
+    },
+    {
+      "label": "Sub TreasureChest2MoveUp()",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub TreasureChest2MoveUp()",
+      "calls": [
+        {
+          "routine": "TreasureChest2MoveUp"
+        }
+      ]
+    },
+    {
+      "label": "Sub KickerTreasureKick",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub KickerTreasureKick",
+      "calls": [
+        {
+          "routine": "CreateBallKickerTreasureTrapEscape"
+        }
+      ]
+    },
+    {
+      "label": "Sub DirtyCreatureRelease",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub DirtyCreatureRelease",
+      "placements": [
+        {
+          "object": "KickerDirtyCreature",
+          "x": 0.8262,
+          "y": 0.5305
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DirtyCreatureRelease",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sub DaveyJonesRelease",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub DaveyJonesRelease",
+      "placements": [
+        {
+          "object": "KickerDaveyJones",
+          "x": 0.8692,
+          "y": 0.4949
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DaveyJonesRelease",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sub UpKickerGRRelease",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub UpKickerGRRelease",
+      "calls": [
+        {
+          "routine": "UpKickerGRRelease",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sub GoldenReefRelease",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Sub GoldenReefRelease",
+      "placements": [
+        {
+          "object": "KickerGoldenReef",
+          "x": 0.8033,
+          "y": 0.2757
+        }
+      ],
+      "calls": [
+        {
+          "routine": "GoldenReefKick",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "GoldenReefRelease",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Trigger red bird 1 or 6 other parts hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TriggerRedBird1",
+          "x": 0.1449,
+          "y": 0.2432
+        },
+        {
+          "object": "TriggerRedBird2",
+          "x": 0.2982,
+          "y": 0.2442
+        },
+        {
+          "object": "TriggerShark1",
+          "x": 0.2646,
+          "y": 0.4013
+        },
+        {
+          "object": "TriggerShark2",
+          "x": 0.4558,
+          "y": 0.4059
+        },
+        {
+          "object": "TriggerShark3",
+          "x": 0.5293,
+          "y": 0.3375
+        },
+        {
+          "object": "TriggerShark4",
+          "x": 0.6449,
+          "y": 0.2414
+        },
+        {
+          "object": "TriggerShark5",
+          "x": 0.7331,
+          "y": 0.4808
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerRedBird1_Hit"
+        },
+        {
+          "routine": "TriggerRedBird2_Hit"
+        },
+        {
+          "routine": "ParrotHitTimer_Timer"
+        },
+        {
+          "routine": "TriggerShark1_Hit"
+        },
+        {
+          "routine": "TriggerShark2_Hit"
+        },
+        {
+          "routine": "TriggerShark3_Hit"
+        },
+        {
+          "routine": "TriggerShark4_Hit"
+        },
+        {
+          "routine": "TriggerShark5_Hit"
+        },
+        {
+          "routine": "Shark1HitTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "See script",
+      "placements": [
+        {
+          "object": "Kicker12",
+          "x": 0.8696,
+          "y": 0.8506
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker12_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "See script",
+      "placements": [
+        {
+          "object": "Kicker11",
+          "x": 0.0415,
+          "y": 0.8574
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker11_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "DOF MX - Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 304
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5329,
+          "y": 0.1852
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "comment": "DOF MX - Bumper 3"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "PiratesLife2.0.4-EpicMetal-CabinetMode.vpx",
+      "version": "2.0.1",
+      "author": "Avago, RusstyT",
+      "events": 39
+    },
+    {
+      "file": "PiratesLife1.0.5-Release.vpx",
+      "version": "1.0.2",
+      "author": "Avago, RusstyT",
+      "events": 39
+    },
+    {
+      "file": "PiratesLife2.0-UnderABlackFlag.vpx",
+      "version": "1.0.2",
+      "author": "Avago, RusstyT",
+      "events": 39
+    }
+  ]
+}

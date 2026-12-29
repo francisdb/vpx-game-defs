@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "game_name": "Samba_1979",
+  "machine": {
+    "name": "Samba",
+    "manufacturer": "LTD do Brasil",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "VOuFKEuISv"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2767,
+          "y": 0.7867
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Darling_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Darling_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6214,
+          "y": 0.7867
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Darling_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Darling_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Left sling/kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left sling/kicker",
+      "placements": [
+        {
+          "object": "Klsling",
+          "x": 0.1883,
+          "y": 0.807
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Klsling_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left sling flasher",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left sling flasher"
+    },
+    {
+      "label": "Right sling/kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right sling/kicker",
+      "placements": [
+        {
+          "object": "Krsling",
+          "x": 0.7134,
+          "y": 0.8097
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Krsling_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right sling flasher",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right sling flasher"
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2349,
+          "y": 0.2166
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper1 flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1 flasher",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2349,
+          "y": 0.2166
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper2",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6653,
+          "y": 0.2162
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper2 Flasher",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper2 Flasher",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6653,
+          "y": 0.2162
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopL",
+          "x": 0.3978,
+          "y": 0.1272
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopL_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgtop r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGtopR",
+          "x": 0.5048,
+          "y": 0.1274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopR_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgout l hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGoutL",
+          "x": 0.0523,
+          "y": 0.7594
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGoutL_hit"
+        }
+      ]
+    },
+    {
+      "label": "Tgout r hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TGoutR",
+          "x": 0.8432,
+          "y": 0.7593
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGoutR_hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5229,
+          "y": 0.9514
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5229,
+          "y": 0.9514
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballreltimer_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Shooter Lane/launch ball",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shooter Lane/launch ball",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9313,
+          "y": 0.8772
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Credit light",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "credit light",
+      "calls": [
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker",
+      "calls": [
+        {
+          "routine": "HStimer_timer",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "matchnum",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "checkreplays",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Knocker/kicker Flasher",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker/kicker Flasher",
+      "placements": [
+        {
+          "object": "Klsling",
+          "x": 0.1883,
+          "y": 0.807
+        },
+        {
+          "object": "Krsling",
+          "x": 0.7134,
+          "y": 0.8097
+        }
+      ],
+      "calls": [
+        {
+          "routine": "HStimer_timer"
+        },
+        {
+          "routine": "matchnum"
+        },
+        {
+          "routine": "Klsling_timer"
+        },
+        {
+          "routine": "Krsling_timer"
+        },
+        {
+          "routine": "checkreplays"
+        }
+      ]
+    },
+    {
+      "label": "Chime 1-10s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-10s",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime 2-100s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-100s",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-1000s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-1000s",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Samba (LTD do Brasil 1976).vpx",
+      "author": "BorgDog and Halen",
+      "events": 23
+    }
+  ]
+}

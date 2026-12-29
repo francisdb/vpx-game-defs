@@ -1,0 +1,1067 @@
+{
+  "schema_version": 1,
+  "game_name": "Matrix",
+  "machine": {
+    "name": "The Matrix",
+    "year": 2026,
+    "kind": "original_table",
+    "vps_id": "WyxpJ3Wjt3"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "calls": [
+        {
+          "routine": "EndOfBall2"
+        },
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "calls": [
+        {
+          "routine": "EndOfBall2"
+        },
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2322,
+          "y": 0.731
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7041,
+          "y": 0.7316
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2417,
+          "y": 0.1492
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper2",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.4223,
+          "y": 0.1854
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker Mode Start Kick",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker Mode Start Kick",
+      "placements": [
+        {
+          "object": "KickerModeStart",
+          "x": 0.7534,
+          "y": 0.0519
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrBallSearch_Timer"
+        },
+        {
+          "routine": "KickerModeStart_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mode Scoop Kick",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mode Scoop Kick",
+      "placements": [
+        {
+          "object": "ModeScoop",
+          "x": 0.1755,
+          "y": 0.5315
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ModeScoop_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Kicker Popback Kick",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker Popback Kick",
+      "placements": [
+        {
+          "object": "KickerPopBack",
+          "x": 0.6583,
+          "y": 0.4194
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerPopBack_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball release",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball release",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Autoplunger",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Autoplunger",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9429,
+          "y": 0.9065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AutoPlungeDelayed",
+          "comment": "autoplunger"
+        },
+        {
+          "routine": "swPlungerRest_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Strobe",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Strobe",
+      "calls": [
+        {
+          "routine": "AutoPlungeDelayed",
+          "comment": "strobe"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "DoMatchAward"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Plunger launch streak",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Plunger launch streak",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9429,
+          "y": 0.9065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "MX ball streak"
+        }
+      ]
+    },
+    {
+      "label": "Add Credit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Add Credit",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey",
+          "comment": "strobes for credit"
+        }
+      ]
+    },
+    {
+      "label": "Kickback",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kickback",
+      "placements": [
+        {
+          "object": "sw24",
+          "x": 0.0577,
+          "y": 0.7642
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw24_hit"
+        }
+      ]
+    },
+    {
+      "label": "MX Ball Waiting",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "MX Ball Waiting",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9429,
+          "y": 0.9065
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit",
+          "comment": "MX ball waiting"
+        },
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "turn off waiting indicator"
+        }
+      ]
+    },
+    {
+      "label": "Start Button Flashing",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start Button Flashing",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "PressedStartForNewGame"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Loadhs"
+        }
+      ]
+    },
+    {
+      "label": "Fire Button Flashing",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Fire Button Flashing",
+      "calls": [
+        {
+          "routine": "SternButtonFlash",
+          "comment": "Fire Button Flashing"
+        },
+        {
+          "routine": "SternButtonFlash",
+          "comment": "Fire Button Off"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain",
+      "calls": [
+        {
+          "routine": "EndOfBall",
+          "comment": "Drain Effect"
+        }
+      ]
+    },
+    {
+      "label": "Tilt Warning",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Tilt Warning",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "Tilt Warning"
+        }
+      ]
+    },
+    {
+      "label": "Tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Tilt",
+      "calls": [
+        {
+          "routine": "CheckTilt",
+          "comment": "Tilt Effect"
+        }
+      ]
+    },
+    {
+      "label": "Match Award",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Match Award",
+      "calls": [
+        {
+          "routine": "DoMatchAward"
+        }
+      ]
+    },
+    {
+      "label": "Extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Extra ball",
+      "placements": [
+        {
+          "object": "LBSav",
+          "x": 0.4701,
+          "y": 0.9008
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AwardExtraBall",
+          "comment": "EB effects"
+        }
+      ]
+    },
+    {
+      "label": "Award Skill Shots",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Award Skill Shots",
+      "calls": [
+        {
+          "routine": "AwardSkillshot"
+        },
+        {
+          "routine": "AwardSuperSkillshot"
+        },
+        {
+          "routine": "AwardSuperSecretSkillshot"
+        }
+      ]
+    },
+    {
+      "label": "Red Pill",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Red Pill",
+      "calls": [
+        {
+          "routine": "CheckDiverter2"
+        }
+      ]
+    },
+    {
+      "label": "Blue Pill",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Blue Pill",
+      "calls": [
+        {
+          "routine": "CheckDiverter2"
+        }
+      ]
+    },
+    {
+      "label": "Undercab Green",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Undercab Green",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiGreen"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Undercab Yellow",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Undercab Yellow",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiYellow"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Spinner Left",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner Left",
+      "placements": [
+        {
+          "object": "SpinnerLeft",
+          "x": 0.1495,
+          "y": 0.3715
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerLeft_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Spinner Center",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner Center",
+      "placements": [
+        {
+          "object": "SpinnerCenter",
+          "x": 0.4597,
+          "y": 0.2871
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerCenter_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Spinner Right",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner Right",
+      "placements": [
+        {
+          "object": "SpinnerRight",
+          "x": 0.6865,
+          "y": 0.3632
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerRight_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Jackpot",
+      "calls": [
+        {
+          "routine": "ProcessSubwayMB"
+        }
+      ]
+    },
+    {
+      "label": "Super Jackpot A",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Super Jackpot A",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "ProcessSubwayMB"
+        },
+        {
+          "routine": "ProcessDejaVu"
+        },
+        {
+          "routine": "ProcessFreeMorpheus"
+        },
+        {
+          "routine": "ProcessFreeMorpheus2"
+        },
+        {
+          "routine": "ProcessFreeMorpheus3"
+        }
+      ]
+    },
+    {
+      "label": "Misc effect (not used)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Misc effect (not used)"
+    },
+    {
+      "label": "Super Jackpot B",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Super Jackpot B",
+      "calls": [
+        {
+          "routine": "ProcessFreeMorpheus"
+        }
+      ]
+    },
+    {
+      "label": "Misc effect Magenta (not used)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 170
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Misc effect Magenta (not used)"
+    },
+    {
+      "label": "Misc effect Yellow (not used)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 171
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Misc effect Yellow (not used)"
+    },
+    {
+      "label": "Misc effect Cyan (not used)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 172
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Misc effect Cyan (not used)"
+    },
+    {
+      "label": "Misc effect White (not used)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 173
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Misc effect White (not used)"
+    },
+    {
+      "label": "MX Attract",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "MX Attract",
+      "calls": [
+        {
+          "routine": "StartAttractMode"
+        },
+        {
+          "routine": "StopAttractMode"
+        }
+      ]
+    },
+    {
+      "label": "F2a Flasher (squidy)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 216
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F2a Flasher (squidy)",
+      "calls": [
+        {
+          "routine": "SquiddyDoArmLock"
+        },
+        {
+          "routine": "StartSquiddyMB_Part2"
+        },
+        {
+          "routine": "ProcessSquiddyMB"
+        }
+      ]
+    },
+    {
+      "label": "F17 Flasher (upper right)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 217
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F17 Flasher (upper right)",
+      "placements": [
+        {
+          "object": "wallGateRight",
+          "x": 0.9431,
+          "y": 0.2266
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SetModeActive"
+        },
+        {
+          "routine": "ModeQualProgress"
+        },
+        {
+          "routine": "EnableQualModeInit"
+        },
+        {
+          "routine": "FlashBack"
+        },
+        {
+          "routine": "OpenModeStart"
+        },
+        {
+          "routine": "wallGateRight_Timer"
+        }
+      ]
+    },
+    {
+      "label": "F18 Flasher (upper left)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 218
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F18 Flasher (upper left)",
+      "placements": [
+        {
+          "object": "wallGate",
+          "x": 0.0509,
+          "y": 0.1581
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FlashBack"
+        },
+        {
+          "routine": "StartSubwayMB"
+        },
+        {
+          "routine": "ProcessSubwayMB"
+        },
+        {
+          "routine": "wallGate_Timer"
+        }
+      ]
+    },
+    {
+      "label": "F19 Flasher (scoop front)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 219
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F19 Flasher (scoop front)",
+      "placements": [
+        {
+          "object": "ModeScoop",
+          "x": 0.1755,
+          "y": 0.5315
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ModeScoop_Timer"
+        }
+      ]
+    },
+    {
+      "label": "F20 Flasher (apron left)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 220
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F20 Flasher (apron left)"
+    },
+    {
+      "label": "F21 Flasher (apron right)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 221
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F21 Flasher (apron right)"
+    },
+    {
+      "label": "F22 Flasher (right)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 222
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "F22 Flasher (right)",
+      "calls": [
+        {
+          "routine": "KickSubwayDelay"
+        }
+      ]
+    },
+    {
+      "label": "F23 Flasher (scoop top)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 223
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "F23 Flasher (scoop top)",
+      "calls": [
+        {
+          "routine": "setMysteryLight"
+        }
+      ]
+    },
+    {
+      "label": "RGB Fire Button R",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 224
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RGB Fire Button R",
+      "calls": [
+        {
+          "routine": "SternButtonFlash"
+        },
+        {
+          "routine": "tmrLockBar_timer"
+        }
+      ]
+    },
+    {
+      "label": "RGB Fire Button G",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 225
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RGB Fire Button G",
+      "calls": [
+        {
+          "routine": "SternButtonFlash"
+        },
+        {
+          "routine": "tmrLockBar_timer"
+        }
+      ]
+    },
+    {
+      "label": "RGB Fire Button B",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 226
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "RGB Fire Button B",
+      "calls": [
+        {
+          "routine": "SternButtonFlash"
+        },
+        {
+          "routine": "tmrLockBar_timer"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "The Matrix (Original) 0.99.0.vpx",
+      "version": "0.99",
+      "author": "Pincredibles",
+      "events": 52
+    }
+  ]
+}

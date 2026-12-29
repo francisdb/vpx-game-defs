@@ -1,0 +1,883 @@
+{
+  "schema_version": 1,
+  "game_name": "Vulcaniv_1980",
+  "machine": {
+    "name": "Vulcan IV",
+    "manufacturer": "Rowamet",
+    "year": 1980,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2673,
+          "y": 0.7955
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Vulcan_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Vulcan_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.636,
+          "y": 0.7968
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Vulcan_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Vulcan_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "turnoff"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5316,
+          "y": 0.2673
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.5316,
+          "y": 0.2673
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6944,
+          "y": 0.3499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.6944,
+          "y": 0.3499
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Reset wt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "resetWT",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "W 1a or 4 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "W1a",
+          "x": 0.2323,
+          "y": 0.3212
+        },
+        {
+          "object": "W2a",
+          "x": 0.2556,
+          "y": 0.296
+        },
+        {
+          "object": "W3a",
+          "x": 0.2803,
+          "y": 0.2689
+        },
+        {
+          "object": "W4a",
+          "x": 0.3048,
+          "y": 0.2425
+        },
+        {
+          "object": "W5a",
+          "x": 0.33,
+          "y": 0.2161
+        }
+      ],
+      "calls": [
+        {
+          "routine": "W1a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "W2a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "W3a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "W4a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "W5a_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "G 1a, 2a, 3a or 4a hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "G1a",
+          "x": 0.4269,
+          "y": 0.3767
+        },
+        {
+          "object": "G2a",
+          "x": 0.4639,
+          "y": 0.3998
+        },
+        {
+          "object": "G3a",
+          "x": 0.5017,
+          "y": 0.4222
+        },
+        {
+          "object": "G4a",
+          "x": 0.5406,
+          "y": 0.4447
+        }
+      ],
+      "calls": [
+        {
+          "routine": "G1a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "G2a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "G3a_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "G4a_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Reset dt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "resetDT",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "resetDT"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane1",
+          "x": 0.485,
+          "y": 0.152
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane2",
+          "x": 0.5695,
+          "y": 0.1544
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 3 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane3",
+          "x": 0.6536,
+          "y": 0.1525
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Toplane 4 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopLane4",
+          "x": 0.7374,
+          "y": 0.1517
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Toplane4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 1 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover1",
+          "x": 0.1268,
+          "y": 0.5029
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 2 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover2",
+          "x": 0.0938,
+          "y": 0.4219
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 3 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover3",
+          "x": 0.0967,
+          "y": 0.3378
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 4 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover4",
+          "x": 0.1373,
+          "y": 0.2585
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover 5 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rollover5",
+          "x": 0.2125,
+          "y": 0.1828
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollover5_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutlane",
+          "x": 0.047,
+          "y": 0.7107
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftInlane",
+          "x": 0.1148,
+          "y": 0.6873
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right outlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightOutlane",
+          "x": 0.855,
+          "y": 0.7058
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightOutlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right inlane hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightInlane",
+          "x": 0.7881,
+          "y": 0.6842
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightInlane_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Newgame",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "newgame",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "ballreltimer_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.48,
+          "y": 0.9229
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane or right outlane hit",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutlane",
+          "x": 0.047,
+          "y": 0.7107
+        },
+        {
+          "object": "RightOutlane",
+          "x": 0.855,
+          "y": 0.7058
+        }
+      ],
+      "calls": [
+        {
+          "routine": "matchnum",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "LeftOutlane_Hit",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "RightOutlane_Hit",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "checkreplay",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane or right outlane hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopHole",
+          "x": 0.83,
+          "y": 0.1963
+        },
+        {
+          "object": "LeftOutlane",
+          "x": 0.047,
+          "y": 0.7107
+        },
+        {
+          "object": "RightOutlane",
+          "x": 0.855,
+          "y": 0.7058
+        }
+      ],
+      "calls": [
+        {
+          "routine": "matchnum"
+        },
+        {
+          "routine": "TopHole_timer"
+        },
+        {
+          "routine": "LeftOutlane_Hit"
+        },
+        {
+          "routine": "RightOutlane_Hit"
+        },
+        {
+          "routine": "checkreplay"
+        }
+      ]
+    },
+    {
+      "label": "Top hole timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TopHole",
+          "x": 0.83,
+          "y": 0.1963
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TopHole_timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Vulcan init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Vulcan_init"
+        },
+        {
+          "routine": "Vulcan_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "addcredit"
+        }
+      ]
+    },
+    {
+      "label": "Ballhome unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallHome",
+          "x": 0.9422,
+          "y": 0.8287
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballhome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Spot target hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SpotTarget",
+          "x": 0.8288,
+          "y": 0.4303
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpotTarget_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Spot target hit",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "SpotTarget",
+          "x": 0.8288,
+          "y": 0.4303
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpotTarget_hit",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Score bonus timer",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ScoreBonus_timer",
+          "effect": "DOFChimes"
+        },
+        {
+          "routine": "AddPoints",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Vulcan IV (Rowamet 1980 ).vpx",
+      "version": "VP10",
+      "author": "Halen, BorgDog, Eala Dubh Sidhe, MaX",
+      "events": 34
+    }
+  ]
+}

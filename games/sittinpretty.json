@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "game_name": "SittinPretty",
+  "machine": {
+    "name": "Sittin' Pretty",
+    "manufacturer": "Gottlieb",
+    "year": 1958,
+    "kind": "physical_pinball",
+    "vps_id": "-5vpyFdfos",
+    "ipdb_id": 2164
+  },
+  "events": [
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshot",
+          "x": 0.737,
+          "y": 0.6461
+        },
+        {
+          "object": "LeftSlingshot",
+          "x": 0.1669,
+          "y": 0.6449
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFcontactors"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 300
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Sittin' Pretty (Gottlieb 1958) (MaX, Robair, Furio) 1.0.vpx",
+      "version": "1.0",
+      "author": "MaX",
+      "events": 2
+    }
+  ]
+}

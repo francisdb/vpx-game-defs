@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "game_name": "Aladdins_Castle",
+  "machine": {
+    "name": "Aladdin's Castle",
+    "manufacturer": "Bally",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "M-QUMdFt",
+    "ipdb_id": 40
+  },
+  "events": [
+    {
+      "label": "Aladdin",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Aladdin",
+      "calls": [
+        {
+          "routine": "ScoreAladdinsAlley"
+        }
+      ]
+    },
+    {
+      "label": "S left out hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "s_LeftOut",
+          "x": 0.0671,
+          "y": 0.708
+        }
+      ],
+      "calls": [
+        {
+          "routine": "s_LeftOut_Hit"
+        },
+        {
+          "routine": "s_LeftOut_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Left inlane unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftinlane",
+          "x": 0.1336,
+          "y": 0.7152
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftInlane_Unhit"
+        },
+        {
+          "routine": "LeftInlane_Hit",
+          "comment": "fire the DOF effect"
+        }
+      ]
+    },
+    {
+      "label": "Right Outlane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Outlane",
+      "placements": [
+        {
+          "object": "s_RightOut",
+          "x": 0.838,
+          "y": 0.7094
+        }
+      ],
+      "calls": [
+        {
+          "routine": "s_RightOut_Hit"
+        },
+        {
+          "routine": "s_RightOut_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Left stand-up target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left stand-up target"
+    },
+    {
+      "label": "Right stand-up target",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right stand-up target"
+    },
+    {
+      "label": "Top bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top bumper",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3794,
+          "y": 0.3606
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper1_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left bumper",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5526,
+          "y": 0.3154
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper2_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bottom bumper",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bottom bumper",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.5093,
+          "y": 0.4323
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left slingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2365,
+          "y": 0.7109
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.479,
+          "y": 0.9746
+        }
+      ],
+      "calls": [
+        {
+          "routine": ""
+        },
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball in shooter lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball in shooter lane",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9443,
+          "y": 0.8368
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        },
+        {
+          "routine": "Trigger1_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Spinner - 10pts",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner - 10pts",
+      "placements": [
+        {
+          "object": "Spinner1",
+          "x": 0.7659,
+          "y": 0.4001
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner1_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Spinner - 100pts",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner - 100pts",
+      "placements": [
+        {
+          "object": "Spinner1",
+          "x": 0.7659,
+          "y": 0.4001
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner1_Spin",
+          "comment": "Add the score."
+        },
+        {
+          "routine": "Spinner1_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey",
+          "effect": "DOFKnocker",
+          "comment": "Play the sound."
+        },
+        {
+          "routine": "Addcredit",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2824,
+          "y": 0.8342
+        }
+      ],
+      "calls": [
+        {
+          "routine": "",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "TiltIt",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "GameOver",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.7436,
+          "y": 0.7786
+        }
+      ],
+      "calls": [
+        {
+          "routine": ""
+        },
+        {
+          "routine": "",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "TiltIt",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "GameOver",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Drain kicker (serve new ball to plunger)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain kicker (serve new ball to plunger)",
+      "placements": [
+        {
+          "object": "Ballrelease",
+          "x": 0.8302,
+          "y": 0.8687
+        }
+      ],
+      "calls": [
+        {
+          "routine": "DelayTimer1_Timer",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "DelayTimer2_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Add score 10",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore10",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "100-point chime",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore100",
+          "effect": "DOFChimes",
+          "comment": "100-point chime"
+        }
+      ]
+    },
+    {
+      "label": "Add score 1000",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore1000",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 165
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2824,
+          "y": 0.8342
+        },
+        {
+          "object": "RightFlipper",
+          "x": 0.7436,
+          "y": 0.7786
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "GI_Bright_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 166
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2824,
+          "y": 0.8342
+        },
+        {
+          "object": "RightFlipper",
+          "x": 0.7436,
+          "y": 0.7786
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "GI_Bright_Timer"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "BgLights_Timer",
+      "expression": "200+lno"
+    },
+    {
+      "routine": "Toplanes_Hit",
+      "expression": "105+x"
+    },
+    {
+      "routine": "Toplanes_Unhit",
+      "expression": "105+x"
+    },
+    {
+      "routine": "Toptriggers_Hit",
+      "expression": "101+x"
+    },
+    {
+      "routine": "Toptriggers_Unhit",
+      "expression": "101+x"
+    },
+    {
+      "routine": "Bottomtriggers_Hit",
+      "expression": "109+x"
+    },
+    {
+      "routine": "Bottomtriggers_Unhit",
+      "expression": "109+x"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Aladdin's Castle (Bally 1976)_1.0.vpx",
+      "version": "2.0",
+      "author": "Greywolf/Itchigo",
+      "events": 23
+    },
+    {
+      "file": "Aladdin's Castle (Bally 1976) - DOZER - MJR_1.01.vpx",
+      "version": "2.0",
+      "author": "Greywolf/Itchigo",
+      "events": 23
+    }
+  ]
+}

@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "game_name": "voodoo",
+  "machine": {
+    "name": "VooDoo's Carnival pinball",
+    "year": 2022,
+    "kind": "original_table",
+    "vps_id": "pB-da8keL3"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "LeftFlipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2922,
+          "y": 0.8341
+        },
+        {
+          "object": "RightFlipper",
+          "x": 0.6259,
+          "y": 0.8341
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "RightFlipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2922,
+          "y": 0.8341
+        },
+        {
+          "object": "RightFlipper",
+          "x": 0.6259,
+          "y": 0.8341
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Leftslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Leftslingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2353,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Rightslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rightslingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6824,
+          "y": 0.7214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "newballtimer_timer"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper left",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4528,
+          "y": 0.3017
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper center",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2407,
+          "y": 0.2761
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper right",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4528,
+          "y": 0.3017
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.2407,
+          "y": 0.2761
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.4287,
+          "y": 0.2193
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Voodoo1 target hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Voodoo1 target hit",
+      "placements": [
+        {
+          "object": "voodoo1",
+          "x": 0.1257,
+          "y": 0.5802
+        }
+      ],
+      "calls": [
+        {
+          "routine": "voodoo1_hit"
+        }
+      ]
+    },
+    {
+      "label": "FREAKS/HOODOO targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "FREAKS/HOODOO targets hit",
+      "placements": [
+        {
+          "object": "ts",
+          "x": 0.2222,
+          "y": 0.454
+        },
+        {
+          "object": "te",
+          "x": 0.3309,
+          "y": 0.4465
+        },
+        {
+          "object": "TC",
+          "x": 0.4326,
+          "y": 0.4265
+        },
+        {
+          "object": "Tr",
+          "x": 0.6159,
+          "y": 0.3266
+        },
+        {
+          "object": "TE2",
+          "x": 0.7332,
+          "y": 0.342
+        },
+        {
+          "object": "Tt",
+          "x": 0.8418,
+          "y": 0.3304
+        },
+        {
+          "object": "TH1",
+          "x": 0.4537,
+          "y": 0.407
+        },
+        {
+          "object": "TO2",
+          "x": 0.4717,
+          "y": 0.3785
+        },
+        {
+          "object": "TO3",
+          "x": 0.4894,
+          "y": 0.35
+        },
+        {
+          "object": "TD4",
+          "x": 0.623,
+          "y": 0.3048
+        },
+        {
+          "object": "TO5",
+          "x": 0.648,
+          "y": 0.2809
+        },
+        {
+          "object": "TO6",
+          "x": 0.6723,
+          "y": 0.2569
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TS_hit"
+        },
+        {
+          "routine": "TE_hit"
+        },
+        {
+          "routine": "TC_hit"
+        },
+        {
+          "routine": "TR_hit"
+        },
+        {
+          "routine": "TE2_hit"
+        },
+        {
+          "routine": "TT_hit"
+        },
+        {
+          "routine": "TH1_hit"
+        },
+        {
+          "routine": "TO2_hit"
+        },
+        {
+          "routine": "TO3_hit"
+        },
+        {
+          "routine": "TD4_hit"
+        },
+        {
+          "routine": "TO5_hit"
+        },
+        {
+          "routine": "TO6_hit"
+        }
+      ]
+    },
+    {
+      "label": "Voodoo2 target hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Voodoo2 target hit",
+      "placements": [
+        {
+          "object": "voodoo2",
+          "x": 0.8613,
+          "y": 0.5711
+        }
+      ],
+      "calls": [
+        {
+          "routine": "voodoo2_hit"
+        }
+      ]
+    },
+    {
+      "label": "Kickback",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kickback",
+      "placements": [
+        {
+          "object": "kickback",
+          "x": 0.053,
+          "y": 0.7806
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickback_hit"
+        },
+        {
+          "routine": "checkforkb"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kicker1",
+      "placements": [
+        {
+          "object": "mysterykick",
+          "x": 0.7586,
+          "y": 0.1154
+        },
+        {
+          "object": "Kicker1",
+          "x": 0.9184,
+          "y": 0.4068
+        }
+      ],
+      "calls": [
+        {
+          "routine": "mysterykick_hit"
+        },
+        {
+          "routine": "KICKER1_TIMER"
+        }
+      ]
+    },
+    {
+      "label": "Kickerlock",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kickerlock"
+    },
+    {
+      "label": "Kickerflash",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "kickerflash",
+      "calls": [
+        {
+          "routine": "kickerflash"
+        },
+        {
+          "routine": "FLASHERoN"
+        }
+      ]
+    },
+    {
+      "label": "Leftflasher",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "leftflasher",
+      "placements": [
+        {
+          "object": "light117",
+          "x": 0.0151,
+          "y": 0.4445
+        },
+        {
+          "object": "light142",
+          "x": 0.0573,
+          "y": 0.4587
+        }
+      ],
+      "calls": [
+        {
+          "routine": "itson"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 1 hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.9184,
+          "y": 0.4068
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KICKER1_HIT"
+        },
+        {
+          "routine": "startcurrentmode"
+        }
+      ]
+    },
+    {
+      "label": "Start game button ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start game button ready",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "StartAttractMode"
+        },
+        {
+          "routine": "StopAttractMode"
+        }
+      ]
+    },
+    {
+      "label": "Ball in plunger lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Ball in plunger lane",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9433,
+          "y": 0.901
+        }
+      ],
+      "calls": [
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball not saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball not saved)",
+      "placements": [
+        {
+          "object": "Drainswitch",
+          "x": 0.5546,
+          "y": 0.9427
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drainswitch_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball saved)",
+      "placements": [
+        {
+          "object": "Drainswitch",
+          "x": 0.5546,
+          "y": 0.9427
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drainswitch_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Fhousekicker hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "fhousekicker hit",
+      "placements": [
+        {
+          "object": "FhouseKicker",
+          "x": 0.6409,
+          "y": 0.1399
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FhouseKicker_hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball is locked",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball is locked",
+      "calls": [
+        {
+          "routine": "ballislocked"
+        }
+      ]
+    },
+    {
+      "label": "Highstriker short",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "highstriker short",
+      "placements": [
+        {
+          "object": "funhousedoor",
+          "x": 0.6269,
+          "y": 0.1582
+        },
+        {
+          "object": "highstriker",
+          "x": 0.3108,
+          "y": 0.1739
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FUNHOUSEDOOR_HIT"
+        },
+        {
+          "routine": "highstriker_hit"
+        }
+      ]
+    },
+    {
+      "label": "Highstriker long",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "highstriker long",
+      "placements": [
+        {
+          "object": "highstriker",
+          "x": 0.3108,
+          "y": 0.1739
+        }
+      ],
+      "calls": [
+        {
+          "routine": "highstriker_hit"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "red undercab"
+    },
+    {
+      "label": "Orange undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "orange undercab",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Green undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 148
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "green undercab"
+    },
+    {
+      "label": "Blue undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 149
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "blue undercab"
+    },
+    {
+      "label": "Purple undercab",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "purple undercab"
+    }
+  ],
+  "sources": [
+    {
+      "file": "VoodoosCarnivalPinball.vpx",
+      "version": "1",
+      "events": 30
+    }
+  ]
+}

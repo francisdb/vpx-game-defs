@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "game_name": "darkchaos",
+  "machine": {
+    "name": "Dark Chaos",
+    "year": 2025,
+    "kind": "original_table",
+    "vps_id": "-1-bh8r8Re"
+  },
+  "events": [
+    {
+      "label": "Left flipper action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "LeftFlipperAction"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RightFlipperAction"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "LeftSlingshotAction"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RightSlingshotAction"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Bumper1Action"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Bumper3Action"
+        }
+      ]
+    },
+    {
+      "label": "Top slingshot action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "TopSlingshotAction"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2action",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Bumper2Action"
+        }
+      ]
+    },
+    {
+      "label": "Scoop eject callback",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "ScoopEjectCallback"
+        }
+      ]
+    },
+    {
+      "label": "Plunger eject callback",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "PlungerEjectCallback"
+        },
+        {
+          "routine": "OnTroughEject"
+        }
+      ]
+    },
+    {
+      "label": "Raise diverter pin",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "RaiseDiverterPin"
+        }
+      ]
+    },
+    {
+      "label": "Drop lock pin",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DropLockPin"
+        }
+      ]
+    },
+    {
+      "label": "Sol knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolKnocker"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "Play",
+      "expression": "m_eventValues(evt).DOFEvent"
+    },
+    {
+      "routine": "GlfShowStepHandler",
+      "expression": "dof_item.DOFEvent"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Dark Chaos (apophis 2025) 2.0.vpx",
+      "version": "2.0",
+      "author": "apophis, unsavory, flux",
+      "events": 13
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "game_name": "TimeLord",
+  "machine": {
+    "name": "Time Lord",
+    "year": 2022,
+    "kind": "original_table",
+    "vps_id": "jeV03l4H3j"
+  },
+  "events": [
+    {
+      "label": "Flipper Left",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Flipper Left",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Flipper Right",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Flipper Right",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Slingshot Left",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Slingshot Left",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2354,
+          "y": 0.7315
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Slingshot Right",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Slingshot Right",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6861,
+          "y": 0.7277
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back Left",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.6608,
+          "y": 0.0663
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back Right",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.8469,
+          "y": 0.0787
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Back Center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Back Center",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.8262,
+          "y": 0.1573
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Small Bumber",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Small Bumber",
+      "placements": [
+        {
+          "object": "Bumper4",
+          "x": 0.7256,
+          "y": 0.1146
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Put Ball in Plunger Line ()",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Put Ball in Plunger Line ()",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Drop Target Reset",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drop Target Reset",
+      "calls": [
+        {
+          "routine": "ResetBarricadeTargets"
+        }
+      ]
+    },
+    {
+      "label": "Auto Fire",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Auto Fire",
+      "calls": [
+        {
+          "routine": "AutoPlungerDelay"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 6",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker6",
+      "placements": [
+        {
+          "object": "Kicker6",
+          "x": 0.6078,
+          "y": 0.2663
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker6_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 12,kickbackrg",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker12,kickbackrg",
+      "placements": [
+        {
+          "object": "Kicker12",
+          "x": 0.8605,
+          "y": 0.8506
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker12_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "RightKickBack",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 8",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker8",
+      "placements": [
+        {
+          "object": "Kicker7",
+          "x": 0.5013,
+          "y": 0.0469
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker7_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Worm kick 4",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "WormKick4",
+      "calls": [
+        {
+          "routine": "KickerWormKick4Kick"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 7",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker7",
+      "placements": [
+        {
+          "object": "l37a",
+          "x": 0.7536,
+          "y": 0.4444
+        },
+        {
+          "object": "l37b",
+          "x": 0.7734,
+          "y": 0.415
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker8Kick"
+        }
+      ]
+    },
+    {
+      "label": "Kicker 11,kickbacklg",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Kicker11,kickbacklg",
+      "placements": [
+        {
+          "object": "Kicker11",
+          "x": 0.0415,
+          "y": 0.8574
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker11_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "LeftKickBack",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Shaker (With Nebula)",
+      "kind": "shaker",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker (With Nebula)",
+      "calls": [
+        {
+          "routine": "spinning_timer"
+        }
+      ]
+    },
+    {
+      "label": "Shaker (Right Spinner)",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker (Right Spinner)",
+      "placements": [
+        {
+          "object": "SpinnerRight",
+          "x": 0.8433,
+          "y": 0.3979
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerRight_Spin"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "See script",
+      "calls": [
+        {
+          "routine": "CheckHighscore"
+        },
+        {
+          "routine": "EscapePortalExit"
+        },
+        {
+          "routine": "ChainedLightningFlash"
+        },
+        {
+          "routine": "EscapeReverseLock1Exit"
+        },
+        {
+          "routine": "EscapeReverseLock2Exit"
+        },
+        {
+          "routine": "TimeLordCatchFlash"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "placements": [
+        {
+          "object": "KickerReverseLock1",
+          "x": 0.1389,
+          "y": 0.2327
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "AwardJackpot"
+        },
+        {
+          "routine": "AwardJackpot2"
+        },
+        {
+          "routine": "AwardSuperJackpot"
+        },
+        {
+          "routine": "AwardSuperJackpot2"
+        },
+        {
+          "routine": "CheckHighscore",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "KickerReverseLock1_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Shaker (Left Spinner)",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Shaker (Left Spinner)",
+      "placements": [
+        {
+          "object": "SpinnerLeft",
+          "x": 0.0723,
+          "y": 0.3259
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerLeft_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Beacon (With Nebula)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Beacon (With Nebula)",
+      "calls": [
+        {
+          "routine": "spinning_timer"
+        }
+      ]
+    },
+    {
+      "label": "See script",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "See script",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "AutoPlungerDelay"
+        },
+        {
+          "routine": "AwardSpecial"
+        },
+        {
+          "routine": "Loadhs"
+        },
+        {
+          "routine": "CheckHighscore"
+        }
+      ]
+    },
+    {
+      "label": "Fan (With Nebula)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Fan (With Nebula)",
+      "calls": [
+        {
+          "routine": "spinning_timer"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "TimeLord-4.0.1-(OriginalGame2025)-RusstyT.vpx",
+      "version": "4.0.1",
+      "author": "Avago, RusstyT",
+      "events": 27
+    }
+  ]
+}

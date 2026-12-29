@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "game_name": "wackyraces",
+  "machine": {
+    "name": "Wacky Races",
+    "year": 2022,
+    "kind": "original_table",
+    "vps_id": "E4h4Am76wV"
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        },
+        {
+          "routine": "SolLFlipper1"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        },
+        {
+          "routine": "SolRFlipper1"
+        }
+      ]
+    },
+    {
+      "label": "Left Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Slingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2353,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors",
+          "comment": "0,1, AudioPan(LeftSlingShot), 0.05,0,0,1,AudioFade(LeftSlingShot)"
+        }
+      ]
+    },
+    {
+      "label": "Right Slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Slingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6824,
+          "y": 0.7214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors",
+          "comment": "0,1, AudioPan(RightSlingShot), 0.05,0,0,1,AudioFade(RightSlingShot)"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Left",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.5291,
+          "y": 0.1887
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Center",
+      "placements": [
+        {
+          "object": "Bumper002",
+          "x": 0.3374,
+          "y": 0.1886
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper002_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper Right",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper Right",
+      "placements": [
+        {
+          "object": "Bumper003",
+          "x": 0.4402,
+          "y": 0.2697
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper003_hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        }
+      ]
+    },
+    {
+      "label": "Auto plunger",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "AutoPlunger",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9451,
+          "y": 0.9034
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "VUKGH Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUKGH Kicker",
+      "placements": [
+        {
+          "object": "flashplaat2",
+          "x": 0.1408,
+          "y": 0.9389
+        }
+      ],
+      "calls": [
+        {
+          "routine": "rightbelowkickout"
+        }
+      ]
+    },
+    {
+      "label": "VUKGH006 Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUKGH006 Kicker",
+      "calls": [
+        {
+          "routine": "kickout5ton"
+        }
+      ]
+    },
+    {
+      "label": "VUKGH007 Kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUKGH007 Kicker",
+      "placements": [
+        {
+          "object": "VUKGH007",
+          "x": 0.4433,
+          "y": 0.3191
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickeroutwackychallange",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "VUKGH005 Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUKGH005 Kicker",
+      "placements": [
+        {
+          "object": "flashplaat2",
+          "x": 0.1408,
+          "y": 0.9389
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickoutunderup"
+        }
+      ]
+    },
+    {
+      "label": "Target011_hit = Shaker",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Target011_hit = Shaker",
+      "placements": [
+        {
+          "object": "Target011",
+          "x": 0.0505,
+          "y": 0.6136
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target011_hit"
+        }
+      ]
+    },
+    {
+      "label": "VUKGH001_Hit = Shaker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "VUKGH001_Hit = Shaker",
+      "placements": [
+        {
+          "object": "VUKGH001",
+          "x": 0.8849,
+          "y": 0.053
+        }
+      ],
+      "calls": [
+        {
+          "routine": "VUKGH001_Hit"
+        },
+        {
+          "routine": "Tcupturny_timer"
+        }
+      ]
+    },
+    {
+      "label": "VUKGH004 Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "VUKGH004 Kicker",
+      "placements": [
+        {
+          "object": "flashplaat2",
+          "x": 0.1408,
+          "y": 0.9389
+        }
+      ],
+      "calls": [
+        {
+          "routine": "kickoutleftup"
+        }
+      ]
+    },
+    {
+      "label": "Multiballoutkicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "VUKGH007",
+          "x": 0.4433,
+          "y": 0.3191
+        }
+      ],
+      "calls": [
+        {
+          "routine": "multiballoutkicker",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Award extra ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardExtraBall"
+        },
+        {
+          "routine": "CheckHighscore"
+        },
+        {
+          "routine": "kickeroutwackychallange"
+        }
+      ]
+    },
+    {
+      "label": "Add credit key",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "VUKGH",
+          "x": 0.946,
+          "y": 0.527
+        },
+        {
+          "object": "VUKGH002",
+          "x": 0.0594,
+          "y": 0.5025
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "Loadhs"
+        },
+        {
+          "routine": "VUKGH_Hit"
+        },
+        {
+          "routine": "VUKGH002_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "effect": "DOFContactors"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "wackyraces.vpx",
+      "version": "1.3",
+      "author": "Remdwaas1986/Joe picasso",
+      "events": 21
+    }
+  ]
+}

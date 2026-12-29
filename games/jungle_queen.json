@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "game_name": "Jungle_Queen",
+  "machine": {
+    "name": "Jungle Queen",
+    "manufacturer": "Gottlieb",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "0EV7UN88",
+    "ipdb_id": 1340
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2934,
+          "y": 0.8036
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6318,
+          "y": 0.8033
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Bumper r 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BumperR1",
+          "x": 0.338,
+          "y": 0.2485
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BumperR1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper b hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BumperB",
+          "x": 0.4589,
+          "y": 0.3425
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BumperB_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper r 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BumperR2",
+          "x": 0.5784,
+          "y": 0.2484
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BumperR2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Kicker l timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerL",
+          "x": 0.15,
+          "y": 0.2035
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerL_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Target reset",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickerR",
+          "x": 0.763,
+          "y": 0.2046
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TargetReset"
+        },
+        {
+          "routine": "KickerR_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Match",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Match"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4655,
+          "y": 0.929
+        },
+        {
+          "object": "KickerRelease",
+          "x": 0.8623,
+          "y": 0.8465
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        },
+        {
+          "routine": "KickerRelease_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start game key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "nClose"
+        }
+      ]
+    },
+    {
+      "label": "Srub slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SRub_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Timer score hdd timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "TimerScoreHdd_Timer"
+        },
+        {
+          "routine": "TimerScoreHdd_Timer",
+          "comment": ": Me.Interval = 75"
+        },
+        {
+          "routine": "TimerScoreHdd2_Timer"
+        },
+        {
+          "routine": "TimerScoreHdd2_Timer",
+          "comment": ": Me.Interval = 75"
+        }
+      ]
+    },
+    {
+      "label": "Timer score tsd timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "TimerScoreTsd_Timer"
+        },
+        {
+          "routine": "TimerScoreTsd_Timer",
+          "comment": ": Me.Interval = 75"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Jungle_Queen.vpx",
+      "version": "1.1.0",
+      "author": "starman",
+      "events": 13
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "game_name": "doublebarrel",
+  "machine": {
+    "name": "Double Barrel",
+    "manufacturer": "Williams",
+    "year": 1961,
+    "kind": "physical_pinball",
+    "vps_id": "6bwfS1lRgq",
+    "ipdb_id": 709
+  },
+  "events": [
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "leftSlingShot",
+          "x": 0.1226,
+          "y": 0.6991
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7938,
+          "y": 0.6978
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "leftSlingShot",
+          "x": 0.1226,
+          "y": 0.6991
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7938,
+          "y": 0.6978
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1, pbumper 001, pbumper 002 or pbumper 003 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3387,
+          "y": 0.3033
+        },
+        {
+          "object": "PBumper001",
+          "x": 0.282,
+          "y": 0.1651
+        },
+        {
+          "object": "PBumper002",
+          "x": 0.4554,
+          "y": 0.1654
+        },
+        {
+          "object": "PBumper003",
+          "x": 0.6303,
+          "y": 0.1654
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "PBumper001_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "PBumper002_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "PBumper003_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1 or 4 other parts hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3387,
+          "y": 0.3033
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.5747,
+          "y": 0.3031
+        },
+        {
+          "object": "PBumper001",
+          "x": 0.282,
+          "y": 0.1651
+        },
+        {
+          "object": "PBumper002",
+          "x": 0.4554,
+          "y": 0.1654
+        },
+        {
+          "object": "PBumper003",
+          "x": 0.6303,
+          "y": 0.1654
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "PBumper001_Hit"
+        },
+        {
+          "routine": "PBumper002_Hit"
+        },
+        {
+          "routine": "PBumper003_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5747,
+          "y": 0.3031
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Center tilt key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DoubleBarrel_KeyDown",
+          "key": "CenterTiltKey",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "BallLifter_Timer",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Single player",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SinglePlayer"
+        },
+        {
+          "routine": "Multiplayers"
+        }
+      ]
+    },
+    {
+      "label": "New ball",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "New_Ball"
+        }
+      ]
+    },
+    {
+      "label": "Double barrel init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "DoubleBarrel_Init"
+        },
+        {
+          "routine": "DoubleBarrel_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Add credits",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 230
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddCredits"
+        }
+      ]
+    },
+    {
+      "label": "Add credits",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 300
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddCredits",
+          "effect": "DOFKnocker"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Double Barrel (Williams 1961) r1.0.vpx",
+      "version": "1.0",
+      "author": "JINO0372",
+      "events": 13
+    }
+  ]
+}

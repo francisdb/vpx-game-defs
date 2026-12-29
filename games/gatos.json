@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "game_name": "gatos",
+  "machine": {
+    "name": "Junkyard Cats",
+    "year": 2012,
+    "kind": "original_table",
+    "vps_id": "wTSxeZeQ"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingshotRubber",
+          "x": 0.2217,
+          "y": 0.699
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingshotRubber_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshotRubber",
+          "x": 0.6828,
+          "y": 0.6989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshotRubber_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1, 2 or 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4255,
+          "y": 0.1695
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.6063,
+          "y": 0.1382
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.5784,
+          "y": 0.2278
+        }
+      ],
+      "calls": [
+        {
+          "routine": "bumper1_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "bumper2_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "bumper3_hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left out lane trigger or bumper 1 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftOutLaneTrigger",
+          "x": 0.0555,
+          "y": 0.7885
+        },
+        {
+          "object": "Bumper1",
+          "x": 0.4255,
+          "y": 0.1695
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftOutLaneTrigger_Hit"
+        },
+        {
+          "routine": "bumper1_hit"
+        }
+      ]
+    },
+    {
+      "label": "Left in lane trigger or bumper 3 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftInLaneTrigger",
+          "x": 0.122,
+          "y": 0.713
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.5784,
+          "y": 0.2278
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftInLaneTrigger_Hit"
+        },
+        {
+          "routine": "bumper3_hit"
+        }
+      ]
+    },
+    {
+      "label": "Right in lane trigger or bumper 2 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightInLaneTrigger",
+          "x": 0.7851,
+          "y": 0.7126
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.6063,
+          "y": 0.1382
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightInLaneTrigger_Hit"
+        },
+        {
+          "routine": "bumper2_hit"
+        }
+      ]
+    },
+    {
+      "label": "Right out lane trigger hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightOutLaneTrigger",
+          "x": 0.8472,
+          "y": 0.7392
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightOutLaneTrigger_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Plunger key",
+      "kind": "launch",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "PlungerKey"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshotRubber",
+          "x": 0.6828,
+          "y": 0.6989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshotRubber_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5011,
+          "y": 0.9509
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Scoreextraball",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "scoreextraball"
+        },
+        {
+          "routine": "CreditsHighScoreReward_Timer",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Plunger lane trigger unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PlungerLaneTrigger",
+          "x": 0.9436,
+          "y": 0.8767
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlungerLaneTrigger_unhit"
+        },
+        {
+          "routine": "scoreextraball"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "PlungerKey"
+        }
+      ]
+    },
+    {
+      "label": "Add credit key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "Plunger lane trigger unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PlungerLaneTrigger",
+          "x": 0.9436,
+          "y": 0.8767
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlungerLaneTrigger_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Add jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Randomaward",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "randomaward"
+        },
+        {
+          "routine": "randomtimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftSlingshotRubber",
+          "x": 0.2217,
+          "y": 0.699
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingshotRubber_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot rubber slingshot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightSlingshotRubber",
+          "x": 0.6828,
+          "y": 0.6989
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingshotRubber_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Plunger lane trigger unhit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PlungerLaneTrigger",
+          "x": 0.9436,
+          "y": 0.8767
+        }
+      ],
+      "calls": [
+        {
+          "routine": "PlungerLaneTrigger_unhit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Junkyard Cats_1.07.vpx",
+      "version": "1.06",
+      "author": "Brendan Bailey & Javier",
+      "events": 24
+    }
+  ]
+}

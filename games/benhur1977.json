@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "game_name": "BenHur1977",
+  "machine": {
+    "name": "Ben-Hur",
+    "manufacturer": "Staal",
+    "year": 1977,
+    "kind": "physical_pinball",
+    "vps_id": "j6P_Ik_W8i",
+    "ipdb_id": 2855
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2737,
+          "y": 0.8034
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6334,
+          "y": 0.8034
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "DisableTable"
+        }
+      ]
+    },
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.7093,
+          "y": 0.2076
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Award special",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Target 20 or 4 other parts hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target20",
+          "x": 0.1032,
+          "y": 0.1978
+        },
+        {
+          "object": "Target21",
+          "x": 0.1519,
+          "y": 0.1781
+        },
+        {
+          "object": "Target22",
+          "x": 0.2014,
+          "y": 0.158
+        },
+        {
+          "object": "Target23",
+          "x": 0.2474,
+          "y": 0.1391
+        },
+        {
+          "object": "Target24",
+          "x": 0.2941,
+          "y": 0.12
+        },
+        {
+          "object": "Bumper001",
+          "x": 0.7093,
+          "y": 0.2076
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target20_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Target21_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Target22_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Target23_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Target24_hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "ResetTarget5",
+          "effect": "DOFDropTargets"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 001 or 006 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger001",
+          "x": 0.0515,
+          "y": 0.7102
+        },
+        {
+          "object": "Trigger006",
+          "x": 0.8531,
+          "y": 0.7075
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger001_Hit"
+        },
+        {
+          "routine": "Trigger006_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 002, 005 or 011 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger002",
+          "x": 0.1211,
+          "y": 0.686
+        },
+        {
+          "object": "Trigger005",
+          "x": 0.7827,
+          "y": 0.6836
+        },
+        {
+          "object": "Trigger011",
+          "x": 0.6557,
+          "y": 0.1083
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger002_Hit"
+        },
+        {
+          "routine": "Trigger005_Hit"
+        },
+        {
+          "routine": "Trigger011_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger 003 or 10 other parts hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Trigger003",
+          "x": 0.1985,
+          "y": 0.7106
+        },
+        {
+          "object": "Trigger004",
+          "x": 0.7037,
+          "y": 0.7066
+        },
+        {
+          "object": "Trigger007",
+          "x": 0.8444,
+          "y": 0.549
+        },
+        {
+          "object": "Trigger008",
+          "x": 0.8417,
+          "y": 0.4249
+        },
+        {
+          "object": "Trigger009",
+          "x": 0.0519,
+          "y": 0.3277
+        },
+        {
+          "object": "Trigger010",
+          "x": 0.5488,
+          "y": 0.1169
+        },
+        {
+          "object": "Trigger012",
+          "x": 0.7618,
+          "y": 0.0978
+        },
+        {
+          "object": "Target1",
+          "x": 0.086,
+          "y": 0.5238
+        },
+        {
+          "object": "Target2",
+          "x": 0.1441,
+          "y": 0.3805
+        },
+        {
+          "object": "Target3",
+          "x": 0.7543,
+          "y": 0.5729
+        },
+        {
+          "object": "Target4",
+          "x": 0.7582,
+          "y": 0.4395
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger003_Hit"
+        },
+        {
+          "routine": "Trigger004_Hit"
+        },
+        {
+          "routine": "Trigger007_Hit"
+        },
+        {
+          "routine": "Trigger008_Hit"
+        },
+        {
+          "routine": "Trigger009_Hit"
+        },
+        {
+          "routine": "Trigger010_Hit"
+        },
+        {
+          "routine": "Trigger012_Hit"
+        },
+        {
+          "routine": "Target1_hit"
+        },
+        {
+          "routine": "Target2_hit"
+        },
+        {
+          "routine": "Target3_hit"
+        },
+        {
+          "routine": "Target4_hit"
+        }
+      ]
+    },
+    {
+      "label": "Target 5 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 208
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target5",
+          "x": 0.4534,
+          "y": 0.1505
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target5_hit"
+        }
+      ]
+    },
+    {
+      "label": "Target 10, 11, 12 or 13 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 209
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Target10",
+          "x": 0.3933,
+          "y": 0.294
+        },
+        {
+          "object": "Target11",
+          "x": 0.4485,
+          "y": 0.3049
+        },
+        {
+          "object": "Target12",
+          "x": 0.504,
+          "y": 0.3162
+        },
+        {
+          "object": "Target13",
+          "x": 0.5603,
+          "y": 0.3278
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Target10_hit"
+        },
+        {
+          "routine": "Target11_hit"
+        },
+        {
+          "routine": "Target12_hit"
+        },
+        {
+          "routine": "Target13_hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 250
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4621,
+          "y": 0.9521
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 301
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 302
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    },
+    {
+      "label": "Add score",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 303
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AddScore",
+          "effect": "DOFChimes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Ben-Hur (Staal 1977) V1.1.1 DT-FS-VR-MR Ext2k Conversion.vpx",
+      "version": "1.1",
+      "author": "Klodo81",
+      "events": 16
+    }
+  ]
+}

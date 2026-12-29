@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "game_name": "Capersville",
+  "machine": {
+    "name": "Capersville",
+    "manufacturer": "Bally",
+    "year": 1966,
+    "kind": "physical_pinball",
+    "vps_id": "27OdyImH",
+    "ipdb_id": 431
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3286,
+          "y": 0.8167
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6151,
+          "y": 0.8169
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1",
+      "calls": [
+        {
+          "routine": "Bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "bumper2",
+      "calls": [
+        {
+          "routine": "Bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3",
+      "calls": [
+        {
+          "routine": "Bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Left sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left sling",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2413,
+          "y": 0.7574
+        }
+      ],
+      "calls": [
+        {
+          "routine": "leftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right sling",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right sling"
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "knock"
+        },
+        {
+          "routine": "Special"
+        }
+      ]
+    },
+    {
+      "label": "Ball Release",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release"
+    },
+    {
+      "label": "Right Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Kicker",
+      "calls": [
+        {
+          "routine": "saucer1Kick_timer"
+        }
+      ]
+    },
+    {
+      "label": "Left Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Kicker",
+      "calls": [
+        {
+          "routine": "saucer2Kick_timer"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Ball In Shooter Lane",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball In Shooter Lane",
+      "calls": [
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "CodeZapper Kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "CodeZapper Kicker",
+      "placements": [
+        {
+          "object": "ZapperKicker",
+          "x": 0.0678,
+          "y": 0.594
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ZapperKicker_timer"
+        }
+      ]
+    },
+    {
+      "label": "Mushrooms hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Mushrooms_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mushrooms hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Mushrooms_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mushrooms hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Mushrooms_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mushrooms hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Mushrooms_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mushrooms hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Mushrooms_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Mushrooms hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Mushrooms_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Game state",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "gameState"
+        },
+        {
+          "routine": "D4CStart"
+        },
+        {
+          "routine": "D4C_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Game state",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "gameState"
+        },
+        {
+          "routine": "D4C_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Game state",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "gameState"
+        },
+        {
+          "routine": "D4C_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Game state",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "gameState"
+        },
+        {
+          "routine": "D4C_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Red Roll Over Button",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Red Roll Over Button",
+      "placements": [
+        {
+          "object": "RedRollOver",
+          "x": 0.4603,
+          "y": 0.0821
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RedRollOver_hit"
+        }
+      ]
+    },
+    {
+      "label": "Top Center R/O",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Top Center R/O",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "D4C Gate Lock",
+      "kind": "gate",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "D4C Gate Lock",
+      "calls": [
+        {
+          "routine": "D4CStart"
+        }
+      ]
+    },
+    {
+      "label": "Left OutLane",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left OutLane"
+    },
+    {
+      "label": "Right OutLane",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right OutLane"
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain"
+    },
+    {
+      "label": "Credit light",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "credit light",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6151,
+          "y": 0.8169
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "startGameKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "bootTable_Timer"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "increaseCredits"
+        }
+      ]
+    },
+    {
+      "label": "Knocker Flasher",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "knocker Flasher",
+      "calls": [
+        {
+          "routine": "Special"
+        }
+      ]
+    },
+    {
+      "label": "Zip Flippers",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Zip Flippers",
+      "calls": [
+        {
+          "routine": "ZipFlippers"
+        },
+        {
+          "routine": "UnzipFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Chime 1-10s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-10s",
+      "calls": [
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 2-100s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-100s",
+      "calls": [
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-1000s",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-1000s",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6151,
+          "y": 0.8169
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left Saucer",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Saucer",
+      "calls": [
+        {
+          "routine": "gameState"
+        },
+        {
+          "routine": "D4CStart"
+        },
+        {
+          "routine": "SaucerTimer1_Timer"
+        },
+        {
+          "routine": "SaucerCapture"
+        },
+        {
+          "routine": "ReleaseBalls"
+        }
+      ]
+    },
+    {
+      "label": "Right Saucer",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 161
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Saucer",
+      "calls": [
+        {
+          "routine": "gameState"
+        },
+        {
+          "routine": "D4CStart"
+        },
+        {
+          "routine": "SaucerTimer2_Timer"
+        },
+        {
+          "routine": "SaucerCapture"
+        },
+        {
+          "routine": "ReleaseBalls"
+        }
+      ]
+    },
+    {
+      "label": "D 4cadvance",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 301
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "D4CAdvance"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Capersville (Bally 1966).vpx",
+      "version": "2.16",
+      "author": "Scottacus",
+      "events": 38
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "game_name": "Ballyhoo",
+  "machine": {
+    "name": "Ballyhoo",
+    "manufacturer": "Bally",
+    "year": 1932,
+    "kind": "physical_pinball",
+    "vps_id": "d40XeQcA",
+    "ipdb_id": 4817
+  },
+  "events": [
+    {
+      "label": "Free play drain or drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "FreePlayDrain",
+          "x": 0.4646,
+          "y": 0.5113
+        },
+        {
+          "object": "Drain",
+          "x": 0.4426,
+          "y": 0.9706
+        }
+      ],
+      "calls": [
+        {
+          "routine": "FreePlayDrain_Hit"
+        },
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball release timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.9182,
+          "y": 0.865
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BallRelease_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Shooter lane launch hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "ShooterLaneLaunch",
+          "x": 0.9369,
+          "y": 0.8653
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ShooterLaneLaunch_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ballyhoo init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Ballyhoo_Init"
+        },
+        {
+          "routine": "StartGame"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Ballyhoo (Bally 1932) 2.0.vpx",
+      "version": "Ten Ball 1.3a",
+      "author": "Warbler33",
+      "events": 4
+    }
+  ]
+}

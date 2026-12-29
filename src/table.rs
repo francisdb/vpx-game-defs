@@ -311,12 +311,28 @@ fn part(item: &GameItemEnum) -> Option<Part> {
 static TITLE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^(.*?)\s*\(([^()]*?)\s*(\d{4})\)").unwrap());
 
+/// The name without what file systems and uploads did to it: "VR ROOM Get
+/// Smart", "Teacher_s Pet", "110719374_SpaceMission".
+fn clean_name(name: &str) -> String {
+    static PREFIX: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)^(?:\d{6,}_|vr room\s+)").unwrap());
+    static VERSION: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)\s+v?\d+(?:\.\d+)+\b.*$").unwrap());
+    let name = PREFIX.replace(name, "");
+    let name = VERSION.replace(&name, "");
+    let name = name.replace("_s ", "'s ").replace(" _n_ ", " 'n' ");
+    name.replace('_', " ")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 /// "Fast Draw (Gottlieb 1975).vpx" holds the name, the maker and the year.
 /// Otherwise the folder often does.
 fn machine(file: &str, folder: &str) -> Machine {
     let Some(c) = TITLE.captures(file).or_else(|| TITLE.captures(folder)) else {
         return Machine {
-            name: file.trim_end_matches(".vpx").to_string(),
+            name: clean_name(file.trim_end_matches(".vpx")),
             manufacturer: None,
             year: None,
             kind: MachineKind::OriginalTable,
@@ -324,10 +340,10 @@ fn machine(file: &str, folder: &str) -> Machine {
             ipdb_id: None,
         };
     };
-    let maker = c[2].trim().to_string();
+    let maker = c[2].trim_matches([' ', '-', ',']).to_string();
     let original = maker.is_empty() || maker.to_lowercase().contains("original");
     Machine {
-        name: c[1].to_string(),
+        name: clean_name(&c[1]),
         manufacturer: (!original).then_some(maker),
         year: c[3].parse().ok(),
         kind: if original {
@@ -623,8 +639,9 @@ fn words(name: &str) -> String {
     out.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-/// Adds what another version of the table sends. Existing labels stay.
-pub fn merge(known: &mut Game, new: Game) {
+/// Adds what another version of the table sends. Existing labels stay. The places
+/// are those of the new layout, as the map shows that version.
+pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
     for event in new.events {
         match known.events.iter_mut().find(|e| e.binding == event.binding) {
             Some(e) => {
@@ -649,6 +666,15 @@ pub fn merge(known: &mut Game, new: Game) {
         }
     }
     known.events.sort_by_key(|e| e.binding.device);
+    for e in &mut known.events {
+        e.placements.retain_mut(|placed| {
+            let part = layout.parts.iter().find(|p| p.name == placed.object);
+            if let Some(p) = part {
+                (placed.x, placed.y) = (p.x, p.y);
+            }
+            part.is_some()
+        });
+    }
     for u in new.unresolved {
         if !known.unresolved.contains(&u) {
             known.unresolved.push(u);
@@ -684,6 +710,11 @@ mod tests {
         assert_eq!(m.manufacturer.as_deref(), Some("Gottlieb"));
         assert_eq!(m.year, Some(1975));
         assert_eq!(m.kind, MachineKind::PhysicalPinball);
+        let m = machine("VR ROOM Teacher_s Pet (Inder - 1965).vpx", "");
+        assert_eq!(m.name, "Teacher's Pet");
+        assert_eq!(m.manufacturer.as_deref(), Some("Inder"));
+        let m = machine("110719374_SpaceMission v1.2.3 final.vpx", "");
+        assert_eq!(m.name, "SpaceMission");
         let m = machine("Hellraiser (Original 2022).vpx", "");
         assert_eq!(m.kind, MachineKind::OriginalTable);
     }
@@ -844,7 +875,28 @@ mod tests {
         a.events[0].label = "Castle gate".into();
         a.events[0].status = Status::Checked;
         let b = game("Sub A_Hit\nDOF 110, 2\nDOF 105, 2\nEnd Sub", &[]);
-        merge(&mut a, b);
+        let place = |object: &str, x| Placement {
+            object: object.into(),
+            x,
+            y: 0.5,
+        };
+        a.events[0].placements = vec![place("A", 0.1), place("Gone", 0.1)];
+        let layout = Layout {
+            schema_version: SCHEMA_VERSION,
+            game_name: String::new(),
+            file: String::new(),
+            aspect: 0.5,
+            parts: vec![Part {
+                name: "A".into(),
+                kind: PartKind::Target,
+                x: 0.2,
+                y: 0.5,
+                insert: false,
+                color: None,
+            }],
+        };
+        merge(&mut a, b, &layout);
+        assert_eq!(a.events[1].placements, [place("A", 0.2)]);
         assert_eq!(a.events.len(), 2);
         assert_eq!(a.events[0].binding.device, 105);
         assert_eq!(a.events[1].label, "Castle gate");

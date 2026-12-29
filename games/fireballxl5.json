@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "game_name": "FireballXL5",
+  "machine": {
+    "name": "Fireball XL5",
+    "year": 2024,
+    "kind": "original_table",
+    "vps_id": "3qz1-rgCNx"
+  },
+  "events": [
+    {
+      "label": "Sound flippers",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SoundFlippers",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Sound flippers",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "SoundFlippers",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "KickBack",
+          "x": 0.0565,
+          "y": 0.803
+        },
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2353,
+          "y": 0.7209
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickBack_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "PlungeBot",
+          "x": 0.9459,
+          "y": 0.8835
+        },
+        {
+          "object": "KickBack2",
+          "x": 0.8629,
+          "y": 0.8055
+        },
+        {
+          "object": "RightSlingShot",
+          "x": 0.6821,
+          "y": 0.7214
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Game_init"
+        },
+        {
+          "routine": "PlungeBot_Hit"
+        },
+        {
+          "routine": "KickBack2_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Start_Game"
+        },
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Upper sling shot slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "UpperSlingShot",
+          "x": 0.5132,
+          "y": 0.295
+        }
+      ],
+      "calls": [
+        {
+          "routine": "UpperSlingShot_Slingshot"
+        },
+        {
+          "routine": "SoundBumperHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Ball release hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8833,
+          "y": 0.8531
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BallRelease_Hit"
+        },
+        {
+          "routine": "SoundBumperHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "UpRightSlingShot",
+          "x": 0.8025,
+          "y": 0.2086
+        }
+      ],
+      "calls": [
+        {
+          "routine": "UpRightSlingShot_Slingshot"
+        },
+        {
+          "routine": "SoundBumperHit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "MidLeftSlingShot",
+          "x": 0.0714,
+          "y": 0.6027
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MidLeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LowRightSlingShot",
+          "x": 0.843,
+          "y": 0.5976
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LowRightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "MidRightSlingShot",
+          "x": 0.8218,
+          "y": 0.3749
+        }
+      ],
+      "calls": [
+        {
+          "routine": "MidRightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Load data",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "LoadData"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Fireball XL5.vpx",
+      "version": "1.2",
+      "author": "Sir Random",
+      "events": 11
+    }
+  ]
+}

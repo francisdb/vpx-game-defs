@@ -1,0 +1,1578 @@
+{
+  "schema_version": 1,
+  "game_name": "gotg_2020",
+  "machine": {
+    "name": "Guardians Of The Galaxy",
+    "manufacturer": "Stern",
+    "year": 2017,
+    "kind": "physical_pinball"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3251,
+          "y": 0.8342
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6616,
+          "y": 0.8342
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper",
+          "effect": "DOFFlippers"
+        },
+        {
+          "routine": "EndOfBall2",
+          "effect": "DOFFlippers"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2743,
+          "y": 0.7322
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Leftslingshot",
+          "x": 0.2743,
+          "y": 0.7322
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.712,
+          "y": 0.7327
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Rightslingshot",
+          "x": 0.712,
+          "y": 0.7327
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.6128,
+          "y": 0.1838
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 002, t groot right or t groot left hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "GrootKicker",
+          "x": 0.4666,
+          "y": 0.1908
+        },
+        {
+          "object": "Bumper002",
+          "x": 0.6694,
+          "y": 0.2702
+        },
+        {
+          "object": "tGrootRight",
+          "x": 0.536,
+          "y": 0.2482
+        },
+        {
+          "object": "tGrootLeft",
+          "x": 0.3997,
+          "y": 0.2472
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBallGroot",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "Bumper002_Hit",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "tGrootRight_Hit"
+        },
+        {
+          "routine": "tGrootLeft_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 003 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper003",
+          "x": 0.836,
+          "y": 0.2241
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper003_Hit",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Lock bar key",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LockBarKey"
+        },
+        {
+          "routine": "CreateNewBallGroot"
+        },
+        {
+          "routine": "AutoPlungeDelayed",
+          "comment": "strobe"
+        },
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "tmrBallSearch_Timer"
+        },
+        {
+          "routine": "RocketKickerKick"
+        }
+      ]
+    },
+    {
+      "label": "Tmr ball search timer",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrBallSearch_Timer"
+        },
+        {
+          "routine": "RocketKickerKick"
+        }
+      ]
+    },
+    {
+      "label": "Flasherflash 5 timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Flasherflash5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Flasherflash 5 timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Flasherflash5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Flasherflash 5 timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Flasherflash5_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tg hadron 1 or 2 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tgHadron1",
+          "x": 0.208,
+          "y": 0.413
+        },
+        {
+          "object": "tgHadron2",
+          "x": 0.2743,
+          "y": 0.3646
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tgHadron1_Hit"
+        },
+        {
+          "routine": "tgHadron2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tg hadron 3 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tgHadron3",
+          "x": 0.7707,
+          "y": 0.449
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tgHadron3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tg hadron 4 hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tgHadron4",
+          "x": 0.8494,
+          "y": 0.5982
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tgHadron4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw 10 or groot mouth hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "GrootMouth",
+          "x": 0.4681,
+          "y": 0.2136
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw10_Hit"
+        },
+        {
+          "routine": "GrootMouth_Hit"
+        },
+        {
+          "routine": "GrootMouth_Hit",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8706,
+          "y": 0.8577
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall",
+          "effect": "DOFContactors"
+        },
+        {
+          "routine": "AutoPlungeDelayed",
+          "comment": "autoplunger"
+        }
+      ]
+    },
+    {
+      "label": "Award replay",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardReplay",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AwardExtraBall",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "ExtraBallLit",
+          "effect": "DOFKnocker"
+        },
+        {
+          "routine": "AwardSpecial",
+          "effect": "DOFKnocker"
+        }
+      ]
+    },
+    {
+      "label": "Tmr ball search timer",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LeftScoop",
+          "x": 0.8437,
+          "y": 0.5609
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrBallSearch_Timer"
+        },
+        {
+          "routine": "LeftScoopExit2",
+          "effect": "DOFContactors"
+        }
+      ]
+    },
+    {
+      "label": "Lock bar key",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LockBarKey"
+        },
+        {
+          "routine": "swPlungerRest_Hit"
+        },
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "Gi on",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "GiOn"
+        },
+        {
+          "routine": "GiOff"
+        }
+      ]
+    },
+    {
+      "label": "T gamora m, sw 11, sw 8 or sw 9 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tGamora_m",
+          "x": 0.6361,
+          "y": 0.0799
+        },
+        {
+          "object": "sw11",
+          "x": 0.9125,
+          "y": 0.14
+        },
+        {
+          "object": "sw8",
+          "x": 0.7199,
+          "y": 0.1403
+        },
+        {
+          "object": "sw9",
+          "x": 0.809,
+          "y": 0.1438
+        },
+        {
+          "object": "OrbTarget1",
+          "x": 0.5914,
+          "y": 0.4099
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tGamora_m_Hit"
+        },
+        {
+          "routine": "sw11_Hit"
+        },
+        {
+          "routine": "sw8_Hit"
+        },
+        {
+          "routine": "sw9_Hit"
+        },
+        {
+          "routine": "OrbTarget1_Dropped"
+        }
+      ]
+    },
+    {
+      "label": "Award mystery",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "AwardMystery"
+        },
+        {
+          "routine": "CheckWizardModeProgress"
+        },
+        {
+          "routine": "CheckModeProgress"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "CreateNewBallGroot"
+        }
+      ]
+    },
+    {
+      "label": "Sw 8 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw8",
+          "x": 0.7199,
+          "y": 0.1403
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw8_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Sw 9 hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "sw9",
+          "x": 0.809,
+          "y": 0.1438
+        }
+      ],
+      "calls": [
+        {
+          "routine": "sw9_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left scoop rumble",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "LeftScoopRumble",
+          "effect": "DOFGear"
+        },
+        {
+          "routine": "DOFGearStop"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "OrbTarget1",
+          "x": 0.5914,
+          "y": 0.4099
+        }
+      ],
+      "calls": [
+        {
+          "routine": "OrbTarget1_Dropped",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "PlayGrootLockLightSeq",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4814,
+          "y": 0.964
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "Add credit key",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "PlayYouMatched"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Hadron flash",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "HadronFlash"
+        }
+      ]
+    },
+    {
+      "label": "Table 1 init",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "OrbPauseDone"
+        },
+        {
+          "routine": "OrbMagnetOff"
+        },
+        {
+          "routine": "StartGrootMB"
+        }
+      ]
+    },
+    {
+      "label": "Tmr red light flash timer",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 200
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tgHadron0",
+          "x": 0.1428,
+          "y": 0.5507
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrRedLightFlash_Timer"
+        },
+        {
+          "routine": "tgHadron0_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Tmr red light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 201
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrRedLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr red light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 202
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrRedLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr red light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 203
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrRedLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tmr hadron light flash timer",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 204
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrHadronLightFlash_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 001, 002 or 003 hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 205
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "Bumper001",
+          "x": 0.6128,
+          "y": 0.1838
+        },
+        {
+          "object": "Bumper002",
+          "x": 0.6694,
+          "y": 0.2702
+        },
+        {
+          "object": "Bumper003",
+          "x": 0.836,
+          "y": 0.2241
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper001_Hit"
+        },
+        {
+          "routine": "Bumper002_Hit"
+        },
+        {
+          "routine": "Bumper003_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Flash left scoop",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 206
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "FlashLeftScoop"
+        }
+      ]
+    },
+    {
+      "label": "Left ramp done hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "LeftRampDone_Hit"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 300
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "setModeSelectLight",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 301
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 302
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 303
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 304
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 305
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 306
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 307
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 308
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "swPlungerRest",
+          "x": 0.9349,
+          "y": 0.9018
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tmrEndOfBallBonus_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "swPlungerRest_UnHit"
+        },
+        {
+          "routine": "setModeSelectLight"
+        },
+        {
+          "routine": "UpdatePlayerMode",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 310
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrIAmGroot_Timer",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 311
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrIAmGroot_Timer",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 312
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "tmrIAmGroot_Timer",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 321
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "OrbTarget2",
+          "x": 0.6268,
+          "y": 0.3306
+        },
+        {
+          "object": "GrootKicker",
+          "x": 0.4666,
+          "y": 0.1908
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "OrbTarget2_Dropped",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "OrbPauseDone",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "tmrIAmGroot_Timer",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "GrootKicker_Hit",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "StartGrootMB",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "EndGrootMB",
+          "comment": "James DOF"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 322
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "OrbTarget2",
+          "x": 0.6268,
+          "y": 0.3306
+        },
+        {
+          "object": "GrootKicker",
+          "x": 0.4666,
+          "y": 0.1908
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "OrbTarget2_Dropped",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "OrbPauseDone"
+        },
+        {
+          "routine": "tmrIAmGroot_Timer"
+        },
+        {
+          "routine": "GrootKicker_Hit",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "StartGrootMB"
+        },
+        {
+          "routine": "EndGrootMB"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 323
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "OrbTarget2",
+          "x": 0.6268,
+          "y": 0.3306
+        },
+        {
+          "object": "GrootKicker",
+          "x": 0.4666,
+          "y": 0.1908
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "OrbTarget2_Dropped",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "OrbPauseDone"
+        },
+        {
+          "routine": "tmrIAmGroot_Timer"
+        },
+        {
+          "routine": "GrootKicker_Hit",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "StartGrootMB"
+        },
+        {
+          "routine": "EndGrootMB"
+        }
+      ]
+    },
+    {
+      "label": "Create new ball",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 324
+      },
+      "signal": "hold",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "GrootKicker",
+          "x": 0.4666,
+          "y": 0.1908
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CreateNewBall"
+        },
+        {
+          "routine": "tmrIAmGroot_Timer"
+        },
+        {
+          "routine": "GrootKicker_Hit",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "EndGrootMB"
+        }
+      ]
+    },
+    {
+      "label": "James DOF",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 325
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "tGamora_m",
+          "x": 0.6361,
+          "y": 0.0799
+        },
+        {
+          "object": "OrbTarget1",
+          "x": 0.5914,
+          "y": 0.4099
+        }
+      ],
+      "calls": [
+        {
+          "routine": "tGamora_m_Hit",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "HandleSkillshot",
+          "comment": "James DOF"
+        },
+        {
+          "routine": "OrbTarget1_Dropped",
+          "comment": "James DOF"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "routine": "tmrEndOfBallBonus_Timer",
+      "expression": "300 +i"
+    }
+  ],
+  "sources": [
+    {
+      "file": "GOTG_2.1.1.vpx",
+      "version": "2.1.1",
+      "author": "Pincredibles",
+      "events": 59
+    }
+  ]
+}

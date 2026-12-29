@@ -1,0 +1,1022 @@
+{
+  "schema_version": 1,
+  "game_name": "futurama",
+  "machine": {
+    "name": "Futurama",
+    "year": 2024,
+    "kind": "original_table",
+    "vps_id": "k_w8Y3slND"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "LeftFlipper",
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "RightFlipper",
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Leftslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Leftslingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2338,
+          "y": 0.7405
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Rightslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rightslingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6824,
+          "y": 0.741
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 1",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.0943,
+          "y": 0.4648
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 2",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.3239,
+          "y": 0.4802
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper 3",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.1766,
+          "y": 0.5473
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right drop targets",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right drop targets",
+      "calls": [
+        {
+          "routine": "SolDTBank1to5"
+        },
+        {
+          "routine": "DTAction"
+        },
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Center standup/drop targets",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "center standup/drop targets",
+      "calls": [
+        {
+          "routine": "SolDT6"
+        },
+        {
+          "routine": "SolDT7"
+        },
+        {
+          "routine": "SolDT8"
+        },
+        {
+          "routine": "SolDTBankInline"
+        },
+        {
+          "routine": "DTAction"
+        },
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Leftkicker and kicker001 kick",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "leftkicker and kicker001 kick",
+      "placements": [
+        {
+          "object": "Kicker001",
+          "x": 0.0584,
+          "y": 0.4211
+        },
+        {
+          "object": "KickerLeft",
+          "x": 0.2184,
+          "y": 0.6005
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Kicker001_Timer"
+        },
+        {
+          "routine": "KickerLeft_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Ball release and autoplunge kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball release and autoplunge kicker",
+      "placements": [
+        {
+          "object": "KickerAutoPlunge",
+          "x": 0.9446,
+          "y": 0.8905
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRelease"
+        },
+        {
+          "routine": "KickerAutoPlunge_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Launch/Fire button pulse",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Launch/Fire button pulse",
+      "calls": [
+        {
+          "routine": "ModeSelectChoose"
+        },
+        {
+          "routine": "HandleQueueEvent"
+        }
+      ]
+    },
+    {
+      "label": "Fire button ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Fire button ready",
+      "placements": [
+        {
+          "object": "cLightShootAgain",
+          "x": 0.457,
+          "y": 0.8859
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TimerBlinkFast_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start game button ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start game button ready",
+      "calls": [
+        {
+          "routine": "Table1_Init",
+          "comment": "start button on"
+        }
+      ]
+    },
+    {
+      "label": "Launch ball ready",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Launch ball ready",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9418,
+          "y": 0.893
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Hit"
+        },
+        {
+          "routine": "Trigger1_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Ball fired from plunger",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball fired from plunger",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9418,
+          "y": 0.893
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Spinner (top center) spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner (top center) spinner",
+      "placements": [
+        {
+          "object": "Spinner",
+          "x": 0.5276,
+          "y": 0.2468
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Spinner2 (middle center) spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner2 (middle center) spinner",
+      "placements": [
+        {
+          "object": "Spinner2",
+          "x": 0.3705,
+          "y": 0.4293
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner2_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Spinner3 (bottom left) spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Spinner3 (bottom left) spinner",
+      "placements": [
+        {
+          "object": "Spinner3",
+          "x": 0.1148,
+          "y": 0.5889
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Spinner3_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball not saved)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball not saved)",
+      "calls": [
+        {
+          "routine": "HandleTilt"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball saved)",
+      "placements": [
+        {
+          "object": "KickerTrough6",
+          "x": 0.606,
+          "y": 0.9262
+        }
+      ],
+      "calls": [
+        {
+          "routine": "KickerTrough6_Hit"
+        },
+        {
+          "routine": "OutlaneSave"
+        }
+      ]
+    },
+    {
+      "label": "Blast used",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Blast used",
+      "calls": [
+        {
+          "routine": "BlastButtonUsed"
+        }
+      ]
+    },
+    {
+      "label": "Combo added/awarded",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Combo added/awarded",
+      "calls": [
+        {
+          "routine": "AwardCombo"
+        },
+        {
+          "routine": "AwardSuperFeature"
+        }
+      ]
+    },
+    {
+      "label": "Extra ball awarded",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Extra ball awarded",
+      "calls": [
+        {
+          "routine": "AwardSuperFeature"
+        }
+      ]
+    },
+    {
+      "label": "Mystery awarded",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Mystery awarded",
+      "calls": [
+        {
+          "routine": "DisplayMysteryInit"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 1 (lower left, green)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 1 (lower left, green)",
+      "calls": [
+        {
+          "routine": "Flash1"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 2 (lower right, red)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 2 (lower right, red)",
+      "calls": [
+        {
+          "routine": "Flash2"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 3 (upper right, blue)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 3 (upper right, blue)",
+      "calls": [
+        {
+          "routine": "Flash3"
+        }
+      ]
+    },
+    {
+      "label": "Flasher 4 (upper left, white)",
+      "kind": "flasher",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher 4 (upper left, white)",
+      "calls": [
+        {
+          "routine": "Flash4"
+        }
+      ]
+    },
+    {
+      "label": "Undercab red fades in and out slowly",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "undercab red fades in and out slowly"
+    },
+    {
+      "label": "Undercab blue fades in and holds",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "undercab blue fades in and holds",
+      "calls": [
+        {
+          "routine": "ToggleGI"
+        }
+      ]
+    },
+    {
+      "label": "Tilt warning",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "tilt warning",
+      "calls": [
+        {
+          "routine": "HandleTilt"
+        }
+      ]
+    },
+    {
+      "label": "Tilt",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "tilt",
+      "calls": [
+        {
+          "routine": "HandleTilt"
+        }
+      ]
+    },
+    {
+      "label": "Attract mode",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "attract mode",
+      "calls": [
+        {
+          "routine": "DMDChangeScene",
+          "comment": "Attract mode ends"
+        },
+        {
+          "routine": "DMDChangeScene",
+          "comment": "Attract mode begins"
+        }
+      ]
+    },
+    {
+      "label": "Multiball 1 active",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 160
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Multiball 1 active",
+      "calls": [
+        {
+          "routine": "ModeMultiball1Init"
+        },
+        {
+          "routine": "ModeMultiball1End"
+        }
+      ]
+    },
+    {
+      "label": "Multiball 2 active",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 161
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Multiball 2 active",
+      "calls": [
+        {
+          "routine": "ReleaseMball2"
+        },
+        {
+          "routine": "ModeMultiball2End"
+        }
+      ]
+    },
+    {
+      "label": "CHAPEK 9 progress (PURPLE)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 180
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "CHAPEK 9 progress (PURPLE)",
+      "calls": [
+        {
+          "routine": "ModeChapekUpdate"
+        }
+      ]
+    },
+    {
+      "label": "DECAPOD 10 progress (ORANGE)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 181
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "DECAPOD 10 progress (ORANGE)",
+      "calls": [
+        {
+          "routine": "ModeDecapodUpdate"
+        }
+      ]
+    },
+    {
+      "label": "DAILY PLANET progress (TEAL)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 182
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "DAILY PLANET progress (TEAL)",
+      "calls": [
+        {
+          "routine": "ModeDailyUpdate"
+        }
+      ]
+    },
+    {
+      "label": "OMICRON PERSEI 8 progress (YELLOW)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 183
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "OMICRON PERSEI 8 progress (YELLOW)",
+      "calls": [
+        {
+          "routine": "ModeOsirisUpdate"
+        }
+      ]
+    },
+    {
+      "label": "AMAZONIA progress (PINK)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 184
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "AMAZONIA progress (PINK)",
+      "calls": [
+        {
+          "routine": "ModeAmazoniaUpdate"
+        }
+      ]
+    },
+    {
+      "label": "EARTH progress (BLUE)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 185
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "EARTH progress (BLUE)",
+      "calls": [
+        {
+          "routine": "ModeEarthUpdate"
+        }
+      ]
+    },
+    {
+      "label": "MOON progress (GRAY)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 186
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "MOON progress (GRAY)",
+      "calls": [
+        {
+          "routine": "ModeMoonUpdate"
+        }
+      ]
+    },
+    {
+      "label": "SLUG INVASION progress (BROWN)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 187
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "SLUG INVASION progress (BROWN)",
+      "calls": [
+        {
+          "routine": "ModeOmicronUpdate"
+        }
+      ]
+    },
+    {
+      "label": "MARS progress (RED)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 188
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "MARS progress (RED)",
+      "calls": [
+        {
+          "routine": "ModeMarsUpdate"
+        }
+      ]
+    },
+    {
+      "label": "MINI WIZARD 1 progress (GREEN)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 189
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "MINI WIZARD 1 progress (GREEN)",
+      "calls": [
+        {
+          "routine": "ModeMiniWizard1Update"
+        }
+      ]
+    },
+    {
+      "label": "MINI WIZARD 2 progress (LIME)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 190
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "MINI WIZARD 2 progress (LIME)",
+      "calls": [
+        {
+          "routine": "ModeMiniWizard2Update"
+        }
+      ]
+    },
+    {
+      "label": "SLURM jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 191
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "SLURM jackpot",
+      "calls": [
+        {
+          "routine": "ModeSlurmUpdate"
+        }
+      ]
+    },
+    {
+      "label": "SLURM super jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 192
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "SLURM super jackpot",
+      "calls": [
+        {
+          "routine": "ModeSlurmUpdate"
+        }
+      ]
+    },
+    {
+      "label": "Basemultiball jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 193
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Basemultiball jackpot",
+      "calls": [
+        {
+          "routine": "ModeMultiball1Update"
+        },
+        {
+          "routine": "AdvanceMball2"
+        }
+      ]
+    },
+    {
+      "label": "Basemultiball super jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 194
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Basemultiball super jackpot",
+      "calls": [
+        {
+          "routine": "ModeMultiball1Update"
+        }
+      ]
+    },
+    {
+      "label": "Bender jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 195
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bender jackpot",
+      "calls": [
+        {
+          "routine": "HandleQueueEvent",
+          "comment": "Bender jackpot"
+        }
+      ]
+    },
+    {
+      "label": "Bender super jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 196
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bender super jackpot",
+      "calls": [
+        {
+          "routine": "HandleQueueEvent",
+          "comment": "Bender super jackpot"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Futurama (Original 2024) v1.2.1.vpx",
+      "version": "1.2",
+      "author": "Wizball",
+      "events": 53
+    }
+  ]
+}

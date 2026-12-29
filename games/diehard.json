@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "game_name": "diehard",
+  "machine": {
+    "name": "Die Hard Trilogy",
+    "year": 2023,
+    "kind": "original_table",
+    "vps_id": "p3G02PPK_q"
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "LeftFlipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2935,
+          "y": 0.8348
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "RightFlipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6222,
+          "y": 0.8354
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Leftslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Leftslingshot",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2323,
+          "y": 0.7211
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Rightslingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Rightslingshot",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6829,
+          "y": 0.7217
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper left",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper left",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3077,
+          "y": 0.1298
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top bumper center",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top bumper center",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.4772,
+          "y": 0.1891
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Top slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top slingshot",
+      "placements": [
+        {
+          "object": "TopSlingSho",
+          "x": 0.5682,
+          "y": 0.134
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TopSlingSho_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Top drop targets",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "top drop targets",
+      "calls": [
+        {
+          "routine": "DTAction"
+        },
+        {
+          "routine": "SolDT1"
+        },
+        {
+          "routine": "SolDT2"
+        },
+        {
+          "routine": "SolDT3"
+        },
+        {
+          "routine": "SolDTBank123"
+        }
+      ]
+    },
+    {
+      "label": "Center standup targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "center standup targets",
+      "calls": [
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Left standup targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left standup targets",
+      "calls": [
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Right standup targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right standup targets",
+      "calls": [
+        {
+          "routine": "STAction"
+        }
+      ]
+    },
+    {
+      "label": "Captive ball target hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "captive ball target hit",
+      "placements": [
+        {
+          "object": "CaptiveTarget",
+          "x": 0.7733,
+          "y": 0.329
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CaptiveTarget_hit"
+        }
+      ]
+    },
+    {
+      "label": "Vault kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "vault kicker",
+      "placements": [
+        {
+          "object": "KickerVault1",
+          "x": 0.073,
+          "y": 0.5151
+        }
+      ],
+      "calls": [
+        {
+          "routine": "VaultMultiballEnd"
+        },
+        {
+          "routine": "KickerVault1_timer"
+        }
+      ]
+    },
+    {
+      "label": "Right and subway kickers",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right and subway kickers",
+      "calls": [
+        {
+          "routine": "subwaydelaykick_Timer"
+        },
+        {
+          "routine": "SolRightVUK"
+        },
+        {
+          "routine": "SolRightKicker"
+        }
+      ]
+    },
+    {
+      "label": "Ball release kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball release kicker",
+      "calls": [
+        {
+          "routine": "SolRelease"
+        },
+        {
+          "routine": "autoplungerdelay_timer"
+        }
+      ]
+    },
+    {
+      "label": "Tower kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "tower kicker",
+      "placements": [
+        {
+          "object": "TowerVuk",
+          "x": 0.2643,
+          "y": 0.1776
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TowerRlease_Timer"
+        },
+        {
+          "routine": "TowerVuk_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Taxi gear motor 10 sec max",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "taxi gear motor 10 sec max",
+      "calls": [
+        {
+          "routine": "TaxiControl"
+        }
+      ]
+    },
+    {
+      "label": "Vault door gear motor",
+      "kind": "gear",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "vault door gear motor",
+      "calls": [
+        {
+          "routine": "OpenVaultDoor"
+        },
+        {
+          "routine": "CloseVaultDoor"
+        }
+      ]
+    },
+    {
+      "label": "Start game button ready",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Start game button ready",
+      "calls": [
+        {
+          "routine": "ResetForNewGame",
+          "comment": "start button on"
+        }
+      ]
+    },
+    {
+      "label": "Launch ball ready",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Launch ball ready",
+      "placements": [
+        {
+          "object": "BIPL",
+          "x": 0.9415,
+          "y": 0.8855
+        }
+      ],
+      "calls": [
+        {
+          "routine": "BIPL_Hit"
+        },
+        {
+          "routine": "BIPL_UnHit"
+        }
+      ]
+    },
+    {
+      "label": "Ball fired from plunger",
+      "kind": "launch",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "ball fired from plunger",
+      "placements": [
+        {
+          "object": "Plunger",
+          "x": 0.9433,
+          "y": 0.9738
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "PlungerKey"
+        }
+      ]
+    },
+    {
+      "label": "Left spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left spinner",
+      "placements": [
+        {
+          "object": "SpinnerLeft",
+          "x": 0.1305,
+          "y": 0.366
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerLeft_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Right spinner",
+      "kind": "spinner",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "right spinner",
+      "placements": [
+        {
+          "object": "SpinnerRight",
+          "x": 0.8441,
+          "y": 0.3352
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SpinnerRight_Spin"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball not saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball not saved)",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4818,
+          "y": 0.9461
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit (ball saved)",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "drain hit (ball saved)",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4818,
+          "y": 0.9461
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Attract green/red wipe left",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "attract green/red wipe left",
+      "calls": [
+        {
+          "routine": "pDMDStartUP"
+        }
+      ]
+    },
+    {
+      "label": "Attract green/red wipe right",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "attract green/red wipe right",
+      "calls": [
+        {
+          "routine": "pDMDStartUP"
+        }
+      ]
+    },
+    {
+      "label": "Left ramp hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left ramp hit"
+    },
+    {
+      "label": "Multiball active",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "multiball active",
+      "calls": [
+        {
+          "routine": "END_AirplaneMB"
+        },
+        {
+          "routine": "END_TowerMB"
+        },
+        {
+          "routine": "END_ParkMB"
+        },
+        {
+          "routine": "StartMode"
+        },
+        {
+          "routine": "VaultMultiballStart"
+        },
+        {
+          "routine": "VaultMultiballEnd"
+        }
+      ]
+    },
+    {
+      "label": "Jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "jackpot",
+      "calls": [
+        {
+          "routine": "PUP_Jackpot"
+        }
+      ]
+    },
+    {
+      "label": "Super jackpot",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "super jackpot",
+      "calls": [
+        {
+          "routine": "PUP_SuperJackpot"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F140",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F140",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2323,
+          "y": 0.7211
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F141",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F141",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.6829,
+          "y": 0.7217
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F142",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F142",
+      "placements": [
+        {
+          "object": "SubwayVUK",
+          "x": 0.8629,
+          "y": 0.5897
+        },
+        {
+          "object": "SubwayVUK2",
+          "x": 0.8486,
+          "y": 0.5597
+        },
+        {
+          "object": "SubwayVUK3",
+          "x": 0.8349,
+          "y": 0.5296
+        },
+        {
+          "object": "SubwayVUK4",
+          "x": 0.814,
+          "y": 0.4826
+        }
+      ],
+      "calls": [
+        {
+          "routine": "NakatomiShotHit"
+        },
+        {
+          "routine": "Check_Katya"
+        },
+        {
+          "routine": "SubwayVUK_hit"
+        },
+        {
+          "routine": "SubwayVUK2_hit"
+        },
+        {
+          "routine": "SubwayVUK3_hit"
+        },
+        {
+          "routine": "SubwayVUK4_hit"
+        },
+        {
+          "routine": "SolRightVUK"
+        },
+        {
+          "routine": "PlayVPXSeq"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F143",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F143",
+      "placements": [
+        {
+          "object": "CaptiveTarget",
+          "x": 0.7733,
+          "y": 0.329
+        }
+      ],
+      "calls": [
+        {
+          "routine": "CaptiveTarget_hit",
+          "comment": "Pulse flasher once"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F144",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 144
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F144",
+      "placements": [
+        {
+          "object": "swRightOrb2",
+          "x": 0.6935,
+          "y": 0.0409
+        },
+        {
+          "object": "swDivPark",
+          "x": 0.4601,
+          "y": 0.0164
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ParkBlink"
+        },
+        {
+          "routine": "AirplaneFall_Timer"
+        },
+        {
+          "routine": "swRightOrb2_Hit"
+        },
+        {
+          "routine": "TaxiControl"
+        },
+        {
+          "routine": "swDivPark_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F145",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 145
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F145",
+      "placements": [
+        {
+          "object": "swLeftOrb2",
+          "x": 0.1875,
+          "y": 0.0455
+        },
+        {
+          "object": "TowerVuk",
+          "x": 0.2643,
+          "y": 0.1776
+        },
+        {
+          "object": "LockKicker1",
+          "x": 0.3654,
+          "y": 0.1914
+        },
+        {
+          "object": "LockKicker2",
+          "x": 0.3654,
+          "y": 0.1914
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AirplaneFall_Timer"
+        },
+        {
+          "routine": "swLeftOrb2_Hit"
+        },
+        {
+          "routine": "autoplungerdelay_timer",
+          "comment": "ball autoplunged"
+        },
+        {
+          "routine": "TowerVuk_hit"
+        },
+        {
+          "routine": "LockKicker1_Hit"
+        },
+        {
+          "routine": "LockKicker2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F146",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 146
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F146",
+      "placements": [
+        {
+          "object": "TowerVuk",
+          "x": 0.2643,
+          "y": 0.1776
+        },
+        {
+          "object": "LockKicker1",
+          "x": 0.3654,
+          "y": 0.1914
+        },
+        {
+          "object": "LockKicker2",
+          "x": 0.3654,
+          "y": 0.1914
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AirplaneFall_Timer"
+        },
+        {
+          "routine": "TowerVuk_hit"
+        },
+        {
+          "routine": "LockKicker1_Hit"
+        },
+        {
+          "routine": "LockKicker2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Flasher F147",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 147
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Flasher F147",
+      "placements": [
+        {
+          "object": "KickerVault1",
+          "x": 0.073,
+          "y": 0.5151
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AirplaneFall_Timer"
+        },
+        {
+          "routine": "NakatomiShotHit"
+        },
+        {
+          "routine": "Check_Katya"
+        },
+        {
+          "routine": "KickerVault1_Hit"
+        },
+        {
+          "routine": "KickerVault1_timer"
+        },
+        {
+          "routine": "PlayVPXSeq"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab red fades in and out slowly",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 150
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "red undercab red fades in and out slowly",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab red fades in and holds",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 151
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "red undercab red fades in and holds",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab on then fades out",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 152
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "red undercab on then fades out",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    },
+    {
+      "label": "Blue undercab on then fades out",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "blue undercab on then fades out",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab quick strobe, 10 flashes",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "red undercab quick strobe, 10 flashes",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    },
+    {
+      "label": "Blue undercab quick strobe, 10 flashes",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "blue undercab quick strobe, 10 flashes",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    },
+    {
+      "label": "Red undercab quick strobe, 27 flashes",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 156
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "red undercab quick strobe, 27 flashes",
+      "calls": [
+        {
+          "routine": "UCDOF"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Die Hard Trilogy (VPW 2023) v0.98.vpx",
+      "version": "0.98",
+      "author": "VPW",
+      "events": 46
+    }
+  ]
+}

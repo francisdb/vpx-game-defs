@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "game_name": "FourMBC",
+  "machine": {
+    "name": "Four Million B.C.",
+    "manufacturer": "Bally",
+    "year": 1971,
+    "kind": "physical_pinball",
+    "vps_id": "DX92rfG_",
+    "ipdb_id": 935
+  },
+  "events": [
+    {
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Left Flipper",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.3104,
+          "y": 0.8284
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "leftFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "Right Flipper",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5951,
+          "y": 0.8274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Left sling",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left sling",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2307,
+          "y": 0.7481
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right sling (these have side fx)",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right sling (these have side fx)",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.684,
+          "y": 0.753
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 1",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper1",
+      "calls": [
+        {
+          "routine": "Bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 2",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper2",
+      "calls": [
+        {
+          "routine": "Bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Bumper 3",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Bumper3",
+      "calls": [
+        {
+          "routine": "Bumpers_hit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker",
+      "calls": [
+        {
+          "routine": "knock"
+        }
+      ]
+    },
+    {
+      "label": "Release ball",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "LaunchGateLight",
+          "x": 0.7072,
+          "y": 0.5632
+        }
+      ],
+      "calls": [
+        {
+          "routine": "releaseBall"
+        }
+      ]
+    },
+    {
+      "label": "Turn off",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "turnOff"
+        }
+      ]
+    },
+    {
+      "label": "Left red flash at50 Volcano",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "left red flash at50 Volcano",
+      "calls": [
+        {
+          "routine": "startGame"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "SaucerTimer1_Timer"
+        },
+        {
+          "routine": "VolcanoRubber_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right dark orange blink at80 Shooter Lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 121
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "right dark orange blink at80 Shooter Lane",
+      "placements": [
+        {
+          "object": "ballhome",
+          "x": 0.9461,
+          "y": 0.8889
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ballHome_hit"
+        },
+        {
+          "routine": "ballHome_unhit"
+        }
+      ]
+    },
+    {
+      "label": "Right Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Right Kicker"
+    },
+    {
+      "label": "Left Kicker",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Left Kicker"
+    },
+    {
+      "label": "Drain",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Drain"
+    },
+    {
+      "label": "Ball Release",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Ball Release"
+    },
+    {
+      "label": "Left blue at0 (left outlane kickerBall)",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "left blue at0 (left outlane kickerBall)",
+      "calls": [
+        {
+          "routine": "LeftOutLaneKickerTimer_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Knocker and Kicker Strobe",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Knocker and Kicker Strobe"
+    },
+    {
+      "label": "Chime 1-10s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime1-10s"
+    },
+    {
+      "label": "Chime 2-100s",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime2-100s",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5951,
+          "y": 0.8274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Chime 3-1000s",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Chime3-1000s",
+      "calls": [
+        {
+          "routine": "totalUp"
+        }
+      ]
+    },
+    {
+      "label": "Stand Up Targets",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 210
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "author_text": "Stand Up Targets",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        },
+        {
+          "routine": "Targets_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Triggers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 211
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Credit light",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 212
+      },
+      "signal": "hold",
+      "status": "draft",
+      "author_text": "credit light",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.5951,
+          "y": 0.8274
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "startGameKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "bootTable_Timer"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "increaseCredits"
+        }
+      ]
+    },
+    {
+      "label": "Triggers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 214
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Triggers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 215
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Triggers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 216
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Triggers hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 217
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "Triggers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Start game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 221
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "startGame"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "Triggers_Hit"
+        },
+        {
+          "routine": "TarPit1_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 222
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "startGame"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "TarPit1_Timer"
+        },
+        {
+          "routine": "TarPit2_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Start game",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 223
+      },
+      "signal": "hold",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "startGame"
+        },
+        {
+          "routine": "checkContinue"
+        },
+        {
+          "routine": "Triggers_Hit"
+        },
+        {
+          "routine": "TarPit2_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Tar pit rubber hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 300
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "placements": [
+        {
+          "object": "TarPitAdvanceLight",
+          "x": 0.5224,
+          "y": 0.4192
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TarPitRubber_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Volcano rubber hit",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 301
+      },
+      "signal": "pulse",
+      "status": "draft",
+      "calls": [
+        {
+          "routine": "VolcanoRubber_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "Four Million B.C. (Bally 1971).vpx",
+      "version": "2.08",
+      "author": "Scottacus",
+      "events": 33
+    }
+  ]
+}
