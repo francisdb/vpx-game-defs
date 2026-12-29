@@ -7,15 +7,189 @@
     "kind": "original_table",
     "vps_id": "-1-bh8r8Re"
   },
+  "parts": [
+    {
+      "object": "s_Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "s_Bumper2",
+      "label": "Top right bumper"
+    },
+    {
+      "object": "s_Bumper3",
+      "label": "Top center bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "RightFlipper1",
+      "label": "Upper right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Right side gate"
+    },
+    {
+      "object": "GateL",
+      "label": "Upper left gate"
+    },
+    {
+      "object": "GateR",
+      "label": "Upper right gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "swTrough1",
+      "label": "Trough position 1"
+    },
+    {
+      "object": "swTrough2",
+      "label": "Trough position 2"
+    },
+    {
+      "object": "swTrough3",
+      "label": "Trough position 3"
+    },
+    {
+      "object": "swTrough4",
+      "label": "Trough position 4"
+    },
+    {
+      "object": "swTrough5",
+      "label": "Trough position 5"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "s_spinner",
+      "label": "Spinner"
+    },
+    {
+      "object": "s_TargetMystery1",
+      "label": "Mystery target 1"
+    },
+    {
+      "object": "s_TargetMystery2",
+      "label": "Mystery target 2"
+    },
+    {
+      "object": "s_TargetMystery3",
+      "label": "Mystery target 3"
+    },
+    {
+      "object": "s_TargetMystery4",
+      "label": "Mystery target 4"
+    },
+    {
+      "object": "s_TargetMystery5",
+      "label": "Mystery target 5"
+    },
+    {
+      "object": "s_TargetShield1",
+      "label": "Shield target 1"
+    },
+    {
+      "object": "s_TargetShield2",
+      "label": "Shield target 2"
+    },
+    {
+      "object": "s_TargetShield3",
+      "label": "Shield target 3"
+    },
+    {
+      "object": "GrabMagnet",
+      "label": "Grab magnet",
+      "kind": "mechanism"
+    },
+    {
+      "object": "s_CenterOrb1",
+      "label": "Center orbit switch 1"
+    },
+    {
+      "object": "s_CenterOrb2",
+      "label": "Center orbit switch 2"
+    },
+    {
+      "object": "s_CenterOrb3",
+      "label": "Center orbit switch 3"
+    },
+    {
+      "object": "s_InnerOrb1",
+      "label": "Inner orbit switch 1"
+    },
+    {
+      "object": "s_InnerOrb2",
+      "label": "Inner orbit switch 2"
+    },
+    {
+      "object": "s_LeftBumper1",
+      "label": "Left side switch"
+    },
+    {
+      "object": "s_LeftInlane",
+      "label": "Left inlane"
+    },
+    {
+      "object": "s_LeftOrb1",
+      "label": "Left orbit switch 1"
+    },
+    {
+      "object": "s_LeftOrb2",
+      "label": "Left orbit switch 2"
+    },
+    {
+      "object": "s_LeftOutlane",
+      "label": "Left outlane"
+    },
+    {
+      "object": "s_Plunger2",
+      "label": "Shooter lane upper switch"
+    },
+    {
+      "object": "s_RightInlane",
+      "label": "Right inlane"
+    },
+    {
+      "object": "s_RightOrb1",
+      "label": "Right orbit switch"
+    },
+    {
+      "object": "s_RightOutlane",
+      "label": "Right outlane"
+    }
+  ],
   "events": [
     {
-      "label": "Left flipper action",
+      "label": "Left flipper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 101
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2893,
+          "y": 0.8429
+        }
+      ],
       "calls": [
         {
           "routine": "LeftFlipperAction"
@@ -23,13 +197,20 @@
       ]
     },
     {
-      "label": "Right flipper action",
+      "label": "Right flipper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 102
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.623,
+          "y": 0.8429
+        }
+      ],
       "calls": [
         {
           "routine": "RightFlipperAction"
@@ -37,7 +218,7 @@
       ]
     },
     {
-      "label": "Left slingshot action",
+      "label": "Left slingshot",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -51,7 +232,7 @@
       ]
     },
     {
-      "label": "Right slingshot action",
+      "label": "Right slingshot",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -65,7 +246,7 @@
       ]
     },
     {
-      "label": "Bumper 1action",
+      "label": "Left bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -79,7 +260,7 @@
       ]
     },
     {
-      "label": "Bumper 3action",
+      "label": "Top center bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -93,7 +274,7 @@
       ]
     },
     {
-      "label": "Top slingshot action",
+      "label": "Top slingshot",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -107,7 +288,7 @@
       ]
     },
     {
-      "label": "Bumper 2action",
+      "label": "Top right bumper",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -121,7 +302,7 @@
       ]
     },
     {
-      "label": "Scoop eject callback",
+      "label": "Scoop kicks out",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -135,7 +316,7 @@
       ]
     },
     {
-      "label": "Plunger eject callback",
+      "label": "Ball release or auto plunger",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -152,7 +333,7 @@
       ]
     },
     {
-      "label": "Raise diverter pin",
+      "label": "Diverter pin moves",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -166,7 +347,7 @@
       ]
     },
     {
-      "label": "Drop lock pin",
+      "label": "Lock pin moves",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -180,7 +361,7 @@
       ]
     },
     {
-      "label": "Sol knocker",
+      "label": "Knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",

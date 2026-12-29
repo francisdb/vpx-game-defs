@@ -9,6 +9,209 @@
     "vps_id": "weHeB3SI",
     "ipdb_id": 362
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Top bumper",
+      "note": "10 points, 100 when lit"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Center bumper",
+      "note": "10 points, 100 when lit"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Left bumper",
+      "note": "10 points, 100 when lit"
+    },
+    {
+      "object": "Bumper4",
+      "label": "Right bumper",
+      "note": "10 points, 100 when lit"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Right side gate",
+      "note": "Opened by the script as a reward"
+    },
+    {
+      "object": "Gate2",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "sw10",
+      "label": "Left saucer: collect bonus"
+    },
+    {
+      "object": "sw2",
+      "label": "Top saucer",
+      "note": "Scores 1000 per step of the arrow value"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Spinner1",
+      "label": "Left spinner",
+      "note": "10 points, advances the spinner arrows"
+    },
+    {
+      "object": "Spinner2",
+      "label": "Right spinner",
+      "note": "10 points, advances the spinner arrows"
+    },
+    {
+      "object": "sw12",
+      "label": "Center target",
+      "note": "1000 to 3000 points, extra ball when lit"
+    },
+    {
+      "object": "sw15",
+      "label": "Advance bonus target",
+      "note": "1000 points and advances bonus"
+    },
+    {
+      "object": "sw21",
+      "label": "Left lower target",
+      "note": "500 points; 3000 and lights a bumper when lit"
+    },
+    {
+      "object": "sw22",
+      "label": "Right lower target",
+      "note": "500 points; 3000 and lights a bumper when lit"
+    },
+    {
+      "object": "sw5",
+      "label": "Right upper target",
+      "note": "500 points; 3000 and lights a bumper when lit"
+    },
+    {
+      "object": "sw6",
+      "label": "Left upper target",
+      "note": "500 points; 3000 and lights a bumper when lit"
+    },
+    {
+      "object": "sw11",
+      "label": "Top left star rollover",
+      "note": "500 points"
+    },
+    {
+      "object": "sw11a",
+      "label": "Top right star rollover",
+      "note": "500 points"
+    },
+    {
+      "object": "sw16",
+      "label": "Left inlane",
+      "note": "500 points and advances bonus"
+    },
+    {
+      "object": "sw16a",
+      "label": "Right inlane",
+      "note": "500 points and advances bonus"
+    },
+    {
+      "object": "sw24",
+      "label": "Right outlane",
+      "note": "1000 points, special when lit"
+    },
+    {
+      "object": "sw8",
+      "label": "Left outlane",
+      "note": "1000 points, special when lit"
+    },
+    {
+      "object": "sw9",
+      "label": "Right lane rollover",
+      "note": "3000 and closes the gate when lit"
+    },
+    {
+      "object": "swBIPL",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "l4",
+      "label": "Same player shoots again"
+    },
+    {
+      "object": "l43",
+      "label": "Left outlane: special when lit"
+    },
+    {
+      "object": "l44",
+      "label": "Right outlane: special when lit"
+    },
+    {
+      "object": "l6",
+      "label": "Credit light"
+    },
+    {
+      "object": "l63",
+      "label": "Double bonus"
+    },
+    {
+      "object": "l65",
+      "label": "Right bumper light"
+    },
+    {
+      "object": "l66",
+      "label": "Center bumper light"
+    },
+    {
+      "object": "l67",
+      "label": "Left bumper light"
+    },
+    {
+      "object": "l68",
+      "label": "Top bumper light"
+    },
+    {
+      "object": "l71",
+      "label": "3000 and gate open when lit"
+    },
+    {
+      "object": "l72",
+      "label": "Center target: extra ball when lit"
+    },
+    {
+      "object": "l85",
+      "label": "Right lower target: lite bumper and 3000"
+    },
+    {
+      "object": "l86",
+      "label": "Left lower target: lite bumper and 3000"
+    },
+    {
+      "object": "l87",
+      "label": "Right upper target: lite bumper and 3000"
+    },
+    {
+      "object": "l88",
+      "label": "Left upper target: lite bumper and 3000"
+    }
+  ],
   "events": [
     {
       "label": "Sw 10 timer",
@@ -67,7 +270,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -88,7 +291,7 @@
       ]
     },
     {
-      "label": "Trigger 1 unhit",
+      "label": "Saucer eject",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -120,7 +323,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Special won",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

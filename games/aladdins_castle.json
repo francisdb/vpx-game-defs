@@ -9,6 +9,203 @@
     "vps_id": "M-QUMdFt",
     "ipdb_id": 40
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper",
+      "note": "100 points"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Top bumper",
+      "note": "100 points"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Bottom bumper",
+      "note": "100 points"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Upper right flipper"
+    },
+    {
+      "object": "RightFlipper1",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Ball release gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Right side gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Ballrelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Spinner1",
+      "label": "Right spinner",
+      "note": "10 points, 100 when lit"
+    },
+    {
+      "object": "TARGB",
+      "label": "Right target",
+      "note": "300 points and advance bonus"
+    },
+    {
+      "object": "TargA",
+      "label": "Left target",
+      "note": "300 points and advance bonus"
+    },
+    {
+      "object": "BRoll1",
+      "label": "Bonus button 1 (far left)",
+      "note": "Advance bonus when lit"
+    },
+    {
+      "object": "BRoll2",
+      "label": "Bonus button 2 (center left)",
+      "note": "Advance bonus when lit"
+    },
+    {
+      "object": "BRoll3",
+      "label": "Bonus button 3 (center right)",
+      "note": "Advance bonus when lit"
+    },
+    {
+      "object": "Broll4",
+      "label": "Bonus button 4 (far right)",
+      "note": "Advance bonus when lit"
+    },
+    {
+      "object": "Leftinlane",
+      "label": "Left inlane",
+      "note": "300 points and advance bonus"
+    },
+    {
+      "object": "TT1",
+      "label": "Top button A",
+      "note": "1000 points when lit"
+    },
+    {
+      "object": "TT2",
+      "label": "Top button B",
+      "note": "1000 points when lit"
+    },
+    {
+      "object": "TT3",
+      "label": "Top button C",
+      "note": "1000 points when lit"
+    },
+    {
+      "object": "TT4",
+      "label": "Top button D",
+      "note": "1000 points when lit"
+    },
+    {
+      "object": "Toptrigger1",
+      "label": "Top lane A"
+    },
+    {
+      "object": "Toptrigger2",
+      "label": "Top lane B"
+    },
+    {
+      "object": "Toptrigger3",
+      "label": "Top lane C"
+    },
+    {
+      "object": "Toptrigger4",
+      "label": "Top lane D"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Shooter lane"
+    },
+    {
+      "object": "s_AALeft",
+      "label": "Aladdin's Alley left button"
+    },
+    {
+      "object": "s_AARight",
+      "label": "Aladdin's Alley right button"
+    },
+    {
+      "object": "s_LeftOut",
+      "label": "Left outlane"
+    },
+    {
+      "object": "s_RightOut",
+      "label": "Right outlane"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "Alley1",
+      "label": "Aladdin's Alley value 500"
+    },
+    {
+      "object": "Light1",
+      "label": "Top lane A light"
+    },
+    {
+      "object": "Light1k",
+      "label": "Bonus 1000"
+    },
+    {
+      "object": "Light2",
+      "label": "Top lane B light"
+    },
+    {
+      "object": "Light2x",
+      "label": "Double bonus"
+    },
+    {
+      "object": "Light3",
+      "label": "Top lane C light"
+    },
+    {
+      "object": "Light4",
+      "label": "Top lane D light"
+    },
+    {
+      "object": "Light5",
+      "label": "Spinner: 100 when lit"
+    },
+    {
+      "object": "Shootagain",
+      "label": "Same player shoots again"
+    },
+    {
+      "object": "Sidelight1",
+      "label": "Left outlane: Aladdin's Alley value when lit"
+    },
+    {
+      "object": "Sidelight2",
+      "label": "Right outlane: Aladdin's Alley value when lit"
+    }
+  ],
   "events": [
     {
       "label": "DOF events 101-104 for the A-D rollovers",
@@ -299,13 +496,25 @@
       ]
     },
     {
-      "label": "Aladdin",
+      "label": "Aladdin's Alley score",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 113
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "s_AALeft",
+          "x": 0.0823,
+          "y": 0.229
+        },
+        {
+          "object": "s_AARight",
+          "x": 0.1899,
+          "y": 0.2178
+        }
+      ],
       "calls": [
         {
           "routine": "ScoreAladdinsAlley"
@@ -313,7 +522,7 @@
       ]
     },
     {
-      "label": "S left out hit",
+      "label": "Left outlane rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -361,7 +570,7 @@
       ]
     },
     {
-      "label": "Right Outlane",
+      "label": "Right outlane rollover",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -391,7 +600,14 @@
         "group": "dof.event",
         "device": 117
       },
-      "signal": "pulse"
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TargA",
+          "x": 0.0922,
+          "y": 0.484
+        }
+      ]
     },
     {
       "label": "Right stand-up target",
@@ -400,10 +616,17 @@
         "group": "dof.event",
         "device": 118
       },
-      "signal": "pulse"
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TARGB",
+          "x": 0.81,
+          "y": 0.4837
+        }
+      ]
     },
     {
-      "label": "Top bumper",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -424,7 +647,7 @@
       ]
     },
     {
-      "label": "Left bumper",
+      "label": "Top bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -651,6 +874,11 @@
       "signal": "hold",
       "placements": [
         {
+          "object": "RightFlipper1",
+          "x": 0.6249,
+          "y": 0.8342
+        },
+        {
           "object": "RightFlipper",
           "x": 0.7436,
           "y": 0.7786
@@ -677,7 +905,7 @@
       ]
     },
     {
-      "label": "Drain kicker (serve new ball to plunger)",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -752,8 +980,8 @@
       ]
     },
     {
-      "label": "Left flipper",
-      "kind": "flipper",
+      "label": "General lighting: normal",
+      "kind": "lamp",
       "binding": {
         "group": "dof.event",
         "device": 165
@@ -763,18 +991,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "LeftFlipper",
-          "x": 0.2824,
-          "y": 0.8342
-        },
-        {
-          "object": "RightFlipper",
-          "x": 0.7436,
-          "y": 0.7786
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_Init"
@@ -793,8 +1009,8 @@
       ]
     },
     {
-      "label": "Left flipper (second event)",
-      "kind": "flipper",
+      "label": "General lighting: dimmed on a flip",
+      "kind": "lamp",
       "binding": {
         "group": "dof.event",
         "device": 166
@@ -804,18 +1020,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "LeftFlipper",
-          "x": 0.2824,
-          "y": 0.8342
-        },
-        {
-          "object": "RightFlipper",
-          "x": 0.7436,
-          "y": 0.7786
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",

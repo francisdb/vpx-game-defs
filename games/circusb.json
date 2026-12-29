@@ -9,6 +9,145 @@
     "vps_id": "x_PRfoss",
     "ipdb_id": 4937
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Bumper",
+      "note": "1000 points"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "Gate1",
+      "label": "Top left gate"
+    },
+    {
+      "object": "Gate2",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Spinner1",
+      "label": "Left spinner",
+      "note": "50 points and bonus"
+    },
+    {
+      "object": "Target1",
+      "label": "Left target",
+      "note": "Each lit target raises the score multiplier"
+    },
+    {
+      "object": "Target2",
+      "label": "Right lower target",
+      "note": "Each lit target raises the score multiplier"
+    },
+    {
+      "object": "Target3",
+      "label": "Right bank: bottom target",
+      "note": "Each lit target raises the score multiplier"
+    },
+    {
+      "object": "Target4",
+      "label": "Right bank: middle target",
+      "note": "Each lit target raises the score multiplier"
+    },
+    {
+      "object": "Target5",
+      "label": "Right bank: top target",
+      "note": "Each lit target raises the score multiplier"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Shooter lane exit"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Left outlane"
+    },
+    {
+      "object": "Trigger2",
+      "label": "Right inlane"
+    },
+    {
+      "object": "Trigger3",
+      "label": "Right outlane"
+    },
+    {
+      "object": "Trigger4",
+      "label": "Left top lane"
+    },
+    {
+      "object": "Trigger5",
+      "label": "Center top lane",
+      "note": "Double bonus when flashing"
+    },
+    {
+      "object": "Trigger6",
+      "label": "Right top lane"
+    },
+    {
+      "object": "Trigger7",
+      "label": "Right side lane",
+      "note": "Triple bonus when flashing"
+    },
+    {
+      "object": "LeftSlingshot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "li1",
+      "label": "Free ball when flashing"
+    },
+    {
+      "object": "li10",
+      "label": "Double bonus when flashing"
+    },
+    {
+      "object": "li2",
+      "label": "Left target lit"
+    },
+    {
+      "object": "li3",
+      "label": "Right lower target lit"
+    },
+    {
+      "object": "li4",
+      "label": "Triple bonus when flashing"
+    },
+    {
+      "object": "li7",
+      "label": "Right bank: bottom target lit"
+    },
+    {
+      "object": "li8",
+      "label": "Right bank: middle target lit"
+    },
+    {
+      "object": "li9",
+      "label": "Right bank: top target lit"
+    }
+  ],
   "events": [
     {
       "label": "Left flipper",
@@ -89,7 +228,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -110,7 +249,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -131,7 +270,7 @@
       ]
     },
     {
-      "label": "Target 1 hit",
+      "label": "Left target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -152,7 +291,7 @@
       ]
     },
     {
-      "label": "Target 2 hit",
+      "label": "Right lower target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -173,7 +312,7 @@
       ]
     },
     {
-      "label": "Target 3, 4 or 5 hit",
+      "label": "Right bank targets hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -210,20 +349,13 @@
       ]
     },
     {
-      "label": "Add credit key",
-      "kind": "launch",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 200
       },
       "signal": "hold",
-      "placements": [
-        {
-          "object": "Plunger",
-          "x": 0.945,
-          "y": 0.9538
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -249,7 +381,7 @@
       ]
     },
     {
-      "label": "Gi on",
+      "label": "General lighting",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -269,7 +401,7 @@
       ]
     },
     {
-      "label": "Left slingshot",
+      "label": "Slingshot and bumper: undercab light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -301,7 +433,7 @@
       ]
     },
     {
-      "label": "Left slingshot (second event)",
+      "label": "Left slingshot: light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -325,7 +457,7 @@
       ]
     },
     {
-      "label": "Left slingshot (third event)",
+      "label": "Left slingshot: LED matrix effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -349,7 +481,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit (second event)",
+      "label": "Bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -370,7 +502,7 @@
       ]
     },
     {
-      "label": "Target 1 hit (second event)",
+      "label": "Left target hit: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -391,7 +523,7 @@
       ]
     },
     {
-      "label": "Target 2 hit (second event)",
+      "label": "Right lower target hit: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -412,7 +544,7 @@
       ]
     },
     {
-      "label": "Target 3, 4 or 5 hit (second event)",
+      "label": "Right bank targets hit: light effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -449,7 +581,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -470,7 +602,7 @@
       ]
     },
     {
-      "label": "Trigger 2 hit",
+      "label": "Right inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -491,7 +623,7 @@
       ]
     },
     {
-      "label": "Trigger 3 hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -512,7 +644,7 @@
       ]
     },
     {
-      "label": "Trigger 4 hit",
+      "label": "Left top lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -533,7 +665,7 @@
       ]
     },
     {
-      "label": "Trigger 5 hit",
+      "label": "Center top lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -554,7 +686,7 @@
       ]
     },
     {
-      "label": "Trigger 6 hit",
+      "label": "Right top lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -575,7 +707,7 @@
       ]
     },
     {
-      "label": "Trigger 7 hit",
+      "label": "Right side lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -596,7 +728,7 @@
       ]
     },
     {
-      "label": "Spinner 1 spin",
+      "label": "Left spinner spins",
       "kind": "spinner",
       "binding": {
         "group": "dof.event",
@@ -617,7 +749,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -638,7 +770,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release: light effect",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
@@ -652,7 +784,7 @@
       ]
     },
     {
-      "label": "Verification match",
+      "label": "Knocker: strobe effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -672,7 +804,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Shooter lane exit rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -693,7 +825,7 @@
       ]
     },
     {
-      "label": "First ball",
+      "label": "Game start or end: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -710,7 +842,7 @@
       ]
     },
     {
-      "label": "Verification match",
+      "label": "Knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",

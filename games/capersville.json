@@ -9,6 +9,139 @@
     "vps_id": "27OdyImH",
     "ipdb_id": 431
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Top bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "LeftFlipper1",
+      "label": "Left zipper flipper",
+      "note": "Takes over when the flippers zip together"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "RightFlipper1",
+      "label": "Right zipper flipper",
+      "note": "Takes over when the flippers zip together"
+    },
+    {
+      "object": "CodeZapperEntranceGate",
+      "label": "Code Zapper entrance gate"
+    },
+    {
+      "object": "CodeZapperExitGate",
+      "label": "Code Zapper exit gate"
+    },
+    {
+      "object": "D4CGate",
+      "label": "Deep 4 Caper gate"
+    },
+    {
+      "object": "Gate",
+      "label": "Top right gate"
+    },
+    {
+      "object": "Gate1",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Top center gate"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "ZapperKicker",
+      "label": "Code Zapper kicker"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "CodeZapperExit",
+      "label": "Code Zapper exit rollover"
+    },
+    {
+      "object": "D4CEntry",
+      "label": "Deep 4 Caper entry"
+    },
+    {
+      "object": "D4CExit",
+      "label": "Deep 4 Caper exit"
+    },
+    {
+      "object": "DC4Trigger2",
+      "label": "Deep 4 Caper lane switch 2"
+    },
+    {
+      "object": "DC4Trigger3",
+      "label": "Deep 4 Caper lane switch 3"
+    },
+    {
+      "object": "DC4Trigger4",
+      "label": "Deep 4 Caper lane switch 4"
+    },
+    {
+      "object": "LeftOutLaneTrigger",
+      "label": "Left outlane"
+    },
+    {
+      "object": "RedRollOver",
+      "label": "Top rollover button",
+      "note": "10 points, opens the Code Zapper gate"
+    },
+    {
+      "object": "RightOutLaneTrigger",
+      "label": "Right outlane"
+    },
+    {
+      "object": "Saucer1",
+      "label": "Left saucer"
+    },
+    {
+      "object": "Saucer2",
+      "label": "Right saucer"
+    },
+    {
+      "object": "TopCenterTrigger",
+      "label": "Top center rollover"
+    },
+    {
+      "object": "LeftSlingShot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "CodeZapperLight",
+      "label": "Code Zapper open"
+    },
+    {
+      "object": "D4CLight",
+      "label": "Deep 4 Caper open"
+    },
+    {
+      "object": "ShootAgainLight",
+      "label": "Shoot again"
+    }
+  ],
   "events": [
     {
       "label": "Left Flipper",
@@ -75,13 +208,20 @@
       ]
     },
     {
-      "label": "Bumper 1",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 103
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3329,
+          "y": 0.3789
+        }
+      ],
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -89,13 +229,20 @@
       ]
     },
     {
-      "label": "Bumper 2",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 104
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.5312,
+          "y": 0.4001
+        }
+      ],
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -103,13 +250,20 @@
       ]
     },
     {
-      "label": "Bumper 3",
+      "label": "Top bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 105
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.4692,
+          "y": 0.3034
+        }
+      ],
       "calls": [
         {
           "routine": "Bumpers_hit"
@@ -179,13 +333,20 @@
       "signal": "pulse"
     },
     {
-      "label": "Right Kicker",
+      "label": "Left saucer kicks out",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 110
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Saucer1",
+          "x": 0.3223,
+          "y": 0.1895
+        }
+      ],
       "calls": [
         {
           "routine": "saucer1Kick_timer"
@@ -193,13 +354,20 @@
       ]
     },
     {
-      "label": "Left Kicker",
+      "label": "Right saucer kicks out",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
         "device": 111
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Saucer2",
+          "x": 0.5962,
+          "y": 0.1869
+        }
+      ],
       "calls": [
         {
           "routine": "saucer2Kick_timer"
@@ -245,7 +413,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Yellow mushroom 1 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -259,7 +427,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Yellow mushroom 2 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -273,7 +441,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Yellow mushroom 3 hit",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -287,7 +455,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Mushroom hit: Code Zapper gate opens",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -301,7 +469,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Mushroom hit: saucers release or Deep 4 Caper advances",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -315,7 +483,7 @@
       ]
     },
     {
-      "label": "Mushrooms hit",
+      "label": "Mushroom hit: flippers zip together",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -329,7 +497,7 @@
       ]
     },
     {
-      "label": "Game state",
+      "label": "Deep 4 Caper: ball in space 1",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -349,7 +517,7 @@
       ]
     },
     {
-      "label": "Game state",
+      "label": "Deep 4 Caper: ball in space 2",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -366,7 +534,7 @@
       ]
     },
     {
-      "label": "Game state",
+      "label": "Deep 4 Caper: ball in space 3",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -383,7 +551,7 @@
       ]
     },
     {
-      "label": "Game state",
+      "label": "Deep 4 Caper: ball in space 4",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -400,7 +568,7 @@
       ]
     },
     {
-      "label": "Red Roll Over Button",
+      "label": "Top rollover button hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -435,13 +603,20 @@
       ]
     },
     {
-      "label": "D4C Gate Lock",
+      "label": "Deep 4 Caper gate locks",
       "kind": "gate",
       "binding": {
         "group": "dof.event",
         "device": 140
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "D4CGate",
+          "x": 0.7376,
+          "y": 0.3256
+        }
+      ],
       "calls": [
         {
           "routine": "D4CStart"
@@ -476,7 +651,7 @@
       "signal": "pulse"
     },
     {
-      "label": "Credit light",
+      "label": "Credit light: credits or free play",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
@@ -486,13 +661,6 @@
         "flipper.lower.right"
       ],
       "signal": "hold",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.6151,
-          "y": 0.8169
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -514,7 +682,7 @@
       ]
     },
     {
-      "label": "Knocker Flasher",
+      "label": "Knocker: flasher effect",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -531,13 +699,25 @@
       ]
     },
     {
-      "label": "Zip Flippers",
+      "label": "Flippers zip or unzip",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
         "device": 152
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftFlipper1",
+          "x": 0.3702,
+          "y": 0.8185
+        },
+        {
+          "object": "RightFlipper1",
+          "x": 0.5764,
+          "y": 0.8187
+        }
+      ],
       "calls": [
         {
           "routine": "ZipFlippers"
@@ -548,7 +728,7 @@
       ]
     },
     {
-      "label": "Chime 1-10s",
+      "label": "Chime: 1 and 10 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -565,7 +745,7 @@
       ]
     },
     {
-      "label": "Chime 2-100s",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -582,7 +762,7 @@
       ]
     },
     {
-      "label": "Chime 3-1000s",
+      "label": "Chime: 1,000 points",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
@@ -592,13 +772,6 @@
         "flipper.lower.right"
       ],
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "RightFlipper",
-          "x": 0.6151,
-          "y": 0.8169
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -607,13 +780,20 @@
       ]
     },
     {
-      "label": "Left Saucer",
+      "label": "Ball held in the left saucer",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 160
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "Saucer1",
+          "x": 0.3223,
+          "y": 0.1895
+        }
+      ],
       "calls": [
         {
           "routine": "gameState"
@@ -633,13 +813,20 @@
       ]
     },
     {
-      "label": "Right Saucer",
+      "label": "Ball held in the right saucer",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 161
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "Saucer2",
+          "x": 0.5962,
+          "y": 0.1869
+        }
+      ],
       "calls": [
         {
           "routine": "gameState"
@@ -659,7 +846,7 @@
       ]
     },
     {
-      "label": "D 4cadvance",
+      "label": "Deep 4 Caper advances",
       "kind": "moment",
       "binding": {
         "group": "dof.event",

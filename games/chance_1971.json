@@ -7,6 +7,183 @@
     "year": 1971,
     "kind": "physical_pinball"
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper (blue)"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper (yellow)"
+    },
+    {
+      "object": "Bumper3",
+      "label": "Center bumper (red)"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "gatef",
+      "label": "Right side gate",
+      "kind": "gate",
+      "note": "Opened by the up post target, closed by the down post targets"
+    },
+    {
+      "object": "Gate2",
+      "label": "Shooter lane gate"
+    },
+    {
+      "object": "Gate3",
+      "label": "Top right gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker001",
+      "label": "House saucer",
+      "note": "Awards what the clock needle points at"
+    },
+    {
+      "object": "Kicker002",
+      "label": "Top saucer",
+      "note": "Awards what the clock needle points at"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "Target001",
+      "label": "Left lower target: down post",
+      "note": "10 points"
+    },
+    {
+      "object": "Target002",
+      "label": "Right target: up post",
+      "note": "10 points"
+    },
+    {
+      "object": "Target003",
+      "label": "Left middle target: blue bumper",
+      "note": "Lights the left bumper"
+    },
+    {
+      "object": "Target004",
+      "label": "Top left target: blue bumper",
+      "note": "Lights the left bumper"
+    },
+    {
+      "object": "Target005",
+      "label": "Top left target: red bumper",
+      "note": "Lights the center bumper"
+    },
+    {
+      "object": "Target006",
+      "label": "Top right inner target: red bumper",
+      "note": "Lights the center bumper"
+    },
+    {
+      "object": "Target007",
+      "label": "Top right outer target: yellow bumper",
+      "note": "Lights the right bumper"
+    },
+    {
+      "object": "Target008",
+      "label": "Advance bonus target"
+    },
+    {
+      "object": "Target009",
+      "label": "Down post target: 100 points"
+    },
+    {
+      "object": "Trigger001",
+      "label": "Right side lane",
+      "note": "100 points, special when lit"
+    },
+    {
+      "object": "Trigger002",
+      "label": "Down post rollover button"
+    },
+    {
+      "object": "Trigger1",
+      "label": "Left outlane",
+      "note": "200 points"
+    },
+    {
+      "object": "Trigger7",
+      "label": "Right outlane",
+      "note": "200 points"
+    },
+    {
+      "object": "LeftSlingshot",
+      "label": "Left slingshot"
+    },
+    {
+      "object": "RightSlingshot",
+      "label": "Right slingshot"
+    },
+    {
+      "object": "li001",
+      "label": "Bonus 100"
+    },
+    {
+      "object": "li002",
+      "label": "Bonus 200"
+    },
+    {
+      "object": "li003",
+      "label": "Bonus 300"
+    },
+    {
+      "object": "li004",
+      "label": "Bonus 400"
+    },
+    {
+      "object": "li005",
+      "label": "Bonus 500"
+    },
+    {
+      "object": "li006",
+      "label": "Bonus 600"
+    },
+    {
+      "object": "li007",
+      "label": "Bonus 700"
+    },
+    {
+      "object": "li008",
+      "label": "Bonus 800"
+    },
+    {
+      "object": "li009",
+      "label": "Bonus 900"
+    },
+    {
+      "object": "li010",
+      "label": "Bonus 1000"
+    },
+    {
+      "object": "li011",
+      "label": "Right side lane: special when lit"
+    },
+    {
+      "object": "postlight",
+      "label": "Center post light",
+      "note": "Lit while the post is up"
+    }
+  ],
   "events": [
     {
       "label": "Start button light: credits available",
@@ -40,7 +217,7 @@
       ]
     },
     {
-      "label": "Gi on",
+      "label": "General lighting",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -60,7 +237,7 @@
       ]
     },
     {
-      "label": "Left slingshot",
+      "label": "Slingshots and bumpers: undercab light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -117,7 +294,7 @@
       ]
     },
     {
-      "label": "Left slingshot (second event)",
+      "label": "Left slingshot: light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -141,7 +318,7 @@
       ]
     },
     {
-      "label": "Left slingshot (third event)",
+      "label": "Left slingshot: LED matrix effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -165,7 +342,7 @@
       ]
     },
     {
-      "label": "Right slingshot",
+      "label": "Right slingshot: light effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -189,7 +366,7 @@
       ]
     },
     {
-      "label": "Right slingshot (second event)",
+      "label": "Right slingshot: LED matrix effect",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -213,7 +390,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit (second event)",
+      "label": "Left bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -234,7 +411,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit (second event)",
+      "label": "Right bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -255,7 +432,7 @@
       ]
     },
     {
-      "label": "Bumper 3 hit (second event)",
+      "label": "Center bumper: light effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -276,7 +453,7 @@
       ]
     },
     {
-      "label": "Kicker 1 or 2 hit",
+      "label": "Saucer hit: light effect",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -305,7 +482,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Right side lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -326,7 +503,7 @@
       ]
     },
     {
-      "label": "Trigger 2 hit",
+      "label": "Down post rollover button hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -347,7 +524,7 @@
       ]
     },
     {
-      "label": "Trigger 1 hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -368,7 +545,7 @@
       ]
     },
     {
-      "label": "Trigger 7 hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -389,7 +566,7 @@
       ]
     },
     {
-      "label": "Create new ball",
+      "label": "Ball release: light effect",
       "kind": "ball_release",
       "binding": {
         "group": "dof.event",
@@ -403,7 +580,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -424,7 +601,7 @@
       ]
     },
     {
-      "label": "Target 1, kicker 1 or kicker 2 hit",
+      "label": "Strobe: knocker, saucer or left lower target",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -470,7 +647,7 @@
       ]
     },
     {
-      "label": "Target 2 hit (second event)",
+      "label": "Right up post target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -491,7 +668,7 @@
       ]
     },
     {
-      "label": "Target 3 hit (second event)",
+      "label": "Left middle target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -512,7 +689,7 @@
       ]
     },
     {
-      "label": "Target 4 hit (second event)",
+      "label": "Top left blue bumper target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -533,7 +710,7 @@
       ]
     },
     {
-      "label": "Target 5 hit (second event)",
+      "label": "Top left red bumper target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -554,7 +731,7 @@
       ]
     },
     {
-      "label": "Target 6 hit (second event)",
+      "label": "Top right red bumper target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -575,7 +752,7 @@
       ]
     },
     {
-      "label": "Target 7 hit (second event)",
+      "label": "Yellow bumper target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -596,7 +773,7 @@
       ]
     },
     {
-      "label": "Target 8 hit (second event)",
+      "label": "Advance bonus target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -617,7 +794,7 @@
       ]
     },
     {
-      "label": "Target 9 hit (second event)",
+      "label": "Down post 100 target hit: second effect",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -638,7 +815,7 @@
       ]
     },
     {
-      "label": "First ball",
+      "label": "Game start or end: light effect",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -655,7 +832,7 @@
       ]
     },
     {
-      "label": "Verification match",
+      "label": "Knocker",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -678,7 +855,7 @@
       ]
     },
     {
-      "label": "Add score",
+      "label": "Chime: score or bonus",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -810,7 +987,7 @@
       ]
     },
     {
-      "label": "Right slingshot",
+      "label": "Right slingshot, and ball release",
       "kind": "slingshot",
       "binding": {
         "group": "dof.event",
@@ -842,7 +1019,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -863,7 +1040,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -884,7 +1061,7 @@
       ]
     },
     {
-      "label": "Bumper 3 hit",
+      "label": "Center bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -905,7 +1082,7 @@
       ]
     },
     {
-      "label": "Kicker 1 hit",
+      "label": "House saucer",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -926,7 +1103,7 @@
       ]
     },
     {
-      "label": "Kicker 2 hit",
+      "label": "Top saucer",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -947,7 +1124,7 @@
       ]
     },
     {
-      "label": "Target 1 hit",
+      "label": "Left lower down post target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -968,7 +1145,7 @@
       ]
     },
     {
-      "label": "Target 2 hit",
+      "label": "Right up post target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -989,7 +1166,7 @@
       ]
     },
     {
-      "label": "Target 3 hit",
+      "label": "Left middle blue bumper target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1010,7 +1187,7 @@
       ]
     },
     {
-      "label": "Target 4 hit",
+      "label": "Top left blue bumper target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1031,7 +1208,7 @@
       ]
     },
     {
-      "label": "Target 5 hit",
+      "label": "Top left red bumper target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1052,7 +1229,7 @@
       ]
     },
     {
-      "label": "Target 6 hit",
+      "label": "Top right red bumper target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1073,7 +1250,7 @@
       ]
     },
     {
-      "label": "Target 7 hit",
+      "label": "Yellow bumper target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1094,7 +1271,7 @@
       ]
     },
     {
-      "label": "Target 8 hit",
+      "label": "Advance bonus target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1115,7 +1292,7 @@
       ]
     },
     {
-      "label": "Target 9 hit",
+      "label": "Down post 100 target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1136,7 +1313,7 @@
       ]
     },
     {
-      "label": "Add credits",
+      "label": "Credit added",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -1150,7 +1327,7 @@
       ]
     },
     {
-      "label": "Check tilt",
+      "label": "Tilt: shaker",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
