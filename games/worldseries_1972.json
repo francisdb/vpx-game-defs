@@ -9,9 +9,176 @@
     "vps_id": "5gAawiSH",
     "ipdb_id": 2813
   },
+  "parts": [
+    {
+      "object": "Bumper1",
+      "label": "Left bumper"
+    },
+    {
+      "object": "Bumper2",
+      "label": "Right bumper"
+    },
+    {
+      "object": "LeftFlipper",
+      "label": "Left flipper"
+    },
+    {
+      "object": "RightFlipper",
+      "label": "Right flipper"
+    },
+    {
+      "object": "BallReleaseGate",
+      "label": "Ball release gate"
+    },
+    {
+      "object": "Gate",
+      "label": "Shooter lane exit gate"
+    },
+    {
+      "object": "BallRelease",
+      "label": "Ball release"
+    },
+    {
+      "object": "Drain",
+      "label": "Drain"
+    },
+    {
+      "object": "Kicker1",
+      "label": "First base saucer"
+    },
+    {
+      "object": "Kicker2",
+      "label": "Second base saucer"
+    },
+    {
+      "object": "Kicker3",
+      "label": "Third base saucer"
+    },
+    {
+      "object": "Plunger",
+      "label": "Plunger"
+    },
+    {
+      "object": "TopTargetLeft",
+      "label": "Left side target"
+    },
+    {
+      "object": "TopTargetRight",
+      "label": "Right side target"
+    },
+    {
+      "object": "CloseGateTrigger",
+      "label": "Shooter lane rollover"
+    },
+    {
+      "object": "TriggerHome",
+      "label": "Home plate rollover"
+    },
+    {
+      "object": "TriggerLeftInlane",
+      "label": "Left inlane",
+      "note": "Single and 100 points"
+    },
+    {
+      "object": "TriggerLeftOutlane",
+      "label": "Left outlane",
+      "note": "Home run and 500 points"
+    },
+    {
+      "object": "TriggerLeftRollover",
+      "label": "Left side rollover",
+      "note": "Double and 200 points"
+    },
+    {
+      "object": "TriggerRightInlane",
+      "label": "Right inlane",
+      "note": "Single and 100 points"
+    },
+    {
+      "object": "TriggerRightOutlane",
+      "label": "Right outlane",
+      "note": "Home run and 500 points"
+    },
+    {
+      "object": "TriggerRightRollover",
+      "label": "Right side rollover",
+      "note": "Triple and 300 points"
+    },
+    {
+      "object": "TriggerTop1",
+      "label": "Top lane 1"
+    },
+    {
+      "object": "TriggerTop2",
+      "label": "Top lane 2"
+    },
+    {
+      "object": "TriggerTop3",
+      "label": "Top lane 3"
+    },
+    {
+      "object": "TriggerTop4",
+      "label": "Top lane 4"
+    },
+    {
+      "object": "RotoNumCenter",
+      "label": "Center roto target",
+      "note": "Spots the center number"
+    },
+    {
+      "object": "RotoNumLeft",
+      "label": "Left roto target",
+      "note": "Spots the left-hand number"
+    },
+    {
+      "object": "RotoNumRight",
+      "label": "Right roto target",
+      "note": "Spots the right-hand number"
+    },
+    {
+      "object": "LightBase1",
+      "label": "Runner on first base"
+    },
+    {
+      "object": "LightBase2",
+      "label": "Runner on second base"
+    },
+    {
+      "object": "LightBase3",
+      "label": "Runner on third base"
+    },
+    {
+      "object": "LightBaseHome",
+      "label": "Home plate: 1000 points when lit"
+    },
+    {
+      "object": "UpperLight1",
+      "label": "Top lane 1: double and 200 points when lit"
+    },
+    {
+      "object": "UpperLight2",
+      "label": "Top lane 2: home run and 500 points when lit"
+    },
+    {
+      "object": "UpperLight3",
+      "label": "Top lane 3: home run and 500 points when lit"
+    },
+    {
+      "object": "UpperLight4",
+      "label": "Top lane 4: triple and 300 points when lit"
+    },
+    {
+      "object": "UpperLight5",
+      "label": "Left side target: home run when lit"
+    },
+    {
+      "object": "UpperLight6",
+      "label": "Right side target: home run when lit"
+    }
+  ],
   "events": [
     {
-      "label": "Roto num left, center or right hit",
+      "label": "Roto targets hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -48,7 +215,7 @@
       ]
     },
     {
-      "label": "Kicker 1 timer",
+      "label": "Base saucers kick out",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -122,7 +289,7 @@
       ]
     },
     {
-      "label": "Sound \"Kick\" Solenoid",
+      "label": "Roto unit spins",
       "kind": "gear",
       "binding": {
         "group": "dof.event",
@@ -262,7 +429,7 @@
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -283,7 +450,7 @@
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Left bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -325,7 +492,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Right bumper hit",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -367,7 +534,7 @@
       ]
     },
     {
-      "label": "Top target left hit",
+      "label": "Left side target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -388,7 +555,7 @@
       ]
     },
     {
-      "label": "Top target right hit",
+      "label": "Right side target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -409,7 +576,7 @@
       ]
     },
     {
-      "label": "Trigger top 1 hit",
+      "label": "Top lane 1 rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -430,7 +597,7 @@
       ]
     },
     {
-      "label": "Trigger top 2 hit",
+      "label": "Top lane 2 rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -451,7 +618,7 @@
       ]
     },
     {
-      "label": "Trigger top 3 or 4 hit",
+      "label": "Top lane 3 or 4 rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -480,7 +647,7 @@
       ]
     },
     {
-      "label": "Trigger left rollover hit",
+      "label": "Left side rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -501,7 +668,7 @@
       ]
     },
     {
-      "label": "Trigger right rollover hit",
+      "label": "Right side rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -522,7 +689,7 @@
       ]
     },
     {
-      "label": "Trigger left inlane or outlane hit",
+      "label": "Left inlane or outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -551,7 +718,7 @@
       ]
     },
     {
-      "label": "Trigger right inlane or outlane hit",
+      "label": "Right inlane or outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -580,7 +747,7 @@
       ]
     },
     {
-      "label": "Add special",
+      "label": "Knocker",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -629,7 +796,7 @@
       ]
     },
     {
-      "label": "Reset balls",
+      "label": "Ball release",
       "kind": "moment",
       "binding": {
         "group": "dof.event",
@@ -694,7 +861,7 @@
       ]
     },
     {
-      "label": "Chime: 100 points",
+      "label": "Chime: run scored",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -711,7 +878,7 @@
       ]
     },
     {
-      "label": "Close gate trigger hit",
+      "label": "Shooter lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
