@@ -53,13 +53,13 @@ async function showGames() {
     if (!found.length) list.replaceChildren(el('li', { class: 'dim' }, 'No table found.'));
   }
   main.replaceChildren(
-    el('h1', {}, 'What is where on the table'),
-    el('p', {}, 'The playfield of virtual pinball tables: every bumper, target, switch and light, the colors of the inserts, and what happens there.'),
+    el('h1', {}, 'Pinball table definitions'),
+    el('p', {}, 'Machine-readable data about virtual pinball tables: their parts, lights and insert colors, the place of each on the playfield, and what the table reports while you play.'),
     el('p', {}, 'Only for tables that do not use PinMAME. If a table needs a ROM, look in the ',
       el('a', { href: 'https://games.visualpinball.org/' }, 'PinMAME Machine Reference'), ' (',
       el('a', { href: 'https://github.com/vpinball/pinmame-game-defs' }, 'pinmame-game-defs'), ').'),
     search, list,
-    el('p', { class: 'dim' }, 'Is a table missing? ', el('a', { href: `${REPO}#adding-a-game` }, 'Add it'), '.'));
+    el('p', { class: 'dim' }, 'The data is open: ', el('a', { href: `${REPO}#the-data` }, 'JSON files and their format'), '. Is a table missing? ', el('a', { href: `${REPO}#adding-a-game` }, 'Add it'), '.'));
   draw();
 }
 

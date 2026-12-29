@@ -2,9 +2,20 @@
 
 **[Browse the games](https://francisdb.github.io/vpx-game-defs/)**
 
-What pinball tables report to [DOF](https://github.com/vpinball/libdof), for
-tables that do **not** use PinMAME: original tables, old machines without a ROM,
-and newer machines with other software.
+Machine-readable definitions of virtual pinball tables that do **not** use
+PinMAME: original tables, old machines without a ROM, and newer machines with
+other software.
+
+For each table, the data describes:
+
+- **Parts**: flippers, bumpers, targets, kickers, switches and more, with their
+  place on the playfield
+- **Lights**: every insert, lamp and flasher, with its place and color
+- **Events**: what the script reports while you play, such as a target that is
+  hit or a jackpot, with the part it belongs to
+
+Programs can use it to draw a table, look up a part, or drive lights and
+feedback devices.
 
 > **PinMAME-based tables do not belong here.** If a table needs a ROM, its
 > switches, lamps and coils are in
@@ -12,9 +23,21 @@ and newer machines with other software.
 > Look them up at [games.visualpinball.org](https://games.visualpinball.org/),
 > and contribute there. `extract` refuses such tables.
 
-A table script only sends numbers, such as `DOF 108, DOFPulse`. The files in
-[`games/`](games) say what each number means and where on the playfield it
-happens:
+## The data
+
+| Folder | Contents |
+|---|---|
+| [`layouts/`](layouts) | the parts and lights of each table |
+| [`games/`](games) | the machine and its events |
+| [`schema/`](schema) | JSON schemas of both |
+
+An insert in a layout:
+
+```json
+{ "name": "LightTurbo", "kind": "light", "x": 0.3621, "y": 0.4136, "insert": true, "color": "#00ff00" }
+```
+
+An event of a game:
 
 ```json
 {
@@ -27,8 +50,10 @@ happens:
 }
 ```
 
-The format is described in [docs/format.md](docs/format.md). What a cabinet does
-with an event is not part of this project.
+`x` and `y` go from 0 to 1, from the back left corner of the playfield. The
+`binding` is the number the script uses, here for
+[DOF](https://github.com/vpinball/libdof). The format is described in
+[docs/format.md](docs/format.md).
 
 ## Adding a game
 
@@ -47,7 +72,7 @@ you have verified on the table.
 
 Limits:
 
-- The table needs a `cGameName`: that is the name DOF looks for.
+- The table needs a `cGameName` in its script: that name identifies the game.
 - Numbers that are calculated while playing are listed under `unresolved`.
 - Only the numbers, names and positions are kept, never the script itself.
 
