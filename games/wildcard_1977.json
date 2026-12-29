@@ -159,6 +159,69 @@
       ]
     },
     {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target001",
+          "x": 0.1835,
+          "y": 0.2366
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target002",
+          "x": 0.2695,
+          "y": 0.1947
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target003",
+          "x": 0.5539,
+          "y": 0.1936
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
       "label": "Kicker 2 timer",
       "kind": "kicker",
       "binding": {
@@ -230,21 +293,115 @@
       ]
     },
     {
-      "label": "Reset balls",
-      "kind": "moment",
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.057,
+          "y": 0.7233
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftInlane",
+          "x": 0.1241,
+          "y": 0.7137
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightInlane",
+          "x": 0.7904,
+          "y": 0.7119
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.8548,
+          "y": 0.7136
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 120
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftUpper",
+          "x": 0.0968,
+          "y": 0.1813
+        }
+      ],
       "calls": [
         {
           "routine": "ResetBalls"
+        },
+        {
+          "routine": "TriggerCollection_Hit"
         }
       ]
     },
     {
-      "label": "Close gate trigger hit",
+      "label": "Close gate trigger or trigger collection hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -256,11 +413,19 @@
           "object": "CloseGateTrigger",
           "x": 0.9422,
           "y": 0.7688
+        },
+        {
+          "object": "TriggerRightUpperLane",
+          "x": 0.7596,
+          "y": 0.3643
         }
       ],
       "calls": [
         {
           "routine": "CloseGateTrigger_hit"
+        },
+        {
+          "routine": "TriggerCollection_Hit"
         }
       ]
     },

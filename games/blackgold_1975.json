@@ -159,6 +159,132 @@
       ]
     },
     {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target001",
+          "x": 0.1173,
+          "y": 0.5195
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target002",
+          "x": 0.7828,
+          "y": 0.518
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane2",
+          "x": 0.1217,
+          "y": 0.7571
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane2",
+          "x": 0.7801,
+          "y": 0.7612
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.0552,
+          "y": 0.7551
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.846,
+          "y": 0.7563
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
       "label": "Reset balls",
       "kind": "moment",
       "binding": {
@@ -194,13 +320,20 @@
       ]
     },
     {
-      "label": "Add special",
-      "kind": "moment",
+      "label": "Buttons collection hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 126
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "top1t1",
+          "x": 0.3601,
+          "y": 0.756
+        }
+      ],
       "calls": [
         {
           "routine": "AddSpecial"
@@ -213,17 +346,27 @@
         },
         {
           "routine": "NewHighScore"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },
     {
-      "label": "Start button light: credits available",
-      "kind": "button",
+      "label": "Table 1 init",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 127
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "top2t1",
+          "x": 0.3767,
+          "y": 0.6972
+        }
+      ],
       "calls": [
         {
           "routine": "Table1_Init"
@@ -240,17 +383,27 @@
         },
         {
           "routine": "AddSpecial2"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },
     {
-      "label": "Add special",
-      "kind": "moment",
+      "label": "Buttons collection hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 128
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "top3t1",
+          "x": 0.3926,
+          "y": 0.6352
+        }
+      ],
       "calls": [
         {
           "routine": "AddSpecial"
@@ -263,11 +416,35 @@
         },
         {
           "routine": "NewHighScore"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top4t1",
+          "x": 0.4108,
+          "y": 0.5724
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain or buttons collection hit",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -279,11 +456,229 @@
           "object": "Drain",
           "x": 0.4665,
           "y": 0.9768
+        },
+        {
+          "object": "top5t1",
+          "x": 0.4211,
+          "y": 0.5085
         }
       ],
       "calls": [
         {
           "routine": "Drain_Hit"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top6t",
+          "x": 0.4553,
+          "y": 0.4498
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top7t",
+          "x": 0.4539,
+          "y": 0.3888
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 133
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top8t",
+          "x": 0.4569,
+          "y": 0.3293
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 134
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top9t",
+          "x": 0.459,
+          "y": 0.2693
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 135
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top10t",
+          "x": 0.4607,
+          "y": 0.2045
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 136
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top1t2",
+          "x": 0.5467,
+          "y": 0.7558
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 137
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top2t2",
+          "x": 0.5286,
+          "y": 0.6974
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 138
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top3t2",
+          "x": 0.5129,
+          "y": 0.6349
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 139
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top4t2",
+          "x": 0.4951,
+          "y": 0.5717
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 140
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "top5t2",
+          "x": 0.4888,
+          "y": 0.5084
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },

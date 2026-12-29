@@ -277,16 +277,26 @@
       ]
     },
     {
-      "label": "Reset balls",
-      "kind": "moment",
+      "label": "Rollovers hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 310
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop1",
+          "x": 0.1891,
+          "y": 0.2539
+        }
+      ],
       "calls": [
         {
           "routine": "ResetBalls"
+        },
+        {
+          "routine": "Rollovers_Hit"
         }
       ]
     },
@@ -303,22 +313,37 @@
           "object": "Trigger0",
           "x": 0.9384,
           "y": 0.873
+        },
+        {
+          "object": "TriggerTop2",
+          "x": 0.3508,
+          "y": 0.2378
         }
       ],
       "calls": [
         {
           "routine": "Trigger0_Unhit"
+        },
+        {
+          "routine": "Rollovers_Hit"
         }
       ]
     },
     {
-      "label": "Start button light: credits available",
-      "kind": "button",
+      "label": "Table 1 init",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 312
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "TriggerTop3",
+          "x": 0.572,
+          "y": 0.2353
+        }
+      ],
       "calls": [
         {
           "routine": "Table1_Init"
@@ -332,11 +357,14 @@
         },
         {
           "routine": "AddSpecial2"
+        },
+        {
+          "routine": "Rollovers_Hit"
         }
       ]
     },
     {
-      "label": "Add special",
+      "label": "Rollovers hit",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -349,6 +377,135 @@
       "calls": [
         {
           "routine": "AddSpecial"
+        },
+        {
+          "routine": "Rollovers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollovers hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 314
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop5",
+          "x": 0.068,
+          "y": 0.4118
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollovers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollovers hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 315
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop6",
+          "x": 0.127,
+          "y": 0.4115
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollovers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollovers hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 316
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop7",
+          "x": 0.7908,
+          "y": 0.4118
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollovers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollovers hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 317
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop8",
+          "x": 0.8507,
+          "y": 0.4114
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollovers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollovers hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 318
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop9",
+          "x": 0.0735,
+          "y": 0.729
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollovers_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollovers hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 319
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop10",
+          "x": 0.8384,
+          "y": 0.725
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Rollovers_Hit"
         }
       ]
     },

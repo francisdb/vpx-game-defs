@@ -180,6 +180,90 @@
       ]
     },
     {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftInlane",
+          "x": 0.0941,
+          "y": 0.7258
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightInlane",
+          "x": 0.8119,
+          "y": 0.7239
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.035,
+          "y": 0.7347
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.8789,
+          "y": 0.728
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
       "label": "Nbd timer",
       "kind": "moment",
       "binding": {
@@ -219,13 +303,20 @@
       ]
     },
     {
-      "label": "Add special",
-      "kind": "moment",
+      "label": "Buttons collection hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 126
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerButton1",
+          "x": 0.4842,
+          "y": 0.1381
+        }
+      ],
       "calls": [
         {
           "routine": "AddSpecial"
@@ -235,17 +326,27 @@
         },
         {
           "routine": "AddExtraBall"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },
     {
-      "label": "Start button light: credits available",
-      "kind": "button",
+      "label": "Table 1 init",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 127
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "TriggerButton2",
+          "x": 0.4853,
+          "y": 0.1023
+        }
+      ],
       "calls": [
         {
           "routine": "Table1_Init"
@@ -262,17 +363,27 @@
         },
         {
           "routine": "AddSpecial2"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },
     {
-      "label": "Add special",
-      "kind": "moment",
+      "label": "Buttons collection hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 128
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerButton3",
+          "x": 0.4837,
+          "y": 0.0651
+        }
+      ],
       "calls": [
         {
           "routine": "AddSpecial"
@@ -282,11 +393,35 @@
         },
         {
           "routine": "AddExtraBall"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerButton001",
+          "x": 0.0629,
+          "y": 0.3137
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain or buttons collection hit",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -298,11 +433,61 @@
           "object": "Drain",
           "x": 0.4665,
           "y": 0.9768
+        },
+        {
+          "object": "TriggerButton002",
+          "x": 0.0494,
+          "y": 0.2512
         }
       ],
       "calls": [
         {
           "routine": "Drain_Hit"
+        },
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerButton003",
+          "x": 0.0741,
+          "y": 0.1876
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Buttons collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerButton004",
+          "x": 0.1445,
+          "y": 0.1244
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ButtonsCollection_Hit"
         }
       ]
     },

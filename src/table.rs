@@ -74,7 +74,7 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
             format!("{file} has no cGameName"),
         )
     })?;
-    let found = find_calls(&script);
+    let found = per_item(find_calls(&script), &collections);
     let sent = found.iter().filter_map(|f| f.event.clone().ok()).collect();
     let mut events = build(&found, &listed_events(&script, &sent), &parts);
     place_by_light(&mut events, &names_per_routine(&script), &parts);
@@ -107,6 +107,38 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         events,
     };
     Ok((game, layout))
+}
+
+/// A collection has one routine for all its items, which gets the position of
+/// the item: `DOF 110 + idx, DOFPulse` is 110 for the first one.
+fn per_item(found: Vec<Found>, collections: &[(String, Vec<String>)]) -> Vec<Found> {
+    static ROUTINE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)^(\w+)_(?:hit|unhit|spin|dropped)$").unwrap());
+    static SUM: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)^(?:(\d+)\s*\+\s*[a-z]\w*|[a-z]\w*\s*\+\s*(\d+))$").unwrap()
+    });
+    let items = |f: &Found| {
+        let sum = SUM.captures(f.event.as_ref().err()?)?;
+        let first: u32 = sum.get(1).or(sum.get(2))?.as_str().parse().ok()?;
+        let name = &ROUTINE.captures(&f.call.routine)?[1];
+        let (_, items) = collections
+            .iter()
+            .find(|(c, _)| c.eq_ignore_ascii_case(name))?;
+        Some((first, items))
+    };
+    let mut all = Vec::new();
+    for f in found {
+        let Some((first, items)) = items(&f) else {
+            all.push(f);
+            continue;
+        };
+        all.extend((first..).zip(items).map(|(number, item)| Found {
+            event: Ok(number),
+            mentions: vec![item.clone()],
+            ..f.clone()
+        }));
+    }
+    all
 }
 
 /// A routine that sends one event and switches one or two lights or flashers
@@ -999,6 +1031,17 @@ mod tests {
         let mut g = game(script, &[]);
         place_by_light(&mut g.events, &names_per_routine(script), &[light]);
         assert_eq!(g.events[0].placements[0].object, "CLight1");
+    }
+
+    #[test]
+    fn collection_has_an_event_per_item() {
+        let script = "Sub Lanes_Hit(idx)\nDOF 110 + idx, DOFPulse\nEnd Sub\nSub Add(n)\nDOF 130 + n, DOFPulse\nEnd Sub";
+        let lanes = [("lanes".into(), vec!["LaneA".into(), "LaneB".into()])];
+        let found = per_item(find_calls(script), &lanes);
+        assert_eq!(found[0].event, Ok(110));
+        assert_eq!(found[1].event, Ok(111));
+        assert_eq!(found[1].mentions, ["LaneB"]);
+        assert_eq!(found[2].event, Err("130 + n".into()));
     }
 
     #[test]

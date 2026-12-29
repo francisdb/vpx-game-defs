@@ -159,6 +159,48 @@
       ]
     },
     {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target001",
+          "x": 0.2432,
+          "y": 0.2066
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
+      "label": "All targets hit",
+      "kind": "target",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Target002",
+          "x": 0.7514,
+          "y": 0.2488
+        }
+      ],
+      "calls": [
+        {
+          "routine": "AllTargets_Hit"
+        }
+      ]
+    },
+    {
       "label": "Kicker 1 timer",
       "kind": "trigger",
       "binding": {
@@ -222,21 +264,115 @@
       ]
     },
     {
-      "label": "Reset balls",
-      "kind": "moment",
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.0532,
+          "y": 0.7588
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerLeftInlane",
+          "x": 0.3407,
+          "y": 0.1768
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightInlane",
+          "x": 0.5592,
+          "y": 0.1825
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.8458,
+          "y": 0.759
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 120
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerCenterInlane",
+          "x": 0.4512,
+          "y": 0.1797
+        }
+      ],
       "calls": [
         {
           "routine": "ResetBalls"
+        },
+        {
+          "routine": "TriggerCollection_Hit"
         }
       ]
     },
     {
-      "label": "Close gate trigger hit",
+      "label": "Close gate trigger or trigger collection hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -248,11 +384,40 @@
           "object": "CloseGateTrigger",
           "x": 0.9413,
           "y": 0.7496
+        },
+        {
+          "object": "TriggerLeftSide",
+          "x": 0.1143,
+          "y": 0.1563
         }
       ],
       "calls": [
         {
           "routine": "CloseGateTrigger_hit"
+        },
+        {
+          "routine": "TriggerCollection_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Trigger collection hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 122
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerRightSide",
+          "x": 0.7596,
+          "y": 0.1943
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerCollection_Hit"
         }
       ]
     },
