@@ -1,0 +1,520 @@
+{
+  "schema_version": 2,
+  "game_name": "volley_1976",
+  "machine": {
+    "name": "Volley",
+    "manufacturer": "Gottlieb",
+    "year": 1976,
+    "kind": "physical_pinball",
+    "vps_id": "WrRaxvWk",
+    "ipdb_id": 2743
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "roles": [
+        "flipper.lower.left"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.273,
+          "y": 0.7934
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolLFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "roles": [
+        "flipper.lower.right"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6396,
+          "y": 0.7935
+        }
+      ],
+      "calls": [
+        {
+          "routine": "SolRFlipper"
+        }
+      ]
+    },
+    {
+      "label": "Center bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4536,
+          "y": 0.2547
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2319,
+          "y": 0.2489
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6772,
+          "y": 0.2482
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball release",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 108
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4704,
+          "y": 0.9195
+        }
+      ],
+      "calls": [
+        {
+          "routine": "newball"
+        }
+      ]
+    },
+    {
+      "label": "Left outlane rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGout_L",
+          "x": 0.0537,
+          "y": 0.6786
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGout_L_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left inlane rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 110
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGin_L",
+          "x": 0.1233,
+          "y": 0.6731
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGin_L_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right inlane rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 111
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGin_R",
+          "x": 0.7893,
+          "y": 0.6759
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGin_R_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right outlane rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 112
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGout_R",
+          "x": 0.8579,
+          "y": 0.6793
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGout_R_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 113
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4704,
+          "y": 0.9195
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left side rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 114
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGmid_L",
+          "x": 0.0576,
+          "y": 0.5084
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGmid_L_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right side rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 115
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGmid_R",
+          "x": 0.8593,
+          "y": 0.5048
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGmid_R_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Blue top rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 116
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGtopB",
+          "x": 0.3443,
+          "y": 0.1435
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopB_hit"
+        }
+      ]
+    },
+    {
+      "label": "Yellow top rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 117
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGtopY",
+          "x": 0.4561,
+          "y": 0.1441
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopY_hit"
+        }
+      ]
+    },
+    {
+      "label": "Green top rollover hit",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 118
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TGtopG",
+          "x": 0.5683,
+          "y": 0.1427
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TGtopG_hit"
+        }
+      ]
+    },
+    {
+      "label": "Start button light: credits available",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "hold",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "AddCreditKey"
+        },
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Center bumper hit (second event)",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 127
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.4536,
+          "y": 0.2547
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Left bumper hit (second event)",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.2319,
+          "y": 0.2489
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right bumper hit (second event)",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6772,
+          "y": 0.2482
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AwardSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 10 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 141
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AddPoints"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 100 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 142
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AddPoints"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 1000 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 143
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AddPoints"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "vpx_table",
+      "original_filename": "Volley (Gottlieb 1976) 1.0.4.vpx",
+      "revision": "1.0.4",
+      "attribution": "FrankEnstein"
+    }
+  ]
+}

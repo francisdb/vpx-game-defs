@@ -1,0 +1,358 @@
+{
+  "schema_version": 2,
+  "game_name": "Neptune_1978",
+  "machine": {
+    "name": "Neptune",
+    "manufacturer": "Gottlieb",
+    "year": 1978,
+    "kind": "physical_pinball",
+    "vps_id": "YdN-rOSj",
+    "ipdb_id": 1662
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "roles": [
+        "flipper.lower.left"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.291,
+          "y": 0.813
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "roles": [
+        "flipper.lower.right"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.635,
+          "y": 0.813
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "roles": [
+        "slingshot.left"
+      ],
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftSlingShot",
+          "x": 0.2407,
+          "y": 0.6835
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Right slingshot",
+      "kind": "slingshot",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "roles": [
+        "slingshot.right"
+      ],
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "RightSlingShot",
+          "x": 0.7157,
+          "y": 0.7414
+        }
+      ],
+      "calls": [
+        {
+          "routine": "RightSlingShot_Slingshot"
+        }
+      ]
+    },
+    {
+      "label": "Left, right or center bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.2779,
+          "y": 0.3319
+        },
+        {
+          "object": "Bumper2",
+          "x": 0.7274,
+          "y": 0.3836
+        },
+        {
+          "object": "Bumper3",
+          "x": 0.5014,
+          "y": 0.3955
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        },
+        {
+          "routine": "Bumper2_Hit"
+        },
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 106
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4735,
+          "y": 0.9756
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball release",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.866,
+          "y": 0.8377
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Ball leaves the shooter lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 123
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9384,
+          "y": 0.873
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Ball leaves the shooter lane (second event)",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9384,
+          "y": 0.873
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Start button light: credits available",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "signal": "hold",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "NewHighScore"
+        }
+      ]
+    },
+    {
+      "label": "Knocker: several specials in a row",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "SpecialTimer_timer"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 10 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 153
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 100 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 154
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 1000 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 155
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "PlayChime"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "vpx_table",
+      "original_filename": "Neptune (Gottlieb 1978)_Teisen_MOD.vpx",
+      "revision": "1.0",
+      "attribution": "Teisen, Loserman76, GNance"
+    }
+  ]
+}
