@@ -40,6 +40,8 @@ static LISTED: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^\s*'[\s'*]*(?:DOF\s*)?E?(\d{3})\s*(?:[-=:.)>]+\s*|\s+)(?:(?:0/1|\d)\s+)?([a-z].{2,})$")
         .unwrap()
 });
+static UNUSED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)unused|^not used|^nil$").unwrap());
 /// The next number in a line of the list.
 static NEXT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r",\s*E?(\d{3})\s+").unwrap());
 /// How lines of a change log start.
@@ -105,7 +107,7 @@ pub fn listed_events(script: &str, sent: &HashSet<u32>) -> BTreeMap<u32, String>
             let text = text.trim().trim_end_matches(',');
             if let Ok(number) = number
                 && !text.is_empty()
-                && !text.to_lowercase().contains("unused")
+                && !UNUSED.is_match(text)
             {
                 block.entry(number).or_insert_with(|| text.to_string());
             }
@@ -405,6 +407,16 @@ mod tests {
 
     fn numbers(script: &str) -> Vec<Result<u32, String>> {
         find_calls(script).into_iter().map(|f| f.event).collect()
+    }
+
+    #[test]
+    fn skips_numbers_that_are_not_used() {
+        let script: String = (101..=110)
+            .map(|n| format!("'{n} {}\n", if n == 105 { "Not Used" } else { "Drain" }))
+            .collect();
+        let listed = listed_events(&script, &(101..=110).collect());
+        assert_eq!(listed.len(), 9);
+        assert!(!listed.contains_key(&105));
     }
 
     #[test]

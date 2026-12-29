@@ -517,7 +517,32 @@
   ],
   "events": [
     {
-      "label": "Right flipper",
+      "label": "Left Flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "roles": [
+        "flipper.lower.left"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2735,
+          "y": 0.83
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ZoneFury_KeyDown",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right Flipper",
       "kind": "flipper",
       "binding": {
         "group": "dof.event",
@@ -799,11 +824,14 @@
     },
     {
       "label": "Knocker: credit added",
-      "kind": "moment",
+      "kind": "knocker",
       "binding": {
         "group": "dof.event",
         "device": 122
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "signal": "pulse",
       "calls": [
         {
@@ -854,15 +882,22 @@
     },
     {
       "label": "Ball drained",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 128
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.5508,
+          "y": 0.9611
+        }
+      ],
       "calls": [
         {
-          "routine": ""
+          "routine": "Drain_Hit"
         }
       ]
     },

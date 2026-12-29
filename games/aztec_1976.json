@@ -336,8 +336,7 @@
         "device": 101
       },
       "roles": [
-        "flipper.lower.left",
-        "flipper.lower.right"
+        "flipper.lower.left"
       ],
       "signal": "hold",
       "placements": [
@@ -345,16 +344,6 @@
           "object": "leftflipper",
           "x": 0.2725,
           "y": 0.8306
-        },
-        {
-          "object": "rightflipper",
-          "x": 0.6243,
-          "y": 0.8308
-        },
-        {
-          "object": "Plunger",
-          "x": 0.9458,
-          "y": 0.9754
         }
       ],
       "calls": [
@@ -365,9 +354,6 @@
         {
           "routine": "Table1_KeyUp",
           "key": "LeftFlipperKey"
-        },
-        {
-          "routine": ""
         }
       ]
     },
@@ -379,7 +365,6 @@
         "device": 102
       },
       "roles": [
-        "flipper.lower.left",
         "flipper.lower.right"
       ],
       "signal": "hold",
@@ -388,16 +373,6 @@
           "object": "rightflipper",
           "x": 0.6243,
           "y": 0.8308
-        },
-        {
-          "object": "leftflipper",
-          "x": 0.2725,
-          "y": 0.8306
-        },
-        {
-          "object": "Plunger",
-          "x": 0.9458,
-          "y": 0.9754
         }
       ],
       "calls": [
@@ -408,19 +383,19 @@
         {
           "routine": "Table1_KeyUp",
           "key": "RightFlipperKey"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
       "label": "Left and upper slingshots",
-      "kind": "moment",
+      "kind": "slingshot",
       "binding": {
         "group": "dof.event",
         "device": 103
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
       "placements": [
         {
@@ -485,11 +460,14 @@
     },
     {
       "label": "Right slingshot",
-      "kind": "moment",
+      "kind": "slingshot",
       "binding": {
         "group": "dof.event",
         "device": 104
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
       "placements": [
         {
@@ -505,12 +483,15 @@
       ]
     },
     {
-      "label": "Left sling slingshot",
-      "kind": "moment",
+      "label": "Left and upper slingshots: second effect",
+      "kind": "slingshot",
       "binding": {
         "group": "dof.event",
         "device": 105
       },
+      "roles": [
+        "slingshot.left"
+      ],
       "signal": "pulse",
       "placements": [
         {
@@ -558,12 +539,15 @@
       ]
     },
     {
-      "label": "Right sling slingshot (second event)",
-      "kind": "moment",
+      "label": "Right slingshot: second effect",
+      "kind": "slingshot",
       "binding": {
         "group": "dof.event",
         "device": 106
       },
+      "roles": [
+        "slingshot.right"
+      ],
       "signal": "pulse",
       "placements": [
         {
@@ -579,7 +563,7 @@
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Upper left bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -591,24 +575,16 @@
           "object": "Bumper2",
           "x": 0.3412,
           "y": 0.3079
-        },
-        {
-          "object": "Bumper1l",
-          "x": 0.4698,
-          "y": 0.4246
         }
       ],
       "calls": [
         {
           "routine": "bumper2_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Bumper 2 hit",
+      "label": "Upper left bumper: second effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -620,24 +596,16 @@
           "object": "Bumper2",
           "x": 0.3412,
           "y": 0.3079
-        },
-        {
-          "object": "Bumper2l",
-          "x": 0.3457,
-          "y": 0.3112
         }
       ],
       "calls": [
         {
           "routine": "bumper2_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Center bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -649,29 +617,16 @@
           "object": "Bumper1",
           "x": 0.4648,
           "y": 0.4184
-        },
-        {
-          "object": "leftsidel",
-          "x": 0.0667,
-          "y": 0.2036
-        },
-        {
-          "object": "dbl",
-          "x": 0.449,
-          "y": 0.6293
         }
       ],
       "calls": [
         {
           "routine": "bumper1_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Bumper 1 hit",
+      "label": "Center bumper: second effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -683,24 +638,16 @@
           "object": "Bumper1",
           "x": 0.4648,
           "y": 0.4184
-        },
-        {
-          "object": "Bumper1l",
-          "x": 0.4698,
-          "y": 0.4246
         }
       ],
       "calls": [
         {
           "routine": "bumper1_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Bumper 3 hit",
+      "label": "Upper right bumper",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -712,24 +659,16 @@
           "object": "Bumper3",
           "x": 0.5634,
           "y": 0.3177
-        },
-        {
-          "object": "Bumper2l",
-          "x": 0.3457,
-          "y": 0.3112
         }
       ],
       "calls": [
         {
           "routine": "bumper3_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Bumper 3 hit",
+      "label": "Upper right bumper: second effect",
       "kind": "bumper",
       "binding": {
         "group": "dof.event",
@@ -741,51 +680,33 @@
           "object": "Bumper3",
           "x": 0.5634,
           "y": 0.3177
-        },
-        {
-          "object": "Bumper3l",
-          "x": 0.5701,
-          "y": 0.3223
         }
       ],
       "calls": [
         {
           "routine": "bumper3_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Newgame",
-      "kind": "moment",
+      "label": "Ball release",
+      "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 113
       },
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "Drain",
-          "x": 0.47,
-          "y": 0.962
-        }
-      ],
       "calls": [
         {
           "routine": "newgame"
         },
         {
           "routine": "ballreltimer_timer"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Drain hit",
+      "label": "Ball drained",
       "kind": "kicker",
       "binding": {
         "group": "dof.event",
@@ -802,9 +723,6 @@
       "calls": [
         {
           "routine": "Drain_Hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
@@ -830,7 +748,7 @@
       ]
     },
     {
-      "label": "Upc hit",
+      "label": "Top center lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -847,14 +765,11 @@
       "calls": [
         {
           "routine": "upc_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Upr hit",
+      "label": "Top right lane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -866,24 +781,16 @@
           "object": "upr",
           "x": 0.5426,
           "y": 0.1601
-        },
-        {
-          "object": "uprl",
-          "x": 0.5429,
-          "y": 0.1094
         }
       ],
       "calls": [
         {
           "routine": "upr_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Leftout hit",
+      "label": "Left outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -895,19 +802,11 @@
           "object": "leftout",
           "x": 0.0586,
           "y": 0.6812
-        },
-        {
-          "object": "sp1",
-          "x": 0.0549,
-          "y": 0.6278
         }
       ],
       "calls": [
         {
           "routine": "leftout_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
@@ -933,7 +832,7 @@
       ]
     },
     {
-      "label": "Rightin hit",
+      "label": "Right inlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -950,14 +849,11 @@
       "calls": [
         {
           "routine": "rightin_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Rightout hit",
+      "label": "Right outlane rollover hit",
       "kind": "trigger",
       "binding": {
         "group": "dof.event",
@@ -969,24 +865,16 @@
           "object": "rightout",
           "x": 0.8355,
           "y": 0.6845
-        },
-        {
-          "object": "sp2",
-          "x": 0.8387,
-          "y": 0.628
         }
       ],
       "calls": [
         {
           "routine": "rightout_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Midl or lowl hit",
+      "label": "Left upper side target or left lower side target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -994,21 +882,6 @@
       },
       "signal": "pulse",
       "placements": [
-        {
-          "object": "Lowll",
-          "x": 0.1433,
-          "y": 0.5538
-        },
-        {
-          "object": "el1",
-          "x": 0.518,
-          "y": 0.5176
-        },
-        {
-          "object": "el2",
-          "x": 0.8297,
-          "y": 0.3303
-        },
         {
           "object": "midl",
           "x": 0.1099,
@@ -1026,9 +899,6 @@
         },
         {
           "routine": "lowl_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
@@ -1083,7 +953,7 @@
       ]
     },
     {
-      "label": "Top hit",
+      "label": "Upper left target hit",
       "kind": "target",
       "binding": {
         "group": "dof.event",
@@ -1091,11 +961,6 @@
       },
       "signal": "pulse",
       "placements": [
-        {
-          "object": "topl",
-          "x": 0.2287,
-          "y": 0.2448
-        },
         {
           "object": "top",
           "x": 0.2455,
@@ -1105,14 +970,11 @@
       "calls": [
         {
           "routine": "top_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Rightout or leftout hit",
+      "label": "Knocker: replay, match or special",
       "kind": "knocker",
       "binding": {
         "group": "dof.event",
@@ -1122,18 +984,6 @@
         "cabinet.knocker"
       ],
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "rightout",
-          "x": 0.8355,
-          "y": 0.6845
-        },
-        {
-          "object": "leftout",
-          "x": 0.0586,
-          "y": 0.6812
-        }
-      ],
       "calls": [
         {
           "routine": "addscore"
@@ -1146,32 +996,17 @@
         },
         {
           "routine": "leftout_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Rightout or leftout hit",
-      "kind": "trigger",
+      "label": "Knocker: second effect",
+      "kind": "knocker",
       "binding": {
         "group": "dof.event",
         "device": 127
       },
       "signal": "pulse",
-      "placements": [
-        {
-          "object": "rightout",
-          "x": 0.8355,
-          "y": 0.6845
-        },
-        {
-          "object": "leftout",
-          "x": 0.0586,
-          "y": 0.6812
-        }
-      ],
       "calls": [
         {
           "routine": "addscore"
@@ -1184,52 +1019,17 @@
         },
         {
           "routine": "leftout_hit"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Start game key",
-      "kind": "trigger",
+      "label": "Start button light: credits available",
+      "kind": "button",
       "binding": {
         "group": "dof.event",
         "device": 128
       },
       "signal": "hold",
-      "placements": [
-        {
-          "object": "rightout",
-          "x": 0.8355,
-          "y": 0.6845
-        },
-        {
-          "object": "leftout",
-          "x": 0.0586,
-          "y": 0.6812
-        },
-        {
-          "object": "leftflipper",
-          "x": 0.2725,
-          "y": 0.8306
-        },
-        {
-          "object": "rightflipper",
-          "x": 0.6243,
-          "y": 0.8308
-        },
-        {
-          "object": "Plunger",
-          "x": 0.9458,
-          "y": 0.9754
-        },
-        {
-          "object": "shootagain",
-          "x": 0.4577,
-          "y": 0.7886
-        }
-      ],
       "calls": [
         {
           "routine": "Table1_KeyDown",
@@ -1261,14 +1061,11 @@
         },
         {
           "routine": "loadhs"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Spinner 1 spin",
+      "label": "Left spinner",
       "kind": "spinner",
       "binding": {
         "group": "dof.event",
@@ -1285,14 +1082,11 @@
       "calls": [
         {
           "routine": "spinner1_spin"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Scntimer timer",
+      "label": "Chime: 10 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -1305,14 +1099,11 @@
       "calls": [
         {
           "routine": "scntimer_timer"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Scntimer timer",
+      "label": "Chime: 100 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -1325,14 +1116,11 @@
       "calls": [
         {
           "routine": "scntimer_timer"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Scntimer timer",
+      "label": "Chime: 1000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -1348,14 +1136,11 @@
         },
         {
           "routine": "bonadv"
-        },
-        {
-          "routine": ""
         }
       ]
     },
     {
-      "label": "Scntimer timer",
+      "label": "Chime: 10000 points",
       "kind": "chime",
       "binding": {
         "group": "dof.event",
@@ -1368,9 +1153,6 @@
       "calls": [
         {
           "routine": "scntimer_timer"
-        },
-        {
-          "routine": ""
         }
       ]
     }

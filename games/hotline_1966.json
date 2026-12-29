@@ -222,7 +222,8 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
@@ -250,7 +251,8 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
         },
         {
           "routine": "Table1_KeyUp",
@@ -260,7 +262,7 @@
     },
     {
       "label": "Left slingshot",
-      "kind": "moment",
+      "kind": "slingshot",
       "binding": {
         "group": "dof.event",
         "device": 103
@@ -281,7 +283,7 @@
     },
     {
       "label": "Right slingshot",
-      "kind": "moment",
+      "kind": "slingshot",
       "binding": {
         "group": "dof.event",
         "device": 105
@@ -302,7 +304,7 @@
     },
     {
       "label": "Upper left or lower right bumper",
-      "kind": "moment",
+      "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 107
@@ -322,13 +324,16 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "bumper2_hit"
+        },
+        {
+          "routine": "bumper5_hit"
         }
       ]
     },
     {
       "label": "Lower left or upper right bumper",
-      "kind": "moment",
+      "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 108
@@ -348,13 +353,16 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "bumper1_hit"
+        },
+        {
+          "routine": "bumper4_hit"
         }
       ]
     },
     {
       "label": "Lower left or upper right bumper: second pulse",
-      "kind": "moment",
+      "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 109
@@ -374,13 +382,16 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "bumper1_hit"
+        },
+        {
+          "routine": "bumper4_hit"
         }
       ]
     },
     {
       "label": "Upper left or lower right bumper: second pulse",
-      "kind": "moment",
+      "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 110
@@ -400,13 +411,16 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "bumper2_hit"
+        },
+        {
+          "routine": "bumper5_hit"
         }
       ]
     },
     {
       "label": "Lower center bumper",
-      "kind": "moment",
+      "kind": "bumper",
       "binding": {
         "group": "dof.event",
         "device": 111
@@ -421,13 +435,13 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "bumper3_hit"
         }
       ]
     },
     {
       "label": "Ball release",
-      "kind": "kicker",
+      "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 112
@@ -442,44 +456,90 @@
       ],
       "calls": [
         {
-          "routine": ""
+          "routine": "newgame"
         },
         {
-          "routine": "nextball"
+          "routine": "ballreltimer_timer"
         }
       ]
     },
     {
       "label": "Special or replay awarded",
-      "kind": "moment",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 128
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "lout1",
+          "x": 0.0639,
+          "y": 0.8099
+        },
+        {
+          "object": "rout1",
+          "x": 0.833,
+          "y": 0.8081
+        }
+      ],
       "calls": [
         {
-          "routine": ""
+          "routine": "checkreplay"
+        },
+        {
+          "routine": "lout1_hit"
+        },
+        {
+          "routine": "rout1_hit"
+        },
+        {
+          "routine": "checkaward"
         }
       ]
     },
     {
-      "label": "Start button light: credits available",
-      "kind": "button",
+      "label": "Left outlane or right outlane rollover hit: second effect",
+      "kind": "trigger",
       "binding": {
         "group": "dof.event",
         "device": 130
       },
       "signal": "hold",
+      "placements": [
+        {
+          "object": "lout1",
+          "x": 0.0639,
+          "y": 0.8099
+        },
+        {
+          "object": "rout1",
+          "x": 0.833,
+          "y": 0.8081
+        }
+      ],
       "calls": [
         {
           "routine": "table1_init"
         },
         {
-          "routine": ""
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
         },
         {
           "routine": "coindelay_timer"
+        },
+        {
+          "routine": "checkreplay"
+        },
+        {
+          "routine": "lout1_hit"
+        },
+        {
+          "routine": "rout1_hit"
+        },
+        {
+          "routine": "checkaward"
         }
       ]
     }

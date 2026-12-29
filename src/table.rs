@@ -25,6 +25,7 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
     } else {
         data.code.string.clone()
     };
+    let script = one_line_ending(&script);
     if uses_pinmame(&script) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
@@ -107,6 +108,12 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         events,
     };
     Ok((game, layout))
+}
+
+/// Visual Pinball also ends a line at a single carriage return, which old
+/// tables have between the usual line endings.
+fn one_line_ending(script: &str) -> String {
+    script.replace("\r\n", "\n").replace('\r', "\n")
 }
 
 /// A collection has one routine for all its items, which gets the position of
@@ -695,6 +702,12 @@ fn kind_of(calls: &[Call], placed: &[&Part]) -> EventKind {
     };
     let part = |k| placed.iter().any(|p| p.kind == k);
 
+    // Any wall can kick like a slingshot; some targets are made that way.
+    let slingshot = calls.iter().any(|c| {
+        let r = c.routine.to_lowercase();
+        r.ends_with("_slingshot") && !r.contains("target")
+    });
+
     // What the author chose comes first, then the part, then the names.
     if effect("DOFFlippers") {
         EventKind::Flipper
@@ -708,7 +721,7 @@ fn kind_of(calls: &[Call], placed: &[&Part]) -> EventKind {
         EventKind::Gear
     } else if effect("DOFShaker") {
         EventKind::Shaker
-    } else if routine(&["slingshot_slingshot"]) {
+    } else if slingshot {
         EventKind::Slingshot
     } else if part(PartKind::Bumper) {
         EventKind::Bumper
@@ -1031,6 +1044,14 @@ mod tests {
         let mut g = game(script, &[]);
         place_by_light(&mut g.events, &names_per_routine(script), &[light]);
         assert_eq!(g.events[0].placements[0].object, "CLight1");
+    }
+
+    #[test]
+    fn carriage_return_ends_a_line() {
+        let script = one_line_ending("Sub A_Hit\r\nDOF 101, 2\rEnd Sub\rSub B_Hit\rDOF 102, 2\r\n");
+        let found = find_calls(&script);
+        assert_eq!(found[0].call.routine, "A_Hit");
+        assert_eq!(found[1].call.routine, "B_Hit");
     }
 
     #[test]
