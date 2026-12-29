@@ -1,0 +1,583 @@
+{
+  "schema_version": 2,
+  "game_name": "SpiritOf76_1975",
+  "machine": {
+    "name": "Spirit of 76",
+    "manufacturer": "Gottlieb",
+    "year": 1975,
+    "kind": "physical_pinball",
+    "vps_id": "0OkbyC0p",
+    "ipdb_id": 2293
+  },
+  "events": [
+    {
+      "label": "Left flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 101
+      },
+      "roles": [
+        "flipper.lower.left"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "LeftFlipper",
+          "x": 0.2745,
+          "y": 0.8276
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "LeftFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "LeftFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Right flipper",
+      "kind": "flipper",
+      "binding": {
+        "group": "dof.event",
+        "device": 102
+      },
+      "roles": [
+        "flipper.lower.right"
+      ],
+      "signal": "hold",
+      "placements": [
+        {
+          "object": "RightFlipper",
+          "x": 0.6306,
+          "y": 0.8282
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Table1_KeyDown",
+          "key": "RightFlipperKey"
+        },
+        {
+          "routine": "Table1_KeyUp",
+          "key": "RightFlipperKey"
+        }
+      ]
+    },
+    {
+      "label": "Left bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 103
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper1",
+          "x": 0.3096,
+          "y": 0.2443
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper1_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Center bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 104
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper2",
+          "x": 0.4554,
+          "y": 0.328
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper2_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right bumper hit",
+      "kind": "bumper",
+      "binding": {
+        "group": "dof.event",
+        "device": 105
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Bumper3",
+          "x": 0.6031,
+          "y": 0.2457
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Bumper3_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball release",
+      "kind": "ball_release",
+      "binding": {
+        "group": "dof.event",
+        "device": 107
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.866,
+          "y": 0.8778
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetBalls"
+        }
+      ]
+    },
+    {
+      "label": "Kicker",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 109
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftKicker",
+          "x": 0.4529,
+          "y": 0.4138
+        }
+      ],
+      "calls": [
+        {
+          "routine": "LeftKicker_Timer"
+        }
+      ]
+    },
+    {
+      "label": "Left drop target 1, 2, 3 or 4 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 119
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Lefttarget1",
+          "x": 0.1449,
+          "y": 0.5127
+        },
+        {
+          "object": "Lefttarget2",
+          "x": 0.1691,
+          "y": 0.4874
+        },
+        {
+          "object": "Lefttarget3",
+          "x": 0.1944,
+          "y": 0.4609
+        },
+        {
+          "object": "Lefttarget4",
+          "x": 0.2185,
+          "y": 0.4355
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Lefttarget1_Hit"
+        },
+        {
+          "routine": "Lefttarget2_Hit"
+        },
+        {
+          "routine": "Lefttarget3_Hit"
+        },
+        {
+          "routine": "Lefttarget4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Right drop target 1, 2, 3 or 4 hit",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 120
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Righttarget1",
+          "x": 0.6869,
+          "y": 0.4366
+        },
+        {
+          "object": "Righttarget2",
+          "x": 0.7119,
+          "y": 0.4624
+        },
+        {
+          "object": "Righttarget3",
+          "x": 0.7359,
+          "y": 0.4876
+        },
+        {
+          "object": "Righttarget4",
+          "x": 0.7608,
+          "y": 0.5121
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Righttarget1_Hit"
+        },
+        {
+          "routine": "Righttarget2_Hit"
+        },
+        {
+          "routine": "Righttarget3_Hit"
+        },
+        {
+          "routine": "Righttarget4_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Ball leaves the shooter lane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 124
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Trigger1",
+          "x": 0.9384,
+          "y": 0.9131
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Trigger1_Unhit"
+        }
+      ]
+    },
+    {
+      "label": "Knocker",
+      "kind": "knocker",
+      "binding": {
+        "group": "dof.event",
+        "device": 125
+      },
+      "roles": [
+        "cabinet.knocker"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "AddSpecial"
+        }
+      ]
+    },
+    {
+      "label": "Start button light: credits available",
+      "kind": "button",
+      "binding": {
+        "group": "dof.event",
+        "device": 126
+      },
+      "signal": "hold",
+      "calls": [
+        {
+          "routine": "Table1_Init"
+        },
+        {
+          "routine": "Table1_KeyDown",
+          "key": "StartGameKey"
+        },
+        {
+          "routine": "AddSpecial"
+        },
+        {
+          "routine": "AddSpecial2"
+        }
+      ]
+    },
+    {
+      "label": "Drop target reset",
+      "kind": "drop_target",
+      "binding": {
+        "group": "dof.event",
+        "device": 128
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Lefttarget1",
+          "x": 0.1449,
+          "y": 0.5127
+        },
+        {
+          "object": "Lefttarget2",
+          "x": 0.1691,
+          "y": 0.4874
+        },
+        {
+          "object": "Lefttarget3",
+          "x": 0.1944,
+          "y": 0.4609
+        },
+        {
+          "object": "Lefttarget4",
+          "x": 0.2185,
+          "y": 0.4355
+        },
+        {
+          "object": "Righttarget1",
+          "x": 0.6869,
+          "y": 0.4366
+        },
+        {
+          "object": "Righttarget2",
+          "x": 0.7119,
+          "y": 0.4624
+        },
+        {
+          "object": "Righttarget3",
+          "x": 0.7359,
+          "y": 0.4876
+        },
+        {
+          "object": "Righttarget4",
+          "x": 0.7608,
+          "y": 0.5121
+        }
+      ],
+      "calls": [
+        {
+          "routine": "ResetDrops"
+        },
+        {
+          "routine": "ResetBallDrops"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 10 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 129
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "EMSPlayChimeSound"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 100 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 130
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "EMSPlayChimeSound"
+        }
+      ]
+    },
+    {
+      "label": "Chime: 1000 points",
+      "kind": "chime",
+      "binding": {
+        "group": "dof.event",
+        "device": 131
+      },
+      "roles": [
+        "cabinet.chime"
+      ],
+      "signal": "pulse",
+      "calls": [
+        {
+          "routine": "EMSPlayChimeSound"
+        }
+      ]
+    },
+    {
+      "label": "Bonus countdown step",
+      "kind": "moment",
+      "binding": {
+        "group": "dof.event",
+        "device": 132
+      },
+      "signal": "hold",
+      "calls": [
+        {
+          "routine": "ScoreBonus_timer"
+        }
+      ]
+    },
+    {
+      "label": "Drain hit",
+      "kind": "kicker",
+      "binding": {
+        "group": "dof.event",
+        "device": 215
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "Drain",
+          "x": 0.4911,
+          "y": 0.9446
+        }
+      ],
+      "calls": [
+        {
+          "routine": "Drain_Hit"
+        }
+      ]
+    },
+    {
+      "label": "Rollover hit: top, side, inlane or outlane",
+      "kind": "trigger",
+      "binding": {
+        "group": "dof.event",
+        "device": 240
+      },
+      "signal": "pulse",
+      "placements": [
+        {
+          "object": "TriggerTop1",
+          "x": 0.3497,
+          "y": 0.1328
+        },
+        {
+          "object": "TriggerTop2",
+          "x": 0.4547,
+          "y": 0.1337
+        },
+        {
+          "object": "TriggerTop3",
+          "x": 0.5594,
+          "y": 0.1339
+        },
+        {
+          "object": "TriggerLeftMiddle",
+          "x": 0.0583,
+          "y": 0.428
+        },
+        {
+          "object": "TriggerRightMiddle",
+          "x": 0.8469,
+          "y": 0.4306
+        },
+        {
+          "object": "TriggerLeftInlane",
+          "x": 0.1245,
+          "y": 0.7136
+        },
+        {
+          "object": "TriggerLeftInlane2",
+          "x": 0.2001,
+          "y": 0.7247
+        },
+        {
+          "object": "TriggerRightInlane",
+          "x": 0.7777,
+          "y": 0.716
+        },
+        {
+          "object": "TriggerRightInlane2",
+          "x": 0.7003,
+          "y": 0.7263
+        },
+        {
+          "object": "TriggerLeftOutlane",
+          "x": 0.0559,
+          "y": 0.7269
+        },
+        {
+          "object": "TriggerRightOutlane",
+          "x": 0.8451,
+          "y": 0.7292
+        }
+      ],
+      "calls": [
+        {
+          "routine": "TriggerTop1_Hit"
+        },
+        {
+          "routine": "TriggerTop2_Hit"
+        },
+        {
+          "routine": "TriggerTop3_Hit"
+        },
+        {
+          "routine": "TriggerLeftMiddle_Hit"
+        },
+        {
+          "routine": "TriggerRightMiddle_Hit"
+        },
+        {
+          "routine": "TriggerLeftInlane_Hit"
+        },
+        {
+          "routine": "TriggerLeftInlane2_Hit"
+        },
+        {
+          "routine": "TriggerRightInlane_Hit"
+        },
+        {
+          "routine": "TriggerRightInlane2_Hit"
+        },
+        {
+          "routine": "TriggerLeftOutlane_Hit"
+        },
+        {
+          "routine": "TriggerRightOutlane_Hit"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "vpx_table",
+      "original_filename": "Spirit of 76 (Gottlieb 1975) 1.1-FS-DT-VR.vpx",
+      "revision": "1.1",
+      "attribution": "Loserman, EM Underdogs"
+    }
+  ]
+}
