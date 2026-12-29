@@ -31,8 +31,9 @@ static ROUTINE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static END: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\bend\s+(?:sub|function)\b").unwrap());
-static CALL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\b(DOF|DOFALT|SoundFXDOF\w*|\w+DOF)\b\s*").unwrap());
+static CALL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(DOF|DOFALT|DOFGadget|SoundFXDOF\w*|\w+DOF)\b\s*").unwrap()
+});
 static CONST: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\bconst\s+(\w+)\s*=\s*(\d+)\b").unwrap());
 static LISTED: LazyLock<Regex> = LazyLock::new(|| {
@@ -404,6 +405,13 @@ mod tests {
 
     fn numbers(script: &str) -> Vec<Result<u32, String>> {
         find_calls(script).into_iter().map(|f| f.event).collect()
+    }
+
+    #[test]
+    fn finds_calls_through_a_helper() {
+        let found = find_calls("Sub T1_Hit\nDOFGadget 113, DOFPulse, DOFTargets\nEnd Sub");
+        assert_eq!(found[0].event, Ok(113));
+        assert_eq!(found[0].call.routine, "T1_Hit");
     }
 
     #[test]
