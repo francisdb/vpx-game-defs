@@ -53,8 +53,24 @@ const about = m => [
   m.kind === 'original_table' ? 'Original table' : m.manufacturer, m.year,
 ].filter(Boolean).join(', ');
 /** The number of an event, coil, lamp or switch as DOF writes it. */
-const LETTERS = { 'dof.event': 'E', 'pinmame.output.solenoid': 'S', 'pinmame.output.lamp': 'L', 'pinmame.input.switch': 'W' };
-const number = e => `${LETTERS[e.binding.group] ?? '?'}${e.binding.device}`;
+const NUMBERS = {
+  'pinmame.input.switch': ['W', 'Switch', 'Tells the game code that a ball or a button is there. Controller.Switch in the script.'],
+  'pinmame.output.solenoid': ['S', 'Solenoid', 'A coil, motor, magnet or flasher that the game code turns on. SolCallback in the script.'],
+  'pinmame.output.lamp': ['L', 'Lamp', 'A light that the game code turns on. Controller.Lamp or ChangedLamps in the script.'],
+  'dof.event': ['E', 'Event', 'A number chosen by the author of the table, sent to DOF with DOF or SoundFXDOF in the script.'],
+};
+const number = e => `${NUMBERS[e.binding.group]?.[0] ?? '?'}${e.binding.device}`;
+/** An icon that opens what the letters of the numbers in this game mean. */
+function legend(items) {
+  const used = new Set(items.flatMap(i => i.events.map(e => e.binding.group)));
+  const rows = Object.entries(NUMBERS).filter(([group]) => used.has(group));
+  if (!rows.length) return null;
+  const node = el('details', { class: 'legend', onkeydown: e => { if (e.key === 'Escape') node.open = false; } },
+    el('summary', { 'aria-label': 'What the numbers mean', title: 'What the numbers mean' }, 'i'),
+    el('div', {}, ...rows.map(([, [letter, name, text]]) => el('p', {}, el('span', { class: 'dof' }, letter), ' ', el('b', {}, name), el('br'), text))));
+  document.addEventListener('click', e => { if (!node.contains(e.target)) node.open = false; });
+  return node;
+}
 /** The same game on other websites. */
 const links = (m, id) => [
   m.vps_id && ['Spreadsheet', `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(m.vps_id)}`, 'Virtual Pinball Spreadsheet'],
@@ -289,7 +305,7 @@ async function showGame(id) {
     el('h1', {}, game.machine.name),
     el('div', { class: 'dim' }, `${about(game.machine)}. ${placed.length - lights} parts and ${lights} lights. Read from ${source}${manuals.length ? ` and ${manuals.join(', ')}` : ''}, not checked by a person yet.`),
     el('div', { class: 'links' }, ...links(game.machine, id)),
-    el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds), list)));
+    el('div', { class: 'game' }, field, el('div', {}, el('div', { class: 'filters' }, search, kinds, legend(items)), list)));
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {
     selected = items.find(i => i.name === wanted || i.object === wanted)

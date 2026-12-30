@@ -30,7 +30,14 @@ input { width: 100%; }
 .game { display: grid; grid-template-columns: minmax(280px, 440px) minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; align-items: start; }
 .field { position: relative; }
 .field svg { display: block; width: 100%; max-height: calc(100vh - 9.5rem); background: var(--field); border-radius: 8px; touch-action: manipulation; }
-.filters { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+.filters { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; align-items: center; }
+/* What the letters of the numbers mean. */
+.legend { position: relative; }
+.legend summary { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; list-style: none; cursor: pointer; font: italic 600 1rem/1 Georgia, serif; color: var(--dim); border: 1px solid currentColor; border-radius: 50%; }
+.legend summary::-webkit-details-marker { display: none; }
+.legend summary:hover, .legend[open] summary { color: var(--accent); }
+.legend div { position: absolute; z-index: 2; right: 0; top: 2.1rem; width: min(21rem, 85vw); padding: .3rem .8rem; font-size: .9rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 3px 12px #0005; }
+.legend p { margin: .5rem 0; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .3rem; }
 .item { cursor: pointer; stroke: #000; stroke-width: 1; }
 .item.light, .item.flasher { opacity: .8; stroke: #94a3b8; }
