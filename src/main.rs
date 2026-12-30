@@ -196,6 +196,37 @@ fn link_vps(database: &Path, games: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Checks everything with a number: in one of the groups, which come in this
+/// order, and each number once.
+fn number_problems<'a>(
+    groups: &[&str],
+    numbered: impl Iterator<Item = (&'a String, &'a model::Binding, &'a Vec<model::Placement>)>,
+) -> Vec<String> {
+    let mut problems = Vec::new();
+    let mut last = None;
+    for (label, binding, placements) in numbered {
+        let name = format!("{} {}", binding.group, binding.device);
+        let Some(group) = groups.iter().position(|g| *g == binding.group) else {
+            problems.push(format!("{name}: group must be {}", groups.join(" or ")));
+            continue;
+        };
+        let place = (group, binding.device);
+        if last.is_some_and(|l| l >= place) {
+            problems.push(format!("{name}: numbers must be unique and in order"));
+        }
+        last = Some(place);
+        if label.trim().is_empty() {
+            problems.push(format!("{name}: label is empty"));
+        }
+        for p in placements {
+            if !(0.0..=1.0).contains(&p.x) || !(0.0..=1.0).contains(&p.y) {
+                problems.push(format!("{name}: {} is outside the playfield", p.object));
+            }
+        }
+    }
+    problems
+}
+
 fn problems(path: &Path, game: &Game) -> Vec<String> {
     let mut problems = Vec::new();
     if game.schema_version != SCHEMA_VERSION {
@@ -205,25 +236,21 @@ fn problems(path: &Path, game: &Game) -> Vec<String> {
     if path.file_name().is_none_or(|n| n != expected.as_str()) {
         problems.push(format!("file name must be {expected}"));
     }
-    let mut last = None;
-    for e in &game.events {
-        let n = e.binding.device;
-        if e.binding.group != "dof.event" {
-            problems.push(format!("E{n}: group must be dof.event"));
-        }
-        if last.is_some_and(|l| l >= n) {
-            problems.push(format!("E{n}: events must be unique and in order"));
-        }
-        last = Some(n);
-        if e.label.trim().is_empty() {
-            problems.push(format!("E{n}: label is empty"));
-        }
-        for p in &e.placements {
-            if !(0.0..=1.0).contains(&p.x) || !(0.0..=1.0).contains(&p.y) {
-                problems.push(format!("E{n}: {} is outside the playfield", p.object));
-            }
-        }
-    }
+    let events = game.events.iter();
+    problems.extend(number_problems(
+        &["dof.event"],
+        events.map(|e| (&e.label, &e.binding, &e.placements)),
+    ));
+    let inputs = game.inputs.iter();
+    problems.extend(number_problems(
+        &["pinmame.input.switch"],
+        inputs.map(|i| (&i.label, &i.binding, &i.placements)),
+    ));
+    let outputs = game.outputs.iter();
+    problems.extend(number_problems(
+        &["pinmame.output.solenoid", "pinmame.output.lamp"],
+        outputs.map(|o| (&o.label, &o.binding, &o.placements)),
+    ));
     problems
 }
 
@@ -364,6 +391,9 @@ mod tests {
             let game: Game = load(&entry.unwrap().path()).unwrap();
             let named = game.parts.iter().map(|p| &p.object);
             let named = named.chain(game.coils.iter().flat_map(|c| &c.objects));
+            let inputs = game.inputs.iter().flat_map(|i| &i.placements);
+            let outputs = game.outputs.iter().flat_map(|o| &o.placements);
+            let named = named.chain(inputs.chain(outputs).map(|p| &p.object));
             let path = Path::new("layouts").join(file_name(&game.game_name));
             let layout: Layout =
                 serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
@@ -397,6 +427,24 @@ mod tests {
         assert!(check_file(&path, true, problems).unwrap());
         assert_eq!(read(&path).unwrap(), read(source).unwrap());
         std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn numbers_are_in_their_group_and_in_order() {
+        let binding = |group: &str, device| model::Binding {
+            group: group.into(),
+            device,
+        };
+        let (label, nowhere) = ("Knocker".to_string(), Vec::new());
+        let check = |bindings: &[model::Binding]| {
+            let all = bindings.iter().map(|b| (&label, b, &nowhere));
+            number_problems(&["pinmame.output.solenoid", "pinmame.output.lamp"], all).len()
+        };
+        let (coil, lamp) = ("pinmame.output.solenoid", "pinmame.output.lamp");
+        assert_eq!(check(&[binding(coil, 7), binding(lamp, 2)]), 0);
+        assert_eq!(check(&[binding(lamp, 2), binding(coil, 7)]), 1);
+        assert_eq!(check(&[binding(coil, 7), binding(coil, 7)]), 1);
+        assert_eq!(check(&[binding("dof.event", 7)]), 1);
     }
 
     #[test]

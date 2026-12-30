@@ -98,6 +98,8 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         machine: machine(&file, &folder),
         parts: Vec::new(),
         coils: Vec::new(),
+        inputs: Vec::new(),
+        outputs: Vec::new(),
         sources: vec![Source {
             kind: SourceKind::VpxTable,
             original_filename: Some(file),
@@ -924,13 +926,16 @@ pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
         }
     }
     known.events.sort_by_key(|e| e.binding.device);
-    for e in &mut known.events {
-        // A part that is only in another version keeps its place there.
-        for placed in &mut e.placements {
-            if let Some(p) = layout.parts.iter().find(|p| p.name == placed.object) {
-                (placed.x, placed.y) = (p.x, p.y);
-            }
+    // A part that is only in another version keeps its place there.
+    let places = known.events.iter_mut().flat_map(|e| &mut e.placements);
+    let places = places.chain(known.inputs.iter_mut().flat_map(|i| &mut i.placements));
+    let places = places.chain(known.outputs.iter_mut().flat_map(|o| &mut o.placements));
+    for placed in places {
+        if let Some(p) = layout.parts.iter().find(|p| p.name == placed.object) {
+            (placed.x, placed.y) = (p.x, p.y);
         }
+    }
+    for e in &mut known.events {
         if e.roles.is_empty() {
             e.roles = roles(e.kind, &e.label, &e.placements);
         }
@@ -954,6 +959,8 @@ mod tests {
             machine: machine("Fast Draw (Gottlieb 1975)_MOD.vpx", ""),
             parts: Vec::new(),
             coils: Vec::new(),
+            inputs: Vec::new(),
+            outputs: Vec::new(),
             events,
             sources: vec![],
         }

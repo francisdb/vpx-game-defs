@@ -30,6 +30,20 @@
         "$ref": "#/$defs/Coil"
       }
     },
+    "inputs": {
+      "description": "The switches of a game that runs its own code, ordered by number.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Input"
+      }
+    },
+    "outputs": {
+      "description": "The coils and lamps of a game that runs its own code, ordered by group\nand number.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Output"
+      }
+    },
     "events": {
       "description": "What the script sends, ordered by number.",
       "type": "array",
@@ -231,6 +245,137 @@
         "part_number"
       ]
     },
+    "Input": {
+      "description": "What the game code reads, as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/InputKind"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "placements": {
+          "description": "Where on the playfield it is.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Placement"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "kind",
+        "binding"
+      ]
+    },
+    "InputKind": {
+      "type": "string",
+      "enum": [
+        "switch"
+      ]
+    },
+    "Binding": {
+      "description": "Same shape as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "group": {
+          "description": "`dof.event` for an event, `pinmame.input.switch` for an input, and\n`pinmame.output.solenoid` or `pinmame.output.lamp` for an output.",
+          "type": "string"
+        },
+        "device": {
+          "description": "The number: event 108 is `E108` in DOF, a solenoid `S`, a lamp `L` and\na switch `W`.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "group",
+        "device"
+      ]
+    },
+    "Placement": {
+      "description": "0,0 is the back left corner of the playfield, 1,1 the front right one.",
+      "type": "object",
+      "properties": {
+        "object": {
+          "description": "Name of the part in the table.",
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "x",
+        "y"
+      ]
+    },
+    "Output": {
+      "description": "What the game code controls, as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/OutputKind"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "placements": {
+          "description": "Where on the playfield it is.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Placement"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "kind",
+        "binding"
+      ]
+    },
+    "OutputKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "coil",
+            "flasher",
+            "gi",
+            "motor",
+            "magnet"
+          ]
+        },
+        {
+          "description": "Also one color of a lamp with several colors.",
+          "type": "string",
+          "const": "lamp"
+        },
+        {
+          "description": "A state of the game, without a device.",
+          "type": "string",
+          "const": "virtual"
+        }
+      ]
+    },
     "Event": {
       "type": "object",
       "properties": {
@@ -277,27 +422,6 @@
         "signal"
       ]
     },
-    "Binding": {
-      "description": "Same shape as in vpinball/pinmame-game-defs.",
-      "type": "object",
-      "properties": {
-        "group": {
-          "description": "Always `dof.event`.",
-          "type": "string"
-        },
-        "device": {
-          "description": "The number: 108 is `E108` in DOF.",
-          "type": "integer",
-          "format": "uint32",
-          "minimum": 0
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "group",
-        "device"
-      ]
-    },
     "Signal": {
       "oneOf": [
         {
@@ -310,30 +434,6 @@
           "type": "string",
           "const": "hold"
         }
-      ]
-    },
-    "Placement": {
-      "description": "0,0 is the back left corner of the playfield, 1,1 the front right one.",
-      "type": "object",
-      "properties": {
-        "object": {
-          "description": "Name of the part in the table.",
-          "type": "string"
-        },
-        "x": {
-          "type": "number",
-          "format": "double"
-        },
-        "y": {
-          "type": "number",
-          "format": "double"
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "object",
-        "x",
-        "y"
       ]
     },
     "Call": {

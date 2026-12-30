@@ -8,6 +8,7 @@ const KINDS = {
   trigger: ['Triggers', '#86efac'], gate: ['Gates', '#94a3b8'],
   other: ['Other parts', '#a8a29e'],
   cabinet: ['In the cabinet', '#d97706'],
+  unplaced: ['Without a place on the map', '#a8a29e'],
   insert: ['Inserts', null],
   light: ['Other lights', null], flasher: ['Flashers', null],
   moment: ['Not on the playfield', null],
@@ -51,6 +52,9 @@ async function json(path) {
 const about = m => [
   m.kind === 'original_table' ? 'Original table' : m.manufacturer, m.year,
 ].filter(Boolean).join(', ');
+/** The number of an event, coil, lamp or switch as DOF writes it. */
+const LETTERS = { 'dof.event': 'E', 'pinmame.output.solenoid': 'S', 'pinmame.output.lamp': 'L', 'pinmame.input.switch': 'W' };
+const number = e => `${LETTERS[e.binding.group] ?? '?'}${e.binding.device}`;
 /** The same game on other websites. */
 const links = (m, id) => [
   m.vps_id && ['Spreadsheet', `https://virtualpinballspreadsheet.github.io/?game=${encodeURIComponent(m.vps_id)}`, 'Virtual Pinball Spreadsheet'],
@@ -58,7 +62,7 @@ const links = (m, id) => [
   ['Game JSON', `games/${id}.json`, 'Machine, part names and events'],
   ['Layout JSON', `layouts/${id}.json`, 'Parts and lights with their place'],
 ].filter(Boolean).flatMap(([text, href, title]) => [' ', el('a', { href, title }, text)]);
-const singular = kind => ({ moment: 'game event', other: 'part' })[kind] ?? kind.replaceAll('_', ' ');
+const singular = kind => ({ moment: 'game event', other: 'part', unplaced: 'device' })[kind] ?? kind.replaceAll('_', ' ');
 
 async function showGames() {
   const games = await json('index.json');
@@ -75,7 +79,7 @@ async function showGames() {
   main.replaceChildren(
     el('h1', {}, 'Pinball table definitions'),
     el('p', {}, 'Machine-readable data about virtual pinball tables: their parts, lights and insert colors, the place of each on the playfield, and what the table reports while you play.'),
-    el('p', {}, 'Only for tables that do not use PinMAME. If a table needs a ROM, look in the ',
+    el('p', {}, 'Only for tables that do not use PinMAME. If a table runs a ROM in PinMAME, look in the ',
       el('a', { href: 'https://games.visualpinball.org/' }, 'PinMAME Machine Reference'), '.'),
     search, list,
     el('p', { class: 'dim' }, 'The data is open: ', el('a', { href: `${REPO}#the-data` }, 'JSON files and their format'), '. Is a table missing? ', el('a', { href: `${REPO}#adding-a-game` }, 'Add it'), '.'));
@@ -94,7 +98,9 @@ function itemsOf(game, layout) {
     const item = items.get(p.object);
     if (item) Object.assign(item, { name: p.label, note: p.note, object: p.object }, p.kind && { kind: p.kind });
   }
-  for (const e of game.events) {
+  // The devices of a game with its own code come first: they name the part.
+  const devices = [...game.inputs ?? [], ...game.outputs ?? []];
+  for (const e of [...devices, ...game.events]) {
     // Parts that only another version of the table has are left out.
     const here = (e.placements ?? []).filter(p => items.has(p.object));
     for (const p of here.length ? here : e.placements ?? []) {
@@ -106,13 +112,16 @@ function itemsOf(game, layout) {
   }
   for (const e of game.events.filter(e => !e.placements?.length)) {
     if (!CABINET.includes(e.kind)) {
-      items.set(`E${e.binding.device}`, { name: e.label, kind: 'moment', events: [e], coils: [] });
+      items.set(number(e), { name: e.label, kind: 'moment', events: [e], coils: [] });
       continue;
     }
     const kind = e.kind[0].toUpperCase() + e.kind.slice(1);
     // Scripts also use the gear for other motors, so that name says little.
     const name = e.kind === 'gear' || e.label.toLowerCase().includes(e.kind) ? e.label : `${kind}: ${e.label}`;
-    items.set(`E${e.binding.device}`, { name, kind: 'cabinet', events: [e], coils: [] });
+    items.set(number(e), { name, kind: 'cabinet', events: [e], coils: [] });
+  }
+  for (const e of devices.filter(e => !e.placements?.length)) {
+    items.set(number(e), { name: e.label, kind: e.kind === 'virtual' ? 'moment' : 'unplaced', events: [e], coils: [] });
   }
   for (const coil of game.coils ?? []) {
     for (const object of coil.objects ?? []) items.get(object)?.coils.push(coil);
@@ -175,7 +184,7 @@ async function showGame(id) {
     return text ? el('span', { class: 'dim' }, ` ${text}`) : null;
   };
 
-  const dof = item => item.events.map(e => `E${e.binding.device}`).join(' ');
+  const dof = item => item.events.map(e => number(e)).join(' ');
 
   function details(item) {
     const part = layout.parts.find(p => p === item.place);
@@ -186,7 +195,7 @@ async function showGame(id) {
       item.note ? el('p', {}, item.note) : null,
       ...item.coils.map(c => el('p', {}, `Coil: ${c.label}`, c.physical ? ', ' : '', c.physical ? el('code', {}, c.physical.part_number) : '')),
       item.object ? el('p', {}, 'Name in the table: ', el('code', {}, item.object)) : null,
-      ...item.events.map(e => el('p', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`)),
+      ...item.events.map(e => el('p', {}, el('span', { class: 'dof' }, number(e)), ` ${e.label}`)),
       el('details', { open: showJson, ontoggle: e => { showJson = e.target.open; } },
         el('summary', {}, 'JSON'), el('pre', {}, pretty(data))),
       item.events.length ? el('p', {}, el('a', { href: `${REPO}/edit/main/games/${id}.json` }, 'Improve this on GitHub')) : null);
@@ -217,7 +226,7 @@ async function showGame(id) {
   function matches(item) {
     const text = search.value.trim().toLowerCase(), kind = kinds.value;
     return (!kind || (kind === 'lights' ? LIGHTS.includes(item.kind) : item.kind === kind))
-      && (!text || [item.name, item.object ?? '', item.note ?? '', singular(item.kind), ...item.events.flatMap(e => [e.label, `E${e.binding.device}`])].join(' ').toLowerCase().includes(text));
+      && (!text || [item.name, item.object ?? '', item.note ?? '', singular(item.kind), ...item.events.flatMap(e => [e.label, number(e)])].join(' ').toLowerCase().includes(text));
   }
   function draw() {
     const found = items.filter(matches);
@@ -257,7 +266,7 @@ async function showGame(id) {
     if (!item) return;
     tip.replaceChildren(...[swatch(item), el('b', {}, item.name), el('div', { class: 'dim' }, singular(item.kind)),
       item.note ? el('div', {}, item.note) : null,
-      ...item.events.slice(0, 6).map(e => el('div', {}, el('span', { class: 'dof' }, `E${e.binding.device}`), ` ${e.label}`))].filter(Boolean));
+      ...item.events.slice(0, 6).map(e => el('div', {}, el('span', { class: 'dof' }, number(e)), ` ${e.label}`))].filter(Boolean));
     const area = field.getBoundingClientRect();
     const left = event.clientX - area.left, top = event.clientY - area.top;
     tip.style.left = `${Math.max(0, Math.min(left + 14, area.width - tip.offsetWidth))}px`;
@@ -284,7 +293,7 @@ async function showGame(id) {
   const wanted = decodeURIComponent(location.hash.slice(1));
   if (wanted) {
     selected = items.find(i => i.name === wanted || i.object === wanted)
-      ?? items.find(i => i.events.some(e => `E${e.binding.device}` === wanted)) ?? null;
+      ?? items.find(i => i.events.some(e => number(e) === wanted)) ?? null;
   }
   draw();
   if (selected) list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });

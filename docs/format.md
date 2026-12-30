@@ -11,7 +11,8 @@ lower case: `bloodmach.json`. The exact rules are in
 | `machine` | name, maker, year, and `kind`: `original_table` or `physical_pinball`. `vps_id` is its ID in the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/), and `ipdb_id` the number of a real machine in the [Internet Pinball Database](https://www.ipdb.org/) |
 | `parts` | what parts are called and do on the machine, from its manual: `object` (the name in the layout), `label`, and optionally `kind` and `note` |
 | `coils` | the coils that move something: `label`, `physical.part_number`, and the `objects` they move; none for coils in the cabinet |
-| `events` | everything the table sends, ordered by number |
+| `inputs` and `outputs` | the switches, coils and lamps of a game that runs its own code in other software than PinMAME, such as VPMU |
+| `events` | everything the table's script sends, ordered by number |
 | `sources` | what it was read from: `vpx_table` with `original_filename`, `revision` and `attribution`, or `manual` with `locator` (title and number) and `attribution`. Only facts are taken over from manuals: no scans |
 
 All versions of a table share one file. An event that a version does not send
@@ -34,7 +35,33 @@ does no harm.
 The [README](../README.md#compared-to-pinmame-game-defs) lists what is the same as in
 pinmame-game-defs and what is added.
 
+## Inputs and outputs
+
+A table that runs the code of the real machine also has the numbers of that
+machine. They are written down as in pinmame-game-defs:
+
+```json
+{
+  "label": "Right eject saucer",
+  "kind": "coil",
+  "binding": { "group": "pinmame.output.solenoid", "device": 19 },
+  "placements": [{ "object": "K2mystery", "x": 0.947, "y": 0.4377 }]
+}
+```
+
+| `group` | In | `kind` | In DOF |
+|---|---|---|---|
+| `pinmame.input.switch` | `inputs` | `switch` | `W19` |
+| `pinmame.output.solenoid` | `outputs` | `coil`, `flasher`, `motor`, `magnet`, or `virtual` for a state of the game | `S19` |
+| `pinmame.output.lamp` | `outputs` | `lamp`, `flasher` or `gi`; a lamp with several colors has one number per color | `L19` |
+
+`placements` is left out for a device in the cabinet, or when the table does not
+tell where it is. `extract` does not fill in these lists.
+
 ## Kinds
+
+These are the kinds of an event.
+
 
 - **Parts**: `flipper`, `slingshot`, `bumper`, `target`, `drop_target`,
   `spinner`, `kicker`, `trigger`, `gate`, `ball_release`, `launch`, `mechanism`

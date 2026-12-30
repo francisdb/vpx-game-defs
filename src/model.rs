@@ -19,6 +19,13 @@ pub struct Game {
     /// The coils of a real machine that move something: no relays.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub coils: Vec<Coil>,
+    /// The switches of a game that runs its own code, ordered by number.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub inputs: Vec<Input>,
+    /// The coils and lamps of a game that runs its own code, ordered by group
+    /// and number.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub outputs: Vec<Output>,
     /// What the script sends, ordered by number.
     pub events: Vec<Event>,
     /// The table files and manuals this was read from.
@@ -80,6 +87,50 @@ pub struct Coil {
     pub objects: Vec<String>,
 }
 
+/// What the game code reads, as in vpinball/pinmame-game-defs.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Input {
+    pub label: String,
+    pub kind: InputKind,
+    pub binding: Binding,
+    /// Where on the playfield it is.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub placements: Vec<Placement>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum InputKind {
+    Switch,
+}
+
+/// What the game code controls, as in vpinball/pinmame-game-defs.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Output {
+    pub label: String,
+    pub kind: OutputKind,
+    pub binding: Binding,
+    /// Where on the playfield it is.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub placements: Vec<Placement>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum OutputKind {
+    Coil,
+    Flasher,
+    /// Also one color of a lamp with several colors.
+    Lamp,
+    Gi,
+    Motor,
+    Magnet,
+    /// A state of the game, without a device.
+    Virtual,
+}
+
 /// Same field as in vpinball/pinmame-game-defs.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -111,9 +162,11 @@ pub struct Event {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Binding {
-    /// Always `dof.event`.
+    /// `dof.event` for an event, `pinmame.input.switch` for an input, and
+    /// `pinmame.output.solenoid` or `pinmame.output.lamp` for an output.
     pub group: String,
-    /// The number: 108 is `E108` in DOF.
+    /// The number: event 108 is `E108` in DOF, a solenoid `S`, a lamp `L` and
+    /// a switch `W`.
     pub device: u32,
 }
 

@@ -29,7 +29,7 @@ feedback devices.
 | Folder | Contents |
 |---|---|
 | [`layouts/`](layouts) | the parts and lights of each table |
-| [`games/`](games) | the machine and its events |
+| [`games/`](games) | the machine, its events, and the switches, coils and lamps of a game with its own code |
 | [`schema/`](schema) | JSON schemas of both |
 
 An insert in a layout:
@@ -61,7 +61,7 @@ The files follow the format of
 [pinmame-game-defs](https://github.com/vpinball/pinmame-game-defs/blob/master/schemas/machine.schema.json)
 where it fits, but they do not validate against its schema.
 
-**The same field with the same meaning:** `label`, `binding`, `roles`,
+**The same field with the same meaning:** `label`, `binding`, `roles`, `inputs` and `outputs` with their `kind`,
 `physical.part_number`, `x` and `y`, `playfield`, `kind`, `original_filename`,
 `revision`, `locator` and `attribution` of a source, and `name`,
 `manufacturer`, `year`, `kind` and `ipdb_id` of a machine.
@@ -71,16 +71,17 @@ where it fits, but they do not validate against its schema.
 | Field | Reason |
 |---|---|
 | `game_name` | these tables have no PinMAME driver; this is the name in the script |
-| `events`, with the binding group `dof.event` | they have no solenoid, switch or lamp numbers; the script sends its own |
+| `events`, with the binding group `dof.event` | most have no solenoid, switch or lamp numbers; the script sends its own |
 | `signal` of an event | whether it is short or stays on |
 | more values for `kind` of an event | an event can be a bumper, a target or a jackpot |
 | `object` and `calls` | link an event to its part in the table and its routine in the script |
+| `placements` of an input or output | shorter than `spatial`, and with the part in the table |
 | `original_table` as `kind` of a machine | tables that never were a real machine |
 | `vps_id` | the entry in the Virtual Pinball Spreadsheet |
 | `parts` and `coils` | what a manual says about parts that have no number |
 | `layouts/`, with `color` and `insert` of a light | all parts and lights, also those without an event |
 
-**Left out:** drivers, wiring, displays, mechanisms, and the provenance of each
+**Left out:** the `id` and `aliases` of inputs and outputs, drivers, wiring, displays, mechanisms, and the provenance of each
 value.
 
 ## Adding a game
