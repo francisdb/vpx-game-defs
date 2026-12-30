@@ -17,11 +17,12 @@ For each table, the data describes:
 Programs can use it to draw a table, look up a part, or drive lights and
 feedback devices.
 
-> **PinMAME-based tables do not belong here.** If a table needs a ROM, its
-> switches, lamps and coils are in
+> **PinMAME-based tables do not belong here.** If a table runs a ROM in
+> PinMAME, its switches, lamps and coils are in
 > [vpinball/pinmame-game-defs](https://github.com/vpinball/pinmame-game-defs).
 > Look them up at [games.visualpinball.org](https://games.visualpinball.org/),
 > and contribute there. `extract` refuses such tables.
+> Tables that run a ROM in other software, such as VPMU, are welcome.
 
 ## The data
 
