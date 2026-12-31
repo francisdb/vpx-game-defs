@@ -273,6 +273,63 @@ pub fn single_lights(script: &str) -> HashSet<String> {
     lights
 }
 
+/// How the script picks one light out of a group.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Picked {
+    /// Collections, as in `BallRack(n).State = 1`.
+    pub collections: HashSet<String>,
+    /// How names start, as in `Eval("Bonus" & n).State = 1`.
+    pub starts: HashSet<String>,
+}
+
+/// The groups the script picks a single light from, in lower case. A loop over
+/// the group does not count, as that switches them together.
+pub fn picked_lights(script: &str) -> Picked {
+    static ITEM: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)\b(\w+)\s*\(([^()]*)\)\.(?:state|duration)\b").unwrap());
+    static NAME: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r#"(?i)\beval\s*\(\s*"(\w+)"\s*&([^()]*(?:\([^()]*\))?[^()]*)\)\.(?:state|duration)\b"#,
+        )
+        .unwrap()
+    });
+    static LOOP: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)\bfor\s+(\w+)\s*=|\bnext\b").unwrap());
+    static WORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\w+").unwrap());
+    let mut picked = Picked::default();
+    let mut loops: Vec<String> = Vec::new();
+    for line in &joined_lines(script) {
+        let code = split_comment(line).0;
+        if routine_start(code).is_some() {
+            loops.clear();
+        }
+        // A loop can be on one line, so its start comes before the use.
+        let mut ended = 0;
+        for c in LOOP.captures_iter(code) {
+            match c.get(1) {
+                Some(variable) => loops.push(variable.as_str().to_lowercase()),
+                None => ended += 1,
+            }
+        }
+        let alone = |index: &str| {
+            !WORD
+                .find_iter(index)
+                .any(|w| loops.contains(&w.as_str().to_lowercase()))
+        };
+        for (pattern, groups) in [
+            (&ITEM, &mut picked.collections),
+            (&NAME, &mut picked.starts),
+        ] {
+            for c in pattern.captures_iter(code).filter(|c| alone(&c[2])) {
+                groups.insert(c[1].to_lowercase());
+            }
+        }
+        loops.truncate(loops.len().saturating_sub(ended));
+    }
+    picked.collections.remove("eval");
+    picked
+}
+
 /// The names each routine kicks a ball out of, both in lower case.
 pub fn kicked_per_routine(script: &str) -> HashMap<String, HashSet<String>> {
     static KICK: LazyLock<Regex> =
@@ -433,6 +490,14 @@ fn parse_state(text: &str) -> State {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn light_out_of_a_group() {
+        let script = "Sub Add(n)\nBallRack(n).State = 1 'GI(n).State\nFor i = 0 To 9\nGI(i).State = 1\nNext\nFor i = 1 To 9 : Eval(\"Top\" & i).State = 0 : Next\nEval(\"Bonus\" & i).State = 1\nEnd Sub";
+        let picked = picked_lights(script);
+        assert_eq!(picked.collections, HashSet::from(["ballrack".to_string()]));
+        assert_eq!(picked.starts, HashSet::from(["bonus".to_string()]));
+    }
 
     fn numbers(script: &str) -> Vec<Result<u32, String>> {
         find_calls(script).into_iter().map(|f| f.event).collect()

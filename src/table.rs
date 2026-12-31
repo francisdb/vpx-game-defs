@@ -2,7 +2,7 @@
 use crate::model::*;
 use crate::script::{
     Found, State, area_names, find_calls, game_name, kicked_per_routine, listed_events,
-    names_per_routine, single_lights, uses_pinmame,
+    names_per_routine, picked_lights, single_lights, uses_pinmame,
 };
 use regex::Regex;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -48,7 +48,7 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         .map(|c| (c.name, c.items))
         .collect();
     let general = general_lights(&collections);
-    let single = single_lights(&script);
+    let single = lights_alone(&script, &collections, &parts);
     let parts: Vec<Part> = parts
         .into_iter()
         .map(|p| by_use(under_insert(p, &inserts), &general, &single))
@@ -387,6 +387,29 @@ fn general_lights(collections: &[(String, Vec<String>)]) -> HashSet<String> {
         .filter(|(name, _)| GENERAL.is_match(name))
         .flat_map(|(_, items)| items.iter().map(|i| i.to_lowercase()))
         .collect()
+}
+
+/// The lights the script switches one by one, in lower case, also when it picks
+/// them from a collection or puts their name together.
+fn lights_alone(
+    script: &str,
+    collections: &[(String, Vec<String>)],
+    parts: &[Part],
+) -> HashSet<String> {
+    let mut lights = single_lights(script);
+    let picked = picked_lights(script);
+    for (name, items) in collections {
+        if picked.collections.contains(&name.to_lowercase()) {
+            lights.extend(items.iter().map(|i| i.to_lowercase()));
+        }
+    }
+    let names = parts.iter().map(|p| p.name.to_lowercase());
+    lights.extend(names.filter(|name| {
+        let is_number = |rest: &str| !rest.is_empty() && rest.chars().all(|c| c.is_ascii_digit());
+        let mut starts = picked.starts.iter();
+        starts.any(|start| name.strip_prefix(start.as_str()).is_some_and(is_number))
+    }));
+    lights
 }
 
 /// The script tells more about a light than its image: it switches the general
