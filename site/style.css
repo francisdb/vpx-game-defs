@@ -6,31 +6,61 @@
   --text: light-dark(#1a2029, #e6eaf0);
   --dim: light-dark(#5b6675, #98a3b3);
   --accent: light-dark(#b45309, #fbbf24);
-  --field: #1b2230;
+  --field: #12161e;
+  --c-part: light-dark(#0369a1, #38bdf8);
+  --c-insert: light-dark(#a16207, #facc15);
+  --c-light: light-dark(#c2410c, #fb923c);
+  --c-event: light-dark(#15803d, #4ade80);
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
 a { color: var(--accent); }
 header { display: flex; justify-content: space-between; align-items: center; padding: .8rem 1.2rem; border-bottom: 1px solid var(--line); background: var(--panel); }
+[data-theme=light] { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }
+#theme { display: flex; margin-left: auto; margin-right: 1rem; padding: 0; color: inherit; background: none; border: 0; cursor: pointer; }
+#theme:hover { color: var(--accent); }
 .github { display: flex; color: var(--text); }
 .github:hover { color: var(--accent); }
 .home { font-weight: 650; text-decoration: none; color: var(--text); }
-main { max-width: 1200px; margin: 0 auto; padding: 1.2rem; }
+main { max-width: 1400px; margin: 0 auto; padding: 1.2rem; }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .3rem; text-wrap: balance; }
 .dim { color: var(--dim); }
 input, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .45rem .7rem; }
 input { width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.games { list-style: none; padding: 0; margin: 1rem 0; border-top: 1px solid var(--line); }
-.games a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .7rem .4rem; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
-.games a:hover { background: var(--panel); }
-.games b { font-weight: 600; }
+.big { font-size: 2.1rem; letter-spacing: -.02em; }
+.intro { max-width: 44rem; margin: 0 0 1.4rem; font-size: .95rem; }
+.bar { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.row input { flex: 1 1 15rem; width: auto; }
+.bar input, .bar select, .bar .kinds button { background: var(--bg); }
+.bar input, .bar select { font-size: .9rem; }
+.bar .kinds { align-items: center; margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .8rem; }
+.bar .kinds button { font-size: .8rem; }
+.choice { display: flex; padding: .15rem; border: 1px solid var(--line); border-radius: 6px; }
+.choice button { font: inherit; font-size: .85rem; color: var(--dim); background: none; border: 0; border-radius: 4px; padding: .2rem .6rem; cursor: pointer; }
+.choice [aria-pressed=true] { color: var(--text); background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.total { margin: 1.2rem 0 .6rem; font-size: .85rem; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: .8rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.games a { display: flex; flex-direction: column; height: 100%; padding: .8rem 1rem; color: inherit; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.games a:hover { border-color: var(--accent); }
+.games a > .dim { font-size: .85rem; }
+.games code { min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .65rem; opacity: .75; }
+.name { font-size: 1.15rem; line-height: 1.35; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; align-content: flex-start; flex: 1; gap: .3rem; margin: .5rem 0; }
+.tags span { font-size: .7rem; color: var(--dim); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; }
+.stats { display: flex; gap: 1.1rem; font-size: .7rem; }
+.stats div { display: grid; }
+.stats b { font: 600 1.2rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.updated { display: flex; align-items: baseline; gap: .8rem; margin-top: .5rem; padding-top: .4rem; border-top: 1px solid var(--line); font-size: .7rem !important; }
+@media (max-width: 760px) { .choice { width: 100%; } .choice button { flex: 1; } .row select { flex: 1; } }
 
 .game { display: grid; grid-template-columns: minmax(280px, 440px) minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; align-items: start; }
 .field { position: relative; }
-.field svg { display: block; width: 100%; max-height: calc(100vh - 9.5rem); background: var(--field); border-radius: 8px; touch-action: manipulation; }
-.filters { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; align-items: center; }
+.field svg { display: block; width: 100%; max-height: calc(100vh - 13.6rem); background: var(--field); border-radius: 8px; touch-action: manipulation; }
+.filters { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: center; }
 /* What the letters of the numbers mean. */
 .legend { position: relative; }
 .legend summary { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; list-style: none; cursor: pointer; font: italic 600 1rem/1 Georgia, serif; color: var(--dim); border: 1px solid currentColor; border-radius: 50%; }
@@ -38,14 +68,43 @@ input { width: 100%; }
 .legend summary:hover, .legend[open] summary { color: var(--accent); }
 .legend div { position: absolute; z-index: 2; right: 0; top: 2.1rem; width: min(21rem, 85vw); padding: .3rem .8rem; font-size: .9rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 3px 12px #0005; }
 .legend p { margin: .5rem 0; }
+.gamename { margin-right: 1.2rem; color: var(--text); }
+.changed { white-space: nowrap; }
+.changed svg { width: 1.1em; height: 1.1em; margin-right: .4em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .3rem; }
-.item { cursor: pointer; stroke: #000; stroke-width: 1; }
-.item.light, .item.flasher { opacity: .8; stroke: #94a3b8; }
-.item.off { fill: #4b5563; opacity: .4; }
-.item.on { stroke: #fff; stroke-width: 6; opacity: 1; }
+/* The map stays dark in both themes, so that the lights stand out. */
+.board { fill: url(#field); stroke: #3b4657; stroke-width: 4; }
+.middle { stop-color: #333e52; }
+.edge { stop-color: #12161e; }
+.item, .icon { fill: currentColor; }
+.item { cursor: pointer; transition: opacity .12s; }
+.ring { fill: none; stroke: currentColor; stroke-width: 6; }
+.thin { stroke-width: 4; }
+/* A black or dark blue light stays visible. */
+.item.insert, .item.light, .item.flasher { stroke: #94a3b8; stroke-width: 1; }
+.item .glow { stroke: none; }
+.glow { opacity: .13; }
+.flasher .glow { opacity: .3; }
+.halo { fill: none; stroke: #fbbf24; stroke-width: 5; pointer-events: none; }
+.icon .glow { opacity: .2; }
+.dimmed .item { opacity: .35; }
+.item.off { color: #4b5563 !important; opacity: .25; }
+.item.on, .item.hot { opacity: 1; }
+.item.hot { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff); }
+.icon { display: inline-block; flex: none; width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+/* White and light colors need an edge on a light page. */
+.icon :not(.ring, .glow) { paint-order: stroke; }
+.icon :not(.glow, .ring, g) { stroke: light-dark(#0007, #0000); stroke-width: 2; }
+
+/* The buttons are the key to the map as well. */
+.kinds { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
+.kinds button { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-size: .85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .55rem; cursor: pointer; }
+.kinds button:hover { border-color: var(--dim); }
+.kinds [aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* The list scrolls next to the map, so both stay in view. */
-.list { margin-top: .6rem; max-height: calc(100vh - 13rem); overflow-y: auto; }
+.side { display: flex; flex-direction: column; max-height: calc(100vh - 13.6rem); }
+.list { margin-top: .6rem; min-height: 0; overflow-y: auto; }
 .list h2 { position: sticky; top: 0; margin: 0; padding: .5rem .4rem .3rem; font-size: 1rem; background: var(--bg); }
 .list ul { list-style: none; margin: 0 0 .6rem; padding: 0; }
 .list button { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: baseline; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); padding: .4rem; cursor: pointer; overflow-wrap: anywhere; }
@@ -58,12 +117,22 @@ input { width: 100%; }
 .dof { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; }
 .list button .dof { max-width: 9rem; }
 code { font: .92em ui-monospace, monospace; }
-.swatch { display: inline-block; width: .8em; height: .8em; margin-right: .4em; border: 1px solid #8888; border-radius: 50%; }
-.swatch.square { border-radius: 3px; }
+.extra { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list button > :nth-child(2) { min-width: 0; }
+.tip .icon { margin-right: .4em; }
 .tip { position: absolute; z-index: 1; max-width: 16rem; padding: .4rem .6rem; font-size: .85rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 3px 12px #0005; pointer-events: none; overflow-wrap: anywhere; }
 .tip[hidden] { display: none; }
+
+.sources { margin-top: 1.5rem; }
+.sources h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.sources ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.sources li { padding: .6rem .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+/* Displays need one line each. */
+.sources .small { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sources .small li { padding: .25rem .7rem; font-size: .9rem; border-radius: 6px; }
+.sources li > :first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
 @media (max-width: 760px) {
   .game { grid-template-columns: minmax(0, 1fr); }
   .field svg { max-height: 65vh; }
-  .list { max-height: none; }
+  .side { max-height: none; }
 }

@@ -22,6 +22,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The website shows when each game last changed.
+          fetch-depth: 0
       - run: site/build.sh
       - uses: actions/upload-pages-artifact@v5
         with:
