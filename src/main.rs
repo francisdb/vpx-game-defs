@@ -1,3 +1,4 @@
+mod display;
 mod model;
 mod script;
 mod table;
@@ -5,6 +6,7 @@ mod vps;
 
 use clap::{Parser, Subcommand};
 use model::{Game, Layout, SCHEMA_VERSION};
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -268,13 +270,84 @@ fn game_files(games: &Path) -> Result<Vec<PathBuf>> {
 #[derive(serde::Serialize)]
 struct Entry {
     id: String,
+    game_name: String,
     machine: model::Machine,
     parts: usize,
     lights: usize,
     inserts: usize,
+    events: usize,
+    kinds: BTreeMap<String, usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    updated: Option<String>,
+}
+
+/// The day each game file last changed, from the git history. Empty outside
+/// a git repository.
+fn last_changes(games: &Path) -> HashMap<String, String> {
+    let output = std::process::Command::new("git")
+        .args(["log", "--format=%cs", "--name-only", "--"])
+        .arg(games)
+        .output();
+    match output {
+        Ok(o) if o.status.success() => parse_changes(&String::from_utf8_lossy(&o.stdout)),
+        _ => HashMap::new(),
+    }
+}
+
+/// Reads days, newest first, each followed by the files changed on it.
+fn parse_changes(log: &str) -> HashMap<String, String> {
+    let mut changes = HashMap::new();
+    let mut day = "";
+    for line in log.lines().filter(|l| !l.is_empty()) {
+        match line.strip_suffix(".json") {
+            Some(path) => {
+                let id = path.rsplit('/').next().unwrap_or(path);
+                changes.entry(id.to_string()).or_insert(day.to_string());
+            }
+            None => day = line,
+        }
+    }
+    changes
+}
+
+/// How many parts and displays of each kind there are, lights left out. What the game file
+/// says about a part goes before the kind in the table.
+fn kinds(game: &Game, layout: &Layout) -> BTreeMap<String, usize> {
+    let name = |kind: serde_json::Value| kind.as_str().unwrap_or_default().to_string();
+    let mut counts = BTreeMap::new();
+    for part in &layout.parts {
+        if matches!(part.kind, model::PartKind::Light | model::PartKind::Flasher) {
+            continue;
+        }
+        let known = game.parts.iter().find(|p| p.object == part.name);
+        let kind = match known.and_then(|p| p.kind) {
+            Some(kind) => serde_json::json!(kind),
+            None => serde_json::json!(part.kind),
+        };
+        *counts.entry(name(kind)).or_default() += 1;
+    }
+    // Tables build it from a trigger for each step, so only its name tells.
+    let labels = game.parts.iter().map(|p| &p.label);
+    let mut labels = labels.chain(game.events.iter().map(|e| &e.label));
+    if labels.any(|l| l.to_lowercase().replace('-', " ").contains("vari target")) {
+        counts.insert("vari_target".into(), 1);
+    }
+    for display in &game.displays {
+        let kind = match (display.kind, display.width, display.height) {
+            (model::DisplayKind::Segment, ..) => "segment".to_string(),
+            (model::DisplayKind::Dmd, Some(w), Some(h)) => format!("dmd {w}x{h}"),
+            (model::DisplayKind::Dmd, ..) => "dmd".to_string(),
+        };
+        *counts.entry(kind).or_default() += 1;
+    }
+    if !game.mechanisms.is_empty() {
+        counts.insert("reel".into(), game.mechanisms.len());
+    }
+    counts
 }
 
 fn index(games: &Path, layouts: &Path) -> Result<()> {
+    let changes = last_changes(games);
     let mut entries = Vec::new();
     for path in game_files(games)? {
         let game: Game = load(&path)?;
@@ -283,12 +356,16 @@ fn index(games: &Path, layouts: &Path) -> Result<()> {
         let lights = layout
             .parts
             .iter()
-            .filter(|p| p.kind == model::PartKind::Light);
+            .filter(|p| matches!(p.kind, model::PartKind::Light | model::PartKind::Flasher));
         entries.push(Entry {
+            updated: changes.get(id.trim_end_matches(".json")).cloned(),
+            kinds: kinds(&game, &layout),
+            events: game.events.len(),
             id: id.replace(".json", ""),
             parts: layout.parts.len() - lights.clone().count(),
             inserts: lights.clone().filter(|p| p.insert).count(),
             lights: lights.count(),
+            game_name: game.game_name,
             machine: game.machine,
         });
     }
@@ -363,6 +440,14 @@ fn check(games: &Path, layouts: &Path, fix: bool) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn newest_change_of_a_game_counts() {
+        let log = "2026-12-31\n\ngames/a.json\n2026-12-29\n\ngames/a.json\ngames/b.c.json\n";
+        let changes = parse_changes(log);
+        assert_eq!(changes["a"], "2026-12-31");
+        assert_eq!(changes["b.c"], "2026-12-29");
+    }
 
     #[test]
     fn schema_file_is_up_to_date() {

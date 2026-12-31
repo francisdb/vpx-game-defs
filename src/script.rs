@@ -72,6 +72,11 @@ pub fn uses_pinmame(script: &str) -> bool {
     has(&PINMAME) || (has(&CONTROLLER) && has(&INIT))
 }
 
+/// The name of the routine that starts on this line.
+pub fn routine_start(line: &str) -> Option<String> {
+    ROUTINE.captures(line).map(|c| c[1].to_string())
+}
+
 /// The name the table gives to DOF.
 pub fn game_name(script: &str) -> Option<String> {
     script
@@ -340,7 +345,7 @@ fn split_statements(code: &str) -> Vec<(std::ops::Range<usize>, Vec<String>)> {
     statements
 }
 
-fn joined_lines(script: &str) -> Vec<String> {
+pub fn joined_lines(script: &str) -> Vec<String> {
     let mut lines: Vec<String> = Vec::new();
     let mut open = false;
     for line in script.lines() {
@@ -360,7 +365,7 @@ fn joined_lines(script: &str) -> Vec<String> {
     lines
 }
 
-fn split_comment(line: &str) -> (&str, Option<&str>) {
+pub fn split_comment(line: &str) -> (&str, Option<&str>) {
     let mut in_string = false;
     for (i, c) in line.char_indices() {
         match c {

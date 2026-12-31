@@ -12,6 +12,8 @@ lower case: `bloodmach.json`. The exact rules are in
 | `parts` | what parts are called and do on the machine, from its manual: `object` (the name in the layout), `label`, and optionally `kind` and `note` |
 | `coils` | the coils that move something: `label`, `physical.part_number`, and the `objects` they move; none for coils in the cabinet |
 | `inputs` and `outputs` | the switches, coils and lamps of a game that runs its own code in other software than PinMAME, such as VPMU |
+| `displays` | the displays: `kind` is `dmd`, with `width` and `height` in dots, or `segment`, with `width` in digits. When the table has a setting for the size, it is the default. No size when the script does not make it clear. A display that is off in the settings of the script is left out |
+| `mechanisms` | the score reels, with `kind` `reel`, as in pinmame-game-defs: one for the score of each player and one for the credits. The number of digits is in the `label` |
 | `events` | everything the table's script sends, ordered by number |
 | `sources` | what it was read from: `vpx_table` with `original_filename`, `revision` and `attribution`, or `manual` with `locator` (title and number) and `attribution`. Only facts are taken over from manuals: no scans |
 

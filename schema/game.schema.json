@@ -44,6 +44,20 @@
         "$ref": "#/$defs/Output"
       }
     },
+    "displays": {
+      "description": "The dot-matrix and segment displays. Score reels are mechanisms.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Display"
+      }
+    },
+    "mechanisms": {
+      "description": "The score reels.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Mechanism"
+      }
+    },
     "events": {
       "description": "What the script sends, ordered by number.",
       "type": "array",
@@ -373,6 +387,84 @@
           "description": "A state of the game, without a device.",
           "type": "string",
           "const": "virtual"
+        }
+      ]
+    },
+    "Display": {
+      "description": "A display, as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Such as `display.dmd` or `display.player-1-score`.",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DisplayKind"
+        },
+        "width": {
+          "description": "In dots, or in digits for a segment display.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "height": {
+          "description": "In dots.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "kind"
+      ]
+    },
+    "DisplayKind": {
+      "type": "string",
+      "enum": [
+        "segment",
+        "dmd"
+      ]
+    },
+    "Mechanism": {
+      "description": "A mechanism, as in vpinball/pinmame-game-defs.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Such as `mechanism.player-1-score-reels`.",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/MechanismKind"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "kind"
+      ]
+    },
+    "MechanismKind": {
+      "oneOf": [
+        {
+          "description": "One or more reels that show a number.",
+          "type": "string",
+          "const": "reel"
         }
       ]
     },

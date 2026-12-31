@@ -11,6 +11,8 @@ For each table, the data describes:
 - **Parts**: flippers, bumpers, targets, kickers, switches and more, with their
   place on the playfield
 - **Lights**: every insert, lamp and flasher, with its place and color
+- **Displays**: the dot-matrix display, the LED digits and the score reels, with
+  their size
 - **Events**: what the script reports while you play, such as a target that is
   hit or a jackpot, with the part it belongs to
 
@@ -29,7 +31,7 @@ feedback devices.
 | Folder | Contents |
 |---|---|
 | [`layouts/`](layouts) | the parts and lights of each table |
-| [`games/`](games) | the machine, its events, and the switches, coils and lamps of a game with its own code |
+| [`games/`](games) | the machine, its displays and events, and the switches, coils and lamps of a game with its own code |
 | [`schema/`](schema) | JSON schemas of both |
 
 An insert in a layout:
@@ -62,7 +64,7 @@ The files follow the format of
 where it fits, but they do not validate against its schema.
 
 **The same field with the same meaning:** `label`, `binding`, `roles`, `inputs` and `outputs` with their `kind`,
-`physical.part_number`, `x` and `y`, `playfield`, `kind`, `original_filename`,
+`physical.part_number`, `displays` with their `id`, `label`, `kind`, `width` and `height`, `mechanisms` with their `id`, `label` and `kind`, `x` and `y`, `playfield`, `kind`, `original_filename`,
 `revision`, `locator` and `attribution` of a source, and `name`,
 `manufacturer`, `year`, `kind` and `ipdb_id` of a machine.
 
@@ -81,7 +83,7 @@ where it fits, but they do not validate against its schema.
 | `parts` and `coils` | what a manual says about parts that have no number |
 | `layouts/`, with `color` and `insert` of a light | all parts and lights, also those without an event |
 
-**Left out:** the `id` and `aliases` of inputs and outputs, drivers, wiring, displays, mechanisms, and the provenance of each
+**Left out:** the `id` and `aliases` of inputs and outputs, drivers, wiring, mechanisms other than score reels, and the provenance of each
 value.
 
 ## Adding a game
@@ -101,7 +103,7 @@ cargo run --release -- vps vpsdb.json
 ```
 
 `extract` reads the script and the positions of the parts, and writes a draft to
-`games/`. All parts, lights included, go to `layouts/`, so that a program can
+`games/`. The LED digits and score reels come from the `.directb2s` file next to the table. All parts, lights included, go to `layouts/`, so that a program can
 draw the table. Run it on another version of the same table to add what is new:
 labels that are already there stay as they are.
 

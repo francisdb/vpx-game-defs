@@ -92,6 +92,10 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         },
         parts: parts_to_draw(parts, &found, &switches),
     };
+    let backglass = crate::display::read_backglass(path).unwrap_or_else(|e| {
+        eprintln!("displays of the backglass left out: {e}");
+        Vec::new()
+    });
     let text = |s: Option<String>| s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
     let game = Game {
         schema_version: SCHEMA_VERSION,
@@ -101,6 +105,8 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
         coils: Vec::new(),
         inputs: Vec::new(),
         outputs: Vec::new(),
+        displays: crate::display::displays(&script, &backglass),
+        mechanisms: crate::display::reels(&backglass),
         sources: vec![Source {
             kind: SourceKind::VpxTable,
             original_filename: Some(file),
@@ -995,6 +1001,13 @@ pub fn merge(known: &mut Game, new: Game, layout: &Layout) {
             e.roles = roles(e.kind, &e.label, &e.placements);
         }
     }
+    // People correct these too.
+    if known.displays.is_empty() {
+        known.displays = new.displays;
+    }
+    if known.mechanisms.is_empty() {
+        known.mechanisms = new.mechanisms;
+    }
     for s in new.sources {
         if !known.sources.contains(&s) {
             known.sources.push(s);
@@ -1016,6 +1029,8 @@ mod tests {
             coils: Vec::new(),
             inputs: Vec::new(),
             outputs: Vec::new(),
+            displays: Vec::new(),
+            mechanisms: Vec::new(),
             events,
             sources: vec![],
         }

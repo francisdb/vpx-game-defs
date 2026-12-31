@@ -26,6 +26,12 @@ pub struct Game {
     /// and number.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub outputs: Vec<Output>,
+    /// The dot-matrix and segment displays. Score reels are mechanisms.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub displays: Vec<Display>,
+    /// The score reels.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mechanisms: Vec<Mechanism>,
     /// What the script sends, ordered by number.
     pub events: Vec<Event>,
     /// The table files and manuals this was read from.
@@ -129,6 +135,46 @@ pub enum OutputKind {
     Magnet,
     /// A state of the game, without a device.
     Virtual,
+}
+
+/// A mechanism, as in vpinball/pinmame-game-defs.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Mechanism {
+    /// Such as `mechanism.player-1-score-reels`.
+    pub id: String,
+    pub label: String,
+    pub kind: MechanismKind,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum MechanismKind {
+    /// One or more reels that show a number.
+    Reel,
+}
+
+/// A display, as in vpinball/pinmame-game-defs.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Display {
+    /// Such as `display.dmd` or `display.player-1-score`.
+    pub id: String,
+    pub label: String,
+    pub kind: DisplayKind,
+    /// In dots, or in digits for a segment display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    /// In dots.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum DisplayKind {
+    Segment,
+    Dmd,
 }
 
 /// Same field as in vpinball/pinmame-game-defs.
