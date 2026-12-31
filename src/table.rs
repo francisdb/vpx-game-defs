@@ -1,8 +1,8 @@
 //! Turns a table file into a draft game definition.
 use crate::model::*;
 use crate::script::{
-    Found, State, area_names, find_calls, game_name, listed_events, names_per_routine,
-    single_lights, uses_pinmame,
+    Found, State, area_names, find_calls, game_name, kicked_per_routine, listed_events,
+    names_per_routine, single_lights, uses_pinmame,
 };
 use regex::Regex;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -78,6 +78,7 @@ pub fn read(path: &Path) -> io::Result<(Game, Layout)> {
     let found = per_item(find_calls(&script), &collections);
     let sent = found.iter().filter_map(|f| f.event.clone().ok()).collect();
     let mut events = build(&found, &listed_events(&script, &sent), &parts);
+    place_by_kick(&mut events, &kicked_per_routine(&script), &parts);
     place_by_light(&mut events, &names_per_routine(&script), &parts);
     let switches = used_switches(&script, &collections);
     let layout = Layout {
@@ -150,16 +151,70 @@ fn per_item(found: Vec<Found>, collections: &[(String, Vec<String>)]) -> Vec<Fou
     all
 }
 
-/// A routine that sends one event and switches one or two lights or flashers
-/// happens at those lights.
-fn place_by_light(events: &mut [Event], names: &HashMap<String, HashSet<String>>, parts: &[Part]) {
+/// How many events each routine sends, by its name in lower case.
+fn sent_per_routine(events: &[Event]) -> HashMap<String, usize> {
     let mut sent: HashMap<String, usize> = HashMap::new();
-    for e in events.iter() {
+    for e in events {
         let routines: HashSet<String> = e.calls.iter().map(|c| c.routine.to_lowercase()).collect();
         for r in routines {
             *sent.entry(r).or_default() += 1;
         }
     }
+    sent
+}
+
+/// An event that is only sent by routines that kick a ball out of a saucer
+/// happens at that saucer. A routine for several saucers has to send no other
+/// event, as it could be for one of them. A key or the start of the table does
+/// more than that.
+fn place_by_kick(events: &mut [Event], kicked: &HashMap<String, HashSet<String>>, parts: &[Part]) {
+    let sent = sent_per_routine(events);
+    for e in events
+        .iter_mut()
+        .filter(|e| e.placements.is_empty() && !in_cabinet(e.kind))
+    {
+        let mut placed: Vec<&Part> = Vec::new();
+        let all = e.calls.iter().all(|call| {
+            let routine = call.routine.to_lowercase();
+            let Some(names) = kicked.get(&routine) else {
+                return false;
+            };
+            if ["_keydown", "_keyup", "_init"]
+                .iter()
+                .any(|end| routine.ends_with(end))
+            {
+                return false;
+            }
+            let kickers: Vec<&Part> = parts
+                .iter()
+                .filter(|p| p.kind == PartKind::Kicker && names.contains(&p.name.to_lowercase()))
+                .collect();
+            let known = kickers.len() == 1 || (kickers.len() > 1 && sent[&routine] == 1);
+            for p in kickers {
+                if !placed.iter().any(|q| q.name == p.name) {
+                    placed.push(p);
+                }
+            }
+            known
+        });
+        if all && !placed.is_empty() {
+            if e.kind == EventKind::Moment {
+                let release = |p: &&Part| p.name.to_lowercase().contains("ballrelease");
+                e.kind = if placed.iter().all(release) {
+                    EventKind::BallRelease
+                } else {
+                    EventKind::Kicker
+                };
+            }
+            e.placements = placed.into_iter().map(placement).collect();
+        }
+    }
+}
+
+/// A routine that sends one event and switches one or two lights or flashers
+/// happens at those lights.
+fn place_by_light(events: &mut [Event], names: &HashMap<String, HashSet<String>>, parts: &[Part]) {
+    let sent = sent_per_routine(events);
     for e in events
         .iter_mut()
         .filter(|e| e.placements.is_empty() && !in_cabinet(e.kind))
@@ -1051,6 +1106,38 @@ mod tests {
         let mut g = game(script, &[]);
         place_by_light(&mut g.events, &names_per_routine(script), &[light]);
         assert_eq!(g.events[0].placements[0].object, "CLight1");
+    }
+
+    #[test]
+    fn saucer_in_the_routine_gives_the_place() {
+        let parts = [
+            named("Kicker1", PartKind::Kicker, false),
+            named("Kicker2", PartKind::Kicker, false),
+        ];
+        let placed = |script: &str| {
+            let mut g = game(script, &parts);
+            place_by_kick(&mut g.events, &kicked_per_routine(script), &parts);
+            let names = |e: &Event| -> Vec<String> {
+                e.placements.iter().map(|p| p.object.clone()).collect()
+            };
+            g.events
+                .iter()
+                .map(|e| (e.kind, names(e)))
+                .collect::<Vec<_>>()
+        };
+        let one = "Sub Out1\nDOF 211, DOFPulse\nkicker1.kick 30, 10\nEnd Sub\n";
+        assert_eq!(placed(one), [(EventKind::Kicker, vec!["Kicker1".into()])]);
+        // Also sent for something else.
+        let other = format!("{one}Sub Award\nDOF 211, DOFPulse\nEnd Sub");
+        assert_eq!(placed(&other), [(EventKind::Moment, vec![])]);
+        // One of the two saucers, but not known which.
+        let both =
+            "Sub Out\nDOF 1, 2\nKicker1.Kick 1, 2\nDOF 3, 2\nKicker2.KickZ 1, 2, 3, 4\nEnd Sub";
+        assert!(placed(both).iter().all(|(_, names)| names.is_empty()));
+        let knocker = "Sub Out1\nPlaySound SoundFXDOF(\"k\", 122, DOFPulse, DOFKnocker)\nKicker1.Kick 1, 2\nEnd Sub";
+        assert_eq!(placed(knocker), [(EventKind::Knocker, vec![])]);
+        let key = "Sub Table1_KeyDown(k)\nDOF 1, 2\nKicker1.Kick 1, 2\nEnd Sub";
+        assert_eq!(placed(key), [(EventKind::Moment, vec![])]);
     }
 
     #[test]

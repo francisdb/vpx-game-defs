@@ -939,12 +939,34 @@
     },
     {
       "label": "Scoop, lock or top kicker ejects ball",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 130
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "ScoopExit",
+          "x": 0.3397,
+          "y": 0.4313
+        },
+        {
+          "object": "vuk",
+          "x": 0.4576,
+          "y": 0.0782
+        },
+        {
+          "object": "Clock",
+          "x": 0.1244,
+          "y": 0.4397
+        },
+        {
+          "object": "Tlock",
+          "x": 0.3536,
+          "y": 0.0265
+        }
+      ],
       "calls": [
         {
           "routine": "kickBallOut"
@@ -1097,6 +1119,13 @@
         "device": 143
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8827,
+          "y": 0.8624
+        }
+      ],
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -1483,6 +1512,13 @@
         "device": 666
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8827,
+          "y": 0.8624
+        }
+      ],
       "calls": [
         {
           "routine": "CreateNewBall"

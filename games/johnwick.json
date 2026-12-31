@@ -993,12 +993,34 @@
     },
     {
       "label": "Ball kicked out: light effect",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 130
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "ScoopExit",
+          "x": 0.3397,
+          "y": 0.4313
+        },
+        {
+          "object": "vuk",
+          "x": 0.4576,
+          "y": 0.0782
+        },
+        {
+          "object": "Clock",
+          "x": 0.1571,
+          "y": 0.4061
+        },
+        {
+          "object": "Tlock",
+          "x": 0.3536,
+          "y": 0.0265
+        }
+      ],
       "calls": [
         {
           "routine": "kickBallOut"
@@ -1147,6 +1169,13 @@
         "device": 143
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8827,
+          "y": 0.8624
+        }
+      ],
       "calls": [
         {
           "routine": "CreateNewBall"

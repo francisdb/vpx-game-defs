@@ -675,12 +675,19 @@
     },
     {
       "label": "Top cave saucer kicks out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 112
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker7",
+          "x": 0.5955,
+          "y": 0.1705
+        }
+      ],
       "calls": [
         {
           "routine": "kicker7solenoidpulse"
@@ -689,12 +696,19 @@
     },
     {
       "label": "Data scoop kicks out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 114
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker1",
+          "x": 0.2141,
+          "y": 0.4906
+        }
+      ],
       "calls": [
         {
           "routine": "kicker1solenoidpulse"
@@ -727,12 +741,24 @@
     },
     {
       "label": "Wishing well or cave upkicker kicks out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 116
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "WishingWellTopKicker",
+          "x": 0.2904,
+          "y": 0.2753
+        },
+        {
+          "object": "vuk1",
+          "x": 0.6202,
+          "y": 0.1353
+        }
+      ],
       "calls": [
         {
           "routine": "WishingWellKickerTimer_Timer"
@@ -1333,12 +1359,19 @@
     },
     {
       "label": "Ball release",
-      "kind": "moment",
+      "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 146
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "PlungerKicker",
+          "x": 0.8824,
+          "y": 0.855
+        }
+      ],
       "calls": [
         {
           "routine": "BallsCreator_Timer"

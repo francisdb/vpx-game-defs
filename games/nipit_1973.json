@@ -586,12 +586,19 @@
     },
     {
       "label": "Ball release",
-      "kind": "moment",
+      "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 116
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8648,
+          "y": 0.8707
+        }
+      ],
       "calls": [
         {
           "routine": "NDBD_Timer"
@@ -708,12 +715,19 @@
     },
     {
       "label": "Left kicker fires",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 123
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "Kicker4",
+          "x": 0.0568,
+          "y": 0.5535
+        }
+      ],
       "calls": [
         {
           "routine": "EMKD_timer"

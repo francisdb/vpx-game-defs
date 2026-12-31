@@ -1462,12 +1462,19 @@
     },
     {
       "label": "Ball Release",
-      "kind": "moment",
+      "kind": "ball_release",
       "binding": {
         "group": "dof.event",
         "device": 110
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "PlungerKicker",
+          "x": 0.8648,
+          "y": 0.8542
+        }
+      ],
       "calls": [
         {
           "routine": "NewBallIsADemon"
@@ -1683,7 +1690,7 @@
     },
     {
       "label": "Upper left kick-up puts a ball into play",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 113
@@ -1704,7 +1711,7 @@
     },
     {
       "label": "Upper right kick-up puts a ball into play",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 114
@@ -1745,12 +1752,19 @@
     },
     {
       "label": "Left guardian kicker kicks out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 116
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "GuardianKickerL",
+          "x": 0.296,
+          "y": 0.0232
+        }
+      ],
       "calls": [
         {
           "routine": "LGuardianCreationTimer_Timer"
@@ -1759,12 +1773,34 @@
     },
     {
       "label": "Skill shot saucers kick out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 119
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "SSKicker2",
+          "x": 0.939,
+          "y": 0.5983
+        },
+        {
+          "object": "SSKicker1",
+          "x": 0.9384,
+          "y": 0.6606
+        },
+        {
+          "object": "SSKicker3kicker",
+          "x": 0.9381,
+          "y": 0.5377
+        },
+        {
+          "object": "SSKicker4Kicker",
+          "x": 0.9356,
+          "y": 0.4607
+        }
+      ],
       "calls": [
         {
           "routine": "SSKickerTimer_Timer"

@@ -1114,12 +1114,24 @@
     },
     {
       "label": "Left or right scoop kicks out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 123
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "LeftScoop",
+          "x": 0.1612,
+          "y": 0.3949
+        },
+        {
+          "object": "RightScoop",
+          "x": 0.7559,
+          "y": 0.586
+        }
+      ],
       "calls": [
         {
           "routine": "LeftScoopExit"
@@ -1233,6 +1245,13 @@
         "device": 129
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "BallRelease",
+          "x": 0.8718,
+          "y": 0.8502
+        }
+      ],
       "calls": [
         {
           "routine": "CreateNewBall"
@@ -1426,12 +1445,19 @@
     },
     {
       "label": "Storage facility lock kicks out",
-      "kind": "moment",
+      "kind": "kicker",
       "binding": {
         "group": "dof.event",
         "device": 141
       },
       "signal": "pulse",
+      "placements": [
+        {
+          "object": "StorageLock",
+          "x": 0.8654,
+          "y": 0.5637
+        }
+      ],
       "calls": [
         {
           "routine": "StorageLockExit"

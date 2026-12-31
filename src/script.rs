@@ -268,6 +268,30 @@ pub fn single_lights(script: &str) -> HashSet<String> {
     lights
 }
 
+/// The names each routine kicks a ball out of, both in lower case.
+pub fn kicked_per_routine(script: &str) -> HashMap<String, HashSet<String>> {
+    static KICK: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)\b(\w+)\.kick(?:z|xyz)?\b").unwrap());
+    let mut kicked: HashMap<String, HashSet<String>> = HashMap::new();
+    let mut routine = String::new();
+    for line in script.lines() {
+        let code = split_comment(line).0;
+        if let Some(c) = ROUTINE.captures(code) {
+            routine = c[1].to_lowercase();
+        }
+        for c in KICK.captures_iter(code) {
+            kicked
+                .entry(routine.clone())
+                .or_default()
+                .insert(c[1].to_lowercase());
+        }
+        if END.is_match(code) {
+            routine.clear();
+        }
+    }
+    kicked
+}
+
 /// The names used in each routine, both in lower case.
 pub fn names_per_routine(script: &str) -> HashMap<String, HashSet<String>> {
     let mut names: HashMap<String, HashSet<String>> = HashMap::new();
