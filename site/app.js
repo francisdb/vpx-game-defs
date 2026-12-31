@@ -470,13 +470,27 @@ async function showGame(id) {
   else if (wanted === 'sources') document.getElementById('sources').scrollIntoView();
 }
 
-// The page starts with the theme of the system, until the button is used.
-document.getElementById('theme').addEventListener('click', () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  localStorage.setItem('theme', root.dataset.theme);
-});
+/** The themes, in the order of the button: its text, and its icon. */
+const THEMES = {
+  '': ['auto, as the system', '<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z" fill="currentColor"/>'],
+  light: ['light', '<circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'],
+  dark: ['dark', '<path d="M13.8 9.9A6.2 6.2 0 0 1 6.1 2.2a6.2 6.2 0 1 0 7.7 7.7z" fill="currentColor"/>'],
+};
+const themeButton = document.getElementById('theme');
+function setTheme(theme) {
+  const names = Object.keys(THEMES);
+  const next = names[(names.indexOf(theme) + 1) % names.length];
+  document.documentElement.dataset.theme = theme;
+  if (theme) localStorage.setItem('theme', theme);
+  else localStorage.removeItem('theme');
+  const text = `Theme: ${THEMES[theme][0]}. Click for ${THEMES[next][0]}.`;
+  themeButton.title = text;
+  themeButton.setAttribute('aria-label', text);
+  themeButton.innerHTML = `<svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true">${THEMES[theme][1]}</svg>`;
+  themeButton.onclick = () => setTheme(next);
+}
+const saved = localStorage.getItem('theme') ?? '';
+setTheme(saved in THEMES ? saved : '');
 
 const id = new URLSearchParams(location.search).get('game');
 (id ? showGame(id) : showGames()).catch(error => main.replaceChildren(
